@@ -134,6 +134,19 @@ La pestaña **Guion · Groq → Cerebro** toma el brief y produce `guion_producc
 | `GROQ_API_KEY` | *(empty)* | Clave gratuita de Groq para redacción de guiones |
 | `GROQ_MODEL` | `llama-3.3-70b-versatile` | Modelo Groq (alternativa gratuita: `llama-3.1-8b-instant`) |
 
+### Arranque en un solo comando (hardware real)
+```bash
+bash scripts/probe-hardware.sh   # imprime GPU, RAM, disco, CMake, CUDA y estado de sd-server
+```
+Con esa salida y el motor activo, el auditor fija presupuesto y checkpoint, y `python/pipeline.py --contract guion_produccion.json --render --engine-cmd "..."` mide VRAM/RAM pico y ms/frame por plano.
+
+### Notebook Kaggle T4×2 listo para usar
+`kaggle/holyai0wood_h3_t4.ipynb` incluye verificación de GPU, clonado de esta rama, contrato `guion_produccion.json`, auditoría de huella, ejecución con muestreo `nvidia-smi` + purga por plano y calibración. Para generarlo con tu contrato real:
+```bash
+python python/make_kaggle_notebook.py --contract guion_produccion.json \
+  --out kaggle/holyai0wood_h3_t4.ipynb --engine-cmd "/ruta/sd-cli -m <gguf> --prompt {PROMPT} --n_frames {FRAMES} --steps {STEPS} -o {OUT}"
+```
+
 ## Configuration
 
 Copy `.env.example` to `.env` and adjust:

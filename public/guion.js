@@ -130,6 +130,10 @@ async function init() {
     $('g-groq-key').value = localStorage.getItem(GROQ_KEY_STORE) || '';
     $('g-profile').value = 'kaggle_t4';
     syncHardwareForm('kaggle_t4');
+    const [cal, brain] = await Promise.all([api('/api/calibracion'), api('/api/brain')]);
+    $('g-calib').textContent = cal.calibrado
+      ? `Calibración activa · ${cal.muestras} muestras · vram_scale ${cal.vram_scale} · ms_scale ${cal.ms_scale}`
+      : `Calibración pendiente de telemetría real · investigación: ${brain.investigacion?.count || 0} repos (${brain.investigacion?.integrables || 0} integrables)`;
   } catch (err) {
     toast(`Catálogo no disponible: ${err.message}`, 'error');
   }

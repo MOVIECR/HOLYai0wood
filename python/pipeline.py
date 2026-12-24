@@ -637,17 +637,6 @@ async def render_shot(guion: GuionProduccion, escena: Escena, metrics: dict[str,
 
 
 async def run(args: argparse.Namespace) -> int:
-    brief = json.loads(Path(args.brief).read_text(encoding="utf-8")) if args.brief else {}
-    if args.title:
-        brief["title"] = args.title
-    if args.synopsis:
-        brief["synopsis"] = args.synopsis
-    brief.update({"perfil": args.profile,
-                  "pasos_inferencia": args.steps, "usar_light_vae": args.light_vae,
-                  "num_scenes": args.num_scenes, "clip_seconds": args.clip_seconds})
-    if args.model:
-        brief["modelo"] = args.model
-
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     work_dir = Path(args.work_dir).resolve()
@@ -658,14 +647,29 @@ async def run(args: argparse.Namespace) -> int:
         print(json.dumps({"error": "ancho y alto deben ser múltiplos de 32"}), file=sys.stderr)
         return 2
 
-    api_key = args.groq_key or os.environ.get("GROQ_API_KEY", "")
-    data, info = await write_screenplay(brief, api_key, args.groq_model)
+    if args.contract:
+        data = json.loads(Path(args.contract).read_text(encoding="utf-8"))
+        info = {"source": "contract", "model": data.get("configuracion_hardware", {}).get("modelo_seleccionado"),
+                "attempts": 0, "latency_ms": 0, "audit": None, "error": None}
+    else:
+        brief = json.loads(Path(args.brief).read_text(encoding="utf-8")) if args.brief else {}
+        if args.title:
+            brief["title"] = args.title
+        if args.synopsis:
+            brief["synopsis"] = args.synopsis
+        brief.update({"perfil": args.profile,
+                      "pasos_inferencia": args.steps, "usar_light_vae": args.light_vae,
+                      "num_scenes": args.num_scenes, "clip_seconds": args.clip_seconds})
+        if args.model:
+            brief["modelo"] = args.model
+        api_key = args.groq_key or os.environ.get("GROQ_API_KEY", "")
+        data, info = await write_screenplay(brief, api_key, args.groq_model)
+        out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     guion, audit = validate_guion(data)
     if guion is None:
         print(json.dumps({"error": "Contrato inválido", "detalle": audit}, ensure_ascii=False, indent=2))
         return 2
-
-    out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"guion": str(out), "source": info["source"], "model": info["model"],
                       "validacion": audit, "error": info["error"]}, ensure_ascii=False, indent=2))
 
@@ -692,6 +696,7 @@ async def run(args: argparse.Namespace) -> int:
 def main() -> int:
     p = argparse.ArgumentParser(description="HOLYai0wood · guion_produccion.json + render $0")
     p.add_argument("--brief", help="JSON con el brief (title, synopsis, genre, continuity, ...)")
+    p.add_argument("--contract", default="", help="Usar guion_produccion.json existente sin regenerarlo")
     p.add_argument("--title", help="Título del proyecto")
     p.add_argument("--synopsis", help="Sinopsis")
     p.add_argument("--out", default="guion_produccion.json", help="Salida del contrato JSON")

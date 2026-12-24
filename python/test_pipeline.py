@@ -88,6 +88,20 @@ class TestCalibration(unittest.TestCase):
             self.assertEqual(len(calibrate.load_records([str(inp), str(prev)])), 2)
 
 
+class TestKaggleNotebook(unittest.TestCase):
+    def test_generates_valid_nbformat_with_contract_and_calibration(self):
+        import make_kaggle_notebook as gen
+        data = pl.local_screenplay({"title": "Romero", "synopsis": "Iglesia.", "num_scenes": 1})
+        nb = gen.build_notebook(data, "--engine-cmd-test", "", "arena/d26a3883-holyai0wood")
+        self.assertEqual(nb["nbformat"], 4)
+        self.assertEqual(nb["metadata"]["accelerator"], "NVIDIA T4 x2")
+        sources = "\n".join("".join(c["source"]) for c in nb["cells"])
+        self.assertIn("guion_produccion.json", sources)
+        self.assertIn("--contract guion_produccion.json --out guion_produccion.json --render", sources)
+        self.assertIn("python/calibrate.py", sources)
+        self.assertIn("nvidia-smi", sources)
+
+
 @unittest.skipIf(pl.httpx is None, "httpx no instalado")
 class TestSdcppAdapter(unittest.TestCase):
     def test_render_via_sdcpp_polls_and_downloads(self):
