@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Pruebas de P1 (telemetría estimado vs medido) y P2 (adapters + purga)."""
+import asyncio
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pipeline as pl  # noqa: E402
+
+
+class TestContractAndAudit(unittest.TestCase):
+    def test_footprint_and_grid_alignment(self):
+        self.assertEqual(pl.align_h3_frames(10), 226)
+        hw = pl.ConfiguracionHardware(perfil="local_low_vram",
+                                      modelo_seleccionado="IHaBiS/MiniMax-H3-FITQ:FITQ-compact")
+        m = pl.estimate_footprint(hw)
+        self.assertEqual(m["estado"], "optimo")
+        self.assertEqual(m["te_offload_mb"], 5376)
+        self.assertLessEqual(m["vram_peak_mb"], m["vram_budget_mb"])
+        chosen = pl.auto_select_model("local_low_vram")
+        self.assertIsNotNone(chosen)
+        self.assertEqual(chosen[1]["estado"], "optimo")
+
+    def test_validate_contract_rejects_nonzero_budget(self):
+        data = pl.local_screenplay({"title": "Romero", "synopsis": "Iglesia.", "num_scenes": 2})
+        guion, audit = pl.validate_guion(data)
+        self.assertIsNotNone(guion)
+        self.assertTrue(audit["valid"])
+        data["telemetria_cerebro"]["presupuesto_usado_usd"] = 0.05
+        _, bad = pl.validate_guion(data)
+        self.assertFalse(bad["valid"])
+
+
+class TestTelemetryAndPurge(unittest.TestCase):
+    def test_substitute_and_purge(self):
+        self.assertEqual(pl.substitute({"p": "{PROMPT}", "n": ["{FRAMES}"]},
+                                       {"PROMPT": "zombis", "FRAMES": "226"}),
+                         {"p": "zombis", "n": ["226"]})
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "tmp_shot.txt"
+            f.write_text("x")
+            self.assertEqual(pl.purge_after_shot([f]), 1)
+            self.assertFalse(f.exists())
+
+    def test_render_shot_emits_estimated_vs_measured_jsonl(self):
+        with tempfile.TemporaryDirectory() as d:
+            work, telemetry = Path(d), Path(d) / "telemetria.jsonl"
+            data = pl.local_screenplay({"title": "Romero", "synopsis": "Iglesia.", "num_scenes": 1})
+            guion, audit = pl.validate_guion(data)
+            cmd = [sys.executable, "-c", "import time; time.sleep(0.02)"]
+            rec = asyncio.run(pl.render_shot(guion, guion.escenas[0], audit["metrics"],
+                                             cmd, work, telemetry, measure=True))
+            self.assertEqual(rec["status"], "ok")
+            self.assertIn("estimado", rec)
+            self.assertIn("medido", rec)
+            self.assertIn("delta", rec)
+            self.assertGreater(rec["elapsed_ms"], 0)
+            self.assertIsInstance(rec["medido"]["ms_per_frame"], int)
+            self.assertTrue(rec["cache_purged"])
+            lines = telemetry.read_text(encoding="utf-8").strip().splitlines()
+            self.assertEqual(json.loads(lines[0])["plano_id"], 1)
+
+
+@unittest.skipIf(pl.httpx is None, "httpx no instalado")
+class TestSdcppAdapter(unittest.TestCase):
+    def test_render_via_sdcpp_polls_and_downloads(self):
+        import httpx
+        calls = []
+
+        def handler(req: httpx.Request) -> httpx.Response:
+            calls.append((req.method, req.url.path))
+            if req.url.path.endswith("/vid_gen"):
+                return httpx.Response(202, json={"id": "job_1", "status": "queued"})
+            if req.url.path.endswith("/jobs/job_1"):
+                return httpx.Response(200, json={"status": "completed",
+                                                 "result": {"filename": "shot.mp4"}})
+            if req.url.path.endswith("/view"):
+                return httpx.Response(200, content=b"MP4DATA")
+            return httpx.Response(404)
+
+        transport = httpx.MockTransport(handler)
+        with tempfile.TemporaryDirectory() as d:
+            data = pl.local_screenplay({"title": "Romero", "synopsis": "Iglesia.", "num_scenes": 1})
+            guion, _ = pl.validate_guion(data)
+            out = Path(d) / "shot.mp4"
+            async def call():
+                async with httpx.AsyncClient(transport=transport, base_url="http://mock") as client:
+                    return await pl.render_via_sdcpp(
+                        client, "http://mock", guion, guion.escenas[0], 226, out, 768, 512)
+            status, detail = asyncio.run(call())
+            self.assertEqual(status, "ok")
+            self.assertEqual(out.read_bytes(), b"MP4DATA")
+            self.assertIn("shot.mp4", detail)
+            self.assertIn(("POST", "/sdcpp/v1/vid_gen"), calls)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -20,10 +20,16 @@ import json
 import math
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
 import tempfile
+
+try:
+    import resource
+except ImportError:  # Windows
+    resource = None
 import time
 from pathlib import Path
 from typing import Any
@@ -391,21 +397,165 @@ async def write_screenplay(brief: dict[str, Any], api_key: str, model: str,
 
 
 # --------------------------------------------------------------------------- #
-# Ejecución por plano + medición + purga
+# P1 · Telemetría real (nvidia-smi + RSS de hijos) y P2 · adapters + purga
 # --------------------------------------------------------------------------- #
 
-def purge_after_shot(paths: list[Path]) -> None:
-    """Elimina temporales del plano y libera caché del proceso hijo cuando aplica."""
+class VramSampler:
+    """Muorea `nvidia-smi` cada 100 ms durante un plano y devuelve el pico real en MB."""
+
+    def __init__(self, interval_ms: int = 100, enabled: bool = True):
+        self.interval_ms = interval_ms
+        self.enabled = enabled and shutil.which("nvidia-smi") is not None
+        self.peak_mb: int | None = None
+        self._proc: asyncio.subprocess.Process | None = None
+
+    async def start(self) -> None:
+        if not self.enabled:
+            return
+        try:
+            self._proc = await asyncio.create_subprocess_exec(
+                "nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits",
+                f"-lms", str(self.interval_ms),
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
+            )
+            self._task = asyncio.create_task(self._consume())
+        except Exception:  # noqa: BLE001
+            self.enabled = False
+
+    async def _consume(self) -> None:
+        assert self._proc and self._proc.stdout
+        while True:
+            line = await self._proc.stdout.readline()
+            if not line:
+                break
+            try:
+                used = int(line.decode().strip().splitlines()[0])
+                self.peak_mb = used if self.peak_mb is None else max(self.peak_mb, used)
+            except (ValueError, IndexError):
+                continue
+
+    async def stop(self) -> int | None:
+        if not self.enabled or self._proc is None:
+            return self.peak_mb
+        try:
+            self._proc.terminate()
+            await asyncio.wait_for(self._proc.wait(), timeout=2)
+        except Exception:  # noqa: BLE001
+            if self._proc.returncode is None:
+                self._proc.kill()
+        task = getattr(self, "_task", None)
+        if task:
+            try:
+                await asyncio.wait_for(task, timeout=1)
+            except Exception:  # noqa: BLE001
+                task.cancel()
+        return self.peak_mb
+
+
+def child_max_rss_mb() -> int | None:
+    """Pico de RSS de procesos hijos (MB) según getrusage(RUSAGE_CHILDREN)."""
+    if resource is None or not hasattr(resource, "RUSAGE_CHILDREN"):
+        return None
+    rss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    divisor = 1024 if sys.platform.startswith("linux") else 1024 * 1024
+    return round(rss / divisor)
+
+
+def purge_after_shot(paths: list[Path]) -> int:
+    """Elimina temporales y cachés del plano; devuelve el número de rutas purgadas."""
+    purged = 0
     for p in paths:
         if p.is_file():
             p.unlink(missing_ok=True)
+            purged += 1
         elif p.is_dir():
             shutil.rmtree(p, ignore_errors=True)
+            purged += 1
+    return purged
+
+
+def substitute(template: Any, values: dict[str, str]) -> Any:
+    if isinstance(template, str):
+        out = template
+        for k, v in values.items():
+            out = out.replace("{" + k + "}", v)
+        return out
+    if isinstance(template, list):
+        return [substitute(x, values) for x in template]
+    if isinstance(template, dict):
+        return {k: substitute(v, values) for k, v in template.items()}
+    return template
+
+
+async def render_via_sdcpp(client: httpx.AsyncClient, base_url: str, guion: GuionProduccion,
+                           escena: Escena, frames: int, out_file: Path, width: int, height: int) -> tuple[str, str]:
+    """P2 · Adaptador nativo sdcpp: POST vid_gen/img_gen + polling + descarga."""
+    hw = guion.configuracion_hardware
+    is_video = frames > 5
+    endpoint = "vid_gen" if is_video else "img_gen"
+    payload = {
+        "prompt": escena.prompt_visual,
+        "mode": "video" if is_video else "image",
+        "width": width, "height": height,
+        "steps": hw.pasos_inferencia,
+        "cfg": 1.0,
+        "seed": -1,
+    }
+    if is_video:
+        payload["n_frames"] = frames
+        payload["fps"] = 24
+    res = await client.post(f"{base_url.rstrip('/')}/sdcpp/v1/{endpoint}", json=payload, timeout=30)
+    res.raise_for_status()
+    job = res.json()
+    job_id = job["id"]
+    for _ in range(1200):
+        await asyncio.sleep(0.5)
+        status = (await client.get(f"{base_url.rstrip('/')}/sdcpp/v1/jobs/{job_id}", timeout=20)).json()
+        if status.get("status") in {"completed", "failed", "cancelled"}:
+            if status["status"] != "completed":
+                return "error", str(status.get("error") or status["status"])
+            result = status.get("result") or {}
+            filename = result.get("filename") or result.get("files", [{}])[0].get("filename")
+            if filename:
+                media = await client.get(f"{base_url.rstrip('/')}/sdcpp/v1/view",
+                                         params={"filename": filename}, timeout=60)
+                if media.is_success:
+                    out_file.write_bytes(media.content)
+            return "ok", json.dumps(result)[:2000]
+    return "error", "sdcpp job timeout"
+
+
+async def render_via_comfy(client: httpx.AsyncClient, base_url: str, workflow: dict[str, Any],
+                           values: dict[str, str], out_file: Path) -> tuple[str, str]:
+    """P2 · Adaptador ComfyUI: POST /prompt con workflow paramétrico + /history."""
+    prompt = substitute(workflow, values)
+    res = await client.post(f"{base_url.rstrip('/')}/prompt", json={"prompt": prompt}, timeout=30)
+    res.raise_for_status()
+    prompt_id = res.json()["prompt_id"]
+    for _ in range(1200):
+        await asyncio.sleep(0.5)
+        history = (await client.get(f"{base_url.rstrip('/')}/history/{prompt_id}", timeout=20)).json()
+        entry = history.get(prompt_id)
+        if entry:
+            outputs = entry.get("outputs", {})
+            for node_out in outputs.values():
+                for item in node_out.get("images", []) + node_out.get("gifs", []) + node_out.get("videos", []):
+                    filename = item.get("filename")
+                    if filename:
+                        media = await client.get(f"{base_url.rstrip('/')}/view",
+                                                 params={"filename": filename, "subfolder": item.get("subfolder", ""),
+                                                         "type": item.get("type", "output")}, timeout=60)
+                        if media.is_success:
+                            out_file.write_bytes(media.content)
+            return "ok", json.dumps(outputs)[:2000]
+    return "error", "ComfyUI prompt timeout"
 
 
 async def render_shot(guion: GuionProduccion, escena: Escena, metrics: dict[str, Any],
-                      command: list[str] | None, work_dir: Path, telemetry_path: Path) -> dict[str, Any]:
-    """Un plano = un bloque auditado; antes de ejecutar se verifica huella y tras él se purga."""
+                      command: list[str] | None, work_dir: Path, telemetry_path: Path,
+                      *, engine_url: str = "", comfy_url: str = "", comfy_workflow: dict[str, Any] | None = None,
+                      width: int = 768, height: int = 512, measure: bool = True) -> dict[str, Any]:
+    """Un plano = un bloque auditado: huella antes, muestreo durante, purga después."""
     started = time.perf_counter()
     if metrics["estado"] != "optimo":
         raise RuntimeError(f"alerta_memoria: VRAM {metrics['vram_peak_mb']}/{metrics['vram_budget_mb']} MB "
@@ -415,35 +565,68 @@ async def render_shot(guion: GuionProduccion, escena: Escena, metrics: dict[str,
         raise RuntimeError(f"retícula H3 inválida: {frames} frames")
 
     temp_dir = Path(tempfile.mkdtemp(prefix=f"shot{escena.plano_id:02d}_", dir=work_dir))
+    out_file = temp_dir / f"shot_{escena.plano_id:02d}.mp4"
     env = {**os.environ, "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"}
-    cmd = list(command) if command else []
+    rss_before = child_max_rss_mb() if measure else None
+    sampler = VramSampler(enabled=measure)
+    await sampler.start()
     status, output = "dry_run", ""
-    if cmd:
-        render_cmd = [part.replace("{PROMPT}", escena.prompt_visual)
-                           .replace("{FRAMES}", str(frames))
-                           .replace("{STEPS}", str(guion.configuracion_hardware.pasos_inferencia))
-                           .replace("{OUT}", str(temp_dir / f"shot_{escena.plano_id:02d}.mp4"))
-                      for part in cmd]
-        proc = await asyncio.create_subprocess_exec(
-            *render_cmd, cwd=work_dir, env=env,
-            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
-        )
-        stdout, _ = await proc.communicate()
-        output = stdout.decode("utf-8", errors="replace")[-2000:]
-        status = "ok" if proc.returncode == 0 else "error"
-    purge_after_shot([temp_dir])
+    try:
+        values = {
+            "PROMPT": escena.prompt_visual, "FRAMES": str(frames),
+            "STEPS": str(guion.configuracion_hardware.pasos_inferencia),
+            "OUT": str(out_file), "MODEL": guion.configuracion_hardware.modelo_seleccionado,
+            "WIDTH": str(width), "HEIGHT": str(height),
+        }
+        if command:
+            render_cmd = [substitute(part, values) for part in command]
+            proc = await asyncio.create_subprocess_exec(
+                *render_cmd, cwd=work_dir, env=env,
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
+            )
+            stdout, _ = await proc.communicate()
+            output = stdout.decode("utf-8", errors="replace")[-2000:]
+            status = "ok" if proc.returncode == 0 else "error"
+        elif comfy_url and comfy_workflow is not None and httpx is not None:
+            async with httpx.AsyncClient(timeout=30) as client:
+                status, output = await render_via_comfy(client, comfy_url, comfy_workflow, values, out_file)
+        elif engine_url and httpx is not None:
+            async with httpx.AsyncClient(timeout=30) as client:
+                status, output = await render_via_sdcpp(client, engine_url, guion, escena, frames, out_file, width, height)
+    finally:
+        vram_measured = await sampler.stop()
+        rss_after = child_max_rss_mb() if measure else None
+        purged = purge_after_shot([temp_dir])
+
     elapsed_ms = round((time.perf_counter() - started) * 1000)
+    ms_measured = round(elapsed_ms / frames) if status == "ok" else None
+    ram_measured = max(0, rss_after - rss_before) if (rss_before is not None and rss_after is not None) else None
     record = {
         "proyecto_id": guion.proyecto_id,
         "plano_id": escena.plano_id,
         "frames": frames,
         "status": status,
+        "estimado": {
+            "vram_peak_mb": metrics["vram_peak_mb"],
+            "ram_peak_mb": metrics["ram_peak_mb"],
+            "ms_per_frame": metrics["ms_per_frame"],
+        },
+        "medido": {
+            "vram_peak_mb": vram_measured,
+            "ram_peak_mb": ram_measured,
+            "ms_per_frame": ms_measured,
+        },
+        "delta": {
+            "vram_mb": vram_measured - metrics["vram_peak_mb"] if vram_measured is not None else None,
+            "ms_per_frame": ms_measured - metrics["ms_per_frame"] if ms_measured is not None else None,
+        },
         "vram_peak_mb": metrics["vram_peak_mb"],
         "ram_peak_mb": metrics["ram_peak_mb"],
         "ms_per_frame": metrics["ms_per_frame"],
         "elapsed_ms": elapsed_ms,
         "presupuesto_usado_usd": 0.0,
-        "cache_purged": True,
+        "cache_purged": purged > 0,
+        "purged_paths": purged,
     }
     with telemetry_path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(record, ensure_ascii=False) + "\n")
@@ -470,6 +653,10 @@ async def run(args: argparse.Namespace) -> int:
     work_dir.mkdir(parents=True, exist_ok=True)
     telemetry_path = out.with_suffix(".telemetria.jsonl")
 
+    if args.width % 32 or args.height % 32:
+        print(json.dumps({"error": "ancho y alto deben ser múltiplos de 32"}), file=sys.stderr)
+        return 2
+
     api_key = args.groq_key or os.environ.get("GROQ_API_KEY", "")
     data, info = await write_screenplay(brief, api_key, args.groq_model)
     guion, audit = validate_guion(data)
@@ -484,11 +671,16 @@ async def run(args: argparse.Namespace) -> int:
     if not args.render:
         return 0
 
-    cmd = [args.engine_cmd] if args.engine_cmd else None
+    cmd = shlex.split(args.engine_cmd) if args.engine_cmd else None
+    comfy_workflow = json.loads(Path(args.comfy_workflow).read_text(encoding="utf-8")) if args.comfy_workflow else None
     iterations = []
     for escena in guion.escenas:
         try:
-            iterations.append(await render_shot(guion, escena, audit["metrics"], cmd, work_dir, telemetry_path))
+            iterations.append(await render_shot(
+                guion, escena, audit["metrics"], cmd, work_dir, telemetry_path,
+                engine_url=args.engine_url, comfy_url=args.comfy_url, comfy_workflow=comfy_workflow,
+                width=args.width, height=args.height, measure=args.measure,
+            ))
         except RuntimeError as exc:
             print(json.dumps({"error": str(exc), "plano_id": escena.plano_id}, ensure_ascii=False), file=sys.stderr)
             return 3
@@ -512,7 +704,14 @@ def main() -> int:
     p.add_argument("--groq-key", default="", help="Clave gratuita Groq (o GROQ_API_KEY)")
     p.add_argument("--groq-model", default="llama-3.3-70b-versatile", choices=GROQ_MODELS)
     p.add_argument("--render", action="store_true", help="Ejecutar planos auditados")
-    p.add_argument("--engine-cmd", default="", help="Comando del motor; placeholders {PROMPT} {FRAMES} {STEPS} {OUT}")
+    p.add_argument("--engine-cmd", default="", help="Comando del motor; placeholders {PROMPT} {FRAMES} {STEPS} {OUT} {MODEL} {WIDTH} {HEIGHT}")
+    p.add_argument("--engine-url", default="", help="Base URL sd-server o proxy del estudio (ej. http://127.0.0.1:3000)")
+    p.add_argument("--comfy-url", default="", help="Base URL de ComfyUI (ej. http://127.0.0.1:8188)")
+    p.add_argument("--comfy-workflow", default="", help="JSON de workflow ComfyUI con placeholders {PROMPT} {FRAMES} {STEPS} {MODEL}")
+    p.add_argument("--width", type=int, default=768, help="Ancho múltiplo de 32")
+    p.add_argument("--height", type=int, default=512, help="Alto múltiplo de 32")
+    p.add_argument("--measure", dest="measure", action="store_true", default=True, help="Muestrear VRAM/RAM/ms-frame reales")
+    p.add_argument("--no-measure", dest="measure", action="store_false")
     p.add_argument("--work-dir", default="data/python_shots")
     return asyncio.run(run(p.parse_args()))
 

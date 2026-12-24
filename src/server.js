@@ -210,6 +210,7 @@ export function createServer(config = getConfig()) {
             .filter(Boolean).join(' | '),
           recipe: hw.perfil === 'local_low_vram' ? 'llada-image-turbo' : 'minimax-h3-fl2va',
           mode: hw.perfil === 'local_low_vram' ? 'image' : 'video',
+          durationSeconds: s.duracion_segundos,
           estimatedMinutes: Number(((s.duracion_segundos * 24 * audit.metrics.msPerFrame) / 60000).toFixed(2)) || 2,
           steps: hw.pasos_inferencia,
         }));

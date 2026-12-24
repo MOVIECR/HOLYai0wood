@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { spawn } from 'node:child_process';
+import { estimateFootprint } from './profiles.js';
+import { alignH3Frames } from './recipes.js';
 
 /**
  * Capa de producción cinematográfica: conecta el Cerebro cognitivo con el
@@ -11,10 +14,12 @@ export class FilmStudio {
   constructor({ dataDir, brain, jobs }) {
     this.dataDir = dataDir;
     this.filmsDir = path.join(dataDir, 'films');
+    this.tmpDir = path.join(dataDir, 'tmp');
     this.indexFile = path.join(dataDir, 'films.json');
     this.brain = brain;
     this.jobs = jobs;
     fs.mkdirSync(this.filmsDir, { recursive: true });
+    fs.mkdirSync(this.tmpDir, { recursive: true });
     this.films = this.#load();
     this.rendering = new Set();
   }
@@ -114,6 +119,12 @@ export class FilmStudio {
         this.brain.consumeEvent({ type: 'drift_alert', message: `Markov guard burned ${shot.id}`, shotId: shot.id });
         continue;
       }
+      const startedAt = Date.now();
+      const frames = alignH3Frames(Math.round(Number(shot.durationSeconds || 10) * 24));
+      const sampler = this.#startVramSampler(shot.id);
+      const shotDir = path.join(this.tmpDir, `${shot.id}_${startedAt.toString(36)}`);
+      fs.mkdirSync(shotDir, { recursive: true });
+      fs.writeFileSync(path.join(shotDir, 'prompt.txt'), shot.promptTemplate || shot.prompt, 'utf8');
       const job = this.jobs.create({
         recipe: shot.recipe,
         mode: shot.mode,
@@ -138,6 +149,28 @@ export class FilmStudio {
         });
       });
 
+      const vramPeakMeasuredMb = sampler.stop();
+      const elapsedMs = Date.now() - startedAt;
+      const msPerFrameMeasured = final?.status === 'completed' ? Math.round(elapsedMs / frames) : null;
+      const purged = this.#purgeShotTemp(shot.id);
+      const hw = this.brain.configuracionHardware || {};
+      const estimated = estimateFootprint(hw.perfil, hw.modelo_seleccionado, {
+        usarLightVae: hw.usar_light_vae, pasos: hw.pasos_inferencia,
+      });
+      shot.telemetry = {
+        frames,
+        estimado: { vramPeakMb: estimated.vramPeakMb, ramPeakMb: estimated.ramPeakMb, msPerFrame: estimated.msPerFrame },
+        medido: { vramPeakMb: vramPeakMeasuredMb, ramPeakMb: null, msPerFrame: msPerFrameMeasured },
+        delta: {
+          vramMb: vramPeakMeasuredMb == null ? null : vramPeakMeasuredMb - estimated.vramPeakMb,
+          msPerFrame: msPerFrameMeasured == null ? null : msPerFrameMeasured - estimated.msPerFrame,
+        },
+        elapsedMs,
+        presupuestoUsd: 0,
+        cachePurged: purged > 0,
+      };
+      this.#appendTelemetry(film, shot);
+
       shot.touches = (shot.touches || 0) + 1;
       shot.hoursSinceLast = 0;
       if (final?.status === 'completed' && final.take) {
@@ -159,6 +192,53 @@ export class FilmStudio {
     this.#saveFilm(film);
   }
 
+  /** Muestrea nvidia-smi cada 100 ms durante un plano; devuelve pico VRAM real en MB o null. */
+  #startVramSampler(shotId) {
+    let peak = null;
+    let child = null;
+    try {
+      child = spawn('nvidia-smi', ['--query-gpu=memory.used', '--format=csv,noheader,nounits', '-lms', '100'], {
+        stdio: ['ignore', 'pipe', 'ignore'],
+      });
+      let buf = '';
+      child.stdout.on('data', chunk => {
+        buf += chunk.toString();
+        const lines = buf.split('\n');
+        buf = lines.pop() || '';
+        for (const line of lines) {
+          const val = Number(line.trim().split(',')[0]);
+          if (Number.isFinite(val) && val > 0) peak = peak == null ? val : Math.max(peak, val);
+        }
+      });
+      child.on('error', () => { child = null; });
+    } catch { child = null; }
+    return {
+      stop: () => {
+        if (child && child.exitCode === null) { try { child.kill('SIGTERM'); } catch { /* noop */ } }
+        return peak;
+      },
+    };
+  }
+
+  #purgeShotTemp(shotId) {
+    let purged = 0;
+    for (const name of fs.readdirSync(this.tmpDir)) {
+      if (!name.includes(shotId)) continue;
+      const target = path.join(this.tmpDir, name);
+      try {
+        fs.rmSync(target, { recursive: true, force: true });
+        purged++;
+      } catch { /* locked file: skip */ }
+    }
+    return purged;
+  }
+
+  #appendTelemetry(film, shot) {
+    const file = path.join(this.filmsDir, film.id, 'telemetria.jsonl');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.appendFileSync(file, JSON.stringify({ planoId: shot.id, ...shot.telemetry }) + '\n', 'utf8');
+  }
+
   #writeManifest(film) {
     const dir = path.join(this.filmsDir, film.id);
     fs.mkdirSync(dir, { recursive: true });
@@ -170,8 +250,9 @@ export class FilmStudio {
       shots: film.shots.map(s => ({
         id: s.id, prompt: s.promptTemplate || s.prompt, recipe: s.recipe,
         mode: s.mode, status: s.status, takeId: s.takeId, preview: s.preview,
-        files: s.files || [], conflicts: s.conflicts || [],
+        files: s.files || [], conflicts: s.conflicts || [], telemetry: s.telemetry || null,
       })),
+      telemetriaPath: path.join(dir, 'telemetria.jsonl'),
     };
     const manifestPath = path.join(dir, 'manifest.json');
     fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf8');
@@ -191,7 +272,8 @@ export class FilmStudio {
     }
     fs.writeFileSync(path.join(dir, 'concat.txt'), concat.join('\n') + '\n', 'utf8');
     fs.writeFileSync(path.join(dir, 'assemble.sh'), lines.join('\n') + '\n', { mode: 0o755 });
-    return { manifestPath, assemblePath: path.join(dir, 'assemble.sh'), shots: manifest.shots.length };
+    return { manifestPath, assemblePath: path.join(dir, 'assemble.sh'),
+      telemetriaPath: path.join(dir, 'telemetria.jsonl'), shots: manifest.shots.length };
   }
 
   feedback(filmId, shotId, reward) {

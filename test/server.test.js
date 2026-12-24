@@ -344,6 +344,13 @@ test('Groq -> guion_produccion.json -> Cerebro -> render endpoints work at $0', 
     }
     const final = await (await fetch(`${s.base}/api/films/${orchestrated.film.id}`)).json();
     assert.equal(final.status, 'completed');
+    const tel = final.shots[0].telemetry;
+    assert.ok(tel);
+    assert.ok(tel.estimado.vramPeakMb > 0 && tel.estimado.msPerFrame > 0);
+    assert.ok(tel.medido.msPerFrame > 0);
+    assert.equal(tel.presupuestoUsd, 0);
+    assert.equal(tel.cachePurged, true);
+    assert.ok(final.manifest.telemetriaPath.includes('telemetria.jsonl'));
 
     const brain = await (await fetch(`${s.base}/api/brain`)).json();
     assert.equal(brain.telemetria_cerebro.presupuesto_usado_usd, 0);

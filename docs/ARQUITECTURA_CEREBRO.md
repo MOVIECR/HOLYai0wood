@@ -108,11 +108,24 @@ Brief del usuario (UI)
 
 ## 5. Capa de producción Python (equivalente operativo)
 
-`python/pipeline.py` implementa el mismo contrato con `asyncio`, `subprocess`, `pydantic` y `httpx`: validación estricta de `guion_produccion.json`, llamada a Groq con reintento 429, auditoría de huella antes de cada plano, ejecución de `sd-server`/ComfyUI por `subprocess`, purga de caché y temporales, y emisión de métricas por iteración (VRAM/RAM pico MB, ms/frame).
+`python/pipeline.py` implementa el mismo contrato con `asyncio`, `subprocess`, `pydantic` y `httpx`: validación estricta de `guion_produccion.json`, llamada a Groq con reintento 429, auditoría de huella antes de cada plano, tres adaptadores de ejecución (`--engine-cmd` por `subprocess`, `--engine-url` nativo `/sdcpp/v1/{vid_gen,img_gen}` + polling `/jobs`, `--comfy-url` + `--comfy-workflow` vía `/prompt` + `/history`), purga de caché y temporales tras cada plano, y telemetría por iteración `estimado` vs `medido`:
+
+- **P1 · Medición real:** `VramSampler` muorea `nvidia-smi --query-gpu=memory.used -lms 100` durante el plano; `child_max_rss_mb()` lee `getrusage(RUSAGE_CHILDREN)`; `ms_per_frame` medido = `elapsed_ms / frames`. En Node, `FilmStudio` muorea `nvidia-smi` y escribe `data/films/<id>/telemetria.jsonl` con `estimado`, `medido` y `delta`.
+- **P2 · Purga:** `data/tmp/<shotId>_*` se crea por plano y se elimina al finalizar; en Python `purge_after_shot()` limpia el directorio temporal del plano.
 
 ```bash
 python -m pip install pydantic httpx
-GROQ_API_KEY=gsk_... python python/pipeline.py --brief brief.json --out guion_produccion.json --render
+# Motor local por comando (con muestreo nvidia-smi / RSS)
+python python/pipeline.py --brief brief.json --out guion_produccion.json --render \
+  --engine-cmd "/ruta/sd-cli -m <gguf> --prompt {PROMPT} --n_frames {FRAMES} --steps {STEPS} -o {OUT}"
+# O vía sd-server / proxy del estudio
+python python/pipeline.py --brief brief.json --render --engine-url http://127.0.0.1:3000
+# O vía ComfyUI con workflow parametrizado
+python python/pipeline.py --brief brief.json --render --comfy-url http://127.0.0.1:8188 --comfy-workflow workflow.json
 ```
+
+Salida: `guion_produccion.telemetria.jsonl` (y `data/films/<id>/telemetria.jsonl` en Node) con `estimado`, `medido`, `delta`, `elapsed_ms`, `presupuesto_usado_usd: 0.0` y `cache_purged`.
+
+Pruebas: `npm test` (36) y `PYTHONPATH=... python3 python/test_pipeline.py` (5).
 
 El estado del Cerebro persiste en `data/brain.json` entre reinicios.
