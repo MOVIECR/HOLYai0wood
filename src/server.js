@@ -6,7 +6,7 @@ import { getConfig, ROOT } from './config.js';
 import { SdEngine } from './engine.js';
 import { scanModelDir } from './catalog.js';
 import { listRecipes, HARDWARE_PROFILES, SOURCES } from './recipes.js';
-import { listProfiles, DEPLOYMENT_PROFILES } from './profiles.js';
+import { listProfiles, DEPLOYMENT_PROFILES, MODEL_CATALOG, estimateFootprint } from './profiles.js';
 import { buildContractTemplate, localScreenplay, validateContract } from './contract.js';
 import { GroqScreenwriter, GROQ_MODELS } from './groq.js';
 import { ResearchWindow } from './research.js';
@@ -91,7 +91,7 @@ export function createServer(config = getConfig()) {
   const jobs = new JobManager({ config, store });
   const brain = new CognitiveBrain({ dataFile: path.join(config.dataDir, 'brain.json') });
   const films = new FilmStudio({ dataDir: config.dataDir, brain, jobs });
-  const research = new ResearchWindow();
+  const research = new ResearchWindow({ cacheFile: path.join(config.dataDir, 'research.json') });
   const makeGroq = overrides => new GroqScreenwriter({
     apiKey: overrides.apiKey || config.groqApiKey,
     model: overrides.model || config.groqModel,
@@ -129,6 +129,22 @@ export function createServer(config = getConfig()) {
 
       if (pathname === '/api/profiles' && req.method === 'GET') {
         json(res, 200, listProfiles());
+        return;
+      }
+
+      if (pathname === '/api/models/audit' && req.method === 'GET') {
+        const perfil = u.searchParams.get('perfil') || 'kaggle_t4';
+        const pasos = Number(u.searchParams.get('pasos')) || 8;
+        const usarLightVae = u.searchParams.get('light_vae') !== 'false';
+        const models = MODEL_CATALOG.map(m => ({
+          ...m,
+          footprint: estimateFootprint(perfil, m.id, { usarLightVae, pasos }),
+        }));
+        json(res, 200, {
+          perfil, pasos, usarLightVae,
+          models,
+          viables: models.filter(m => m.footprint.estado === 'optimo').map(m => m.id),
+        });
         return;
       }
 
@@ -269,7 +285,7 @@ export function createServer(config = getConfig()) {
         return;
       }
 
-      const filmAction = pathname.match(/^\/api\/films\/([^/]+)(\/(plan|render|feedback))?$/);
+      const filmAction = pathname.match(/^\/api\/films\/([^/]+)(\/(plan|render|feedback|events|export|download))?$/);
       if (filmAction) {
         const id = filmAction[1];
         const action = filmAction[3];
@@ -294,6 +310,74 @@ export function createServer(config = getConfig()) {
           json(res, result ? 200 : 404, result || { error: 'Film not found' });
           return;
         }
+        if (action === 'events' && req.method === 'GET') {
+          const film = films.getFilm(id);
+          if (!film) { json(res, 404, { error: 'Film not found' }); return; }
+          res.writeHead(200, {
+            'Content-Type': 'text/event-stream; charset=utf-8',
+            'Cache-Control': 'no-cache, no-transform',
+            Connection: 'keep-alive',
+            'X-Accel-Buffering': 'no',
+          });
+          let closed = false;
+          let poller = null;
+          const heartbeat = setInterval(() => { if (!closed) res.write(': ping\n\n'); }, 15000);
+          const cleanup = () => {
+            if (closed) return;
+            closed = true;
+            clearInterval(heartbeat);
+            if (poller) clearInterval(poller);
+          };
+          req.on('close', cleanup);
+          res.on('close', cleanup);
+          const tick = () => {
+            if (closed) return;
+            const current = films.getFilm(id);
+            if (!current) return;
+            res.write(`event: film\ndata: ${JSON.stringify(current)}\n\n`);
+            const done = !current.rendering && ['completed', 'partial', 'planned', 'error'].includes(current.status);
+            if (done) { cleanup(); res.end(); }
+          };
+          tick();
+          if (!closed) poller = setInterval(tick, 400);
+          return;
+        }
+        if (action === 'export' && req.method === 'GET') {
+          const film = films.getFilm(id);
+          if (!film) { json(res, 404, { error: 'Film not found' }); return; }
+          json(res, 200, {
+            filmId: id,
+            manifest: film.manifest,
+            downloads: ['manifest.json', 'assemble.sh', 'telemetria.jsonl'].map(file =>
+              ({ file, url: `/api/films/${encodeURIComponent(id)}/download?file=${file}` })),
+          });
+          return;
+        }
+        if (action === 'download' && req.method === 'GET') {
+          const film = films.getFilm(id);
+          const allowed = new Set(['manifest.json', 'assemble.sh', 'telemetria.jsonl', 'concat.txt']);
+          const file = u.searchParams.get('file');
+          if (!film || !allowed.has(file)) { json(res, 404, { error: 'File not found' }); return; }
+          const full = path.join(config.dataDir, 'films', id, file);
+          if (!fs.existsSync(full)) { json(res, 404, { error: 'File not found' }); return; }
+          res.writeHead(200, {
+            'Content-Type': file.endsWith('.json') ? 'application/json' : 'text/plain; charset=utf-8',
+            'Content-Disposition': `attachment; filename="${file}"`,
+          });
+          fs.createReadStream(full).pipe(res);
+          return;
+        }
+      }
+
+      if (pathname === '/api/calibracion' && req.method === 'GET') {
+        const file = path.join(config.dataDir, 'calibracion.json');
+        if (!fs.existsSync(file)) {
+          json(res, 200, { calibrado: false, muestras: 0, formula: 'estimacion por catalogo' });
+          return;
+        }
+        try { json(res, 200, JSON.parse(fs.readFileSync(file, 'utf8'))); }
+        catch { json(res, 200, { calibrado: false, muestras: 0, error: 'calibracion.json invalido' }); }
+        return;
       }
 
       if (pathname === '/api/health' && req.method === 'GET') {

@@ -352,6 +352,25 @@ test('Groq -> guion_produccion.json -> Cerebro -> render endpoints work at $0', 
     assert.equal(tel.cachePurged, true);
     assert.ok(final.manifest.telemetriaPath.includes('telemetria.jsonl'));
 
+    const auditModels = await (await fetch(`${s.base}/api/models/audit?perfil=local_low_vram`)).json();
+    assert.ok(auditModels.viables.includes('IHaBiS/MiniMax-H3-FITQ:FITQ-compact'));
+    assert.ok(!auditModels.viables.includes('unsloth/MiniMax-H3-GGUF:Q4_K_M'));
+
+    const exported = await (await fetch(`${s.base}/api/films/${orchestrated.film.id}/export`)).json();
+    assert.equal(exported.downloads.length, 3);
+    const dl = await fetch(`${s.base}${exported.downloads[2].url}`);
+    assert.equal(dl.status, 200);
+    assert.ok((await dl.text()).includes('estimado'));
+
+    const sse = await fetch(`${s.base}/api/films/${orchestrated.film.id}/events`);
+    assert.equal(sse.status, 200);
+    assert.ok(sse.headers.get('content-type').includes('text/event-stream'));
+    const sseText = await sse.text();
+    assert.ok(sseText.includes('event: film'));
+
+    const cal = await (await fetch(`${s.base}/api/calibracion`)).json();
+    assert.equal(cal.calibrado, false);
+
     const brain = await (await fetch(`${s.base}/api/brain`)).json();
     assert.equal(brain.telemetria_cerebro.presupuesto_usado_usd, 0);
     assert.ok(brain.investigacion.count >= 1);

@@ -56,12 +56,48 @@ function collectBrief() {
   };
 }
 
-function syncHardwareForm(profileId) {
+let liveStream = null;
+
+async function syncHardwareForm(profileId) {
   const profile = (catalog.profiles || []).find(p => p.id === profileId);
   if (!profile) return;
   $('g-steps').value = String(profile.pasos || 8);
   $('g-lightvae').value = profile.usarLightVae ? 'true' : 'false';
-  if (catalog.models.some(m => m.id === profile.modelo)) $('g-model').value = profile.modelo;
+  try {
+    const audit = await api(`/api/models/audit?perfil=${encodeURIComponent(profileId)}&pasos=${profile.pasos || 8}`);
+    const viable = audit.models.filter(m => m.footprint.estado === 'optimo');
+    $('g-model').innerHTML = (viable.length ? viable : audit.models).map(m =>
+      `<option value="${esc(m.id)}">${esc(m.id)} · ${m.footprint.vramPeakMb} MB · ${m.footprint.msPerFrame} ms/f</option>`).join('');
+    const preferred = audit.viables.includes(profile.modelo) ? profile.modelo : audit.viables[0];
+    if (preferred) $('g-model').value = preferred;
+  } catch {
+    $('g-model').innerHTML = (catalog.models || []).map(m =>
+      `<option value="${esc(m.id)}">${esc(m.id)}</option>`).join('');
+  }
+}
+
+function watchFilmLive(filmId) {
+  if (liveStream) liveStream.close();
+  if (typeof EventSource === 'undefined') return;
+  liveStream = new EventSource(`/api/films/${encodeURIComponent(filmId)}/events`);
+  liveStream.addEventListener('film', e => {
+    const f = JSON.parse(e.data);
+    const done = (f.shots || []).filter(s => s.status === 'completed').length;
+    const failed = (f.shots || []).filter(s => s.status === 'failed' || s.status === 'burned').length;
+    const tel = (f.shots || []).filter(s => s.telemetry).slice(-1)[0]?.telemetry;
+    $('g-source-note').textContent = `Cerebro en vivo · ${done}/${f.shots.length} planos · ${failed} bloqueados`
+      + (tel ? ` · estimado ${tel.estimado.vramPeakMb} MB / ${tel.estimado.msPerFrame} ms-f`
+        + ` · medido ${tel.medido.vramPeakMb ?? '—'} MB / ${tel.medido.msPerFrame ?? '—'} ms-f` : '');
+    if (!f.rendering) {
+      liveStream.close();
+      liveStream = null;
+      if (f.manifest) $('g-export').innerHTML =
+        `<a class="btn btn-ghost btn-sm" href="/api/films/${encodeURIComponent(filmId)}/download?file=manifest.json">manifest.json ↙</a> `
+        + `<a class="btn btn-ghost btn-sm" href="/api/films/${encodeURIComponent(filmId)}/download?file=assemble.sh">assemble.sh ↙</a> `
+        + `<a class="btn btn-ghost btn-sm" href="/api/films/${encodeURIComponent(filmId)}/download?file=telemetria.jsonl">telemetria.jsonl ↙</a>`;
+    }
+  });
+  liveStream.onerror = () => { if (liveStream) { liveStream.close(); liveStream = null; } };
 }
 
 function renderMetrics(audit, sourceInfo = '') {
@@ -146,6 +182,7 @@ $('g-orchestrate').addEventListener('click', async () => {
     $('g-render').hidden = false;
     $('g-open-brain').hidden = false;
     $('g-open-brain').href = '#';
+    watchFilmLive(activeFilm.id);
     toast(`Orquestados ${res.film.shots.length} planos por el Cerebro.`, 'ok');
   } catch (err) { toast(err.message, 'error'); }
 });
@@ -154,8 +191,8 @@ $('g-render').addEventListener('click', async () => {
   if (!activeFilm) return;
   try {
     await api(`/api/films/${encodeURIComponent(activeFilm.id)}/render`, { method: 'POST' });
-    toast('Renderizado en cola: sigue el progreso en la pestaña Cerebro.', 'ok');
-    document.querySelector('[data-view="brain"]').click();
+    watchFilmLive(activeFilm.id);
+    toast('Renderizado en cola: progreso en vivo activo.', 'ok');
   } catch (err) { toast(err.message, 'error'); }
 });
 

@@ -366,6 +366,7 @@ output { font: 600 12px/1 var(--mono); color: var(--gold); }
 .research-item { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; font: 400 10px/1.5 var(--mono); color: var(--muted); border-top: 1px solid var(--border); padding: 5px 0; }
 .research-item a { color: var(--gold); text-decoration: none; }
 .research-item a:hover { text-decoration: underline; }
+.export-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
 @media (max-width: 1340px) {
   .guion-wrap, .brain-wrap { grid-template-columns: 1fr; }

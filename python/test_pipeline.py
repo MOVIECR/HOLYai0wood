@@ -64,6 +64,25 @@ class TestTelemetryAndPurge(unittest.TestCase):
             self.assertEqual(json.loads(lines[0])["plano_id"], 1)
 
 
+class TestCalibration(unittest.TestCase):
+    def test_calibrate_extracts_scales_from_real_telemetry(self):
+        import calibrate
+        with tempfile.TemporaryDirectory() as d:
+            inp, out = Path(d) / "t.jsonl", Path(d) / "calibracion.json"
+            inp.write_text("\n".join([
+                json.dumps({"estimado": {"vram_peak_mb": 1000, "ms_per_frame": 200},
+                            "medido": {"vram_peak_mb": 1100, "ms_per_frame": 250}}),
+                json.dumps({"estimado": {"vram_peak_mb": 1000, "ms_per_frame": 200},
+                            "medido": {"vram_peak_mb": 1300, "ms_per_frame": 300}}),
+            ]), encoding="utf-8")
+            res = calibrate.calibrate(calibrate.load_records([str(inp)]), out)
+            self.assertTrue(res["calibrado"])
+            self.assertEqual(res["muestras"], 2)
+            self.assertEqual(res["vram_scale"], 1.2)
+            self.assertEqual(res["ms_scale"], 1.375)
+            self.assertEqual(json.loads(out.read_text())["presupuesto_usado_usd"], 0.0)
+
+
 @unittest.skipIf(pl.httpx is None, "httpx no instalado")
 class TestSdcppAdapter(unittest.TestCase):
     def test_render_via_sdcpp_polls_and_downloads(self):

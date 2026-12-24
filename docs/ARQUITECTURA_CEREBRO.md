@@ -126,6 +126,18 @@ python python/pipeline.py --brief brief.json --render --comfy-url http://127.0.0
 
 Salida: `guion_produccion.telemetria.jsonl` (y `data/films/<id>/telemetria.jsonl` en Node) con `estimado`, `medido`, `delta`, `elapsed_ms`, `presupuesto_usado_usd: 0.0` y `cache_purged`.
 
-Pruebas: `npm test` (36) y `PYTHONPATH=... python3 python/test_pipeline.py` (5).
+### P3 · Investigación autónoma persistente
+`ResearchWindow` (`src/research.js`) combina las 12 semillas verificadas con búsquedas en GitHub (`minimax-h3 in:name,description`), transporte dual `fetch` → `curl` del sistema, caché atómica en `data/research.json`, detección de `changes{nuevos,eliminados}` y evaluación de ahorro VRAM / aceleración antes de integrar. Alimenta `telemetria_cerebro.herramientas_descubiertas` y `estado_sistema: actualizando_repos` cuando hay hallazgos nuevos.
+
+### P4 · UI en vivo y exportación
+`GET /api/models/audit?perfil=...` filtra modelos por viabilidad y los muestra con VRAM pico y ms/frame en el selector; `GET /api/films/:id/events` emite SSE `event: film` cada 400 ms durante el render; `GET /api/films/:id/export` y `/api/films/:id/download?file=...` exponen `manifest.json`, `assemble.sh`, `concat.txt` y `telemetria.jsonl`. La pestaña `Guion` muestra progreso en vivo, estimado vs medido y enlaces de descarga; la pestaña `Cerebro` muestra telemetría por plano y exportaciones.
+
+### P5 · Calibración con medición real
+`python/calibrate.py --inputs data/films ... --out data/calibracion.json` calcula medianas de `medido/estimado` (`vram_scale`, `ms_scale`) y deltas medios, expuestos en `GET /api/calibracion`. Sin mediciones reales devuelve `{calibrado:false, muestras:0, formula:"estimacion por catalogo"}`.
+
+### Endpoints añadidos
+`GET /api/models/audit`, `GET /api/films/:id/events`, `GET /api/films/:id/export`, `GET /api/films/:id/download`, `GET /api/calibracion`.
+
+Pruebas: `npm test` (37) y `PYTHONPATH=... python3 python/test_pipeline.py` (6).
 
 El estado del Cerebro persiste en `data/brain.json` entre reinicios.

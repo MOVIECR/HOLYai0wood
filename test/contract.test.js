@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { buildContractTemplate, buildGroqMessages, localScreenplay, parseGroqJson, validateContract } from '../src/contract.js';
 import { GroqScreenwriter } from '../src/groq.js';
 import { ResearchWindow } from '../src/research.js';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 const BRIEF = {
   title: 'Romero en ruinas',
@@ -121,15 +124,44 @@ test('ResearchWindow audita repos y reporta ahorro VRAM sin costo', async () => 
         description: '4/8-step Turbo LoRA', pushed_at: '2026-12-02T00:00:00Z', stargazers_count: 340 },
     ] }),
   });
-  const window = new ResearchWindow({ fetchImpl });
+  const window = new ResearchWindow({ fetchImpl, seeds: [] });
   const scan = await window.scan({ force: true });
   assert.equal(scan.online, true);
   assert.equal(scan.count, 2);
   assert.ok(scan.integrables >= 2);
   assert.ok(scan.metrics.estimatedVramSavedMb > 0);
   assert.equal(scan.metrics.presupuesto_usado_usd, 0);
-  assert.equal(scan.estado, 'optimo');
+  assert.equal(scan.estado, 'actualizando_repos');
   assert.equal(scan.recommended[0].integrar, true);
+});
+
+test('ResearchWindow persiste caché en disco y reporta cambios entre escaneos', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'research_'));
+  const cacheFile = path.join(dir, 'research.json');
+  let payload = { items: [{ full_name: 'org/lowvram-turbo', html_url: 'https://github.com/org/lowvram-turbo',
+    description: 'LightVAE Lite Turbo 8-step', pushed_at: '2026-12-20T00:00:00Z', stargazers_count: 10 }] };
+  const fetchImpl = async () => ({ ok: true, json: async () => payload });
+  try {
+    const w = new ResearchWindow({ fetchImpl, cacheFile, curlEnabled: false, seeds: [] });
+    const first = await w.scan({ force: true });
+    assert.equal(first.cached, false);
+    assert.deepEqual(first.changes.nuevos, ['org/lowvram-turbo']);
+    assert.ok(fs.existsSync(cacheFile));
+
+    payload = { items: [
+      ...payload.items,
+      { full_name: 'org/sageattention-kj', html_url: 'https://github.com/org/sageattention-kj',
+        description: 'SageAttention 2 Spectrum', pushed_at: '2026-12-22T00:00:00Z', stargazers_count: 5 },
+    ] };
+    const second = await w.scan({ force: true });
+    assert.deepEqual(second.changes.nuevos, ['org/sageattention-kj']);
+    assert.equal(second.estado, 'actualizando_repos');
+    assert.equal(second.cached, false);
+
+    const cached = await w.scan({ force: false });
+    assert.equal(cached.cached, true);
+    assert.equal(new ResearchWindow({ cacheFile, curlEnabled: false, seeds: [] }).status().count, 2);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('parseGroqJson y buildGroqMessages rechazan entradas inválidas', () => {

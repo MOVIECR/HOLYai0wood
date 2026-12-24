@@ -100,7 +100,13 @@ function renderShots() {
     return;
   }
   const shots = film.shots || [];
-  $('film-shots').innerHTML = shots.map(s => {
+  const exports = film.manifest
+    ? `<div class="export-links">Exportar: `
+      + ['manifest.json', 'assemble.sh', 'telemetria.jsonl'].map(file =>
+        `<a class="btn btn-ghost btn-sm" href="/api/films/${encodeURIComponent(film.id)}/download?file=${file}">${file} ↙</a>`).join(' ')
+      + '</div>'
+    : '';
+  $('film-shots').innerHTML = exports + shots.map(s => {
     const squad = (s.consensus?.squad || []).map(a => `${a.agent} ${Math.round(a.weight * 100)}%`).join(' · ');
     const file = s.files?.[0];
     const thumb = file
@@ -115,6 +121,7 @@ function renderShots() {
       <div class="shot-squad">MoA: ${esc(squad)} · reward ${s.consensus?.weightedReward ?? '—'}</div>
       ${s.conflicts?.length ? `<div class="shot-flags warn">⚠ Continuidad: ${esc(s.conflicts.map(c => c.key).join(', '))}</div>` : ''}
       ${s.consensus?.qa?.frameGrid ? `<div class="shot-flags">Retícula ${esc(s.consensus.qa.frameGrid)} · caché purgada · $0</div>` : ''}
+      ${s.telemetry ? `<div class="shot-flags">VRAM est ${s.telemetry.estimado.vramPeakMb} MB / med ${s.telemetry.medido.vramPeakMb ?? '—'} MB · ${s.telemetry.estimado.msPerFrame}→${s.telemetry.medido.msPerFrame ?? '—'} ms/f · purga ${s.telemetry.cachePurged ? 'OK' : 'pendiente'}</div>` : ''}
       ${thumb}
       <div class="shot-actions">
         <button class="btn btn-ghost btn-sm" data-feedback="approve" data-shot="${esc(s.id)}" type="button">✓ Aprobar (RLAIF)</button>
@@ -183,6 +190,29 @@ $('film-render-btn').addEventListener('click', async () => {
 
 async function pollRendering(id) {
   clearInterval(brainState.pollTimer);
+  if (brainState.liveStream) brainState.liveStream.close();
+  if (typeof EventSource !== 'undefined') {
+    const es = new EventSource(`/api/films/${encodeURIComponent(id)}/events`);
+    brainState.liveStream = es;
+    es.addEventListener('film', e => {
+      const film = JSON.parse(e.data);
+      const i = brainState.films.findIndex(f => f.id === id);
+      if (i >= 0) brainState.films[i] = film;
+      renderShots();
+      if (!film.rendering) {
+        es.close();
+        brainState.liveStream = null;
+        toast(`Renderizado terminado: ${film.status}`, 'ok');
+        refreshFilms(); refreshBrain();
+      }
+    });
+    es.onerror = () => { es.close(); brainState.liveStream = null; pollFallback(id); };
+    return;
+  }
+  pollFallback(id);
+}
+
+function pollFallback(id) {
   brainState.pollTimer = setInterval(async () => {
     try {
       const film = await api(`/api/films/${encodeURIComponent(id)}`);
