@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { getConfig, ROOT } from './config.js';
 import { SdEngine } from './engine.js';
 import { scanModelDir } from './catalog.js';
+import { listRecipes, HARDWARE_PROFILES, SOURCES } from './recipes.js';
 import { TakeStore } from './store.js';
 import { JobManager } from './jobs.js';
 
@@ -104,6 +105,15 @@ export function createServer(config = getConfig()) {
 
     try {
       // ---------- API ----------
+      if (pathname === '/api/recipes' && req.method === 'GET') {
+        json(res, 200, {
+          recipes: listRecipes(),
+          hardwareProfiles: HARDWARE_PROFILES,
+          sources: SOURCES,
+        });
+        return;
+      }
+
       if (pathname === '/api/health' && req.method === 'GET') {
         const overrides = overridesFrom(req);
         const probe = await probeOrNull(config, overrides);

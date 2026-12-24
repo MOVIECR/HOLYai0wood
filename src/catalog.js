@@ -139,7 +139,9 @@ export function renderConceptFrame(spec, { index = 0 } = {}) {
   }).join('');
 
   const caption = esc((spec.prompt || 'Untitled scene').trim().slice(0, 88));
-  const meta = `SEED ${seed}  ·  ${width}×${height}  ·  ${spec.mode === 'video' ? 'MOTION' : 'STILL'}  ·  ${palette.name.toUpperCase()}`;
+  const kindLabel = spec.mode === 'video' ? 'MOTION' : (spec.mode === 'edit' ? 'EDIT' : 'STILL');
+  const recipeTag = spec.recipe ? `  ·  ${String(spec.recipe).toUpperCase()}` : '';
+  const meta = `SEED ${seed}  ·  ${width}×${height}  ·  ${kindLabel}${recipeTag}  ·  ${palette.name.toUpperCase()}`;
   const bar = Math.round(height * 0.055);
   const fontSize = Math.max(16, Math.round(width / 46));
 

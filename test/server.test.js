@@ -179,6 +179,63 @@ test('native sdcpp flow streams progress and stores generated PNG', async () => 
   } finally { await s.close(); await close(mock); }
 });
 
+test('studio exposes recipe catalog and hardware guidance', async () => {
+  const s = await studio();
+  try {
+    const data = await (await fetch(`${s.base}/api/recipes`)).json();
+    assert.ok(data.recipes.find(r => r.id === 'minimax-h3-fl2va'));
+    assert.ok(data.recipes.find(r => r.id === 'llada-image-turbo'));
+    assert.ok(data.hardwareProfiles.some(p => p.id === 'h3-16gb'));
+    assert.ok(data.sources.some(x => x.url.includes('awesome-minimax-H3')));
+  } finally { await s.close(); }
+});
+
+test('MiniMax-H3 FL2VA recipe submits aligned vid_gen request and stores video', async () => {
+  let submitted = null;
+  const mock = http.createServer(async (req, res) => {
+    const u = new URL(req.url, 'http://localhost');
+    const send = (status, body) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(body)); };
+    if (u.pathname === '/sdcpp/v1/capabilities') return send(200, { supported_modes: ['img_gen', 'vid_gen'] });
+    if (u.pathname === '/sdcpp/v1/vid_gen' && req.method === 'POST') {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      submitted = JSON.parse(Buffer.concat(chunks).toString());
+      return send(202, { id: 'job_h3', kind: 'vid_gen', status: 'queued' });
+    }
+    if (u.pathname === '/sdcpp/v1/jobs/job_h3') {
+      return send(200, {
+        id: 'job_h3', status: 'completed',
+        result: { b64_json: 'AAAA', mime_type: 'video/webm', fps: 24, frame_count: 56 },
+      });
+    }
+    send(404, {});
+  });
+  const mockBase = await listen(mock);
+  const s = await studio({ sdServerUrl: mockBase });
+  try {
+    const created = await (await fetch(`${s.base}/api/jobs`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        recipe: 'minimax-h3-fl2va', mode: 'video', prompt: 'tracking shot',
+        width: 1000, height: 500, videoFrames: 30, fps: 60, steps: 20, cfg: 1,
+        initImage: 'data:image/png;base64,AAAA', endImage: 'data:image/png;base64,BBBB',
+      }),
+    })).json();
+    const events = await sseEvents(`${s.base}/api/jobs/${created.id}/events`, ['result']);
+    assert.ok(submitted);
+    assert.equal(submitted.width, 1024);
+    assert.equal(submitted.height, 512);
+    assert.equal(submitted.video_frames, 39);
+    assert.equal(submitted.fps, 24);
+    assert.equal(submitted.sample_params.flow_shift, 12);
+    assert.equal(submitted.end_image, 'data:image/png;base64,BBBB');
+    const result = events.find(e => e.event === 'result');
+    assert.equal(result.data.recipe, 'minimax-h3-fl2va');
+    assert.equal(result.data.take.files[0].mimeType, 'video/webm');
+    assert.equal(result.data.take.mode, 'video');
+  } finally { await s.close(); await close(mock); }
+});
+
 test('job cancellation is forwarded to sd-server', async () => {
   let cancelCalled = false;
   const mock = http.createServer((req, res) => {

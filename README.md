@@ -66,6 +66,56 @@ SD_SERVER_URL=http://127.0.0.1:8368 npm start
 
 You can also override the engine URL and API key per browser session via **Engine → Engine Connection** (stored in `localStorage`, sent as `X-SD-Engine-Url` / `X-SD-Api-Key` headers).
 
+## MiniMax-H3 & LLaDA-Image recipes
+
+The studio ships a **Director's recipe** catalog (`GET /api/recipes`, `src/recipes.js`) built from
+[stable-diffusion.cpp's recipes and model guides](https://github.com/leejet/stable-diffusion.cpp/tree/master/docs/models),
+the [Awesome MiniMax-H3](https://github.com/wildminder/awesome-minimax-H3) index of checkpoints/quants/LoRAs, and
+[Tomiigo/minimax-h3-16gb](https://github.com/Tomiigo/minimax-h3-16gb)'s measured VRAM/RAM notes.
+
+Selecting a recipe applies its recommended steps, CFG, sampler, scheduler, dimensions, frame count and sigma schedule, and the server enforces structural constraints before submitting a job:
+
+| Recipe | Endpoint | Defaults | Constraints / features |
+| --- | --- | --- | --- |
+| `minimax-h3-fl2va` | `/sdcpp/v1/vid_gen` | 1344×768, 56 frames, 24 fps, CFG 1, flow shift 12 | 32-pixel grid, `17k+5` frames, fixed 24 fps, first + end frame (`init_image`, `end_image`) |
+| `minimax-h3-ref2va` | `/sdcpp/v1/vid_gen` | 1344×768, 56 frames, 24 fps, CFG 1, flow shift 12 | Omni-reference `ref_images` with `<Picture 1>` tokens; six-section prompt template |
+| `minimax-h3-image` | `/sdcpp/v1/img_gen` | 1024×1024, 6 steps, CFG 1, custom sigmas | Reference-image editing via `ref_images`, 2D image VAE |
+| `llada-image-turbo` | `/sdcpp/v1/img_gen` | 1024×1024, 4 steps, CFG 1, `llada_image` scheduler | Plain-language editing requires `*-connectors-edit.safetensors` with SigVQ; edit size ÷ 32 |
+| `llada-image` | `/sdcpp/v1/img_gen` | 1024×1024, 50 steps, CFG 5, `llada_image` scheduler | Edit at 1024×1024; never mix Base and Turbo components |
+| `hyperflow-h3-flash-fl2va` | `/sdcpp/v1/vid_gen` | 1344×768, 124 frames, 6 steps, custom sigmas | Reuses H3 encoders/VAEs with the 6-step HyperFlow schedule |
+
+Click **Model kit & VRAM** in the recipe card for per-slot component checklists, download links, and hardware profiles.
+
+### MiniMax-H3 components
+
+Load a matching set (see [Awesome MiniMax-H3](https://github.com/wildminder/awesome-minimax-H3) for FP8/INT8/GGUF variants and Turbo acceleration LoRAs):
+
+```
+models/
+  diffusion_models/  minimax_h3_fl2va_pruned_int8_convrot.safetensors  (or ref2va / GGUF)
+  text_encoders/     qwen3vl_32b_minimax_h3 (or P-H3-Image 4B + connector / ClipProj)
+                     + matching Qwen3-VL vision tower for reference inputs
+  vae/               minimax_h3_video_vae_fp16.safetensors
+                     minimax_h3_audio_vae_fp32.safetensors   (optional: silent video)
+```
+
+For **Ref2VA** reference conditioning, use the [six-section prompt format](https://github.com/Tomiigo/minimax-h3-16gb) (`subject_definitions`, `summary`, `retention_analysis`, `detailed_description`, `overall_soundscape`, `non_diegetic_music`) — the **Use prompt template** button inserts it. Reference images cannot be combined with `init_image`/`end_image`.
+
+### LLaDA-Image instruction editing
+
+Keep Base or Turbo transformer, text encoder and connectors together; only the FLUX.2 VAE, SigVQ encoder and `tokenizer.json` are shared. Editing requires the `*-connectors-edit.safetensors` file (includes SigVQ), a plain instruction prompt such as `change the sign text to 'sd.cpp'`, a reference image in **Reference image(s)**, and dimensions divisible by 32. Turbo uses **4 steps / CFG 1.0**; Base uses **50 steps / CFG 5** and should edit at 1024×1024. See the [LLaDA-Image editing guide](https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/models/llada_image.md#image-editing).
+
+### Low-VRAM engine flags
+
+For 16 GB / 8 GB cards, start `sd-server` with offload and attention chunking (see **Model kit & VRAM** in the UI):
+
+```bash
+SD_EXTRA_ARGS="--offload-to-cpu --max-vram 12 --model-args minimax_h3_attn_chunk_budget=0.25" npm run engine
+# 8–12 GB: add --fast-disk, use smaller dimensions/frame counts and Turbo LoRAs
+```
+
+Notes from [Tomiigo/minimax-h3-16gb](https://github.com/Tomiigo/minimax-h3-16gb): host RAM (≥32 GB) matters as much as VRAM, and fast storage avoids stalls when offloaded weights are streamed each step. MiniMax-H3 weights carry their own license with territorial provisions — review it before use.
+
 ## Configuration
 
 Copy `.env.example` to `.env` and adjust:

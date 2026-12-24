@@ -41,9 +41,16 @@
       <div class="panel-heading"><span class="chapter">01</span><h2>Scene Setup</h2></div>
 
       <div class="field">
+        <label for="recipe-select">Director's recipe</label>
+        <select id="recipe-select"></select>
+        <div id="recipe-card" class="recipe-card"></div>
+      </div>
+
+      <div class="field">
         <div class="segmented" role="tablist" aria-label="Generation mode">
-          <button class="segment active" data-mode="image" role="tab" aria-selected="true" type="button">Still Frame</button>
-          <button class="segment" data-mode="video" role="tab" aria-selected="false" type="button">Motion Clip</button>
+          <button class="segment active" data-mode="image" role="tab" aria-selected="true" type="button">Still</button>
+          <button class="segment" data-mode="video" role="tab" aria-selected="false" type="button">Motion</button>
+          <button class="segment" data-mode="edit" role="tab" aria-selected="false" type="button">Edit</button>
         </div>
       </div>
 
@@ -103,7 +110,7 @@
             <button id="dice-btn" class="btn btn-icon" type="button" title="Randomize seed">🎲</button>
           </div>
         </div>
-        <div class="field">
+        <div class="field" id="batch-wrap">
           <label for="batch-count" id="batch-label">Batch size</label>
           <input id="batch-count" type="number" min="1" max="4" value="1">
         </div>
@@ -120,8 +127,8 @@
         </div>
       </div>
 
-      <div class="field">
-        <label for="init-image">Reference / init image <span class="hint">optional</span></label>
+      <div class="field conditioning" id="init-wrap">
+        <label for="init-image" id="init-label">First frame / init image <span class="hint">optional</span></label>
         <input id="init-image" type="file" accept="image/*">
         <div id="init-preview" class="init-preview" hidden>
           <img id="init-thumb" alt="Selected input image">
@@ -131,6 +138,21 @@
           <label for="strength">Denoise strength <output id="strength-out">0.75</output></label>
           <input id="strength" type="range" min="0" max="1" step="0.05" value="0.75">
         </div>
+      </div>
+
+      <div class="field conditioning" id="end-wrap" hidden>
+        <label for="end-image">End frame <span class="hint">FL2VA last frame</span></label>
+        <input id="end-image" type="file" accept="image/*">
+        <div id="end-preview" class="init-preview" hidden>
+          <img id="end-thumb" alt="Selected end frame">
+          <button id="clear-end" class="btn btn-ghost btn-sm" type="button">Remove</button>
+        </div>
+      </div>
+
+      <div class="field conditioning" id="ref-wrap" hidden>
+        <label for="ref-images" id="ref-label">Reference image(s) <span class="hint">editing</span></label>
+        <input id="ref-images" type="file" accept="image/*" multiple>
+        <div id="ref-thumbs" class="ref-thumbs" hidden></div>
       </div>
 
       <div class="generate-bar">
@@ -217,6 +239,13 @@
         <button class="btn btn-primary" type="submit">Apply</button>
       </div>
     </form>
+  </dialog>
+
+  <dialog id="kit-dialog" class="dialog dialog-wide">
+    <div class="panel-heading"><span class="chapter">⚙</span><h2 id="kit-title">Model Kit</h2>
+      <button id="kit-close" class="btn btn-ghost btn-sm" type="button" style="margin-left:auto">Close</button>
+    </div>
+    <div id="kit-body"></div>
   </dialog>
 
   <div id="toasts" class="toasts" aria-live="polite"></div>

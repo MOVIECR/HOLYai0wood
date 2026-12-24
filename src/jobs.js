@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { SdEngine, EngineError } from './engine.js';
 import { renderConceptFrame } from './catalog.js';
+import { applyRecipe } from './recipes.js';
 
 const TERMINAL = new Set(['completed', 'failed', 'cancelled']);
 const POLL_INTERVAL_MS = 450;
@@ -36,12 +37,14 @@ export class JobManager {
     });
   }
 
-  create(spec, overrides = {}) {
+  create(rawSpec, overrides = {}) {
+    const spec = applyRecipe(rawSpec);
     const id = `job_${Date.now().toString(36)}_${crypto.randomBytes(3).toString('hex')}`;
     const job = {
       id,
       status: 'queued',
-      mode: spec.mode === 'video' ? 'video' : 'image',
+      mode: spec.mode === 'video' ? 'video' : (spec.mode === 'edit' ? 'edit' : 'image'),
+      recipe: spec.recipe || null,
       engineApi: null,
       preview: false,
       spec: { ...spec },
@@ -128,6 +131,7 @@ export class JobManager {
       id: job.id,
       status: job.status,
       mode: job.mode,
+      recipe: job.recipe || null,
       engineApi: job.engineApi,
       preview: job.preview,
       progress: job.progress,

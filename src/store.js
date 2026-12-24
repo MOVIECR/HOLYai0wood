@@ -49,6 +49,7 @@ export class TakeStore {
       engine,
       preview,
       elapsedMs,
+      recipe: spec.recipe || null,
       prompt: spec.prompt || '',
       negativePrompt: spec.negativePrompt || '',
       mode: spec.mode || 'image',

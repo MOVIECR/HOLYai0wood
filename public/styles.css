@@ -233,6 +233,51 @@ output { font: 600 12px/1 var(--mono); color: var(--gold); }
 .engine-info dd { margin: 0; overflow-wrap: anywhere; }
 .engine-info .warn { color: var(--gold); margin: 8px 0 0; font-family: var(--sans); font-size: 11px; line-height: 1.5; }
 
+/* Recipe card & conditioning */
+.recipe-card {
+  margin-top: 8px; padding: 10px 11px; border-radius: 7px;
+  background: linear-gradient(160deg, #171a24, #11131b); border: 1px solid var(--border);
+}
+.recipe-title { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 600; color: #efe9dc; }
+.recipe-family { font: 600 9px/1 var(--mono); letter-spacing: .7px; text-transform: uppercase; color: var(--gold); }
+.recipe-summary { margin: 6px 0 8px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.guardrails { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.guardrail {
+  font: 500 9px/1 var(--mono); letter-spacing: .3px; padding: 4px 6px; border-radius: 4px;
+  background: rgba(111,211,216,.1); border: 1px solid rgba(111,211,216,.26); color: #a9e2e5;
+}
+.recipe-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.recipe-links a, .recipe-links button {
+  font: 600 10px/1 var(--sans); text-decoration: none; cursor: pointer;
+  border: 1px solid var(--border-hi); border-radius: 5px; background: transparent;
+  color: var(--gold); padding: 5px 8px;
+}
+.recipe-links a:hover, .recipe-links button:hover { border-color: var(--gold); background: var(--gold-soft); }
+.ref-thumbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ref-thumbs .thumb { position: relative; }
+.ref-thumbs img { width: 48px; height: 40px; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); }
+.ref-thumbs button {
+  position: absolute; top: -5px; right: -5px; width: 17px; height: 17px; padding: 0; line-height: 1;
+  border-radius: 50%; border: 1px solid var(--border-hi); background: #1a1d28; color: var(--muted); cursor: pointer; font-size: 10px;
+}
+.dialog-wide { width: min(720px, calc(100vw - 32px)); max-height: 85vh; overflow-y: auto; }
+.kit-section { margin-top: 16px; }
+.kit-section h3 { margin: 0 0 8px; font: 600 11px/1.3 var(--sans); letter-spacing: 1px; text-transform: uppercase; color: var(--gold); }
+.kit-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.kit-table th, .kit-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.kit-table th { color: var(--faint); font: 600 9px/1.3 var(--mono); letter-spacing: .7px; text-transform: uppercase; }
+.kit-table a { text-decoration: none; }
+.kit-table a:hover { text-decoration: underline; }
+.badge-req { font: 600 8px/1 var(--mono); padding: 3px 5px; border-radius: 4px; background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(232,180,90,.3); }
+.badge-opt { font: 600 8px/1 var(--mono); padding: 3px 5px; border-radius: 4px; background: #1b1e29; color: var(--faint); border: 1px solid var(--border); }
+.profile { padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-panel); margin-bottom: 9px; }
+.profile h4 { margin: 0 0 3px; font-size: 12px; color: #efe9dc; }
+.profile .vram { font: 500 10px/1 var(--mono); color: var(--cyan); }
+.profile ul { margin: 7px 0; padding-left: 16px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.profile code { display: inline-block; margin: 2px 4px 2px 0; }
+.source-list a { color: var(--gold); text-decoration: none; font-size: 11px; }
+.source-list a:hover { text-decoration: underline; }
+
 /* Dialog & toasts */
 .dialog {
   width: min(440px, calc(100vw - 32px)); padding: 20px; border-radius: 12px;

@@ -121,7 +121,7 @@ export class SdEngine {
 
   /** Build a native sdcpp img_gen / vid_gen request body from studio parameters. */
   buildNativeRequest(spec) {
-    const isVideo = spec.mode === 'video';
+    const isVideo = (spec.kind || (spec.mode === 'video' ? 'vid_gen' : 'img_gen')) === 'vid_gen';
     const width = clampInt(spec.width, 64, 4096, 1024);
     const height = clampInt(spec.height, 64, 4096, 1024);
     const steps = clampInt(spec.steps, 1, 150, 20);
@@ -129,21 +129,27 @@ export class SdEngine {
     const seed = Number.isFinite(Number(spec.seed)) ? Math.trunc(Number(spec.seed)) : -1;
     const batchCount = isVideo ? undefined : clampInt(spec.batchCount, 1, 8, 1);
 
+    const sampleParams = {
+      scheduler: spec.scheduler || DEFAULT_SCHEDULER,
+      sample_method: spec.sampler || DEFAULT_SAMPLER,
+      sample_steps: steps,
+      guidance: {
+        txt_cfg: cfg,
+        img_cfg: cfg,
+      },
+    };
+    if (Number.isFinite(Number(spec.flowShift))) sampleParams.flow_shift = Number(spec.flowShift);
+    if (Array.isArray(spec.customSigmas) && spec.customSigmas.length) {
+      sampleParams.custom_sigmas = spec.customSigmas.map(Number);
+    }
+
     const body = {
       prompt: String(spec.prompt || ''),
       negative_prompt: String(spec.negativePrompt || ''),
       width,
       height,
       seed,
-      sample_params: {
-        scheduler: spec.scheduler || DEFAULT_SCHEDULER,
-        sample_method: spec.sampler || DEFAULT_SAMPLER,
-        sample_steps: steps,
-        guidance: {
-          txt_cfg: cfg,
-          img_cfg: cfg,
-        },
-      },
+      sample_params: sampleParams,
       preview: spec.livePreview === false ? 'none' : 'proj',
       preview_interval: 1,
       output_format: isVideo ? (spec.outputFormat || 'webm') : (spec.outputFormat || 'png'),
@@ -151,13 +157,18 @@ export class SdEngine {
     };
 
     if (!isVideo) body.batch_count = batchCount;
-    if (Number.isFinite(Number(spec.strength)) && spec.initImage) {
+    // For FL2VA / I2VA, init_image is the first frame (not an img2img strength pass).
+    if (!isVideo && Number.isFinite(Number(spec.strength)) && spec.initImage && spec.mode !== 'edit') {
       body.strength = clampNum(spec.strength, 0, 1, 0.75);
     }
     if (spec.initImage) body.init_image = spec.initImage;
     if (isVideo) {
-      body.video_frames = clampInt(spec.videoFrames, 1, 300, 33);
-      body.fps = clampInt(spec.fps, 1, 60, 16);
+      body.video_frames = clampInt(spec.videoFrames, 1, 300, 56);
+      body.fps = clampInt(spec.fps, 1, 60, 24);
+      if (spec.endImage) body.end_image = spec.endImage;
+    }
+    if (Array.isArray(spec.refImages) && spec.refImages.length) {
+      body.ref_images = spec.refImages.filter(Boolean);
     }
     if (Array.isArray(spec.lora) && spec.lora.length) {
       body.lora = spec.lora;
@@ -167,7 +178,8 @@ export class SdEngine {
 
   /** Submit an async native job. Returns { id, pollUrl, api: 'sdcpp' }. */
   async submit(spec) {
-    const path = spec.mode === 'video' ? '/sdcpp/v1/vid_gen' : '/sdcpp/v1/img_gen';
+    const isVideo = (spec.kind || (spec.mode === 'video' ? 'vid_gen' : 'img_gen')) === 'vid_gen';
+    const path = isVideo ? '/sdcpp/v1/vid_gen' : '/sdcpp/v1/img_gen';
     const body = this.buildNativeRequest(spec);
     const res = await this.request(path, { method: 'POST', body, timeoutMs: 30000 });
     if (!res?.id) throw new EngineError('sd-server did not return a job id', { code: 'bad_response' });
@@ -205,6 +217,9 @@ export class SdEngine {
     };
     if (spec.sampler) body.sampler_name = spec.sampler;
     if (spec.scheduler) body.scheduler = spec.scheduler;
+    if (Array.isArray(spec.refImages) && spec.refImages.length) {
+      body.extra_images = spec.refImages.filter(Boolean);
+    }
     if (isImg2Img) {
       body.init_images = [spec.initImage];
       body.denoising_strength = clampNum(spec.strength, 0, 1, 0.75);

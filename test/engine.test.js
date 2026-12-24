@@ -60,6 +60,33 @@ test('buildNativeRequest maps video parameters and omits batch_count', () => {
   assert.equal(body.output_format, 'webm');
 });
 
+test('buildNativeRequest maps H3 FL2VA and LLaDA edit conditioning inputs', () => {
+  const engine = new SdEngine();
+  const fl2va = engine.buildNativeRequest({
+    kind: 'vid_gen', mode: 'video', prompt: 'a dolly shot',
+    width: 1344, height: 768, videoFrames: 56, fps: 24,
+    flowShift: 12, initImage: 'data:image/png;base64,AAAA', endImage: 'data:image/png;base64,BBBB',
+  });
+  assert.equal(fl2va.init_image, 'data:image/png;base64,AAAA');
+  assert.equal(fl2va.end_image, 'data:image/png;base64,BBBB');
+  assert.equal(fl2va.sample_params.flow_shift, 12);
+  assert.equal('strength' in fl2va, false);
+
+  const edit = engine.buildNativeRequest({
+    kind: 'img_gen', mode: 'edit', prompt: "change the sign to 'sd.cpp'",
+    steps: 4, cfg: 1, refImages: ['data:image/png;base64,CCCC'],
+  });
+  assert.deepEqual(edit.ref_images, ['data:image/png;base64,CCCC']);
+  assert.equal('init_image' in edit, false);
+  assert.equal(edit.sample_params.sample_steps, 4);
+  assert.equal(edit.sample_params.guidance.txt_cfg, 1);
+
+  const h3image = engine.buildNativeRequest({
+    kind: 'img_gen', mode: 'edit', prompt: 'edit', customSigmas: [1, 0.5, 0],
+  });
+  assert.deepEqual(h3image.sample_params.custom_sigmas, [1, 0.5, 0]);
+});
+
 test('buildSdapiRequest chooses img2img when init image is present', () => {
   const engine = new SdEngine();
   const txt = engine.buildSdapiRequest({ prompt: 'hello', batchCount: 3, cfg: 9 });
