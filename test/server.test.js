@@ -245,7 +245,8 @@ test('cognitive brain, deployment profiles and film pipeline endpoints work', as
 
     const profiles = await (await fetch(`${s.base}/api/profiles`)).json();
     assert.ok(profiles.profiles.length >= 3);
-    assert.ok(profiles.notes.some(n => n.url.includes('kaggle.com/community-guidelines')));
+    assert.ok(profiles.models.some(m => m.id.includes('Q4_K_M')));
+    assert.ok(profiles.researchSeeds.length >= 5);
 
     const created = await (await fetch(`${s.base}/api/films`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -291,6 +292,63 @@ test('cognitive brain, deployment profiles and film pipeline endpoints work', as
       }
       await new Promise(r => setTimeout(r, 100));
     }
+  } finally { await s.close(); }
+});
+
+test('Groq -> guion_produccion.json -> Cerebro -> render endpoints work at $0', async () => {
+  const s = await studio();
+  try {
+    const brief = {
+      title: 'Romero en ruinas', genre: 'zombis gore', synopsis: 'Supervivientes en una iglesia.',
+      numScenes: 2, clipSeconds: 10, perfil: 'kaggle_t4',
+    };
+    const tpl = await (await fetch(`${s.base}/api/contract/template`)).json();
+    assert.ok(tpl.groqModels.includes('llama-3.3-70b-versatile'));
+    assert.ok(tpl.perfiles.includes('kaggle_t4'));
+
+    const guion = await (await fetch(`${s.base}/api/guion`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ brief }),
+    })).json();
+    assert.equal(guion.source, 'local');
+    assert.equal(guion.audit.valid, true);
+    assert.equal(guion.contract.escenas.length, 2);
+    assert.equal(guion.contract.telemetria_cerebro.presupuesto_usado_usd, 0);
+
+    const audit = await (await fetch(`${s.base}/api/contract/validate`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contract: guion.contract }),
+    })).json();
+    assert.equal(audit.valid, true);
+    assert.ok(audit.metrics.vramPeakMb > 0 && audit.metrics.msPerFrame > 0);
+
+    const research = await (await fetch(`${s.base}/api/research`, { method: 'POST',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ force: true }) })).json();
+    assert.ok(research.count >= 1);
+    assert.equal(research.metrics.presupuesto_usado_usd, 0);
+
+    const orchestrated = await (await fetch(`${s.base}/api/films/from-contract`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contract: guion.contract, render: false }),
+    })).json();
+    assert.equal(orchestrated.film.shots.length, 2);
+    assert.equal(orchestrated.audit.valid, true);
+    assert.equal(orchestrated.audit.metrics.presupuesto_usado_usd, 0);
+
+    const rendered = await (await fetch(`${s.base}/api/films/${orchestrated.film.id}/render`, { method: 'POST' })).json();
+    assert.equal(rendered.status, 'rendering');
+    for (let i = 0; i < 80; i++) {
+      const f = await (await fetch(`${s.base}/api/films/${orchestrated.film.id}`)).json();
+      if (f.status === 'completed' || f.status === 'error') break;
+      await new Promise(r => setTimeout(r, 50));
+    }
+    const final = await (await fetch(`${s.base}/api/films/${orchestrated.film.id}`)).json();
+    assert.equal(final.status, 'completed');
+
+    const brain = await (await fetch(`${s.base}/api/brain`)).json();
+    assert.equal(brain.telemetria_cerebro.presupuesto_usado_usd, 0);
+    assert.ok(brain.investigacion.count >= 1);
+    assert.equal(brain.configuracion_hardware.perfil, 'kaggle_t4');
   } finally { await s.close(); }
 });
 

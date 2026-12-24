@@ -38,6 +38,8 @@ export function getConfig(overrides = {}) {
     modelDir: resolvePath(env.MODEL_DIR || './models'),
     dataDir: resolvePath(env.DATA_DIR || './data'),
     allowedOrigins: (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean),
+    groqApiKey: env.GROQ_API_KEY || '',
+    groqModel: env.GROQ_MODEL || 'llama-3.3-70b-versatile',
     timeoutMs: Number(env.SD_TIMEOUT_MS || 120000),
   };
 }

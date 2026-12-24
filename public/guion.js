@@ -1,0 +1,195 @@
+const $ = id => document.getElementById(id);
+const GROQ_KEY_STORE = 'holyai0wood:groqKey';
+
+let catalog = { perfiles: [], models: [], groqModels: [] };
+let activeFilm = null;
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[c]);
+}
+
+async function api(path, { method = 'GET', body } = {}) {
+  const res = await fetch(path, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : {},
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || (data.errors || []).join('; ') || `HTTP ${res.status}`);
+  return data;
+}
+
+function toast(msg, kind = '') {
+  const el = document.createElement('div');
+  el.className = `toast ${kind}`;
+  el.textContent = msg;
+  setTimeout(() => el.remove(), 6000);
+  $('toasts').append(el);
+}
+
+function currentContract() {
+  try { return JSON.parse($('g-json').value); }
+  catch (err) { throw new Error(`JSON inválido: ${err.message}`); }
+}
+
+function collectBrief() {
+  const profile = $('g-profile').value;
+  return {
+    proyecto_id: $('g-title').value.trim(),
+    title: $('g-title').value.trim(),
+    genre: $('g-genre').value.trim(),
+    synopsis: $('g-synopsis').value.trim(),
+    language: $('g-language').value,
+    tone: $('g-tone').value,
+    continuity: $('g-subject').value.trim(),
+    subject: $('g-subject').value.trim(),
+    lighting: $('g-lighting').value.trim(),
+    numScenes: Number($('g-scenes').value) || 6,
+    clipSeconds: Number($('g-seconds').value) || 10,
+    dialogue: $('g-dialogue').value.split(/\n+/).map(s => s.trim()).filter(Boolean),
+    perfil: profile,
+    modelo: $('g-model').value,
+    pasos_inferencia: Number($('g-steps').value) || 8,
+    usar_light_vae: $('g-lightvae').value === 'true',
+  };
+}
+
+function syncHardwareForm(profileId) {
+  const profile = (catalog.profiles || []).find(p => p.id === profileId);
+  if (!profile) return;
+  $('g-steps').value = String(profile.pasos || 8);
+  $('g-lightvae').value = profile.usarLightVae ? 'true' : 'false';
+  if (catalog.models.some(m => m.id === profile.modelo)) $('g-model').value = profile.modelo;
+}
+
+function renderMetrics(audit, sourceInfo = '') {
+  const m = audit?.metrics || {};
+  const c = audit?.contract || {};
+  const t = c.telemetria_cerebro || {};
+  $('g-metrics').innerHTML = `
+    <div class="metric ${m.estado === 'alerta_memoria' ? 'warn' : ''}">
+      <span>estado_sistema</span><strong>${esc(m.estado || t.estado_sistema || '—')}</strong></div>
+    <div class="metric"><span>presupuesto_usado_usd</span><strong>$${Number(t.presupuesto_usado_usd || 0).toFixed(2)}</strong></div>
+    <div class="metric"><span>VRAM pico / presupuesto</span><strong>${m.vramPeakMb ?? '—'} / ${m.vramBudgetMb ?? '—'} MB</strong></div>
+    <div class="metric"><span>RAM pico / presupuesto</span><strong>${m.ramPeakMb ?? '—'} / ${m.ramBudgetMb ?? '—'} MB</strong></div>
+    <div class="metric"><span>ms / fotograma</span><strong>${m.msPerFrame ?? '—'} ms</strong></div>
+    <div class="metric"><span>Frames totales / tiempo</span><strong>${m.totalFrames ?? '—'} f · ${m.estimatedRenderMinutes ?? '—'} min</strong></div>
+    ${sourceInfo ? `<div class="metric wide"><span>origen del guion</span><strong>${esc(sourceInfo)}</strong></div>` : ''}`;
+  const msgs = [
+    ...(audit?.errors || []).map(e => `✗ ${e}`),
+    ...(audit?.warnings || []).map(w => `⚠ ${w}`),
+  ];
+  $('g-errors').innerHTML = msgs.map(s => `<div class="g-msg ${s.startsWith('✗') ? 'err' : ''}">${esc(s)}</div>`).join('');
+}
+
+async function init() {
+  try {
+    catalog = await api('/api/contract/template');
+    $('g-profile').innerHTML = catalog.perfiles.map(id => `<option value="${esc(id)}">${esc(id)}</option>`).join('');
+    $('g-model').innerHTML = (await api('/api/profiles')).models.map(m =>
+      `<option value="${esc(m.id)}">${esc(m.id)} · ${(m.weightsMb / 1024).toFixed(1)} GB</option>`).join('');
+    $('g-groq-model').innerHTML = catalog.groqModels.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+    $('g-groq-key').value = localStorage.getItem(GROQ_KEY_STORE) || '';
+    $('g-profile').value = 'kaggle_t4';
+    syncHardwareForm('kaggle_t4');
+  } catch (err) {
+    toast(`Catálogo no disponible: ${err.message}`, 'error');
+  }
+}
+
+$('g-profile').addEventListener('change', e => syncHardwareForm(e.target.value));
+$('g-groq-key').addEventListener('change', e => {
+  localStorage.setItem(GROQ_KEY_STORE, e.target.value.trim());
+});
+
+$('g-generate').addEventListener('click', async () => {
+  const btn = $('g-generate');
+  btn.disabled = true;
+  btn.textContent = 'Generando…';
+  try {
+    const brief = collectBrief();
+    const res = await api('/api/guion', {
+      method: 'POST',
+      body: { brief, apiKey: $('g-groq-key').value.trim(), model: $('g-groq-model').value },
+    });
+    $('g-json').value = JSON.stringify(res.contract, null, 2);
+    renderMetrics(res.audit, `${res.source} · ${res.model} · ${res.latencyMs} ms · intentos ${res.attempts}`);
+    $('g-source-note').textContent = res.source === 'groq'
+      ? `Guion generado por Groq (${res.model}) y validado contra el contrato JSON; costo $0.00.`
+      : `Guionista local determinista (${res.error || 'sin clave Groq'}); el contrato está listo para orquestar.`;
+    toast(res.source === 'groq' ? 'Guion generado por Groq.' : 'Guion generado localmente (Groq opcional).', 'ok');
+  } catch (err) {
+    toast(err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Generar guion_produccion.json';
+  }
+});
+
+$('g-validate').addEventListener('click', async () => {
+  try {
+    const audit = await api('/api/contract/validate', { method: 'POST', body: { contract: currentContract() } });
+    renderMetrics(audit, audit.valid ? 'Contrato válido' : 'Contrato con errores');
+    toast(audit.valid ? 'Contrato validado y auditado.' : 'El contrato tiene errores de esquema.', audit.valid ? 'ok' : 'error');
+  } catch (err) { toast(err.message, 'error'); }
+});
+
+$('g-orchestrate').addEventListener('click', async () => {
+  try {
+    const res = await api('/api/films/from-contract', {
+      method: 'POST', body: { contract: currentContract(), render: false },
+    });
+    activeFilm = res.film;
+    renderMetrics(res.audit, `Cerebro activo · ${res.film.shots.length} planos · cuota $0`);
+    $('g-render').hidden = false;
+    $('g-open-brain').hidden = false;
+    $('g-open-brain').href = '#';
+    toast(`Orquestados ${res.film.shots.length} planos por el Cerebro.`, 'ok');
+  } catch (err) { toast(err.message, 'error'); }
+});
+
+$('g-render').addEventListener('click', async () => {
+  if (!activeFilm) return;
+  try {
+    await api(`/api/films/${encodeURIComponent(activeFilm.id)}/render`, { method: 'POST' });
+    toast('Renderizado en cola: sigue el progreso en la pestaña Cerebro.', 'ok');
+    document.querySelector('[data-view="brain"]').click();
+  } catch (err) { toast(err.message, 'error'); }
+});
+
+$('g-open-brain').addEventListener('click', e => {
+  e.preventDefault();
+  document.querySelector('[data-view="brain"]').click();
+});
+
+$('g-download').addEventListener('click', () => {
+  const blob = new Blob([$('g-json').value], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'guion_produccion.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+$('g-research').addEventListener('click', async () => {
+  const btn = $('g-research');
+  btn.disabled = true;
+  btn.textContent = 'Investigando…';
+  try {
+    const data = await api('/api/research', { method: 'POST', body: { force: true } });
+    $('g-research-out').innerHTML = `
+      <div class="research-summary">Repos auditados: <strong>${data.count}</strong> · integrables: <strong>${data.integrables}</strong>
+      · ahorro VRAM estimado <strong>${data.metrics.estimatedVramSavedMb} MB</strong>
+      · aceleración <strong>+${data.metrics.estimatedSpeedupPct}%</strong> · <strong>$${data.metrics.presupuesto_usado_usd.toFixed(2)}</strong></div>
+      ${(data.recommended || []).map(r => `<div class="research-item">
+        <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.repo)} ↗</a>
+        <span>${esc(r.flags.join(' · '))}</span>
+        <span>−${r.estimatedVramSavedMb} MB VRAM · +${r.estimatedSpeedupPct}% · pico ${r.projectedVramPeakMb} MB</span>
+      </div>`).join('')}`;
+  } catch (err) { toast(err.message, 'error'); }
+  finally { btn.disabled = false; btn.textContent = 'Investigar repos'; }
+});
+
+init();

@@ -114,13 +114,25 @@ SD_EXTRA_ARGS="--offload-to-cpu --max-vram 12 --model-args minimax_h3_attn_chunk
 # 8–12 GB: add --fast-disk, use smaller dimensions/frame counts and Turbo LoRAs
 ```
 
-Notes from [Tomiigo/minimax-h3-16gb](https://github.com/Tomiigo/minimax-h3-16gb): host RAM (≥32 GB) matters as much as VRAM, and fast storage avoids stalls when offloaded weights are streamed each step. MiniMax-H3 weights carry their own license with territorial provisions — review it before use.
+Notes from [Tomiigo/minimax-h3-16gb](https://github.com/Tomiigo/minimax-h3-16gb): host RAM (≥32 GB) matters as much as VRAM, and fast storage avoids stalls when offloaded weights are streamed each step.
 
 ## Cerebro de Orquesta Cognitiva (películas)
 
 La pestaña **Cerebro** implementa la [Arquitectura de Orquesta Multiagente Cognitiva](docs/ARQUITECTURA_CEREBRO.md) adaptada a la producción de películas: enrutamiento semántico de eventos, Mixture of Agents con Thompson Sampling `Beta(α,β)` y consenso bayesiano, memoria dual (episódica + grafo de continuidad), guarda de Markov contra reintentos, detección de drift (Page-Hinkley), evolución genética de prompts y optimizador de cuotas bajo presupuesto **`$0`**. Los planos se renderizan por `/api/jobs` y se exportan como `data/films/<id>/manifest.json` + `assemble.sh` (ffmpeg).
 
-La pestaña **Stack $0 / Políticas** resume perfiles de despliegue (Kaggle T4×2 + ComfyUI-MultiGPU + `unsloth Q4_K` + Turbo 8 pasos + SageAttention 2, `FITQ-compact`, notebooks Colab, GPU propia) y las restricciones legales/de plataforma: **Kaggle y Colab prohíben contenido NSFW**, y MiniMax-H3 tiene licencia propia con cláusulas territoriales. Para producciones para adultos usa cómputo propio y verifica la licencia del modelo y la normativa local. El estudio es neutral: tú aportas el guion y los prompts.
+## Guion · Groq → Cerebro → Render
+
+La pestaña **Guion · Groq → Cerebro** toma el brief y produce `guion_produccion.json` bajo el contrato unificado:
+
+- **Groq** (capa gratuita, `GROQ_API_KEY` opcional) redacta el guion con los roles `Guionista`, `Director de Arte`, `Diseñador Sonoro`, `Auditor Técnico`; sin clave o ante 429 degrada al guionista local determinista, siempre a `$0.00`.
+- El contrato incluye `telemetria_cerebro`, `configuracion_hardware` y `escenas` (≤15–20 s/plano, retícula H3 `17k+5` @ 24 fps), más auditoría previa de **VRAM/RAM pico y ms/frame** contra el perfil asignado.
+- `POST /api/films/from-contract` entrega el plan al Cerebro, que ejecuta consenso bayesiano, Thompson Sampling, memoria dual + guarda de Markov y encola los planos en `/api/jobs` hasta el render.
+- `POST /api/research` audita repos de GitHub/HF y reporta ahorro VRAM y aceleración estimados antes de integrarlos.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `GROQ_API_KEY` | *(empty)* | Clave gratuita de Groq para redacción de guiones |
+| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Modelo Groq (alternativa gratuita: `llama-3.1-8b-instant`) |
 
 ## Configuration
 

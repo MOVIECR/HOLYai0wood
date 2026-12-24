@@ -114,7 +114,7 @@ function renderShots() {
       <div class="shot-prompt">${esc(s.promptTemplate || s.prompt)}</div>
       <div class="shot-squad">MoA: ${esc(squad)} · reward ${s.consensus?.weightedReward ?? '—'}</div>
       ${s.conflicts?.length ? `<div class="shot-flags warn">⚠ Continuidad: ${esc(s.conflicts.map(c => c.key).join(', '))}</div>` : ''}
-      ${s.consensus?.qa?.platformWarning ? `<div class="shot-flags warn">⚠ ${esc(s.consensus.qa.platformWarning)}</div>` : ''}
+      ${s.consensus?.qa?.frameGrid ? `<div class="shot-flags">Retícula ${esc(s.consensus.qa.frameGrid)} · caché purgada · $0</div>` : ''}
       ${thumb}
       <div class="shot-actions">
         <button class="btn btn-ghost btn-sm" data-feedback="approve" data-shot="${esc(s.id)}" type="button">✓ Aprobar (RLAIF)</button>

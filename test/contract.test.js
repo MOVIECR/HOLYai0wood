@@ -1,0 +1,127 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildContractTemplate, buildGroqMessages, localScreenplay, parseGroqJson, validateContract } from '../src/contract.js';
+import { GroqScreenwriter } from '../src/groq.js';
+import { ResearchWindow } from '../src/research.js';
+
+const BRIEF = {
+  title: 'Romero en ruinas',
+  genre: 'zombis gore, blanco y negro con rojo saturado',
+  synopsis: 'Un grupo de supervivientes defiende una iglesia. La noche cae sobre la ciudad.',
+  tone: 'tenso',
+  language: 'es',
+  numScenes: 3,
+  clipSeconds: 10,
+  perfil: 'kaggle_t4',
+};
+
+test('guion_produccion.json cumple el contrato exacto y la retícula H3', () => {
+  const contract = localScreenplay(BRIEF);
+  assert.equal(contract.proyecto_id, 'romero_en_ruinas');
+  assert.deepEqual(Object.keys(contract).sort(), ['configuracion_hardware', 'escenas', 'proyecto_id', 'telemetria_cerebro']);
+  assert.deepEqual(Object.keys(contract.telemetria_cerebro).sort(), ['estado_sistema', 'herramientas_descubiertas', 'presupuesto_usado_usd']);
+  assert.deepEqual(Object.keys(contract.configuracion_hardware).sort(), ['modelo_seleccionado', 'pasos_inferencia', 'perfil', 'usar_light_vae']);
+  assert.equal(contract.escenas.length, 3);
+  assert.equal(contract.telemetria_cerebro.presupuesto_usado_usd, 0);
+  for (const scene of contract.escenas) {
+    assert.deepEqual(Object.keys(scene).sort(), ['dialogo_audio', 'duracion_segundos', 'estado_markov', 'plano_id', 'prompt_visual']);
+    assert.deepEqual(Object.keys(scene.dialogo_audio).sort(), ['idioma', 'texto', 'tono']);
+    assert.deepEqual(Object.keys(scene.estado_markov).sort(), ['continuidad_sujeto', 'iluminacion']);
+    assert.ok(scene.duracion_segundos <= 15);
+    assert.equal(Number((scene.duracion_segundos * 24).toFixed(0)) % 17, 5);
+    assert.equal(scene.estado_markov.continuidad_sujeto, 'sujeto_principal');
+  }
+  const audit = validateContract(contract);
+  assert.equal(audit.valid, true);
+  assert.equal(audit.warnings.length, 0);
+  assert.equal(audit.metrics.estado, 'optimo');
+  assert.ok(audit.metrics.vramPeakMb <= audit.metrics.vramBudgetMb);
+  assert.ok(audit.metrics.ramPeakMb <= audit.metrics.ramBudgetMb);
+  assert.ok(audit.metrics.msPerFrame > 0);
+  assert.equal(audit.metrics.presupuesto_usado_usd, 0);
+});
+
+test('auditoría bloquea perfiles que exceden VRAM/RAM y presupuesto no nulo', () => {
+  const contract = localScreenplay({ ...BRIEF, perfil: 'local_low_vram' });
+  const audit = validateContract(contract);
+  assert.equal(audit.valid, true);
+  assert.ok(audit.warnings.some(w => w.includes('Pico estimado')));
+  assert.equal(audit.metrics.estado, 'alerta_memoria');
+  assert.ok(audit.metrics.vramPeakMb > audit.metrics.vramBudgetMb);
+
+  const bad = localScreenplay(BRIEF);
+  bad.telemetria_cerebro.presupuesto_usado_usd = 0.01;
+  bad.escenas[0].duracion_segundos = 25;
+  const rejected = validateContract(bad);
+  assert.equal(rejected.valid, false);
+  assert.ok(rejected.errors.some(e => e.includes('presupuesto_usado_usd')));
+  assert.ok(rejected.errors.some(e => e.includes('duracion_segundos')));
+});
+
+test('GroqScreenwriter usa la API gratuita y valida el contrato devuelto', async () => {
+  const contract = localScreenplay(BRIEF);
+  const calls = [];
+  const fetchImpl = async (url, opts) => {
+    calls.push({ url, body: JSON.parse(opts.body) });
+    return {
+      ok: true, status: 200, headers: { get: () => null },
+      text: async () => JSON.stringify({
+        choices: [{ message: { content: '```json\n' + JSON.stringify(contract) + '\n```' } }],
+        usage: { total_tokens: 640 },
+      }),
+    };
+  };
+  const writer = new GroqScreenwriter({ apiKey: 'gsk_test', model: 'llama-3.1-8b-instant', fetchImpl });
+  const res = await writer.generate(BRIEF);
+  assert.equal(res.source, 'groq');
+  assert.equal(res.audit.valid, true);
+  assert.equal(res.contract.telemetria_cerebro.presupuesto_usado_usd, 0);
+  assert.ok(res.contract.telemetria_cerebro.herramientas_descubiertas.includes('groq:llama-3.1-8b-instant'));
+  assert.equal(calls.length, 1);
+  assert.ok(calls[0].body.messages[0].content.includes('Guionista'));
+  assert.equal(calls[0].body.response_format.type, 'json_object');
+});
+
+test('GroqScreenwriter maneja 429 con reintento y cae al guionista local a $0', async () => {
+  let n = 0;
+  const fetchImpl = async () => {
+    n++;
+    return { ok: false, status: 429, headers: { get: () => '0' }, text: async () => 'rate limit' };
+  };
+  const writer = new GroqScreenwriter({ apiKey: 'gsk_test', fetchImpl });
+  const res = await writer.generate(BRIEF, { maxRetries: 1 });
+  assert.equal(res.source, 'local');
+  assert.equal(res.rateLimited, true);
+  assert.equal(res.error.includes('429'), true);
+  assert.equal(res.audit.valid, true);
+  assert.equal(n, 2);
+  assert.ok(res.contract.telemetria_cerebro.herramientas_descubiertas.includes('fallback:guionista_local'));
+});
+
+test('ResearchWindow audita repos y reporta ahorro VRAM sin costo', async () => {
+  const fetchImpl = async () => ({
+    ok: true,
+    json: async () => ({ items: [
+      { full_name: 'DeepBeepMeep/MiniMax-H3', html_url: 'https://github.com/DeepBeepMeep/MiniMax-H3',
+        description: 'MiniMax-H3 LightVAE Lite low ram', pushed_at: '2026-12-01T00:00:00Z', stargazers_count: 120 },
+      { full_name: 'lightx2v/Minimax-h3-Turbo', html_url: 'https://github.com/lightx2v/Minimax-h3-Turbo',
+        description: '4/8-step Turbo LoRA', pushed_at: '2026-12-02T00:00:00Z', stargazers_count: 340 },
+    ] }),
+  });
+  const window = new ResearchWindow({ fetchImpl });
+  const scan = await window.scan({ force: true });
+  assert.equal(scan.online, true);
+  assert.equal(scan.count, 2);
+  assert.ok(scan.integrables >= 2);
+  assert.ok(scan.metrics.estimatedVramSavedMb > 0);
+  assert.equal(scan.metrics.presupuesto_usado_usd, 0);
+  assert.equal(scan.estado, 'optimo');
+  assert.equal(scan.recommended[0].integrar, true);
+});
+
+test('parseGroqJson y buildGroqMessages rechazan entradas inválidas', () => {
+  assert.deepEqual(parseGroqJson('```json\n{"a":1}\n```'), { a: 1 });
+  assert.throws(() => parseGroqJson('sin json'), /objeto JSON/);
+  assert.equal(buildGroqMessages(BRIEF).length, 2);
+  assert.equal(buildContractTemplate(BRIEF).configuracion_hardware.perfil, 'kaggle_t4');
+});

@@ -13,3 +13,5 @@ start-server.local.bat
 node_modules/
 *.log
 .DS_Store
+__pycache__/
+*.pyc

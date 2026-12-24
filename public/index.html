@@ -37,9 +37,127 @@
 
   <nav class="subnav" aria-label="Vistas">
     <button class="nav-tab active" data-view="studio" type="button">Estudio</button>
+    <button class="nav-tab" data-view="guion" type="button">Guion · Groq → Cerebro</button>
     <button class="nav-tab" data-view="brain" type="button">Cerebro · Orquesta Cognitiva</button>
-    <button class="nav-tab" data-view="profiles" type="button">Stack $0 / Políticas</button>
+    <button class="nav-tab" data-view="profiles" type="button">Stack $0 / Investigación</button>
   </nav>
+
+  <section id="view-guion" class="view" hidden>
+    <div class="guion-wrap">
+      <div class="panel">
+        <div class="panel-heading"><span class="chapter">01</span><h2>Brief de Producción</h2></div>
+        <div class="field-row">
+          <div class="field">
+            <label for="g-title">Proyecto / título</label>
+            <input id="g-title" type="text" value="Romero en ruinas" placeholder="proyecto_id">
+          </div>
+          <div class="field">
+            <label for="g-genre">Género / estilo</label>
+            <input id="g-genre" type="text" value="zombis gore, blanco y negro con rojo saturado, 35mm">
+          </div>
+        </div>
+        <div class="field">
+          <label for="g-synopsis">Sinopsis / idea <span class="hint">el punto de partida del guion</span></label>
+          <textarea id="g-synopsis" rows="4" placeholder="Una ciudad abandonada, un grupo de supervivientes y una iglesia convertida en refugio…"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="g-language">Idioma audio</label>
+            <select id="g-language"><option value="es">Español</option><option value="en">English</option></select>
+          </div>
+          <div class="field">
+            <label for="g-tone">Tono</label>
+            <select id="g-tone"><option value="tenso">tenso</option><option value="urgente">urgente</option><option value="susurro">susurro</option><option value="ambiente">ambiente</option></select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="g-subject">Continuidad del sujeto</label>
+            <input id="g-subject" type="text" value="protagonista_abrigo_gris">
+          </div>
+          <div class="field">
+            <label for="g-lighting">Iluminación base</label>
+            <input id="g-lighting" type="text" value="nocturna_fria">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="g-scenes">Nº de planos</label>
+            <input id="g-scenes" type="number" min="1" max="12" value="6">
+          </div>
+          <div class="field">
+            <label for="g-seconds">Segundos / plano</label>
+            <input id="g-seconds" type="number" min="5" max="15" value="10">
+          </div>
+        </div>
+        <div class="field">
+          <label for="g-dialogue">Diálogo (opcional, uno por línea)</label>
+          <textarea id="g-dialogue" rows="2" placeholder="¿Quién queda ahí fuera?"></textarea>
+        </div>
+
+        <div class="panel-heading" style="margin-top:18px"><span class="chapter">02</span><h2>Hardware &amp; Groq ($0)</h2></div>
+        <div class="field-row">
+          <div class="field">
+            <label for="g-profile">Perfil de hardware</label>
+            <select id="g-profile"></select>
+          </div>
+          <div class="field">
+            <label for="g-model">Modelo cuantizado</label>
+            <select id="g-model"></select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="g-steps">Pasos inferencia</label>
+            <input id="g-steps" type="number" min="1" max="60" value="8">
+          </div>
+          <div class="field">
+            <label for="g-lightvae">LightVAE Lite</label>
+            <select id="g-lightvae"><option value="true">Activado</option><option value="false">Desactivado</option></select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="g-groq-key">Groq API key <span class="hint">opcional</span></label>
+            <input id="g-groq-key" type="password" autocomplete="off" placeholder="gsk_… (vacío = guionista local)">
+          </div>
+          <div class="field">
+            <label for="g-groq-model">Modelo Groq</label>
+            <select id="g-groq-model"></select>
+          </div>
+        </div>
+        <div class="generate-bar">
+          <button id="g-generate" class="btn btn-primary" type="button">Generar guion_produccion.json</button>
+        </div>
+        <p id="g-source-note" class="mode-note">Sin API key se usa el guionista local determinista; con Groq se genera el guion por MoA en la capa gratuita.</p>
+      </div>
+
+      <div class="column-stack">
+        <div class="panel">
+          <div class="panel-heading"><span class="chapter">03</span><h2>Telemetría &amp; Viabilidad</h2>
+            <button id="g-research" class="btn btn-ghost btn-sm" type="button" style="margin-left:auto">Investigar repos</button>
+          </div>
+          <div id="g-metrics" class="metrics-grid">Awaiting contrato…</div>
+          <div id="g-research-out" class="research-out"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading"><span class="chapter">04</span><h2>guion_produccion.json</h2>
+            <button id="g-download" class="btn btn-ghost btn-sm" type="button" style="margin-left:auto">Descargar</button>
+          </div>
+          <div id="g-errors" class="g-errors"></div>
+          <textarea id="g-json" class="json-editor" rows="16" spellcheck="false"></textarea>
+          <div class="brain-actions">
+            <button id="g-validate" class="btn btn-ghost btn-sm" type="button">Validar / Auditar</button>
+            <button id="g-orchestrate" class="btn btn-primary btn-sm" type="button">Orquestar con el Cerebro</button>
+            <button id="g-render" class="btn btn-primary btn-sm" type="button" hidden>Renderizar todo</button>
+            <a id="g-open-brain" href="#" class="btn btn-ghost btn-sm" hidden>Ver plan en Cerebro →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
   <section id="view-studio" class="view">
   <main class="workspace">
@@ -235,7 +353,7 @@
       <div class="brain-column">
         <div class="panel">
           <div class="panel-heading"><span class="chapter">01</span><h2>Brief de Película</h2></div>
-          <p class="dialog-note">El Cerebro orquesta los planos que tú escribes. No genera diálogos ni escenas explícitas por ti.</p>
+          <p class="dialog-note">El Cerebro orquesta los planos que tú escribes o que genera Groq desde el contrato JSON; mantiene continuidad y cuota $0.</p>
           <div class="field">
             <label for="film-title">Título</label>
             <input id="film-title" type="text" placeholder="Mi película">
@@ -296,7 +414,7 @@
     <div class="profiles-wrap">
       <div class="panel-heading"><span class="chapter">A</span><h2>Stack gratuito · MiniMax H3 &amp; aceleradores</h2></div>
       <div id="profile-cards" class="profile-cards"></div>
-      <div class="panel-heading" style="margin-top:24px"><span class="chapter">B</span><h2>Políticas y límites que debes conocer</h2></div>
+      <div class="panel-heading" style="margin-top:24px"><span class="chapter">B</span><h2>Notas de ingeniería y límites del motor</h2></div>
       <div id="policy-notes" class="policy-notes"></div>
     </div>
   </section>
@@ -329,6 +447,7 @@
 
   <div id="toasts" class="toasts" aria-live="polite"></div>
   <script src="/app.js" type="module"></script>
+  <script src="/guion.js" type="module"></script>
   <script src="/brain.js" type="module"></script>
 </body>
 </html>

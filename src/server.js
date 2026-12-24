@@ -6,7 +6,10 @@ import { getConfig, ROOT } from './config.js';
 import { SdEngine } from './engine.js';
 import { scanModelDir } from './catalog.js';
 import { listRecipes, HARDWARE_PROFILES, SOURCES } from './recipes.js';
-import { listProfiles } from './profiles.js';
+import { listProfiles, DEPLOYMENT_PROFILES } from './profiles.js';
+import { buildContractTemplate, localScreenplay, validateContract } from './contract.js';
+import { GroqScreenwriter, GROQ_MODELS } from './groq.js';
+import { ResearchWindow } from './research.js';
 import { CognitiveBrain } from './brain.js';
 import { FilmStudio } from './film.js';
 import { TakeStore } from './store.js';
@@ -88,6 +91,11 @@ export function createServer(config = getConfig()) {
   const jobs = new JobManager({ config, store });
   const brain = new CognitiveBrain({ dataFile: path.join(config.dataDir, 'brain.json') });
   const films = new FilmStudio({ dataDir: config.dataDir, brain, jobs });
+  const research = new ResearchWindow();
+  const makeGroq = overrides => new GroqScreenwriter({
+    apiKey: overrides.apiKey || config.groqApiKey,
+    model: overrides.model || config.groqModel,
+  });
 
   const server = http.createServer(async (req, res) => {
     const u = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
@@ -124,8 +132,104 @@ export function createServer(config = getConfig()) {
         return;
       }
 
+      if (pathname === '/api/contract/template' && req.method === 'GET') {
+        json(res, 200, {
+          template: buildContractTemplate(Object.fromEntries(u.searchParams)),
+          groqModels: GROQ_MODELS,
+          perfiles: DEPLOYMENT_PROFILES.map(p => p.id),
+        });
+        return;
+      }
+
+      if (pathname === '/api/contract/validate' && req.method === 'POST') {
+        const body = await readJson(req);
+        json(res, 200, validateContract(body.contract || body));
+        return;
+      }
+
+      if (pathname === '/api/guion' && req.method === 'POST') {
+        const body = await readJson(req);
+        try {
+          const result = await makeGroq({
+            apiKey: body.apiKey || (body.headers?.['x-groq-key'] ?? undefined),
+            model: body.model,
+          }).generate(body.brief || {}, {
+            allowFallback: body.allowFallback !== false,
+          });
+          if (result.contract?.configuracion_hardware) {
+            brain.configuracionHardware = result.contract.configuracion_hardware;
+            brain.setTelemetry({
+              estado_sistema: result.audit.metrics.estado,
+              herramientas_descubiertas: result.contract.telemetria_cerebro?.herramientas_descubiertas || [],
+            });
+          }
+          json(res, 200, result);
+        } catch (err) {
+          json(res, 502, { error: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/research' && (req.method === 'GET' || req.method === 'POST')) {
+        const force = req.method === 'POST' ? (await readJson(req)).force !== false : false;
+        try {
+          const scan = await research.scan({ force });
+          if (scan.integrables > 0) {
+            brain.setTelemetry({
+              estado_sistema: 'actualizando_repos',
+              herramientas_descubiertas: scan.herramientas_descubiertas,
+            });
+          } else {
+            brain.setTelemetry({ estado_sistema: 'optimo' });
+          }
+          json(res, 200, scan);
+        } catch (err) {
+          json(res, 502, { error: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/films/from-contract' && req.method === 'POST') {
+        const body = await readJson(req);
+        const audit = validateContract(body.contract || body);
+        if (!audit.valid) {
+          json(res, 400, { error: 'Contrato inválido', errors: audit.errors, warnings: audit.warnings });
+          return;
+        }
+        const contract = audit.contract;
+        const hw = contract.configuracion_hardware;
+        brain.configuracionHardware = hw;
+        brain.budget.maxShots = Math.max(1, Math.min(24, contract.escenas.length));
+        brain.setTelemetry({
+          estado_sistema: audit.metrics.estado,
+          herramientas_descubiertas: contract.telemetria_cerebro?.herramientas_descubiertas || [],
+        });
+        const shots = contract.escenas.map(s => ({
+          id: `shot_${String(s.plano_id).padStart(2, '0')}`,
+          prompt: [s.prompt_visual, s.dialogo_audio?.texto ? `Diálogo (${s.dialogo_audio.idioma}, ${s.dialogo_audio.tono}): ${s.dialogo_audio.texto}` : '']
+            .filter(Boolean).join(' | '),
+          recipe: hw.perfil === 'local_low_vram' ? 'llada-image-turbo' : 'minimax-h3-fl2va',
+          mode: hw.perfil === 'local_low_vram' ? 'image' : 'video',
+          estimatedMinutes: Number(((s.duracion_segundos * 24 * audit.metrics.msPerFrame) / 60000).toFixed(2)) || 2,
+          steps: hw.pasos_inferencia,
+        }));
+        try {
+          const film = await films.createFilm({
+            title: contract.proyecto_id,
+            language: contract.escenas[0]?.dialogo_audio?.idioma || 'es',
+            synopsis: `Perfil ${hw.perfil} · ${hw.modelo_seleccionado} · LightVAE ${hw.usar_light_vae ? 'ON' : 'OFF'}`,
+            shots,
+          });
+          if (body.render) films.render(film.id);
+          json(res, 201, { film, audit });
+        } catch (err) {
+          json(res, 400, { error: err.message, audit });
+        }
+        return;
+      }
+
       if (pathname === '/api/brain' && req.method === 'GET') {
-        json(res, 200, brain.status());
+        json(res, 200, { ...brain.status(), investigacion: research.status() });
         return;
       }
 
@@ -365,7 +469,7 @@ export function createServer(config = getConfig()) {
     }
   });
 
-  return { server, config, store, jobs, brain, films };
+  return { server, config, store, jobs, brain, films, research };
 }
 
 // Start directly when executed as the entry point.

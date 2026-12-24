@@ -8,7 +8,7 @@ import {
   DualMemory, MarkovFatigueGuard, PageHinkley, QuotaSolver, GeneticEvolver,
   CognitiveBrain, extractEntities,
 } from '../src/brain.js';
-import { listProfiles } from '../src/profiles.js';
+import { listProfiles, estimateFootprint } from '../src/profiles.js';
 
 test('Beta/Thompson sampling and agent reinforcement update trust', () => {
   const rand = (() => { let i = 0; return () => (i++ % 100) / 101 + 0.005; })();
@@ -113,11 +113,16 @@ test('CognitiveBrain plans a film with MoA consensus, feedback and hourly tick',
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('deployment profiles include Kaggle policy and low-VRAM options', () => {
-  const { profiles, notes } = listProfiles();
-  assert.ok(profiles.some(p => p.id === 'kaggle-comfyui'));
-  assert.ok(profiles.some(p => p.id === 'sdcpp-local'));
-  assert.ok(profiles.find(p => p.id === 'kaggle-comfyui').notes.some(n => n.includes('NSFW')));
-  assert.ok(notes.some(n => n.text.includes('Kaggle')));
-  assert.ok(notes.some(n => n.url.includes('MiniMax-H3')));
+test('deployment profiles include audited $0 hardware and memory footprints', () => {
+  const { profiles, notes, models, accelerators, researchSeeds } = listProfiles();
+  assert.ok(profiles.some(p => p.id === 'kaggle_t4'));
+  assert.ok(profiles.some(p => p.id === 'local_low_vram'));
+  assert.ok(models.some(m => m.id.includes('Q4_K_M') && m.weightsMb < 11500));
+  assert.ok(accelerators.some(a => a.name.includes('SageAttention')));
+  assert.ok(researchSeeds.length >= 5);
+  assert.ok(notes.some(n => n.title.includes('Retícula')));
+  const t4 = estimateFootprint('kaggle_t4', 'unsloth/MiniMax-H3-GGUF:Q4_K_M', { usarLightVae: true, pasos: 8 });
+  assert.equal(t4.estado, 'optimo');
+  assert.ok(t4.vramPeakMb <= t4.vramBudgetMb && t4.ramPeakMb <= t4.ramBudgetMb);
+  assert.ok(t4.msPerFrame > 0);
 });

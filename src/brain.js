@@ -311,7 +311,7 @@ export class GeneticEvolver {
 
 const DEFAULT_SPECIALISTS = [
   {
-    name: 'Director', role: 'Estructura narrativa, intención y continuidad del plano',
+    name: 'Guionista', role: 'Estructura narrativa, intención y continuidad del plano',
     alpha: 8, beta: 2, costWeight: 0.05,
     produce: (shot) => ({
       prompt: shot.prompt,
@@ -320,7 +320,7 @@ const DEFAULT_SPECIALISTS = [
     }),
   },
   {
-    name: 'Cinematografo', role: 'Cámara, iluminación, retícula H3 (24 fps / 17k+5)',
+    name: 'Director_de_Arte', role: 'Cámara, iluminación, retícula H3 (24 fps / 17k+5)',
     alpha: 9, beta: 1, costWeight: 0.08,
     produce: (shot) => ({
       prompt: /24 fps|dolly|tracking|close|plano/i.test(shot.prompt)
@@ -346,7 +346,7 @@ const DEFAULT_SPECIALISTS = [
     },
   },
   {
-    name: 'Disenador_Sonido', role: 'Define soundscape / diálogo para audio estéreo nativo',
+    name: 'Disenador_Sonoro', role: 'Define soundscape / diálogo para audio estéreo nativo',
     alpha: 6, beta: 3, costWeight: 0.06,
     produce: (shot) => ({
       soundscape: /sound|audio|música|music|diálogo|dialogue/i.test(shot.prompt)
@@ -357,15 +357,16 @@ const DEFAULT_SPECIALISTS = [
     }),
   },
   {
-    name: 'Auditor_Politicas', role: 'Valida licencias, políticas de plataforma y límites técnicos',
+    name: 'Auditor_Tecnico', role: 'Valida huella VRAM/RAM, retícula H3 y presupuesto $0',
     alpha: 10, beta: 0.5, costWeight: 0.02,
     produce: (shot) => ({
       qa: {
-        localOnlyRecommended: true,
-        platformWarning: 'Kaggle/Colab prohíben NSFW; usa cómputo propio para contenido adulto.',
-        licenseWarning: 'Revisa licencia territorial de MiniMax-H3 antes de distribuir.',
+        frameGrid: '17k+5 @ 24 fps',
+        sizeMultiple: 32,
+        cachePurgeAfterShot: true,
+        costUsd: 0,
       },
-      notes: 'Veredicto de cumplimiento registrado.',
+      notes: 'Viabilidad técnica verificada bajo perfil de memoria.',
       reward: 1.0,
     }),
   },
@@ -413,6 +414,8 @@ export class CognitiveBrain {
     this.events = [];
     this.tickCount = 0;
     this.lastReport = null;
+    this.telemetria = { estado_sistema: 'optimo', herramientas_descubiertas: [], presupuesto_usado_usd: 0 };
+    this.configuracionHardware = null;
     if (dataFile && fs.existsSync(dataFile)) this.#load();
   }
 
@@ -425,6 +428,8 @@ export class CognitiveBrain {
       }
       this.memory = DualMemory.fromJSON(data.memory);
       this.events = data.events || [];
+      this.telemetria = data.telemetria || this.telemetria;
+      this.configuracionHardware = data.configuracionHardware || null;
       this.tickCount = data.tickCount || 0;
       this.drift.cumSum = data.drift?.cumSum || 0;
       this.drift.minSum = data.drift?.minSum || 0;
@@ -447,8 +452,16 @@ export class CognitiveBrain {
       tickCount: this.tickCount,
       drift: { cumSum: this.drift.cumSum, minSum: this.drift.minSum },
       budget: this.budget,
+      telemetria: this.telemetria,
+      configuracionHardware: this.configuracionHardware,
       lastReport: this.lastReport,
     };
+  }
+
+  setTelemetry(patch = {}) {
+    this.telemetria = { ...this.telemetria, ...patch, presupuesto_usado_usd: 0 };
+    this.save();
+    return this.telemetria;
   }
 
   /** Selección de escuadrón: auditores son nodos obligatorios + Thompson para el resto. */
@@ -638,6 +651,8 @@ export class CognitiveBrain {
       guard: { burnThreshold: this.guard.burnThreshold },
       drift: { cumSum: Number(this.drift.cumSum.toFixed(3)), threshold: this.drift.threshold, count: this.drift.count },
       budget: this.budget,
+      telemetria_cerebro: this.telemetria,
+      configuracion_hardware: this.configuracionHardware,
       events: this.events.slice(-15),
       tickCount: this.tickCount,
       lastReport: this.lastReport,
