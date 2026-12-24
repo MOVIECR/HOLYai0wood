@@ -135,24 +135,27 @@ class GuionProduccion(BaseModel):
 # Auditoría de viabilidad de memoria (pesos + KV + VAE + 10% margen)
 # --------------------------------------------------------------------------- #
 
-MODEL_WEIGHTS_MB: dict[str, tuple[int, int]] = {
-    "q4_k_m": (10900, 600),
-    "q4_k": (10900, 600),
-    "q4_k_s": (9500, 600),
-    "q3_k_m": (8300, 600),
-    "q2_k": (6400, 600),
-    "fitq-compact": (11200, 450),
-    "pruned": (8900, 600),
-    "lightvae": (10200, 260),
-    "int8-distilled": (14000, 700),
+# (weights_mb, kv_mb, vae_mb, te_share, compute_capability, ms_per_frame@8)
+MODEL_SPECS: dict[str, tuple[int, int, int, float, str, int]] = {
+    "q4_k_m": (10900, 1400, 600, 0.0, "turing", 320),
+    "q4_k_s": (9500, 1300, 600, 0.0, "turing", 300),
+    "q3_k_m": (8300, 1200, 600, 0.0, "turing", 265),
+    "q2_k": (6400, 1000, 600, 0.0, "turing", 220),
+    "fitq-compact": (11200, 1200, 450, 0.48, "turing", 380),
+    "pruned": (8900, 1100, 600, 0.45, "turing", 285),
+    "lightvae": (10200, 1200, 260, 0.30, "turing", 250),
+    "int8-distilled": (14000, 1600, 700, 0.0, "ada", 210),
 }
 
-PROFILE_BUDGETS: dict[str, tuple[int, int]] = {
-    "kaggle_t4": (15000, 29000),
-    "local_low_vram": (4096, 16000),
-    "hf_zerogpu": (40000, 80000),
-    "local_high_vram": (24000, 32000),
+# (vram_budget_mb, ram_budget_mb, compute_capability, offload_te_to_cpu)
+PROFILE_SPECS: dict[str, tuple[int, int, str, bool]] = {
+    "kaggle_t4": (15000, 29000, "turing", False),
+    "local_low_vram": (4096, 16000, "turing", True),
+    "hf_zerogpu": (40000, 80000, "ampere", False),
+    "local_high_vram": (24000, 16000, "ada", False),
 }
+
+COMPUTE_RANK = {"turing": 0, "ampere": 1, "ada": 2, "multi8gpu": 3}
 
 GROQ_MODELS = [
     "llama-3.3-70b-versatile",
@@ -183,17 +186,25 @@ def align_h3_frames(seconds: float) -> int:
 
 def estimate_footprint(hw: ConfiguracionHardware) -> dict[str, Any]:
     key = hw.modelo_seleccionado.lower()
-    weights_mb, vae_mb = next((val for tag, val in MODEL_WEIGHTS_MB.items() if tag in key), (10900, 600))
-    kv_mb = 1200 if hw.perfil == "local_low_vram" else 1400
+    weights_mb, kv_mb, vae_mb, te_share, compute, base_ms = next(
+        (val for tag, val in MODEL_SPECS.items() if tag in key), (10900, 1400, 600, 0.0, "turing", 320)
+    )
+    vram_budget_mb, ram_budget_mb, profile_compute, offload_te = PROFILE_SPECS[hw.perfil]
+    if offload_te:
+        kv_mb = round(kv_mb * 0.75)
     if hw.usar_light_vae:
         vae_mb = round(vae_mb * 0.45)
-    vram_budget_mb, ram_budget_mb = PROFILE_BUDGETS[hw.perfil]
-    vram_peak_mb = round((weights_mb * 0.32 + kv_mb + vae_mb) * 1.1)
+    te_offload_mb = round(weights_mb * te_share) if offload_te else 0
+    gpu_weights_mb = weights_mb - te_offload_mb
+    vram_peak_mb = round((gpu_weights_mb * 0.32 + kv_mb + vae_mb) * 1.1)
     ram_peak_mb = round((weights_mb * 0.72 + kv_mb + vae_mb + 1200) * 1.1)
-    ms_per_frame = round(320 * (hw.pasos_inferencia / 8) * (0.92 if hw.usar_light_vae else 1))
-    ok = vram_peak_mb <= vram_budget_mb and ram_peak_mb <= ram_budget_mb
+    cpu_penalty = 1 + 0.35 * te_share if te_offload_mb else 1
+    ms_per_frame = round(base_ms * (hw.pasos_inferencia / 8) * (0.92 if hw.usar_light_vae else 1) * cpu_penalty)
+    compute_ok = COMPUTE_RANK[compute] <= COMPUTE_RANK[profile_compute]
+    ok = compute_ok and vram_peak_mb <= vram_budget_mb and ram_peak_mb <= ram_budget_mb
     return {
         "weights_mb": weights_mb,
+        "te_offload_mb": te_offload_mb,
         "vram_peak_mb": vram_peak_mb,
         "ram_peak_mb": ram_peak_mb,
         "ms_per_frame": ms_per_frame,
@@ -201,9 +212,29 @@ def estimate_footprint(hw: ConfiguracionHardware) -> dict[str, Any]:
         "ram_budget_mb": ram_budget_mb,
         "margen_vram_mb": vram_budget_mb - vram_peak_mb,
         "margen_ram_mb": ram_budget_mb - ram_peak_mb,
+        "compute_compatible": compute_ok,
         "estado": "optimo" if ok else "alerta_memoria",
         "presupuesto_usado_usd": 0.0,
     }
+
+
+def auto_select_model(perfil: str, usar_light_vae: bool = True, pasos: int = 8) -> tuple[str, dict[str, Any]] | None:
+    candidates = []
+    for tag, spec in MODEL_SPECS.items():
+        name = {
+            "q4_k_m": "unsloth/MiniMax-H3-GGUF:Q4_K_M", "q4_k_s": "unsloth/MiniMax-H3-GGUF:Q4_K_S",
+            "q3_k_m": "unsloth/MiniMax-H3-GGUF:Q3_K_M", "q2_k": "unsloth/MiniMax-H3-GGUF:Q2_K",
+            "fitq-compact": "IHaBiS/MiniMax-H3-FITQ:FITQ-compact",
+            "pruned": "Abiray/MiniMax-H3-Pruned-GGUF:Q4_K",
+            "lightvae": "DeepBeepMeep/MiniMax-H3:LightVAE-Lite",
+            "int8-distilled": "Lightricks/LTX-2.5:distilled-int8",
+        }[tag]
+        hw = ConfiguracionHardware(perfil=perfil, modelo_seleccionado=name,
+                                   pasos_inferencia=pasos, usar_light_vae=usar_light_vae)
+        m = estimate_footprint(hw)
+        if m["estado"] == "optimo":
+            candidates.append((name, m))
+    return min(candidates, key=lambda x: x[1]["ms_per_frame"]) if candidates else None
 
 
 def validate_guion(data: dict[str, Any]) -> tuple[GuionProduccion | None, dict[str, Any]]:
@@ -243,12 +274,25 @@ def extract_json_object(text: str) -> dict[str, Any]:
 
 
 def local_screenplay(brief: dict[str, Any]) -> dict[str, Any]:
-    hw = ConfiguracionHardware(
-        perfil=brief.get("perfil", "kaggle_t4"),
-        modelo_seleccionado=brief.get("modelo", "unsloth/MiniMax-H3-GGUF:Q4_K_M"),
-        pasos_inferencia=int(brief.get("pasos_inferencia", 8)),
-        usar_light_vae=bool(brief.get("usar_light_vae", True)),
-    )
+    perfil = brief.get("perfil", "kaggle_t4")
+    pasos = int(brief.get("pasos_inferencia", 8))
+    light_vae = bool(brief.get("usar_light_vae", True))
+    default_model = {
+        "kaggle_t4": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
+        "local_low_vram": "IHaBiS/MiniMax-H3-FITQ:FITQ-compact",
+        "hf_zerogpu": "unsloth/MiniMax-H3-GGUF:Q4_K_S",
+        "local_high_vram": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
+    }[perfil]
+    modelo = brief.get("modelo") or default_model
+    if not brief.get("modelo"):
+        hw_default = ConfiguracionHardware(perfil=perfil, modelo_seleccionado=modelo,
+                                           pasos_inferencia=pasos, usar_light_vae=light_vae)
+        if estimate_footprint(hw_default)["estado"] != "optimo":
+            auto = auto_select_model(perfil, light_vae, pasos)
+            if auto:
+                modelo = auto[0]
+    hw = ConfiguracionHardware(perfil=perfil, modelo_seleccionado=modelo,
+                               pasos_inferencia=pasos, usar_light_vae=light_vae)
     sentences = brief.get("escenas") or [s.strip() for s in re.split(r"[.!?\n]+", brief.get("synopsis", "")) if s.strip()]
     count = max(1, min(12, int(brief.get("num_scenes", len(sentences) or 4))))
     clip = max(5, min(15, float(brief.get("clip_seconds", 10))))
@@ -414,9 +458,11 @@ async def run(args: argparse.Namespace) -> int:
         brief["title"] = args.title
     if args.synopsis:
         brief["synopsis"] = args.synopsis
-    brief.update({"perfil": args.profile, "modelo": args.model,
+    brief.update({"perfil": args.profile,
                   "pasos_inferencia": args.steps, "usar_light_vae": args.light_vae,
                   "num_scenes": args.num_scenes, "clip_seconds": args.clip_seconds})
+    if args.model:
+        brief["modelo"] = args.model
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -456,8 +502,8 @@ def main() -> int:
     p.add_argument("--title", help="Título del proyecto")
     p.add_argument("--synopsis", help="Sinopsis")
     p.add_argument("--out", default="guion_produccion.json", help="Salida del contrato JSON")
-    p.add_argument("--profile", default="kaggle_t4", choices=sorted(PROFILE_BUDGETS))
-    p.add_argument("--model", default="unsloth/MiniMax-H3-GGUF:Q4_K_M")
+    p.add_argument("--profile", default="kaggle_t4", choices=sorted(PROFILE_SPECS))
+    p.add_argument("--model", default="", help="Checkpoint explícito (vacío = selección automática por huella)")
     p.add_argument("--steps", type=int, default=8)
     p.add_argument("--num-scenes", type=int, default=0, help="Número de planos (0 = inferir del brief)")
     p.add_argument("--clip-seconds", type=float, default=10.0, help="Duración por plano (5–15 s)")

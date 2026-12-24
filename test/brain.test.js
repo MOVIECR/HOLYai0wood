@@ -8,7 +8,7 @@ import {
   DualMemory, MarkovFatigueGuard, PageHinkley, QuotaSolver, GeneticEvolver,
   CognitiveBrain, extractEntities,
 } from '../src/brain.js';
-import { listProfiles, estimateFootprint } from '../src/profiles.js';
+import { listProfiles, estimateFootprint, autoSelectModel } from '../src/profiles.js';
 
 test('Beta/Thompson sampling and agent reinforcement update trust', () => {
   const rand = (() => { let i = 0; return () => (i++ % 100) / 101 + 0.005; })();
@@ -125,4 +125,16 @@ test('deployment profiles include audited $0 hardware and memory footprints', ()
   assert.equal(t4.estado, 'optimo');
   assert.ok(t4.vramPeakMb <= t4.vramBudgetMb && t4.ramPeakMb <= t4.ramBudgetMb);
   assert.ok(t4.msPerFrame > 0);
+  const low = estimateFootprint('local_low_vram', 'IHaBiS/MiniMax-H3-FITQ:FITQ-compact', { usarLightVae: true, pasos: 8 });
+  assert.equal(low.estado, 'optimo');
+  assert.ok(low.teOffloadMb > 0 && low.vramPeakMb <= low.vramBudgetMb);
+  const zeroGpu = estimateFootprint('hf_zerogpu', 'unsloth/MiniMax-H3-GGUF:Q4_K_S');
+  assert.equal(zeroGpu.vramBudgetMb, 40000);
+  assert.equal(zeroGpu.estado, 'optimo');
+  const ltxInt8 = estimateFootprint('kaggle_t4', 'Lightricks/LTX-2.5:distilled-int8');
+  assert.equal(ltxInt8.computeCompatible, false);
+  assert.equal(ltxInt8.estado, 'alerta_memoria');
+  assert.ok(autoSelectModel('local_low_vram'));
+  assert.ok(listProfiles().notebooks.length >= 3);
+  assert.ok(listProfiles().uncertifiedCandidates.some(c => c.name.includes('MAGI-2')));
 });

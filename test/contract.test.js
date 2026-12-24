@@ -41,13 +41,26 @@ test('guion_produccion.json cumple el contrato exacto y la retícula H3', () => 
   assert.equal(audit.metrics.presupuesto_usado_usd, 0);
 });
 
-test('auditoría bloquea perfiles que exceden VRAM/RAM y presupuesto no nulo', () => {
-  const contract = localScreenplay({ ...BRIEF, perfil: 'local_low_vram' });
-  const audit = validateContract(contract);
-  assert.equal(audit.valid, true);
-  assert.ok(audit.warnings.some(w => w.includes('Pico estimado')));
-  assert.equal(audit.metrics.estado, 'alerta_memoria');
-  assert.ok(audit.metrics.vramPeakMb > audit.metrics.vramBudgetMb);
+test('auditoría modela offload te=cpu y bloquea perfiles inviables o presupuesto no nulo', () => {
+  const low = localScreenplay({ ...BRIEF, perfil: 'local_low_vram' });
+  const lowAudit = validateContract(low);
+  assert.equal(lowAudit.valid, true);
+  assert.equal(lowAudit.metrics.estado, 'optimo');
+  assert.ok(lowAudit.metrics.teOffloadMb > 0);
+  assert.ok(lowAudit.metrics.vramPeakMb <= lowAudit.metrics.vramBudgetMb);
+  assert.ok(lowAudit.metrics.ramPeakMb <= lowAudit.metrics.ramBudgetMb);
+
+  // Sin offload, Q4_K_M no cabe en 4 GB VRAM
+  const tooBig = localScreenplay({ ...BRIEF, perfil: 'local_low_vram', modelo: 'unsloth/MiniMax-H3-GGUF:Q4_K_M' });
+  const bigAudit = validateContract(tooBig);
+  assert.equal(bigAudit.metrics.estado, 'alerta_memoria');
+  assert.ok(bigAudit.warnings.some(w => w.includes('Pico estimado')));
+
+  // LTX-2.5 INT8 no es compatible con T4 (Turing)
+  const int8 = localScreenplay({ ...BRIEF, modelo: 'Lightricks/LTX-2.5:distilled-int8' });
+  const int8Audit = validateContract(int8);
+  assert.equal(int8Audit.metrics.computeCompatible, false);
+  assert.ok(int8Audit.warnings.some(w => w.includes('GPU incompatible')));
 
   const bad = localScreenplay(BRIEF);
   bad.telemetria_cerebro.presupuesto_usado_usd = 0.01;

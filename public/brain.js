@@ -218,7 +218,7 @@ $('brain-event-btn').addEventListener('click', async () => {
   } catch (err) { toast(err.message, 'error'); }
 });
 
-/* ---------- Deployment profiles & policies ---------- */
+/* ---------- Deployment profiles & engineering notes ---------- */
 async function refreshProfiles() {
   try {
     const data = await api('/api/profiles');
@@ -237,6 +237,16 @@ async function refreshProfiles() {
       <div class="policy-note">
         <h4>${esc(n.title)}</h4>
         <p>${esc(n.text)} <a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">Fuente ↗</a></p>
+      </div>`).join('')
+      + (data.notebooks || []).map(n => `
+      <div class="policy-note">
+        <h4>Notebook · ${esc(n.name)}</h4>
+        <p>${esc(n.note)} <a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">Abrir ↗</a></p>
+      </div>`).join('')
+      + (data.uncertifiedCandidates || []).map(c => `
+      <div class="policy-note">
+        <h4>Pendiente de auditoría · ${esc(c.name)}</h4>
+        <p>${esc(c.reason)}${c.gpusRequeridas ? ` · ${c.gpusRequeridas} GPUs requeridas` : ''} <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Referencia ↗</a></p>
       </div>`).join('');
   } catch (err) {
     $('profile-cards').textContent = `Error: ${err.message}`;

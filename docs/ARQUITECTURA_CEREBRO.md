@@ -14,7 +14,20 @@ Ingeniería de producción cinematográfica 100% open source y **$0** con `stabl
 | `--lowvram --disable-pinned-memory` + purga por plano | Documentado por `reventadirecta/MiniMax-H3-ComfyUI-8GB-VRAM` y `ByronLeeeee/ComfyUI-MiniMax-H3-Optimization-Suite`; se aplica tras cada plano. |
 | Audio VAE fp32 (577 MB) | Necesario para audio/diálogo; opcional para video silencioso. |
 
-**Regla de oro de memoria:** `pico_VRAM ≈ 0.32·pesos + KV/activaciones + VAE + 10%`, `pico_RAM ≈ 0.72·pesos + KV + VAE + 1.2 GB + 10%`. `estimateFootprint()` en `src/profiles.js` audita estos dos valores antes de aceptar cualquier bloque; si exceden el presupuesto, `estado_sistema = alerta_memoria`.
+**Regla de oro de memoria (con offload `te=cpu`):** si `teShare` es la fracción de pesos del text encoder descargada a CPU,
+`pico_VRAM ≈ 0.32·(pesos − pesos·teShare) + KV + VAE + 10%`, `pico_RAM ≈ 0.72·pesos + KV + VAE + 1.2 GB + 10%`, `ms/frame ≈ base·(pasos/8)·(0.92 si LightVAE)·(1 + 0.35·teShare)`.
+Además se verifica compatibilidad de generación de GPU (`turing < ampere < ada`): T4 no ejecuta INT8/FP8 de `LTX-2.5:distilled-int8`. `estimateFootprint()` en `src/profiles.js` y `estimate_footprint()` en `python/pipeline.py` aplican la misma fórmula antes de aceptar cada bloque; si memoria o cómputo fallan, `estado_sistema = alerta_memoria` y `autoSelectModel()` elige el checkpoint viable más rápido.
+
+| Perfil | Presupuesto VRAM / RAM | Modelo por defecto | VRAM / RAM pico | ms/frame | Estado |
+| --- | --- | --- | --- | --- | --- |
+| `kaggle_t4` | 15 000 / 29 000 MB | `Q4_K_M` | 5 674 / 11 790 MB | 294 | `optimo` |
+| `local_low_vram` | 4 096 / 16 000 MB | `FITQ-compact` (`te=cpu`, 5 376 MB en CPU) | 3 263 / 11 404 MB | 408 | `optimo` |
+| `hf_zerogpu` | 40 000 / 80 000 MB | `Q4_K_S` | 5 071 / 10 571 MB | 276 | `optimo` |
+| `local_high_vram` | 24 000 / 16 000 MB | `Q4_K_M` | 6 037 / 12 153 MB | 320 | `optimo` |
+
+Modelos sin checkpoint verificable (`Pika H3 Flex`, `LTX-2.3 / LTX-2 distilled`, `MAGI-2-preview 114B`) permanecen en `UNCERIFIED_CANDIDATES` con `weightsMb: null`: no se auditan ni se seleccionan hasta recibir URL y tamaño de pesos. `MAGI-2-preview` exige 8 GPUs de servidor y queda descartado para 16 GB RAM / T4 16 GB VRAM por aritmética de memoria.
+
+**Kaggle $0:** `KAGGLE_API_TOKEN` se lee del entorno o de `~/.kaggle/access_token` (chmod 600) mediante `scripts/kaggle-env.sh`; nunca se escribe en el repositorio.
 
 ## 2. Contrato unificado `guion_produccion.json`
 

@@ -3,13 +3,19 @@
  * Todo módulo (Groq, Cerebro, investigación, render) lee y escribe este esquema.
  */
 
-import { estimateFootprint, DEPLOYMENT_PROFILES } from './profiles.js';
+import { estimateFootprint, autoSelectModel, DEPLOYMENT_PROFILES } from './profiles.js';
 import { alignH3Frames } from './recipes.js';
 
 export const CONTRACT_VERSION = '1.0';
 
 export function buildContractTemplate(brief = {}) {
   const profile = DEPLOYMENT_PROFILES.find(p => p.id === brief.perfil) || DEPLOYMENT_PROFILES[0];
+  const pasos = Number(brief.pasos_inferencia || profile.pasos);
+  const usarLightVae = brief.usar_light_vae !== false && Boolean(profile.usarLightVae);
+  let modelo = brief.modelo || profile.modelo;
+  if (!brief.modelo && estimateFootprint(profile.id, modelo, { usarLightVae, pasos }).estado !== 'optimo') {
+    modelo = autoSelectModel(profile.id, { usarLightVae, pasos })?.model.id || modelo;
+  }
   return {
     proyecto_id: String(brief.proyecto_id || brief.title || 'holyai0wood_proyecto').trim().replace(/\s+/g, '_').toLowerCase(),
     telemetria_cerebro: {
@@ -19,9 +25,9 @@ export function buildContractTemplate(brief = {}) {
     },
     configuracion_hardware: {
       perfil: profile.id,
-      modelo_seleccionado: brief.modelo || profile.modelo,
-      pasos_inferencia: Number(brief.pasos_inferencia || profile.pasos),
-      usar_light_vae: brief.usar_light_vae !== false && Boolean(profile.usarLightVae),
+      modelo_seleccionado: modelo,
+      pasos_inferencia: pasos,
+      usar_light_vae: usarLightVae,
     },
     escenas: [],
   };
@@ -152,8 +158,11 @@ export function validateContract(input) {
     usarLightVae: h.usar_light_vae,
     pasos: h.pasos_inferencia,
   });
-  if (footprint.estado !== 'optimo') {
-    warnings.push(`Pico estimado supera el presupuesto de memoria (VRAM ${footprint.vramPeakMb} MB / ${footprint.vramBudgetMb} MB)`);
+  if (!footprint.computeCompatible) {
+    warnings.push('El modelo requiere una generación de GPU incompatible con el perfil asignado');
+  }
+  if (footprint.vramPeakMb > footprint.vramBudgetMb || footprint.ramPeakMb > footprint.ramBudgetMb) {
+    warnings.push(`Pico estimado supera el presupuesto de memoria (VRAM ${footprint.vramPeakMb}/${footprint.vramBudgetMb} MB, RAM ${footprint.ramPeakMb}/${footprint.ramBudgetMb} MB)`);
   }
   const framesPerScene = (c.escenas || []).map(s => alignH3Frames(Math.round(Number(s.duracion_segundos || 10) * 24)));
   const totalFrames = framesPerScene.reduce((a, b) => a + b, 0);
