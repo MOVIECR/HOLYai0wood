@@ -8,7 +8,7 @@ import {
   DualMemory, MarkovFatigueGuard, PageHinkley, QuotaSolver, GeneticEvolver,
   CognitiveBrain, extractEntities,
 } from '../src/brain.js';
-import { listProfiles, estimateFootprint, autoSelectModel } from '../src/profiles.js';
+import { listProfiles, estimateFootprint, autoSelectModel, setCalibration } from '../src/profiles.js';
 
 test('Beta/Thompson sampling and agent reinforcement update trust', () => {
   const rand = (() => { let i = 0; return () => (i++ % 100) / 101 + 0.005; })();
@@ -137,4 +137,10 @@ test('deployment profiles include audited $0 hardware and memory footprints', ()
   assert.ok(autoSelectModel('local_low_vram'));
   assert.ok(listProfiles().notebooks.length >= 3);
   assert.ok(listProfiles().uncertifiedCandidates.some(c => c.name.includes('MAGI-2')));
+  try {
+    const scaled = setCalibration({ vramScale: 1.2, ramScale: 1.1, msScale: 1.25 });
+    assert.equal(scaled.vramScale, 1.2);
+    const t4Cal = estimateFootprint('kaggle_t4', 'unsloth/MiniMax-H3-GGUF:Q4_K_M');
+    assert.ok(t4Cal.vramPeakMb > t4.vramPeakMb && t4Cal.msPerFrame > t4.msPerFrame);
+  } finally { setCalibration({ vramScale: 1, ramScale: 1, msScale: 1 }); }
 });

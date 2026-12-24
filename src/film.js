@@ -166,6 +166,7 @@ export class FilmStudio {
           msPerFrame: msPerFrameMeasured == null ? null : msPerFrameMeasured - estimated.msPerFrame,
         },
         elapsedMs,
+        preview: Boolean(final?.take?.preview),
         presupuestoUsd: 0,
         cachePurged: purged > 0,
       };

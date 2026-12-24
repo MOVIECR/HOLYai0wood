@@ -81,6 +81,11 @@ class TestCalibration(unittest.TestCase):
             self.assertEqual(res["vram_scale"], 1.2)
             self.assertEqual(res["ms_scale"], 1.375)
             self.assertEqual(json.loads(out.read_text())["presupuesto_usado_usd"], 0.0)
+            # Los concept preview no calibran la fórmula
+            prev = Path(d) / "preview.jsonl"
+            prev.write_text(json.dumps({"estimado": {"ms_per_frame": 200},
+                                        "medido": {"ms_per_frame": 1}, "preview": True}), encoding="utf-8")
+            self.assertEqual(len(calibrate.load_records([str(inp), str(prev)])), 2)
 
 
 @unittest.skipIf(pl.httpx is None, "httpx no instalado")

@@ -6,7 +6,7 @@ import { getConfig, ROOT } from './config.js';
 import { SdEngine } from './engine.js';
 import { scanModelDir } from './catalog.js';
 import { listRecipes, HARDWARE_PROFILES, SOURCES } from './recipes.js';
-import { listProfiles, DEPLOYMENT_PROFILES, MODEL_CATALOG, estimateFootprint } from './profiles.js';
+import { listProfiles, DEPLOYMENT_PROFILES, MODEL_CATALOG, estimateFootprint, setCalibration, getCalibration } from './profiles.js';
 import { buildContractTemplate, localScreenplay, validateContract } from './contract.js';
 import { GroqScreenwriter, GROQ_MODELS } from './groq.js';
 import { ResearchWindow } from './research.js';
@@ -92,6 +92,10 @@ export function createServer(config = getConfig()) {
   const brain = new CognitiveBrain({ dataFile: path.join(config.dataDir, 'brain.json') });
   const films = new FilmStudio({ dataDir: config.dataDir, brain, jobs });
   const research = new ResearchWindow({ cacheFile: path.join(config.dataDir, 'research.json') });
+  try {
+    const calibFile = path.join(config.dataDir, 'calibracion.json');
+    if (fs.existsSync(calibFile)) setCalibration(JSON.parse(fs.readFileSync(calibFile, 'utf8')));
+  } catch { /* calibración inválida -> factores 1.0 */ }
   const makeGroq = overrides => new GroqScreenwriter({
     apiKey: overrides.apiKey || config.groqApiKey,
     model: overrides.model || config.groqModel,
@@ -375,8 +379,11 @@ export function createServer(config = getConfig()) {
           json(res, 200, { calibrado: false, muestras: 0, formula: 'estimacion por catalogo' });
           return;
         }
-        try { json(res, 200, JSON.parse(fs.readFileSync(file, 'utf8'))); }
-        catch { json(res, 200, { calibrado: false, muestras: 0, error: 'calibracion.json invalido' }); }
+        try {
+          const calibration = JSON.parse(fs.readFileSync(file, 'utf8'));
+          if (calibration.calibrado) setCalibration(calibration);
+          json(res, 200, { ...calibration, aplicada: getCalibration() });
+        } catch { json(res, 200, { calibrado: false, muestras: 0, error: 'calibracion.json invalido' }); }
         return;
       }
 

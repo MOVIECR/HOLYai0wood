@@ -217,10 +217,27 @@ export const RESEARCH_SEEDS = [
   'dseditor/minimax-h3-colab', 'SandAI-org/MAGI-2-preview',
 ];
 
+let activeCalibration = { vramScale: 1, ramScale: 1, msScale: 1 };
+
+/** Aplica los factores medidos por python/calibrate.py a todas las estimaciones. */
+export function setCalibration(c = {}) {
+  activeCalibration = {
+    vramScale: Number.isFinite(Number(c.vramScale)) && Number(c.vramScale) > 0 ? Number(c.vramScale) : 1,
+    ramScale: Number.isFinite(Number(c.ramScale)) && Number(c.ramScale) > 0 ? Number(c.ramScale) : 1,
+    msScale: Number.isFinite(Number(c.msScale)) && Number(c.msScale) > 0 ? Number(c.msScale) : 1,
+  };
+  return activeCalibration;
+}
+
+export function getCalibration() {
+  return activeCalibration;
+}
+
 /**
  * Estimación de pico VRAM/RAM y ms/frame para un perfil + modelo.
  * Con `offloadTeToCpu`, la fracción `teShare` de los pesos del text encoder
  * se ejecuta en RAM (`--backend te=cpu`) y no ocupa VRAM.
+ * Si existe calibración de telemetría real, escala los valores estimados.
  */
 export function estimateFootprint(profileId, modelId, { usarLightVae = true, pasos = 8 } = {}) {
   const profile = DEPLOYMENT_PROFILES.find(p => p.id === profileId) || DEPLOYMENT_PROFILES[0];
@@ -230,10 +247,11 @@ export function estimateFootprint(profileId, modelId, { usarLightVae = true, pas
   const kvMb = Math.round(model.kvMb * (profile.offloadTeToCpu ? 0.75 : 1));
   const teOffloadMb = profile.offloadTeToCpu ? Math.round(model.weightsMb * model.teShare) : 0;
   const gpuWeightsMb = model.weightsMb - teOffloadMb;
-  const vramPeakMb = Math.round((gpuWeightsMb * 0.32 + kvMb + vaeMb) * 1.1);
-  const ramPeakMb = Math.round((model.weightsMb * 0.72 + kvMb + vaeMb + 1200) * 1.1);
+  const vramPeakMb = Math.round((gpuWeightsMb * 0.32 + kvMb + vaeMb) * 1.1 * activeCalibration.vramScale);
+  const ramPeakMb = Math.round((model.weightsMb * 0.72 + kvMb + vaeMb + 1200) * 1.1 * activeCalibration.ramScale);
   const cpuPenalty = teOffloadMb > 0 ? 1 + 0.35 * model.teShare : 1;
-  const msPerFrame = Math.round(model.msPerFrame * (pasos / model.defaultSteps) * (useLite ? 0.92 : 1) * cpuPenalty);
+  const msPerFrame = Math.round(model.msPerFrame * (pasos / model.defaultSteps) * (useLite ? 0.92 : 1)
+    * cpuPenalty * activeCalibration.msScale);
   const vramBudgetMb = profile.vramBudgetMb;
   const ramBudgetMb = profile.ramBudgetMb;
   const computeOk = (COMPUTE_RANK[model.compute] ?? 9) <= (COMPUTE_RANK[profile.compute] ?? 0);

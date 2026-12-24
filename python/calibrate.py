@@ -33,9 +33,15 @@ def load_records(inputs: list[str]) -> list[dict]:
                 except json.JSONDecodeError:
                     continue
                 if "estimado" in rec or "medido" in rec:
-                    records.append(rec)
+                    candidate = rec
                 elif "telemetry" in rec:
-                    records.append(rec["telemetry"])
+                    candidate = rec["telemetry"]
+                else:
+                    continue
+                # Los concept preview SVG no representan inferencia real.
+                if candidate.get("preview") is True:
+                    continue
+                records.append(candidate)
     return records
 
 
@@ -43,6 +49,8 @@ def calibrate(records: list[dict], out: Path) -> dict:
     vram_ratios, ms_ratios, vram_deltas, ms_deltas = [], [], [], []
     for r in records:
         est, med = r.get("estimado", {}), r.get("medido", {})
+        if med.get("vram_peak_mb") is None and (med.get("ms_per_frame") or 0) < 10:
+            continue
         if est.get("vram_peak_mb") and med.get("vram_peak_mb"):
             vram_ratios.append(med["vram_peak_mb"] / est["vram_peak_mb"])
             vram_deltas.append(med["vram_peak_mb"] - est["vram_peak_mb"])
