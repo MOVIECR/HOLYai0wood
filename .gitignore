@@ -1,0 +1,15 @@
+# Runtime data & generated assets
+data/
+models/
+output/
+vendor/
+
+# Local configuration & secrets
+.env
+start-server.local.sh
+start-server.local.bat
+
+# Node / OS
+node_modules/
+*.log
+.DS_Store

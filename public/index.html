@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HOLYai0wood · AI Cinema Studio</title>
+  <meta name="description" content="A cinematic generation studio powered by stable-diffusion.cpp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0e14'/%3E%3Crect x='8' y='18' width='48' height='32' rx='3' fill='%23e8b45a'/%3E%3Cpath d='M8 18l48 0-6 10H14z' fill='%23161822'/%3E%3Cpath d='M14 18l6 10M26 18l6 10M38 18l6 10M50 18l6 10' stroke='%23e8b45a' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="5" y="14" width="54" height="38" rx="4" fill="#e8b45a"/>
+        <path d="M5 14h54l-6 11H11z" fill="#171923"/>
+        <path d="M12 14l6 11M25 14l6 11M38 14l6 11M51 14l6 11" stroke="#e8b45a" stroke-width="3"/>
+        <circle cx="32" cy="39" r="7" fill="#171923"/>
+      </svg>
+      <div>
+        <h1>HOLYai0wood</h1>
+        <span class="brand-sub">AI CINEMA STUDIO · POWERED BY STABLE-DIFFUSION.CPP</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div id="engine-pill" class="engine-pill" title="Inference engine status">
+        <span class="dot"></span><span id="engine-pill-text">Connecting…</span>
+      </div>
+      <button id="settings-btn" class="btn btn-ghost" type="button" title="Engine connection settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.88 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.88.34H9a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.06 4.65a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.88V9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.47Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Engine</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT: Scene setup -->
+    <aside class="panel panel-left" aria-label="Scene controls">
+      <div class="panel-heading"><span class="chapter">01</span><h2>Scene Setup</h2></div>
+
+      <div class="field">
+        <div class="segmented" role="tablist" aria-label="Generation mode">
+          <button class="segment active" data-mode="image" role="tab" aria-selected="true" type="button">Still Frame</button>
+          <button class="segment" data-mode="video" role="tab" aria-selected="false" type="button">Motion Clip</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="prompt">Prompt <span class="hint">Ctrl+Enter to roll camera</span></label>
+        <textarea id="prompt" rows="4" placeholder="A lone cinematographer standing in a rain-soaked neon alley, anamorphic lens flare, 35mm film grain…"></textarea>
+        <div class="presets" id="presets"></div>
+      </div>
+
+      <div class="field">
+        <label for="negative-prompt">Negative prompt</label>
+        <textarea id="negative-prompt" rows="2" placeholder="blurry, watermark, distorted, low quality"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="model-select">Model / recipe</label>
+        <select id="model-select"><option value="">Engine default</option></select>
+      </div>
+
+      <div class="field">
+        <label>Aspect ratio <span class="hint" id="dim-label">1024 × 576</span></label>
+        <div class="ratio-grid" id="ratio-grid">
+          <button type="button" data-ratio="16:9" class="ratio active">16:9</button>
+          <button type="button" data-ratio="1:1" class="ratio">1:1</button>
+          <button type="button" data-ratio="4:3" class="ratio">4:3</button>
+          <button type="button" data-ratio="9:16" class="ratio">9:16</button>
+          <button type="button" data-ratio="21:9" class="ratio">21:9</button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="sampler">Sampler</label>
+          <select id="sampler"></select>
+        </div>
+        <div class="field">
+          <label for="scheduler">Scheduler</label>
+          <select id="scheduler"></select>
+        </div>
+      </div>
+
+      <div class="field slider-field">
+        <label for="steps">Steps <output id="steps-out">20</output></label>
+        <input id="steps" type="range" min="1" max="60" value="20">
+      </div>
+
+      <div class="field slider-field">
+        <label for="cfg">Guidance (CFG) <output id="cfg-out">7.0</output></label>
+        <input id="cfg" type="range" min="1" max="20" step="0.5" value="7">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="seed">Seed <span class="hint">-1 = random</span></label>
+          <div class="input-with-btn">
+            <input id="seed" type="number" value="-1" step="1">
+            <button id="dice-btn" class="btn btn-icon" type="button" title="Randomize seed">🎲</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="batch-count" id="batch-label">Batch size</label>
+          <input id="batch-count" type="number" min="1" max="4" value="1">
+        </div>
+      </div>
+
+      <div class="field-row video-only" hidden>
+        <div class="field">
+          <label for="video-frames">Frames</label>
+          <input id="video-frames" type="number" min="1" max="300" value="33">
+        </div>
+        <div class="field">
+          <label for="fps">FPS</label>
+          <input id="fps" type="number" min="1" max="60" value="16">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="init-image">Reference / init image <span class="hint">optional</span></label>
+        <input id="init-image" type="file" accept="image/*">
+        <div id="init-preview" class="init-preview" hidden>
+          <img id="init-thumb" alt="Selected input image">
+          <button id="clear-init" class="btn btn-ghost btn-sm" type="button">Remove</button>
+        </div>
+        <div class="field slider-field" id="strength-wrap" hidden>
+          <label for="strength">Denoise strength <output id="strength-out">0.75</output></label>
+          <input id="strength" type="range" min="0" max="1" step="0.05" value="0.75">
+        </div>
+      </div>
+
+      <div class="generate-bar">
+        <button id="generate-btn" class="btn btn-primary" type="button">
+          <span class="film-dot"></span> Roll Camera
+        </button>
+        <button id="cancel-btn" class="btn btn-danger" type="button" hidden>Cut</button>
+      </div>
+      <p id="mode-note" class="mode-note">Preview concept mode is active until sd-server is running with a loaded model.</p>
+    </aside>
+
+    <!-- CENTER: Stage -->
+    <section class="stage" aria-label="Generation stage">
+      <div class="stage-header">
+        <div>
+          <span class="chapter">02</span>
+          <h2>The Stage</h2>
+        </div>
+        <span id="take-status" class="status-badge">Ready</span>
+      </div>
+
+      <div class="stage-canvas" id="stage-canvas">
+        <div id="empty-state" class="empty-state">
+          <svg viewBox="0 0 120 90" aria-hidden="true">
+            <rect x="6" y="10" width="108" height="70" rx="6" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/>
+            <path d="M6 22h108M6 68h108" stroke="currentColor" stroke-width="1" opacity=".3"/>
+            <circle cx="60" cy="45" r="16" fill="none" stroke="currentColor" stroke-width="2" opacity=".7"/>
+            <path d="M55 38l14 7-14 7z" fill="currentColor" opacity=".8"/>
+          </svg>
+          <h3>Set the scene, then roll camera.</h3>
+          <p>Your generated frames and clips appear here. Connect <code>sd-server</code> for real diffusion inference, or explore the built-in concept preview.</p>
+        </div>
+        <img id="result-image" class="result-media" alt="Generated frame" hidden>
+        <video id="result-video" class="result-media" controls loop hidden></video>
+        <div id="progress-overlay" class="progress-overlay" hidden>
+          <img id="live-preview" alt="Live sampling preview" hidden>
+          <div class="progress-content">
+            <div class="progress-row"><span id="progress-stage">Queued</span><span id="progress-pct">0%</span></div>
+            <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+            <div id="progress-detail" class="progress-detail">Waiting for engine…</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <div id="result-meta" class="result-meta">No take loaded</div>
+        <div class="result-actions">
+          <button id="download-btn" class="btn btn-ghost btn-sm" type="button" disabled>Download</button>
+          <button id="reuse-seed-btn" class="btn btn-ghost btn-sm" type="button" disabled>Reuse seed</button>
+          <button id="use-input-btn" class="btn btn-ghost btn-sm" type="button" disabled>Use as input</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Reel + engine info -->
+    <aside class="panel panel-right" aria-label="Reel and engine information">
+      <div class="panel-heading">
+        <span class="chapter">03</span><h2>The Reel</h2>
+        <button id="refresh-gallery" class="btn btn-ghost btn-sm" type="button" title="Refresh gallery">↻</button>
+      </div>
+      <div id="gallery" class="gallery-grid">
+        <p class="empty-reel">No takes saved yet.</p>
+      </div>
+
+      <div class="panel-heading engine-heading"><span class="chapter">04</span><h2>Engine</h2></div>
+      <div id="engine-info" class="engine-info">Checking connection…</div>
+    </aside>
+  </main>
+
+  <dialog id="settings-dialog" class="dialog">
+    <form method="dialog" id="settings-form">
+      <div class="panel-heading"><span class="chapter">⚙</span><h2>Engine Connection</h2></div>
+      <p class="dialog-note">Leave blank to use the server's <code>SD_SERVER_URL</code> / <code>SD_API_KEY</code> environment settings.</p>
+      <div class="field">
+        <label for="setting-url">sd-server URL</label>
+        <input id="setting-url" type="url" placeholder="http://127.0.0.1:8368">
+      </div>
+      <div class="field">
+        <label for="setting-key">API key <span class="hint">if --api-key is set</span></label>
+        <input id="setting-key" type="password" autocomplete="off" placeholder="optional">
+      </div>
+      <div class="dialog-actions">
+        <button id="settings-reset" class="btn btn-ghost" type="button">Use defaults</button>
+        <button class="btn btn-primary" type="submit">Apply</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

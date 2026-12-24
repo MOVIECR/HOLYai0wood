@@ -1,0 +1,217 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createServer } from '../src/server.js';
+
+const PNG_B64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==';
+
+async function listen(server) {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  return `http://127.0.0.1:${server.address().port}`;
+}
+
+async function close(server) {
+  await new Promise(resolve => server.close(resolve));
+}
+
+async function studio(overrides = {}) {
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'holyai0wood-test-'));
+  const config = {
+    host: '127.0.0.1', port: 0, sdServerUrl: 'http://127.0.0.1:1',
+    sdApiKey: '', modelDir: path.join(dataDir, 'models'), dataDir,
+    allowedOrigins: [], timeoutMs: 5000, ...overrides,
+  };
+  const instance = createServer(config);
+  const base = await listen(instance.server);
+  return {
+    base, dataDir, instance,
+    async close() { await close(instance.server); fs.rmSync(dataDir, { recursive: true, force: true }); },
+  };
+}
+
+async function sseEvents(url, stopOn = ['result', 'failed']) {
+  const res = await fetch(url);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /text\/event-stream/);
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = '';
+  const events = [];
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += decoder.decode(value, { stream: true });
+    let idx;
+    while ((idx = buf.indexOf('\n\n')) >= 0) {
+      const block = buf.slice(0, idx);
+      buf = buf.slice(idx + 2);
+      const eventLine = block.split('\n').find(l => l.startsWith('event: '));
+      const dataLine = block.split('\n').find(l => l.startsWith('data: '));
+      if (eventLine && dataLine) {
+        const event = eventLine.slice(7);
+        events.push({ event, data: JSON.parse(dataLine.slice(6)) });
+        if (stopOn.includes(event)) {
+          await reader.cancel();
+          return events;
+        }
+      }
+    }
+  }
+  return events;
+}
+
+test('studio serves UI, health and model discovery', async () => {
+  const s = await studio();
+  try {
+    const page = await fetch(`${s.base}/`);
+    assert.equal(page.status, 200);
+    assert.match(await page.text(), /HOLYai0wood/);
+
+    const health = await (await fetch(`${s.base}/api/health`)).json();
+    assert.equal(health.ok, true);
+    assert.equal(health.engine.reachable, false);
+    assert.equal(health.previewMode, true);
+
+    const models = await (await fetch(`${s.base}/api/models`)).json();
+    assert.equal(models.reachable, false);
+    assert.deepEqual(models.server.samplers.slice(0, 2), ['euler_a', 'euler']);
+  } finally { await s.close(); }
+});
+
+test('offline concept preview produces a saved SVG take and supports deletion', async () => {
+  const s = await studio();
+  try {
+    const created = await (await fetch(`${s.base}/api/jobs`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'golden hour desert', seed: 7, width: 640, height: 360, steps: 4 }),
+    })).json();
+    assert.ok(['queued', 'generating'].includes(created.status));
+
+    const events = await sseEvents(`${s.base}/api/jobs/${created.id}/events`, ['result']);
+    const result = events.find(e => e.event === 'result');
+    assert.ok(result, 'expected a result event');
+    assert.equal(result.data.status, 'completed');
+    assert.equal(result.data.preview, true);
+    assert.ok(events.some(e => e.event === 'progress'));
+
+    const file = result.data.take.files[0];
+    assert.equal(file.mimeType, 'image/svg+xml');
+    const media = await fetch(`${s.base}${file.url}`);
+    assert.equal(media.status, 200);
+    assert.match(await media.text(), /CONCEPT PREVIEW/);
+
+    const gallery = await (await fetch(`${s.base}/api/gallery`)).json();
+    assert.equal(gallery.takes.length, 1);
+    assert.equal(gallery.takes[0].prompt, 'golden hour desert');
+
+    const del = await fetch(`${s.base}/api/gallery/${result.data.take.id}`, { method: 'DELETE' });
+    assert.equal(del.status, 200);
+    assert.equal((await (await fetch(`${s.base}/api/gallery`)).json()).takes.length, 0);
+  } finally { await s.close(); }
+});
+
+test('native sdcpp flow streams progress and stores generated PNG', async () => {
+  let polls = 0;
+  let capturedBody = null;
+  const mock = http.createServer(async (req, res) => {
+    const u = new URL(req.url, 'http://localhost');
+    const send = (status, body) => {
+      res.writeHead(status, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(body));
+    };
+    if (u.pathname === '/sdcpp/v1/capabilities') {
+      return send(200, { supported_modes: ['img_gen'], samplers: ['euler_a'] });
+    }
+    if (u.pathname === '/sdcpp/v1/img_gen' && req.method === 'POST') {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      capturedBody = JSON.parse(Buffer.concat(chunks).toString());
+      return send(202, { id: 'job_mock_1', kind: 'img_gen', status: 'queued', poll_url: '/sdcpp/v1/jobs/job_mock_1' });
+    }
+    if (u.pathname === '/sdcpp/v1/jobs/job_mock_1') {
+      polls++;
+      if (polls === 1) {
+        return send(200, {
+          id: 'job_mock_1', status: 'generating',
+          progress: { stage: 'sampling', completed: 5, total: 10, unit: 'steps' },
+          preview: { b64_json: PNG_B64 },
+        });
+      }
+      return send(200, {
+        id: 'job_mock_1', status: 'completed',
+        progress: { stage: 'encoding', completed: 1, total: 1, unit: 'images' },
+        result: { images: [{ index: 0, b64_json: PNG_B64 }] },
+      });
+    }
+    send(404, { error: 'not found' });
+  });
+  const mockBase = await listen(mock);
+  const s = await studio({ sdServerUrl: mockBase });
+  try {
+    const health = await (await fetch(`${s.base}/api/health`)).json();
+    assert.equal(health.engine.reachable, true);
+    assert.equal(health.engine.native, true);
+
+    const created = await (await fetch(`${s.base}/api/jobs`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'a cat on a chair', steps: 10, cfg: 7, seed: 99 }),
+    })).json();
+    assert.ok(['queued', 'generating'].includes(created.status));
+
+    const events = await sseEvents(`${s.base}/api/jobs/${created.id}/events`, ['result']);
+    assert.ok(capturedBody);
+    assert.equal(capturedBody.prompt, 'a cat on a chair');
+    assert.equal(capturedBody.sample_params.sample_steps, 10);
+    assert.ok(events.some(e => e.event === 'progress' && e.data.progress.stage === 'sampling'));
+    const result = events.find(e => e.event === 'result');
+    assert.equal(result.data.preview, false);
+    assert.equal(result.data.engineApi, 'sdcpp');
+    assert.equal(result.data.take.engine, 'sdcpp');
+    assert.equal(result.data.take.files[0].mimeType, 'image/png');
+
+    const bytes = Buffer.from(await (await fetch(`${s.base}${result.data.take.files[0].url}`)).arrayBuffer());
+    assert.equal(bytes.subarray(1, 4).toString(), 'PNG');
+  } finally { await s.close(); await close(mock); }
+});
+
+test('job cancellation is forwarded to sd-server', async () => {
+  let cancelCalled = false;
+  const mock = http.createServer((req, res) => {
+    const send = body => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(body)); };
+    if (req.url === '/sdcpp/v1/capabilities') return send({ supported_modes: ['img_gen'] });
+    if (req.url === '/sdcpp/v1/img_gen') {
+      res.writeHead(202, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ id: 'job_cancel_me', status: 'queued' }));
+    }
+    if (req.url === '/sdcpp/v1/jobs/job_cancel_me/cancel') { cancelCalled = true; return send({ status: 'cancel_requested' }); }
+    if (req.url === '/sdcpp/v1/jobs/job_cancel_me') return send({ id: 'job_cancel_me', status: 'generating', progress: { stage: 'sampling' } });
+    res.writeHead(404); res.end('{}');
+  });
+  const mockBase = await listen(mock);
+  const s = await studio({ sdServerUrl: mockBase });
+  try {
+    const created = await (await fetch(`${s.base}/api/jobs`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'cancel test', allowPreview: false }),
+    })).json();
+    // Wait until the native job has been submitted before cancelling.
+    for (let i = 0; i < 40 && !s.instance.jobs.jobs.get(created.id)?._nativeJobId; i++) {
+      await new Promise(r => setTimeout(r, 50));
+    }
+    const res = await fetch(`${s.base}/api/jobs/${created.id}/cancel`, { method: 'POST' });
+    assert.equal(res.status, 200);
+    for (let i = 0; i < 40 && !cancelCalled; i++) {
+      await new Promise(r => setTimeout(r, 50));
+    }
+    assert.equal(cancelCalled, true);
+    for (let i = 0; i < 40 && s.instance.jobs.get(created.id)?.status !== 'cancelled'; i++) {
+      await new Promise(r => setTimeout(r, 50));
+    }
+    assert.equal(s.instance.jobs.get(created.id)?.status, 'cancelled');
+  } finally { await s.close(); await close(mock); }
+});

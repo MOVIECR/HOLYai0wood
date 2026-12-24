@@ -1,0 +1,293 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { getConfig, ROOT } from './config.js';
+import { SdEngine } from './engine.js';
+import { scanModelDir } from './catalog.js';
+import { TakeStore } from './store.js';
+import { JobManager } from './jobs.js';
+
+const PUBLIC_DIR = path.join(ROOT, 'public');
+const MAX_BODY_BYTES = 32 * 1024 * 1024;
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+};
+
+function json(res, status, data, extraHeaders = {}) {
+  const body = JSON.stringify(data);
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': Buffer.byteLength(body),
+    'Cache-Control': 'no-store',
+    ...extraHeaders,
+  });
+  res.end(body);
+}
+
+async function readJson(req) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > MAX_BODY_BYTES) {
+      const err = new Error('Request body too large (max 32 MB)');
+      err.status = 413;
+      throw err;
+    }
+    chunks.push(chunk);
+  }
+  if (!chunks.length) return {};
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  } catch {
+    const err = new Error('Invalid JSON body');
+    err.status = 400;
+    throw err;
+  }
+}
+
+function overridesFrom(req) {
+  const out = {};
+  const url = req.headers['x-sd-engine-url'];
+  if (typeof url === 'string' && /^https?:\/\//i.test(url)) out.engineUrl = url.replace(/\/+$/, '');
+  const key = req.headers['x-sd-api-key'];
+  if (typeof key === 'string' && key) out.apiKey = key;
+  return out;
+}
+
+async function probeOrNull(config, overrides) {
+  const engine = new SdEngine({
+    baseUrl: overrides.engineUrl || config.sdServerUrl,
+    apiKey: overrides.apiKey || config.sdApiKey,
+    timeoutMs: 4000,
+  });
+  try {
+    return await engine.probe({ ttlMs: 3000 });
+  } catch {
+    return null;
+  }
+}
+
+export function createServer(config = getConfig()) {
+  const store = new TakeStore(config.dataDir);
+  const jobs = new JobManager({ config, store });
+
+  const server = http.createServer(async (req, res) => {
+    const u = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+    const pathname = decodeURIComponent(u.pathname);
+
+    // CORS: same-origin by default; allow explicitly configured origins.
+    const origin = req.headers.origin;
+    const allowOrigin = origin && config.allowedOrigins.includes(origin) ? origin : null;
+    if (allowOrigin) {
+      res.setHeader('Access-Control-Allow-Origin', allowOrigin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-SD-Engine-Url, X-SD-Api-Key');
+    }
+    if (req.method === 'OPTIONS') {
+      res.writeHead(allowOrigin ? 204 : 403);
+      res.end();
+      return;
+    }
+
+    try {
+      // ---------- API ----------
+      if (pathname === '/api/health' && req.method === 'GET') {
+        const overrides = overridesFrom(req);
+        const probe = await probeOrNull(config, overrides);
+        json(res, 200, {
+          ok: true,
+          engine: {
+            reachable: Boolean(probe),
+            native: Boolean(probe?.native),
+            url: overrides.engineUrl || config.sdServerUrl,
+            model: probe?.capabilities?.model || null,
+            supportedModes: probe?.capabilities?.supported_modes || [],
+          },
+          previewMode: !probe,
+          localModels: scanModelDir(config.modelDir),
+          galleryCount: store.takes.length,
+        });
+        return;
+      }
+
+      if (pathname === '/api/capabilities' && req.method === 'GET') {
+        const probe = await probeOrNull(config, overridesFrom(req));
+        if (!probe) {
+          json(res, 200, { reachable: false, native: false, capabilities: null, discovery: {} });
+          return;
+        }
+        json(res, 200, probe);
+        return;
+      }
+
+      if (pathname === '/api/models' && req.method === 'GET') {
+        const probe = await probeOrNull(config, overridesFrom(req));
+        json(res, 200, {
+          local: scanModelDir(config.modelDir),
+          server: {
+            checkpoints: probe?.discovery?.['sd-models'] || [],
+            loras: probe?.discovery?.loras || probe?.capabilities?.loras || [],
+            samplers: probe?.capabilities?.samplers?.length
+              ? probe.capabilities.samplers
+              : ((probe?.discovery?.samplers || []).map(s => s.name).filter(Boolean).length
+                ? probe.discovery.samplers.map(s => s.name)
+                : ['euler_a', 'euler', 'dpmpp_2m', 'dpmpp_2m_sde', 'heun', 'ddim']),
+            schedulers: probe?.capabilities?.schedulers?.length
+              ? probe.capabilities.schedulers
+              : ((probe?.discovery?.schedulers || []).map(s => s.name).filter(Boolean).length
+                ? probe.discovery.schedulers.map(s => s.name)
+                : ['discrete', 'karras', 'exponential', 'simple', 'sgm_uniform', 'beta']),
+            upscalers: probe?.capabilities?.upscalers || probe?.discovery?.upscalers || [],
+          },
+          reachable: Boolean(probe),
+        });
+        return;
+      }
+
+      if (pathname === '/api/gallery' && req.method === 'GET') {
+        json(res, 200, { takes: store.list({ limit: u.searchParams.get('limit') || 100 }) });
+        return;
+      }
+
+      const galleryDelete = pathname.match(/^\/api\/gallery\/([^/]+)$/);
+      if (galleryDelete && req.method === 'DELETE') {
+        const deleted = store.delete(galleryDelete[1]);
+        json(res, deleted ? 200 : 404, { deleted });
+        return;
+      }
+
+      const mediaMatch = pathname.match(/^\/api\/media\/([^/]+)$/);
+      if (mediaMatch && req.method === 'GET') {
+        const full = store.mediaPath(mediaMatch[1]);
+        if (!full || !fs.existsSync(full)) {
+          json(res, 404, { error: 'Media not found' });
+          return;
+        }
+        const ext = path.extname(full).toLowerCase();
+        res.writeHead(200, {
+          'Content-Type': MIME[ext] || 'application/octet-stream',
+          'Cache-Control': 'public, max-age=3600',
+        });
+        fs.createReadStream(full).pipe(res);
+        return;
+      }
+
+      if (pathname === '/api/jobs' && req.method === 'GET') {
+        json(res, 200, { jobs: jobs.list({ limit: u.searchParams.get('limit') || 40 }) });
+        return;
+      }
+
+      if (pathname === '/api/jobs' && req.method === 'POST') {
+        const body = await readJson(req);
+        if (!body || typeof body.prompt !== 'string' || !body.prompt.trim()) {
+          json(res, 400, { error: 'prompt is required' });
+          return;
+        }
+        const overrides = overridesFrom(req);
+        const job = jobs.create(body, overrides);
+        json(res, 202, job, { Location: `/api/jobs/${job.id}` });
+        return;
+      }
+
+      const jobMatch = pathname.match(/^\/api\/jobs\/([^/]+)(\/(events|cancel))?$/);
+      if (jobMatch) {
+        const id = jobMatch[1];
+        const action = jobMatch[3];
+        if (!action && req.method === 'GET') {
+          const job = jobs.get(id);
+          json(res, job ? 200 : 404, job || { error: 'Job not found' });
+          return;
+        }
+        if (action === 'cancel' && req.method === 'POST') {
+          const job = await jobs.cancel(id, overridesFrom(req));
+          json(res, job ? 200 : 404, job || { error: 'Job not found' });
+          return;
+        }
+        if (action === 'events' && req.method === 'GET') {
+          if (!jobs.get(id)) {
+            json(res, 404, { error: 'Job not found' });
+            return;
+          }
+          res.writeHead(200, {
+            'Content-Type': 'text/event-stream; charset=utf-8',
+            'Cache-Control': 'no-cache, no-transform',
+            Connection: 'keep-alive',
+            'X-Accel-Buffering': 'no',
+          });
+          let closed = false;
+          let unsubscribe = () => {};
+          const heartbeat = setInterval(() => { if (!closed) res.write(': ping\n\n'); }, 15000);
+          const cleanup = () => {
+            if (closed) return;
+            closed = true;
+            clearInterval(heartbeat);
+            unsubscribe();
+          };
+          const send = ({ event, data }) => {
+            if (closed) return;
+            res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+            if (['completed', 'failed', 'cancelled'].includes(data?.status)) {
+              cleanup();
+              res.end();
+            }
+          };
+          req.on('close', cleanup);
+          res.on('close', cleanup);
+          unsubscribe = jobs.subscribe(id, send);
+          if (closed) res.end();
+          return;
+        }
+      }
+
+      if (pathname.startsWith('/api/')) {
+        json(res, 404, { error: 'Unknown API endpoint' });
+        return;
+      }
+
+      // ---------- Static UI ----------
+      let filePath = path.join(PUBLIC_DIR, pathname === '/' ? 'index.html' : pathname);
+      filePath = path.resolve(filePath);
+      if (!filePath.startsWith(PUBLIC_DIR + path.sep) && filePath !== path.join(PUBLIC_DIR, 'index.html')) {
+        json(res, 403, { error: 'Forbidden' });
+        return;
+      }
+      if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+        filePath = path.join(PUBLIC_DIR, 'index.html');
+      }
+      res.writeHead(200, {
+        'Content-Type': MIME[path.extname(filePath)] || 'application/octet-stream',
+        'Cache-Control': path.extname(filePath) === '.html' ? 'no-cache' : 'public, max-age=300',
+      });
+      fs.createReadStream(filePath).pipe(res);
+    } catch (err) {
+      const status = err.status || (err.name === 'AbortError' ? 504 : 500);
+      json(res, status, { error: err.message || 'Internal server error' });
+    }
+  });
+
+  return { server, config, store, jobs };
+}
+
+// Start directly when executed as the entry point.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { server, config } = createServer();
+  server.listen(config.port, config.host, () => {
+    console.log(`HOLYai0wood studio  →  http://localhost:${config.port}`);
+    console.log(`sd-server target    →  ${config.sdServerUrl}`);
+    console.log(`model dir           →  ${config.modelDir}`);
+    console.log(`gallery             →  ${config.dataDir}/gallery`);
+  });
+}
