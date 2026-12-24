@@ -236,6 +236,64 @@ test('MiniMax-H3 FL2VA recipe submits aligned vid_gen request and stores video',
   } finally { await s.close(); await close(mock); }
 });
 
+test('cognitive brain, deployment profiles and film pipeline endpoints work', async () => {
+  const s = await studio();
+  try {
+    const brain = await (await fetch(`${s.base}/api/brain`)).json();
+    assert.equal(brain.agents.length, 5);
+    assert.equal(brain.budget.costUsd, 0);
+
+    const profiles = await (await fetch(`${s.base}/api/profiles`)).json();
+    assert.ok(profiles.profiles.length >= 3);
+    assert.ok(profiles.notes.some(n => n.url.includes('kaggle.com/community-guidelines')));
+
+    const created = await (await fetch(`${s.base}/api/films`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        title: 'Prueba de continuidad', language: 'es', maxShots: 2,
+        shots: [
+          'Elena camina por un callejón con abrigo rojo, luz dorada | llada-image-turbo',
+          'Elena entra a la sala con abrigo azul, luz neón | llada-image-turbo',
+        ],
+      }),
+    })).json();
+    assert.equal(created.shots.length, 2);
+    assert.ok(created.shots.some(sh => sh.conflicts.length > 0));
+    assert.equal(created.allocation.costUsd, 0);
+
+    const routed = await (await fetch(`${s.base}/api/brain/event`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'drift_alert', message: 'calidad baja' }),
+    })).json();
+    assert.equal(routed.action, 'evolve_prompts');
+
+    const fb = await (await fetch(`${s.base}/api/films/${created.id}/feedback`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ shotId: 'shot_01', reward: 1 }),
+    })).json();
+    assert.equal(fb.shotId, 'shot_01');
+
+    const tick = await (await fetch(`${s.base}/api/brain/tick`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ filmId: created.id }),
+    })).json();
+    assert.equal(tick.costUsd, 0);
+
+    const rendered = await (await fetch(`${s.base}/api/films/${created.id}/render`, { method: 'POST' })).json();
+    assert.equal(rendered.status, 'rendering');
+    for (let i = 0; i < 80; i++) {
+      const cur = await (await fetch(`${s.base}/api/films/${created.id}`)).json();
+      if (!cur.rendering) {
+        assert.ok(cur.shots.every(sh => sh.status === 'completed'));
+        assert.equal(cur.status, 'completed');
+        assert.ok(cur.manifest.manifestPath.endsWith('manifest.json'));
+        break;
+      }
+      await new Promise(r => setTimeout(r, 100));
+    }
+  } finally { await s.close(); }
+});
+
 test('job cancellation is forwarded to sd-server', async () => {
   let cancelCalled = false;
   const mock = http.createServer((req, res) => {

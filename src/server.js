@@ -6,6 +6,9 @@ import { getConfig, ROOT } from './config.js';
 import { SdEngine } from './engine.js';
 import { scanModelDir } from './catalog.js';
 import { listRecipes, HARDWARE_PROFILES, SOURCES } from './recipes.js';
+import { listProfiles } from './profiles.js';
+import { CognitiveBrain } from './brain.js';
+import { FilmStudio } from './film.js';
 import { TakeStore } from './store.js';
 import { JobManager } from './jobs.js';
 
@@ -83,6 +86,8 @@ async function probeOrNull(config, overrides) {
 export function createServer(config = getConfig()) {
   const store = new TakeStore(config.dataDir);
   const jobs = new JobManager({ config, store });
+  const brain = new CognitiveBrain({ dataFile: path.join(config.dataDir, 'brain.json') });
+  const films = new FilmStudio({ dataDir: config.dataDir, brain, jobs });
 
   const server = http.createServer(async (req, res) => {
     const u = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
@@ -112,6 +117,78 @@ export function createServer(config = getConfig()) {
           sources: SOURCES,
         });
         return;
+      }
+
+      if (pathname === '/api/profiles' && req.method === 'GET') {
+        json(res, 200, listProfiles());
+        return;
+      }
+
+      if (pathname === '/api/brain' && req.method === 'GET') {
+        json(res, 200, brain.status());
+        return;
+      }
+
+      if (pathname === '/api/brain/event' && req.method === 'POST') {
+        const body = await readJson(req);
+        json(res, 200, brain.consumeEvent(body));
+        return;
+      }
+
+      if (pathname === '/api/brain/tick' && req.method === 'POST') {
+        const body = await readJson(req);
+        json(res, 200, films.tick(body.filmId || null));
+        return;
+      }
+
+      if (pathname === '/api/brain/feedback' && req.method === 'POST') {
+        const body = await readJson(req);
+        const result = films.feedback(body.filmId, body.shotId, body.reward);
+        json(res, result ? 200 : 404, result || { error: 'Film not found' });
+        return;
+      }
+
+      if (pathname === '/api/films' && req.method === 'GET') {
+        json(res, 200, { films: films.listFilms() });
+        return;
+      }
+
+      if (pathname === '/api/films' && req.method === 'POST') {
+        const body = await readJson(req);
+        try {
+          const film = await films.createFilm(body);
+          json(res, 201, film);
+        } catch (err) {
+          json(res, 400, { error: err.message });
+        }
+        return;
+      }
+
+      const filmAction = pathname.match(/^\/api\/films\/([^/]+)(\/(plan|render|feedback))?$/);
+      if (filmAction) {
+        const id = filmAction[1];
+        const action = filmAction[3];
+        if (!action && req.method === 'GET') {
+          const film = films.getFilm(id);
+          json(res, film ? 200 : 404, film || { error: 'Film not found' });
+          return;
+        }
+        if (action === 'plan' && req.method === 'POST') {
+          const film = await films.replan(id);
+          json(res, film ? 200 : 404, film || { error: 'Film not found' });
+          return;
+        }
+        if (action === 'render' && req.method === 'POST') {
+          const film = films.render(id);
+          json(res, film ? 202 : 404, film || { error: 'Film not found' });
+          return;
+        }
+        if (action === 'feedback' && req.method === 'POST') {
+          const body = await readJson(req);
+          const result = films.feedback(id, body.shotId, body.reward);
+          json(res, result ? 200 : 404, result || { error: 'Film not found' });
+          return;
+        }
       }
 
       if (pathname === '/api/health' && req.method === 'GET') {
@@ -288,7 +365,7 @@ export function createServer(config = getConfig()) {
     }
   });
 
-  return { server, config, store, jobs };
+  return { server, config, store, jobs, brain, films };
 }
 
 // Start directly when executed as the entry point.

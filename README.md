@@ -116,6 +116,12 @@ SD_EXTRA_ARGS="--offload-to-cpu --max-vram 12 --model-args minimax_h3_attn_chunk
 
 Notes from [Tomiigo/minimax-h3-16gb](https://github.com/Tomiigo/minimax-h3-16gb): host RAM (≥32 GB) matters as much as VRAM, and fast storage avoids stalls when offloaded weights are streamed each step. MiniMax-H3 weights carry their own license with territorial provisions — review it before use.
 
+## Cerebro de Orquesta Cognitiva (películas)
+
+La pestaña **Cerebro** implementa la [Arquitectura de Orquesta Multiagente Cognitiva](docs/ARQUITECTURA_CEREBRO.md) adaptada a la producción de películas: enrutamiento semántico de eventos, Mixture of Agents con Thompson Sampling `Beta(α,β)` y consenso bayesiano, memoria dual (episódica + grafo de continuidad), guarda de Markov contra reintentos, detección de drift (Page-Hinkley), evolución genética de prompts y optimizador de cuotas bajo presupuesto **`$0`**. Los planos se renderizan por `/api/jobs` y se exportan como `data/films/<id>/manifest.json` + `assemble.sh` (ffmpeg).
+
+La pestaña **Stack $0 / Políticas** resume perfiles de despliegue (Kaggle T4×2 + ComfyUI-MultiGPU + `unsloth Q4_K` + Turbo 8 pasos + SageAttention 2, `FITQ-compact`, notebooks Colab, GPU propia) y las restricciones legales/de plataforma: **Kaggle y Colab prohíben contenido NSFW**, y MiniMax-H3 tiene licencia propia con cláusulas territoriales. Para producciones para adultos usa cómputo propio y verifica la licencia del modelo y la normativa local. El estudio es neutral: tú aportas el guion y los prompts.
+
 ## Configuration
 
 Copy `.env.example` to `.env` and adjust:

@@ -35,6 +35,13 @@
     </div>
   </header>
 
+  <nav class="subnav" aria-label="Vistas">
+    <button class="nav-tab active" data-view="studio" type="button">Estudio</button>
+    <button class="nav-tab" data-view="brain" type="button">Cerebro · Orquesta Cognitiva</button>
+    <button class="nav-tab" data-view="profiles" type="button">Stack $0 / Políticas</button>
+  </nav>
+
+  <section id="view-studio" class="view">
   <main class="workspace">
     <!-- LEFT: Scene setup -->
     <aside class="panel panel-left" aria-label="Scene controls">
@@ -221,6 +228,78 @@
       <div id="engine-info" class="engine-info">Checking connection…</div>
     </aside>
   </main>
+  </section>
+
+  <section id="view-brain" class="view" hidden>
+    <div class="brain-wrap">
+      <div class="brain-column">
+        <div class="panel">
+          <div class="panel-heading"><span class="chapter">01</span><h2>Brief de Película</h2></div>
+          <p class="dialog-note">El Cerebro orquesta los planos que tú escribes. No genera diálogos ni escenas explícitas por ti.</p>
+          <div class="field">
+            <label for="film-title">Título</label>
+            <input id="film-title" type="text" placeholder="Mi película">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="film-language">Idioma</label>
+              <select id="film-language"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="ja">日本語</option><option value="zh">中文</option></select>
+            </div>
+            <div class="field">
+              <label for="film-max-shots">Cuota de planos ($0)</label>
+              <input id="film-max-shots" type="number" min="1" max="24" value="8">
+            </div>
+          </div>
+          <div class="field">
+            <label for="film-synopsis">Sinopsis / notas de continuidad</label>
+            <textarea id="film-synopsis" rows="2" placeholder="Personajes, locación, vestuario, tono…"></textarea>
+          </div>
+          <div class="field">
+            <label for="film-shots">Planos <span class="hint">uno por línea; "prompt | recipe" opcional</span></label>
+            <textarea id="film-shots" rows="7" placeholder="Plano 1: una toma de establecimiento al atardecer, cámara lenta, luz dorada | minimax-h3-fl2va&#10;Plano 2: primer plano del protagonista, iluminación neón, audio ambiente | minimax-h3-fl2va"></textarea>
+          </div>
+          <div class="generate-bar">
+            <button id="film-plan-btn" class="btn btn-primary" type="button">Planificar con el Cerebro</button>
+          </div>
+          <p class="mode-note">DAG → MoA con Thompson Sampling → consenso bayesiano → MILP de cuotas → guarda de Markov.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading"><span class="chapter">02</span><h2>Películas</h2>
+            <button id="film-refresh" class="btn btn-ghost btn-sm" type="button" style="margin-left:auto">↻</button>
+          </div>
+          <div id="film-list" class="film-list"><p class="empty-reel">Aún no hay películas planificadas.</p></div>
+        </div>
+      </div>
+
+      <div class="brain-column">
+        <div class="panel">
+          <div class="panel-heading"><span class="chapter">03</span><h2>Estado del Cerebro</h2></div>
+          <div id="brain-state" class="brain-state">Cargando…</div>
+          <div class="brain-actions">
+            <button id="brain-tick-btn" class="btn btn-ghost btn-sm" type="button">Tick horario</button>
+            <button id="brain-event-btn" class="btn btn-ghost btn-sm" type="button">Evento: drift_alert</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading"><span class="chapter">04</span><h2>Plan de Planos</h2>
+            <button id="film-render-btn" class="btn btn-primary btn-sm" type="button" style="margin-left:auto">Renderizar</button>
+          </div>
+          <div id="film-shots" class="film-shots"><p class="empty-reel">Planifica una película para ver el consenso de agentes y el plan de renderizado.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-profiles" class="view" hidden>
+    <div class="profiles-wrap">
+      <div class="panel-heading"><span class="chapter">A</span><h2>Stack gratuito · MiniMax H3 &amp; aceleradores</h2></div>
+      <div id="profile-cards" class="profile-cards"></div>
+      <div class="panel-heading" style="margin-top:24px"><span class="chapter">B</span><h2>Políticas y límites que debes conocer</h2></div>
+      <div id="policy-notes" class="policy-notes"></div>
+    </div>
+  </section>
 
   <dialog id="settings-dialog" class="dialog">
     <form method="dialog" id="settings-form">
@@ -250,5 +329,6 @@
 
   <div id="toasts" class="toasts" aria-live="polite"></div>
   <script src="/app.js" type="module"></script>
+  <script src="/brain.js" type="module"></script>
 </body>
 </html>
