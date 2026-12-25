@@ -6,10 +6,6 @@ name: Recepcion automatica de telemetria -> calibracion
 on:
   push:
     branches: [arena/d26a3883-holyai0wood]
-    paths:
-      - 'data/kaggle_real/**'
-      - 'data/colab_real/**'
-      - 'guion_produccion.telemetria.jsonl'
   workflow_dispatch:
     inputs:
       archivo:
@@ -39,6 +35,10 @@ jobs:
 
       - name: Calibrar con telemetria real
         run: |
+          if ! ls data/kaggle_real/*.jsonl data/colab_real/*.jsonl guion_produccion.telemetria.jsonl >/dev/null 2>&1; then
+            echo "Sin JSONL de telemetria en el repo; nada que calibrar."
+            exit 0
+          fi
           python -m pip install -q pydantic httpx
           if [ -n "${{ github.event.inputs.archivo }}" ]; then
             python scripts/receive_telemetry.py --inputs "${{ github.event.inputs.archivo }}"
