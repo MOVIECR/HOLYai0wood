@@ -35,7 +35,7 @@ jobs:
 
       - name: Calibrar con telemetria real
         run: |
-          if ! ls data/kaggle_real/*.jsonl data/colab_real/*.jsonl guion_produccion.telemetria.jsonl >/dev/null 2>&1; then
+          if [ -z "$(find data/kaggle_real data/colab_real -maxdepth 1 -name '*.jsonl' -print -quit 2>/dev/null)" ] && [ ! -f guion_produccion.telemetria.jsonl ]; then
             echo "Sin JSONL de telemetria en el repo; nada que calibrar."
             exit 0
           fi
