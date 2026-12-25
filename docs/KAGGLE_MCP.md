@@ -80,5 +80,8 @@ Respuesta: `url`, `version_number`, `kernel_id`.
 
 Con ese `log` y ese JSONL, el auditor de HOLYai0wood aplica la calibración real (`vram_scale`, `ms_scale`) y se renderizan los 6 planos con MiniMax-H3.
 
+## Cliente local con modelos de Arena + MCP de Kaggle
+Guía literal paso a paso (Claude Code / Cursor / Cline + `https://api.arena.ai/v1`): `docs/KAGGLE_ARENA_LOCAL.md`.
+
 ## Estado en este sandbox
 `list_connector_tools("kaggle")` → `unsupported`; la llamada directa a `www.kaggle.com/api/v1/...` → `HTTP 000`. El endpoint público `/.well-known/oauth-authorization-server` sí responde vía lectura web, pero el MCP requiere POST + cabecera `Authorization` y este entorno no dispone de esa herramienta. Por eso la configuración y la secuencia quedan listas para tu cliente MCP.
