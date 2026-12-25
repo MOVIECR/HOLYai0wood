@@ -27,7 +27,7 @@ concurrency:
 jobs:
   calibrar:
     runs-on: ubuntu-latest
-    if: "!contains(github.event.head_commit.message, '[skip-kaggle]')"
+    if: "!contains(github.event.head_commit.message, '[skip-kaggle]') && !contains(github.event.head_commit.message, '[skip-calibracion]')"
     steps:
       - uses: actions/checkout@v4
         with:
