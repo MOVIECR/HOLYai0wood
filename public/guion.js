@@ -153,6 +153,41 @@ $('g-calib-import').addEventListener('click', async () => {
   }
 });
 
+// Herramienta Kaggle Public API (token local del servidor, nunca en el navegador)
+function showKaggle(data) { $('k-out').textContent = JSON.stringify(data, null, 2); }
+$('k-check').addEventListener('click', async () => {
+  try { showKaggle(await api('/api/kaggle/token', { method: 'POST', body: { probe: true } })); }
+  catch (err) { showKaggle({ error: err.message }); toast(err.message, 'error'); }
+});
+$('k-push').addEventListener('click', async () => {
+  const user = $('k-user').value.trim();
+  if (!user) { toast('Escribe tu usuario de Kaggle', 'error'); return; }
+  try {
+    const r = await api('/api/kaggle/push', { method: 'POST', body: { user } });
+    $('k-ref').value = r.ref;
+    showKaggle(r);
+    toast(`Notebook lanzado: ${r.ref}`, 'ok');
+  } catch (err) { showKaggle({ error: err.message }); toast(err.message, 'error'); }
+});
+$('k-status').addEventListener('click', async () => {
+  const ref = $('k-ref').value.trim();
+  if (!ref) { toast('Escribe usuario/slug', 'error'); return; }
+  try { showKaggle(await api('/api/kaggle/status', { method: 'POST', body: { ref } })); }
+  catch (err) { showKaggle({ error: err.message }); toast(err.message, 'error'); }
+});
+$('k-collect').addEventListener('click', async () => {
+  const ref = $('k-ref').value.trim();
+  if (!ref) { toast('Escribe usuario/slug', 'error'); return; }
+  try {
+    const r = await api('/api/kaggle/collect', { method: 'POST', body: { ref } });
+    showKaggle(r);
+    if (r.calibracion?.calibrado) {
+      $('g-calib').textContent = `Calibración activa · ${r.calibracion.muestras} muestras · vram_scale ${r.calibracion.vram_scale} · ms_scale ${r.calibracion.ms_scale}`;
+      toast('Telemetría real recibida y calibración aplicada', 'ok');
+    }
+  } catch (err) { showKaggle({ error: err.message }); toast(err.message, 'error'); }
+});
+
 $('g-profile').addEventListener('change', e => syncHardwareForm(e.target.value));
 $('g-groq-key').addEventListener('change', e => {
   localStorage.setItem(GROQ_KEY_STORE, e.target.value.trim());

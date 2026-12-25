@@ -1,0 +1,43 @@
+# Herramienta Kaggle Public API (HOLYai0wood)
+
+Cliente propio en `src/kaggle.js` + CLI `scripts/kaggle_api.mjs` + endpoints del Studio. Implementa el **protocolo exacto del cliente oficial `kaggle 2.2.6` / `kagglesdk`**: todos los endpoints son `POST` con JSON y `Authorization: Bearer <KGAT_...>` (no GET con query string).
+
+| Endpoint | Cuerpo | Uso |
+| --- | --- | --- |
+| `/api/v1/kernels/list` | `{group:'my', page_size}` | verificar token e inferir usuario |
+| `/api/v1/kernels/push` | `{slug, new_title, text, language:'python', kernel_type:'notebook', is_private, enable_gpu, enable_internet, machine_shape:'T4x2', session_timeout_seconds}` | subir + ejecutar `colab/HOLYai0wood_H3_T4.ipynb` (misma celda que `kaggle/ONE_CELL.py`) |
+| `/api/v1/kernels/status` | `{user_name, kernel_slug}` | polling hasta `COMPLETE` |
+| `/api/v1/kernels/output` | `{user_name, kernel_slug, page_size}` | lista de archivos + `log` |
+| `files[].url` | `GET` | descarga `guion_produccion.telemetria.jsonl` y `log.txt` |
+
+El token se lee de `KAGGLE_API_TOKEN` o `~/.kaggle/access_token` (`chmod 600`), **nunca se escribe en el repo ni se imprime** (solo máscara `KGAT_…ec29`). Reintentos automáticos en HTTP 429 con `Retry-After`; `401/403` y cortes TLS se reportan con `code: AUTH / EGRESS` sin filtrar el token.
+
+## Uso desde TU PC (donde kaggle.com sí responde)
+
+```bash
+git clone -b arena/d26a3883-holyai0wood https://github.com/MOVIECR/HOLYai0wood.git
+cd HOLYai0wood
+bash scripts/kaggle-env.sh                      # carga ~/.kaggle/access_token al entorno
+node scripts/kaggle_api.mjs whoami              # verifica token y devuelve tu usuario
+node scripts/kaggle_api.mjs push --user TU_USUARIO --dry-run   # imprime payload exacto, sin red
+node scripts/kaggle_api.mjs run --user TU_USUARIO --wait-min 90
+```
+`run` hace todo en un comando: push → polling `status` → descarga `guion_produccion.telemetria.jsonl` + `log.txt` a `data/kaggle_real/` → `scripts/receive_telemetry.py` → `data/calibracion.json` + `data/calibracion_informe.json`.
+
+Comandos separados: `list [--user U]`, `push --user U`, `status <usuario/slug>`, `output <usuario/slug>`, `--base <URL>` (para tests locales).
+
+## Uso desde el Studio (sin terminal)
+
+Sección **03 · Telemetría & Viabilidad → Herramienta Kaggle API**:
+1. Escribe tu usuario en `tu_usuario_de_kaggle` → **Verificar token** (`POST /api/kaggle/token?probe=1`).
+2. **Push + ejecutar T4×2** (`POST /api/kaggle/push`) → rellena automáticamente `usuario/holyai0wood-h3-t4-demo`.
+3. **Estado** (`POST /api/kaggle/status`) hasta `COMPLETE`.
+4. **Traer telemetría y calibrar** (`POST /api/kaggle/collect`) → descarga a `data/kaggle_real/` y aplica `setCalibration` en vivo (`GET /api/calibracion`).
+
+## Uso 100% en la nube (GitHub Actions)
+`.github/workflows/run-kaggle.yml` ya usa esta herramienta: crea el secreto `KAGGLE_API_TOKEN` en *Settings → Secrets and variables → Actions* y cliquea *Actions → Puente Kaggle T4x2 · HOLYai0wood → Run workflow*. El runner ejecuta `node scripts/kaggle_api.mjs run --user <infierido>` y commitea telemetría + calibración a esta rama (`docs/GITHUB_ACTIONS_BRIDGE.md`).
+
+## Verificación real ejecutada
+- `npm test` → **42/42** (incluye `test/kaggle.test.js`: mock Kaggle API verify Bearer, normalización de celdas, push→status→output→telemetría, retry 429, 401 sin fuga de token, CLI `--dry-run` y endpoints `/api/kaggle/*` con calibración aplicada).
+- `node scripts/kaggle_api.mjs push --user demo --dry-run` → `POST https://www.kaggle.com/api/v1/kernels/push`, `machine_shape: T4x2`, `enable_gpu: true`.
+- `bash scripts/kaggle-env.sh node scripts/kaggle_api.mjs whoami` desde este sandbox → `{"error":"Sin conectividad con Kaggle API (/api/v1/kernels/list): ECONNRESET","code":"EGRESS"}`: la herramienta está lista y el único bloqueo es el firewall de salida del contenedor, no la API.

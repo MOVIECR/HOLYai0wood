@@ -44,10 +44,10 @@ jobs:
           mkdir -p "$HOME/.kaggle"
           printf '%s' "$KAGGLE_API_TOKEN" > "$HOME/.kaggle/access_token"
           chmod 600 "$HOME/.kaggle/access_token"
-          python -m pip install -q -r requirements.txt
-          python -m kaggle kernels list -m
+          python -m pip install -q pydantic httpx
+          node scripts/kaggle_api.mjs whoami
 
-      - name: Push + ejecucion en Kaggle T4x2 + descarga de telemetria
+      - name: Push + ejecucion T4x2 + telemetria + calibracion (Kaggle API Tool)
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           USUARIO_INPUT: ${{ github.event.inputs.usuario_kaggle || vars.KAGGLE_USERNAME || '' }}
@@ -55,28 +55,16 @@ jobs:
           set -euo pipefail
           USER="${USUARIO_INPUT}"
           if [ -z "$USER" ]; then
-            USER="$(python -m kaggle kernels list -m | awk 'NR>1 && $1 ~ /\// {split($1,a,"/"); print a[1]; exit}')"
+            USER="$(node scripts/kaggle_api.mjs whoami | python3 -c 'import json,sys; print(json.load(sys.stdin).get("usuario") or "")')"
           fi
           if [ -z "$USER" ]; then
             echo "::error::No se pudo inferir el usuario de Kaggle; indica el input usuario_kaggle."
             exit 1
           fi
           echo "USUARIO_KAGGLE=$USER" >> "$GITHUB_ENV"
-          bash scripts/kaggle_push.sh "$USER"
-          mkdir -p telemetria_kaggle data/kaggle_real
-          for i in $(seq 1 110); do
-            if python -m kaggle kernels output "$USER/holyai0wood-h3-t4-demo" -p telemetria_kaggle 2>&1 | tee /tmp/kaggle_out.txt | grep -q 'guion_produccion.telemetria.jsonl'; then
-              echo "TELEMETRIA_LISTA en iteracion $i"
-              break
-            fi
-            python -m kaggle kernels status "$USER/holyai0wood-h3-t4-demo" || true
-            sleep 60
-          done
-          python -m kaggle kernels output "$USER/holyai0wood-h3-t4-demo" -p telemetria_kaggle || true
-          python -m kaggle kernels status "$USER/holyai0wood-h3-t4-demo" > data/kaggle_real/status.txt || true
-          cp -f telemetria_kaggle/guion_produccion.telemetria.jsonl data/kaggle_real/ 2>/dev/null || true
-          cp -f telemetria_kaggle/guion_produccion.json data/kaggle_real/ 2>/dev/null || true
-          ls -la telemetria_kaggle data/kaggle_real
+          mkdir -p data/kaggle_real
+          node scripts/kaggle_api.mjs run --user "$USER" --wait-min 90 --out data/kaggle_real | tee kaggle_tool_result.json
+          ls -la data/kaggle_real
 
       - name: Subir artifacto (aunque el commit no tenga permisos)
         if: always()
@@ -84,16 +72,18 @@ jobs:
         with:
           name: kaggle-telemetria
           path: |
-            telemetria_kaggle/
             data/kaggle_real/
+            data/calibracion.json
+            data/calibracion_informe.json
+            kaggle_tool_result.json
           if-no-files-found: ignore
 
-      - name: Guardar telemetria real en la rama
+      - name: Guardar telemetria y calibracion real en la rama
         run: |
           set -euo pipefail
           git config user.name "holyai0wood-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/kaggle_real || true
+          git add data/kaggle_real data/calibracion.json data/calibracion_informe.json || true
           if git diff --cached --quiet; then
             echo "sin cambios que commitear"
             exit 0

@@ -1,0 +1,217 @@
+// Herramienta Kaggle Public API (protocolo exacto de kaggle 2.2.6 / kagglesdk)
+// Todos los endpoints son POST con JSON y Authorization: Bearer <KGAT_...>.
+// El token nunca se registra, se imprime ni se guarda en el repo.
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { ROOT } from './config.js';
+
+export const KAGGLE_API_BASE = process.env.KAGGLE_API_BASE || 'https://www.kaggle.com';
+
+export class KaggleApiError extends Error {
+  constructor(message, { code = 'API_ERROR', status = null, retryAfter = null } = {}) {
+    super(message);
+    this.name = 'KaggleApiError';
+    this.code = code;
+    this.status = status;
+    this.retryAfter = retryAfter;
+  }
+}
+
+export function maskToken(token) {
+  if (!token) return '';
+  const t = String(token);
+  return t.length > 10 ? `${t.slice(0, 5)}…${t.slice(-4)}` : '…';
+}
+
+export function loadKaggleToken(explicit = '') {
+  const direct = String(explicit || '').trim();
+  if (direct && !direct.includes(path.sep) && !fs.existsSync(direct)) return direct;
+  const files = [
+    direct,
+    process.env.KAGGLE_API_TOKEN,
+    path.join(os.homedir(), '.kaggle', 'access_token'),
+    path.join(os.homedir(), '.kaggle', 'kaggle.json'),
+  ].filter(Boolean);
+  for (const f of files) {
+    if (!fs.existsSync(f)) continue;
+    const raw = fs.readFileSync(f, 'utf8').trim();
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed.key) return String(parsed.key).trim();
+      if (parsed.access_token) return String(parsed.access_token).trim();
+    } catch { /* access_token es texto plano */ }
+    if (raw) return raw;
+  }
+  return '';
+}
+
+export function normalizeNotebook(notebookPath) {
+  const raw = fs.readFileSync(notebookPath, 'utf8');
+  const nb = JSON.parse(raw);
+  if (!nb || !Array.isArray(nb.cells)) throw new KaggleApiError('Notebook sin celdas válidas');
+  for (const cell of nb.cells) {
+    if (cell.cell_type === 'code') cell.outputs = [];
+    if (Array.isArray(cell.source)) cell.source = cell.source.join('');
+  }
+  return JSON.stringify(nb);
+}
+
+export function pushPayload({ slug, title = 'HOLYai0wood · Romero en ruinas · T4x2', text,
+  machineShape = 'T4x2', isPrivate = true, enableInternet = true, timeoutSeconds = 7200 }) {
+  return {
+    slug,
+    new_title: title,
+    text,
+    language: 'python',
+    kernel_type: 'notebook',
+    is_private: isPrivate,
+    enable_gpu: true,
+    enable_internet: enableInternet,
+    machine_shape: machineShape,
+    session_timeout_seconds: timeoutSeconds,
+  };
+}
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+export class KaggleApiClient {
+  constructor({ baseUrl = KAGGLE_API_BASE, token, fetchImpl, timeoutMs = 30000, maxRetries = 2 } = {}) {
+    this.baseUrl = String(baseUrl || KAGGLE_API_BASE).replace(/\/+$/, '');
+    this.token = token === undefined ? loadKaggleToken() : token;
+    this.fetchImpl = fetchImpl || globalThis.fetch;
+    this.timeoutMs = timeoutMs;
+    this.maxRetries = maxRetries;
+  }
+
+  get hasToken() { return Boolean(this.token); }
+  get tokenMask() { return maskToken(this.token); }
+
+  async request(endpoint, body = {}, { retries = this.maxRetries } = {}) {
+    if (!this.token) {
+      throw new KaggleApiError('Falta KAGGLE_API_TOKEN (~/.kaggle/access_token o variable de entorno)', { code: 'AUTH' });
+    }
+    const url = `${this.baseUrl}${endpoint}`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+    let res;
+    try {
+      res = await this.fetchImpl(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${this.token}`,
+          'User-Agent': 'HOLYai0wood-KaggleTool/1.0',
+        },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+    } catch (err) {
+      clearTimeout(timer);
+      throw new KaggleApiError(`Sin conectividad con Kaggle API (${endpoint}): ${err.cause?.code || err.message}`,
+        { code: 'EGRESS' });
+    }
+    clearTimeout(timer);
+    if (res.status === 429 && retries > 0) {
+      const wait = Math.min(30, Number(res.headers.get('retry-after')) || 2 ** (this.maxRetries - retries));
+      await sleep(wait * 1000);
+      return this.request(endpoint, body, { retries: retries - 1 });
+    }
+    const text = await res.text().catch(() => '');
+    let data = {};
+    try { data = text ? JSON.parse(text) : {}; } catch { data = { raw: text.slice(0, 500) }; }
+    if (!res.ok || (typeof data.code === 'number' && data.code >= 400)) {
+      const msg = data.message || data.error || `HTTP ${res.status}`;
+      throw new KaggleApiError(`Kaggle API ${endpoint}: ${msg}`, {
+        code: res.status === 401 || res.status === 403 ? 'AUTH' : 'API_ERROR',
+        status: res.status,
+        retryAfter: res.headers.get('retry-after'),
+      });
+    }
+    return data;
+  }
+
+  kernelsList({ user = '', search = '', group = '', pageSize = 20 } = {}) {
+    const body = { page_size: pageSize };
+    if (user) body.user = user;
+    if (search) body.search = search;
+    if (group) body.group = group;
+    return this.request('/api/v1/kernels/list', body);
+  }
+
+  async inferUsername() {
+    const data = await this.kernelsList({ group: 'my', pageSize: 20 });
+    const refs = (data.kernels || []).map(k => k.ref || k.slug || '').filter(Boolean);
+    if (refs.length) return refs[0].split('/')[0];
+    return '';
+  }
+
+  kernelsPush(options) {
+    return this.request('/api/v1/kernels/push', pushPayload(options));
+  }
+
+  kernelsStatus(ref) {
+    const [user_name, kernel_slug] = String(ref).split('/');
+    if (!user_name || !kernel_slug) throw new KaggleApiError('Referencia inválida: usar usuario/slug');
+    return this.request('/api/v1/kernels/status', { user_name, kernel_slug });
+  }
+
+  kernelsOutput(ref, { pageToken = '', pageSize = 50 } = {}) {
+    const [user_name, kernel_slug] = String(ref).split('/');
+    if (!user_name || !kernel_slug) throw new KaggleApiError('Referencia inválida: usar usuario/slug');
+    const body = { user_name, kernel_slug, page_size: pageSize };
+    if (pageToken) body.page_token = pageToken;
+    return this.request('/api/v1/kernels/output', body);
+  }
+
+  async downloadOutput(url, { authenticated = false } = {}) {
+    const target = /^https?:\/\//i.test(url) ? url
+      : `${this.baseUrl}/${String(url).replace(/^\/+/, '')}`;
+    const headers = authenticated && this.token ? { Authorization: `Bearer ${this.token}` } : {};
+    const res = await this.fetchImpl(target, { headers });
+    if (!res.ok) throw new KaggleApiError(`Descarga de output HTTP ${res.status}`, { status: res.status });
+    return Buffer.from(await res.arrayBuffer());
+  }
+
+  async runAndCollect({ slug, title, notebookPath, outDir,
+    pollIntervalMs = 30000, maxWaitMs = 90 * 60 * 1000, onProgress = () => {} }) {
+    const text = normalizeNotebook(notebookPath || path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'));
+    const pushed = await this.kernelsPush({ slug, title, text });
+    if (pushed.error) throw new KaggleApiError(`Kaggle push: ${pushed.error}`);
+    const ref = pushed.ref || slug;
+    onProgress({ phase: 'pushed', ref, url: pushed.url, version_number: pushed.version_number });
+    const started = Date.now();
+    let status = 'QUEUED';
+    while (Date.now() - started < maxWaitMs) {
+      const s = await this.kernelsStatus(ref);
+      status = String(s.status || 'UNKNOWN').toUpperCase();
+      onProgress({ phase: 'status', ref, status, failure_message: s.failure_message || null });
+      if (status === 'COMPLETE') break;
+      if (['ERROR', 'FAILED', 'CANCELLED', 'KERNEL_ERROR'].includes(status)) {
+        throw new KaggleApiError(`Kaggle kernel ${status}: ${s.failure_message || 'sin detalle'}`, { code: 'KERNEL' });
+      }
+      await sleep(pollIntervalMs);
+    }
+    if (status !== 'COMPLETE') throw new KaggleApiError(`Timeout esperando Kaggle (${status})`, { code: 'TIMEOUT' });
+    const out = await this.kernelsOutput(ref);
+    const files = out.files || [];
+    const dir = path.resolve(outDir || path.join(ROOT, 'data', 'kaggle_real'));
+    fs.mkdirSync(dir, { recursive: true });
+    if (out.log) fs.writeFileSync(path.join(dir, 'log.txt'), out.log, 'utf8');
+    const saved = [];
+    for (const f of files) {
+      if (!f || !f.url || !f.file_name) continue;
+      const name = path.basename(f.file_name);
+      if (!/telemetria\.jsonl$|\.json$|status\.txt$/.test(name)) continue;
+      const bytes = await this.downloadOutput(f.url, { authenticated: f.url.startsWith(this.baseUrl) });
+      fs.writeFileSync(path.join(dir, name), bytes);
+      saved.push(name);
+    }
+    const telemetryPath = path.join(dir, 'guion_produccion.telemetria.jsonl');
+    return { ref, url: pushed.url || `https://www.kaggle.com/code/${ref}`, status,
+      files: saved, log: out.log || '', telemetryPath, telemetryFound: fs.existsSync(telemetryPath) };
+  }
+}

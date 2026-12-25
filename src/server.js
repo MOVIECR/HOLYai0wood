@@ -8,6 +8,7 @@ import { scanModelDir } from './catalog.js';
 import { listRecipes, HARDWARE_PROFILES, SOURCES } from './recipes.js';
 import { listProfiles, DEPLOYMENT_PROFILES, MODEL_CATALOG, estimateFootprint, setCalibration, getCalibration } from './profiles.js';
 import { parseTelemetryJsonl, calibrateRecords } from './calibrate.js';
+import { KaggleApiClient, KaggleApiError, loadKaggleToken, maskToken, normalizeNotebook } from './kaggle.js';
 import { buildContractTemplate, localScreenplay, validateContract } from './contract.js';
 import { GroqScreenwriter, GROQ_MODELS } from './groq.js';
 import { ResearchWindow } from './research.js';
@@ -426,6 +427,99 @@ export function createServer(config = getConfig()) {
         fs.writeFileSync(file, JSON.stringify(result, null, 2) + '\n', 'utf8');
         setCalibration(result);
         json(res, 200, { ...result, aplicada: getCalibration(), por_plano });
+        return;
+      }
+
+      // ---------- Herramienta Kaggle Public API ----------
+      if (pathname === '/api/kaggle/token' && (req.method === 'GET' || req.method === 'POST')) {
+        const body = req.method === 'POST' ? await readJson(req) : {};
+        const token = loadKaggleToken(body.token || '');
+        const baseUrl = String(body.baseUrl || process.env.KAGGLE_API_BASE || 'https://www.kaggle.com').replace(/\/+$/, '');
+        const client = new KaggleApiClient({ token, baseUrl });
+        if (!token) {
+          json(res, 200, { token_present: false, token_mask: '', api_base: baseUrl,
+            hint: 'Guarda tu token en ~/.kaggle/access_token o KAGGLE_API_TOKEN' });
+          return;
+        }
+        if (body.probe !== true && u.searchParams.get('probe') !== '1') {
+          json(res, 200, { token_present: true, token_mask: maskToken(token), api_base: baseUrl, connectivity: 'no_probe' });
+          return;
+        }
+        try {
+          const usuario = await client.inferUsername();
+          json(res, 200, { token_present: true, token_mask: maskToken(token), api_base: baseUrl,
+            connectivity: 'ok', usuario: usuario || null });
+        } catch (err) {
+          json(res, 200, { token_present: true, token_mask: maskToken(token), api_base: baseUrl,
+            connectivity: 'error', error: err.message, code: err.code || 'API_ERROR' });
+        }
+        return;
+      }
+
+      if (pathname === '/api/kaggle/push' && req.method === 'POST') {
+        const body = await readJson(req);
+        const user = String(body.user || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+        if (!user) { json(res, 400, { error: 'Indica tu usuario de Kaggle en el campo user' }); return; }
+        const slug = `${user}/${String(body.slug || 'holyai0wood-h3-t4-demo').replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+        const nbRel = String(body.notebook || 'colab/HOLYai0wood_H3_T4.ipynb');
+        const nbPath = path.resolve(ROOT, nbRel);
+        if (!nbPath.startsWith(ROOT + path.sep) || !fs.existsSync(nbPath)) {
+          json(res, 400, { error: 'Notebook no encontrado dentro del repo' }); return;
+        }
+        const client = new KaggleApiClient({ token: loadKaggleToken(body.token || ''), baseUrl: body.baseUrl });
+        try {
+          const pushed = await client.kernelsPush({ slug, text: normalizeNotebook(nbPath) });
+          if (pushed.error) { json(res, 502, { error: `Kaggle: ${pushed.error}` }); return; }
+          json(res, 200, { ...pushed, ref: pushed.ref || slug,
+            url: pushed.url || `https://www.kaggle.com/code/${slug}` });
+        } catch (err) {
+          json(res, err.code === 'AUTH' ? 401 : 502, { error: err.message, code: err.code || 'API_ERROR' });
+        }
+        return;
+      }
+
+      if (pathname === '/api/kaggle/status' && req.method === 'POST') {
+        const body = await readJson(req);
+        const client = new KaggleApiClient({ token: loadKaggleToken(body.token || ''), baseUrl: body.baseUrl });
+        try { json(res, 200, await client.kernelsStatus(body.ref)); }
+        catch (err) { json(res, err.code === 'AUTH' ? 401 : 502, { error: err.message, code: err.code || 'API_ERROR' }); }
+        return;
+      }
+
+      if (pathname === '/api/kaggle/collect' && req.method === 'POST') {
+        const body = await readJson(req);
+        const client = new KaggleApiClient({ token: loadKaggleToken(body.token || ''), baseUrl: body.baseUrl });
+        try {
+          const ref = String(body.ref || '');
+          const out = await client.kernelsOutput(ref);
+          const dir = path.resolve(config.dataDir, 'kaggle_real');
+          fs.mkdirSync(dir, { recursive: true });
+          if (out.log) fs.writeFileSync(path.join(dir, 'log.txt'), out.log, 'utf8');
+          const files = [];
+          for (const f of out.files || []) {
+            if (!f?.url || !f?.file_name) continue;
+            const name = path.basename(f.file_name);
+            if (!/telemetria\.jsonl$|\.json$/.test(name)) continue;
+            const bytes = await client.downloadOutput(f.url, {
+              authenticated: String(f.url).startsWith(client.baseUrl),
+            });
+            fs.writeFileSync(path.join(dir, name), bytes);
+            files.push(name);
+          }
+          const tel = path.join(dir, 'guion_produccion.telemetria.jsonl');
+          let calibracion = { calibrado: false, muestras: 0, formula: 'estimacion por catalogo' };
+          if (fs.existsSync(tel)) {
+            const { result, por_plano } = calibrateRecords(parseTelemetryJsonl(fs.readFileSync(tel, 'utf8')));
+            if (result.calibrado) {
+              fs.writeFileSync(path.join(config.dataDir, 'calibracion.json'), JSON.stringify(result, null, 2) + '\n', 'utf8');
+              setCalibration(result);
+              calibracion = { ...result, por_plano };
+            }
+          }
+          json(res, 200, { ref, files, dir, calibracion });
+        } catch (err) {
+          json(res, err.code === 'AUTH' ? 401 : 502, { error: err.message, code: err.code || 'API_ERROR' });
+        }
         return;
       }
 
