@@ -119,7 +119,7 @@ python -m pip install pydantic httpx
 python python/pipeline.py --brief brief.json --out guion_produccion.json --render \
   --engine-cmd "/ruta/sd-cli -m <gguf> --prompt {PROMPT} --n_frames {FRAMES} --steps {STEPS} -o {OUT}"
 # O vía sd-server / proxy del estudio
-python python/pipeline.py --brief brief.json --render --engine-url http://127.0.0.1:3000
+python python/pipeline.py --brief brief.json --render --engine-url http://127.0.0.1:8368
 # O vía ComfyUI con workflow parametrizado
 python python/pipeline.py --brief brief.json --render --comfy-url http://127.0.0.1:8188 --comfy-workflow workflow.json
 ```

@@ -39,7 +39,13 @@ def build_notebook(contract: dict, engine_cmd: str, engine_url: str, repo_branch
         cell("!nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader\n"
              "!free -h\n"
              "!df -h .\n"
-             "!python -m pip install -q pydantic httpx"),
+             "!python -m pip install -q -r requirements.txt\n"
+             "# Perfil automático según VRAM detectada\n"
+             "import subprocess, json\n"
+             "vram = int(subprocess.check_output(\n"
+             "    ['nvidia-smi','--query-gpu=memory.total','--format=csv,noheader,nounits']).decode().splitlines()[0])\n"
+             "PERFIL = 'kaggle_t4' if vram >= 12000 else 'local_low_vram'\n"
+             "print('VRAM total MB:', vram, '| perfil:', PERFIL)"),
         cell("!git clone https://github.com/MOVIECR/HOLYai0wood.git\n"
              f"%cd HOLYai0wood\n"
              f"!git checkout {repo_branch}"),

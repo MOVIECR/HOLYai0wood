@@ -711,7 +711,7 @@ def main() -> int:
     p.add_argument("--groq-model", default="llama-3.3-70b-versatile", choices=GROQ_MODELS)
     p.add_argument("--render", action="store_true", help="Ejecutar planos auditados")
     p.add_argument("--engine-cmd", default="", help="Comando del motor; placeholders {PROMPT} {FRAMES} {STEPS} {OUT} {MODEL} {WIDTH} {HEIGHT}")
-    p.add_argument("--engine-url", default="", help="Base URL sd-server o proxy del estudio (ej. http://127.0.0.1:3000)")
+    p.add_argument("--engine-url", default="", help="Base URL nativa sd-server (ej. http://127.0.0.1:8368)")
     p.add_argument("--comfy-url", default="", help="Base URL de ComfyUI (ej. http://127.0.0.1:8188)")
     p.add_argument("--comfy-workflow", default="", help="JSON de workflow ComfyUI con placeholders {PROMPT} {FRAMES} {STEPS} {MODEL}")
     p.add_argument("--width", type=int, default=768, help="Ancho múltiplo de 32")

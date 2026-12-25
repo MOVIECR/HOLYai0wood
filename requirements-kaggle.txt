@@ -1,0 +1,8 @@
+# Stack GPU opcional para inferencia directa en Kaggle T4×2 / Colab
+# Kaggle ya trae torch + CUDA preinstalados; se instala solo lo que falte.
+-r requirements.txt
+torch>=2.2
+diffusers>=0.30
+accelerate>=0.30
+transformers>=4.44
+xformers>=0.0.27

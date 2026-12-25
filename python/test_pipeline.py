@@ -135,5 +135,36 @@ class TestSdcppAdapter(unittest.TestCase):
             self.assertIn(("POST", "/sdcpp/v1/vid_gen"), calls)
 
 
+@unittest.skipIf(pl.httpx is None, "httpx no instalado")
+class TestLocalEngineEndToEnd(unittest.TestCase):
+    def test_http_adapter_against_local_mock_engine(self):
+        import threading
+        from http.server import ThreadingHTTPServer
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("mock_sd", Path(__file__).parents[1] / "scripts" / "mock_sd_server.py")
+        mock_sd = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mock_sd)
+        mock_sd.JOBS.clear()
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), mock_sd.Handler)
+        thread = threading.Thread(target=srv.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                data = pl.local_screenplay({"title": "Romero", "synopsis": "Iglesia.", "num_scenes": 1})
+                guion, audit = pl.validate_guion(data)
+                tel = Path(d) / "t.jsonl"
+                rec = asyncio.run(pl.render_shot(
+                    guion, guion.escenas[0], audit["metrics"], None, Path(d), tel,
+                    engine_url=f"http://127.0.0.1:{srv.server_port}"))
+                self.assertEqual(rec["status"], "ok")
+                self.assertEqual(rec["frames"], 226)
+                self.assertTrue(rec["cache_purged"])
+                self.assertIn("estimado", rec)
+                self.assertIn("medido", rec)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

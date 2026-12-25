@@ -1,0 +1,9 @@
+# Núcleo HOLYai0wood (contrato, red, composición demo, kernel Kaggle)
+pydantic>=2.0
+httpx>=0.27
+pillow>=10.0
+imageio-ffmpeg>=0.5
+kaggle>=1.6
+huggingface_hub>=0.24
+safetensors>=0.4
+numpy>=1.26
