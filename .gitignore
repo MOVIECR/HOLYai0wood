@@ -1,5 +1,16 @@
 # Runtime data & generated assets
 data/
+!data/
+data/*
+!data/kaggle_real/
+!data/colab_real/
+!data/calibracion.json
+!data/calibracion_informe.json
+data/kaggle_real/*
+data/colab_real/*
+!data/kaggle_real/*.jsonl
+!data/kaggle_real/*.txt
+!data/colab_real/*.jsonl
 models/
 output/
 vendor/
