@@ -1,0 +1,102 @@
+name: Puente Kaggle T4x2 · HOLYai0wood
+
+# 100% en la nube: GitHub ejecuta kaggle/ONE_CELL.py en Kaggle T4x2 y
+# devuelve el log + guion_produccion.telemetria.jsonl a esta misma rama.
+# Requiere UN secreto creado por ti en GitHub:
+# Settings → Secrets and variables → Actions → New repository secret → KAGGLE_API_TOKEN
+
+on:
+  push:
+    branches: [arena/d26a3883-holyai0wood]
+  workflow_dispatch:
+    inputs:
+      usuario_kaggle:
+        description: 'Usuario de Kaggle (opcional; se infiere del token)'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kaggle-bridge-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  puente-kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    if: "!contains(github.event.head_commit.message, '[skip-kaggle]')"
+    steps:
+      - name: Checkout de la rama
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Python 3.11 + cliente oficial Kaggle
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KAGGLE_API_TOKEN}" ]; then
+            echo "::error::Falta el secreto KAGGLE_API_TOKEN. Crealo en Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          mkdir -p "$HOME/.kaggle"
+          printf '%s' "$KAGGLE_API_TOKEN" > "$HOME/.kaggle/access_token"
+          chmod 600 "$HOME/.kaggle/access_token"
+          python -m pip install -q -r requirements.txt
+          python -m kaggle kernels list -m
+
+      - name: Push + ejecucion en Kaggle T4x2 + descarga de telemetria
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          USUARIO_INPUT: ${{ github.event.inputs.usuario_kaggle || vars.KAGGLE_USERNAME || '' }}
+        run: |
+          set -euo pipefail
+          USER="${USUARIO_INPUT}"
+          if [ -z "$USER" ]; then
+            USER="$(python -m kaggle kernels list -m | awk 'NR>1 && $1 ~ /\// {split($1,a,"/"); print a[1]; exit}')"
+          fi
+          if [ -z "$USER" ]; then
+            echo "::error::No se pudo inferir el usuario de Kaggle; indica el input usuario_kaggle."
+            exit 1
+          fi
+          echo "USUARIO_KAGGLE=$USER" >> "$GITHUB_ENV"
+          bash scripts/kaggle_push.sh "$USER"
+          mkdir -p telemetria_kaggle data/kaggle_real
+          for i in $(seq 1 110); do
+            if python -m kaggle kernels output "$USER/holyai0wood-h3-t4-demo" -p telemetria_kaggle 2>&1 | tee /tmp/kaggle_out.txt | grep -q 'guion_produccion.telemetria.jsonl'; then
+              echo "TELEMETRIA_LISTA en iteracion $i"
+              break
+            fi
+            python -m kaggle kernels status "$USER/holyai0wood-h3-t4-demo" || true
+            sleep 60
+          done
+          python -m kaggle kernels output "$USER/holyai0wood-h3-t4-demo" -p telemetria_kaggle || true
+          python -m kaggle kernels status "$USER/holyai0wood-h3-t4-demo" > data/kaggle_real/status.txt || true
+          cp -f telemetria_kaggle/guion_produccion.telemetria.jsonl data/kaggle_real/ 2>/dev/null || true
+          cp -f telemetria_kaggle/guion_produccion.json data/kaggle_real/ 2>/dev/null || true
+          ls -la telemetria_kaggle data/kaggle_real
+
+      - name: Subir artifacto (aunque el commit no tenga permisos)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-telemetria
+          path: |
+            telemetria_kaggle/
+            data/kaggle_real/
+          if-no-files-found: ignore
+
+      - name: Guardar telemetria real en la rama
+        run: |
+          set -euo pipefail
+          git config user.name "holyai0wood-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/kaggle_real || true
+          if git diff --cached --quiet; then
+            echo "sin cambios que commitear"
+            exit 0
+          fi
+          git commit -m "Telemetria real Kaggle T4x2 [skip-kaggle]"
+          git push origin "HEAD:${{ github.ref_name }}"
