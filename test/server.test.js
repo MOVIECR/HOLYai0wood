@@ -414,3 +414,41 @@ test('job cancellation is forwarded to sd-server', async () => {
     assert.equal(s.instance.jobs.get(created.id)?.status, 'cancelled');
   } finally { await s.close(); await close(mock); }
 });
+
+test('POST /api/calibracion/import calibra con telemetria real y rechaza sintetica', async () => {
+  const s = await studio();
+  try {
+    const sintetica = JSON.stringify({
+      plano_id: 1, status: 'ok', estimado: { vram_peak_mb: 5674, ms_per_frame: 294 },
+      medido: { vram_peak_mb: null, ms_per_frame: 2 }, preview: false,
+    });
+    const r1 = await fetch(`${s.base}/api/calibracion/import`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonl: sintetica }),
+    });
+    assert.equal(r1.status, 422);
+    assert.equal(fs.existsSync(path.join(s.dataDir, 'calibracion.json')), false);
+
+    const real = [
+      { plano_id: 1, status: 'ok', estimado: { vram_peak_mb: 5674, ram_peak_mb: 11790, ms_per_frame: 294 },
+        medido: { vram_peak_mb: 6000, ram_peak_mb: 12000, ms_per_frame: 300 }, preview: false },
+      { plano_id: 2, status: 'ok', estimado: { vram_peak_mb: 5674, ram_peak_mb: 11790, ms_per_frame: 294 },
+        medido: { vram_peak_mb: 6500, ram_peak_mb: 12400, ms_per_frame: 320 }, preview: false },
+    ].map(x => JSON.stringify(x)).join('\n');
+    const r2 = await fetch(`${s.base}/api/calibracion/import`, {
+      method: 'POST', headers: { 'Content-Type': 'application/x-ndjson' }, body: real,
+    });
+    assert.equal(r2.status, 200);
+    const body = await r2.json();
+    assert.equal(body.calibrado, true);
+    assert.equal(body.muestras, 2);
+    assert.equal(body.vram_scale, 1.1015);
+    assert.equal(body.ms_scale, 1.0544);
+    assert.equal(body.presupuesto_usado_usd, 0);
+    const guardado = JSON.parse(fs.readFileSync(path.join(s.dataDir, 'calibracion.json'), 'utf8'));
+    assert.equal(guardado.vram_scale, body.vram_scale);
+    assert.equal(guardado.ms_scale, body.ms_scale);
+    assert.equal(guardado.calibrado, true);
+    const r3 = await fetch(`${s.base}/api/calibracion`);
+    assert.equal((await r3.json()).muestras, 2);
+  } finally { await s.close(); }
+});

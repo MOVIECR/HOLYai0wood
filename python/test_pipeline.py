@@ -178,5 +178,36 @@ class TestLocalEngineEndToEnd(unittest.TestCase):
         compile(source, "ONE_CELL.py", "exec")
 
 
+    def test_receive_telemetry_rejects_synthetic_and_matches_node(self):
+        import subprocess
+        root = Path(__file__).parents[1]
+        with tempfile.TemporaryDirectory() as d:
+            tel = Path(d) / "t.jsonl"
+            rows = [
+                {"plano_id": 1, "status": "ok", "estimado": {"vram_peak_mb": 5674, "ms_per_frame": 294},
+                 "medido": {"vram_peak_mb": 6000, "ms_per_frame": 300}, "preview": False},
+                {"plano_id": 2, "status": "ok", "estimado": {"vram_peak_mb": 5674, "ms_per_frame": 294},
+                 "medido": {"vram_peak_mb": 6500, "ms_per_frame": 320}, "preview": False},
+                {"plano_id": 3, "status": "ok", "estimado": {"vram_peak_mb": 5674, "ms_per_frame": 294},
+                 "medido": {"vram_peak_mb": None, "ms_per_frame": 2}, "preview": False},
+                {"plano_id": 4, "status": "dry_run", "estimado": {"vram_peak_mb": 5674, "ms_per_frame": 294},
+                 "medido": {"vram_peak_mb": 9000, "ms_per_frame": 900}, "preview": True},
+            ]
+            tel.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+            out = Path(d) / "calibracion.json"
+            inf = Path(d) / "informe.json"
+            r = subprocess.run([sys.executable, str(root / "scripts" / "receive_telemetry.py"),
+                                "--inputs", str(tel), "--out", str(out), "--informe", str(inf)],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            calib = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(calib["muestras"], 2)
+            self.assertEqual(calib["vram_scale"], 1.1015)
+            self.assertEqual(calib["ms_scale"], 1.0544)
+            informe = json.loads(inf.read_text(encoding="utf-8"))
+            self.assertEqual(informe["registros_reales"], 2)
+            self.assertEqual(len(informe["por_plano"]), 3)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

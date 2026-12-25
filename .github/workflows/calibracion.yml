@@ -1,0 +1,59 @@
+name: Recepcion automatica de telemetria -> calibracion
+
+# Se dispara sola cuando el puente Kaggle (o una subida manual de JSONL de Colab)
+# aterriza en data/kaggle_real/ o data/colab_real/ en esta rama.
+
+on:
+  push:
+    branches: [arena/d26a3883-holyai0wood]
+    paths:
+      - 'data/kaggle_real/**'
+      - 'data/colab_real/**'
+      - 'guion_produccion.telemetria.jsonl'
+  workflow_dispatch:
+    inputs:
+      archivo:
+        description: 'Ruta del JSONL a calibrar'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: calibracion-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  calibrar:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip-kaggle]')"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Calibrar con telemetria real
+        run: |
+          python -m pip install -q pydantic httpx
+          if [ -n "${{ github.event.inputs.archivo }}" ]; then
+            python scripts/receive_telemetry.py --inputs "${{ github.event.inputs.archivo }}"
+          else
+            python scripts/receive_telemetry.py
+          fi
+
+      - name: Guardar calibracion e informe en la rama
+        run: |
+          git config user.name "holyai0wood-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/calibracion.json data/calibracion_informe.json || true
+          if git diff --cached --quiet; then
+            echo "sin cambios"
+            exit 0
+          fi
+          git commit -m "Calibracion real automatica [skip-kaggle]"
+          git push origin "HEAD:${{ github.ref_name }}"

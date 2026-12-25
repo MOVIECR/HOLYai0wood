@@ -7,6 +7,7 @@ import { SdEngine } from './engine.js';
 import { scanModelDir } from './catalog.js';
 import { listRecipes, HARDWARE_PROFILES, SOURCES } from './recipes.js';
 import { listProfiles, DEPLOYMENT_PROFILES, MODEL_CATALOG, estimateFootprint, setCalibration, getCalibration } from './profiles.js';
+import { parseTelemetryJsonl, calibrateRecords } from './calibrate.js';
 import { buildContractTemplate, localScreenplay, validateContract } from './contract.js';
 import { GroqScreenwriter, GROQ_MODELS } from './groq.js';
 import { ResearchWindow } from './research.js';
@@ -40,6 +41,21 @@ function json(res, status, data, extraHeaders = {}) {
     ...extraHeaders,
   });
   res.end(body);
+}
+
+async function readRawBody(req) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > MAX_BODY_BYTES) {
+      const err = new Error('Request body too large (max 32 MB)');
+      err.status = 413;
+      throw err;
+    }
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString('utf8');
 }
 
 async function readJson(req) {
@@ -384,6 +400,32 @@ export function createServer(config = getConfig()) {
           if (calibration.calibrado) setCalibration(calibration);
           json(res, 200, { ...calibration, aplicada: getCalibration() });
         } catch { json(res, 200, { calibrado: false, muestras: 0, error: 'calibracion.json invalido' }); }
+        return;
+      }
+
+      if (pathname === '/api/calibracion/import' && req.method === 'POST') {
+        const raw = (await readRawBody(req)).trim();
+        if (!raw) { json(res, 400, { error: 'Cuerpo vacio: pega el JSONL de guion_produccion.telemetria.jsonl' }); return; }
+        let text = raw;
+        if (raw.startsWith('{') && raw.endsWith('}')) {
+          let parsed;
+          try { parsed = JSON.parse(raw); } catch { parsed = null; }
+          if (parsed && typeof parsed.jsonl === 'string') text = parsed.jsonl;
+        }
+        const records = parseTelemetryJsonl(text);
+        if (!records.length) {
+          json(res, 400, { error: 'Sin registros JSONL validos (se requieren estimado y medido)' });
+          return;
+        }
+        const { result, por_plano } = calibrateRecords(records);
+        if (!result.calibrado) {
+          json(res, 422, { error: 'Solo se recibieron mediciones sinteticas o preview (ms<10 sin VRAM); no se calibra', muestras: 0, por_plano });
+          return;
+        }
+        const file = path.join(config.dataDir, 'calibracion.json');
+        fs.writeFileSync(file, JSON.stringify(result, null, 2) + '\n', 'utf8');
+        setCalibration(result);
+        json(res, 200, { ...result, aplicada: getCalibration(), por_plano });
         return;
       }
 

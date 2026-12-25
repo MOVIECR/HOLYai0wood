@@ -48,7 +48,7 @@ python3 python/pipeline.py --brief data/brief_demo.json --out guion_produccion.j
 ```
 
 ## Cierre en este chat (idéntico para las 5 vías)
-Pega el `log` de la celda y el contenido de `guion_produccion.telemetria.jsonl`. Con eso:
+Pega el bloque `CALIBRACION_JSONL_INICIO … FIN` que imprime la celda (o el contenido de `guion_produccion.telemetria.jsonl`). También puedes pegarlo en el Studio (**03 · Telemetría & Viabilidad → Importar telemetría real → Calibrar**) o subir el archivo a `data/colab_real/` / `data/kaggle_real/` para que `.github/workflows/calibracion.yml` lo calibre solo. Guía literal de Colab: `docs/COLAB_CIERRE.md`. Con eso:
 - `python/calibrate.py` → `data/calibracion.json` (`vram_scale`, `ms_scale`, medianos `estimado`/`medido`).
 - `/api/models/audit` revalida pesos + KV + VAE contra T4 16 GB / 16 GB RAM.
 - Se renderizan y ensamblan los 6 planos reales de MiniMax-H3 → MP4 final, **$0.00**.

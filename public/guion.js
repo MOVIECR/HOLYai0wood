@@ -139,6 +139,20 @@ async function init() {
   }
 }
 
+$('g-calib-import').addEventListener('click', async () => {
+  const jsonl = $('g-telemetry').value.trim();
+  if (!jsonl) { toast('Pega primero el JSONL de telemetría real', 'error'); return; }
+  try {
+    const r = await api('/api/calibracion/import', { method: 'POST', body: { jsonl } });
+    $('g-calib-result').textContent = `Calibrado · ${r.muestras} muestras · vram_scale ${r.vram_scale} · ms_scale ${r.ms_scale} · $0.00`;
+    $('g-calib').textContent = `Calibración activa · ${r.muestras} muestras · vram_scale ${r.vram_scale} · ms_scale ${r.ms_scale}`;
+    toast('Calibración real aplicada', 'ok');
+  } catch (err) {
+    $('g-calib-result').textContent = `No se calibró: ${err.message}`;
+    toast(err.message, 'error');
+  }
+});
+
 $('g-profile').addEventListener('change', e => syncHardwareForm(e.target.value));
 $('g-groq-key').addEventListener('change', e => {
   localStorage.setItem(GROQ_KEY_STORE, e.target.value.trim());

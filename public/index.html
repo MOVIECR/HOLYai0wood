@@ -139,6 +139,15 @@
           </div>
           <div id="g-metrics" class="metrics-grid">Awaiting contrato…</div>
           <div id="g-calib" class="research-summary"></div>
+          <details class="research-out">
+            <summary>Importar telemetría real (JSONL de Colab / Kaggle T4)</summary>
+            <textarea id="g-telemetry" class="json-editor" rows="5" spellcheck="false"
+              placeholder="Pega aquí las líneas de guion_produccion.telemetria.jsonl"></textarea>
+            <div class="brain-actions">
+              <button id="g-calib-import" class="btn btn-ghost btn-sm" type="button">Calibrar con estas mediciones</button>
+            </div>
+            <div id="g-calib-result" class="research-summary"></div>
+          </details>
           <div id="g-research-out" class="research-out"></div>
         </div>
 

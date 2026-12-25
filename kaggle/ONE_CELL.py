@@ -139,5 +139,8 @@ if tel.exists():
         if not rec.get("preview"):
             print(f"plano {rec['plano_id']}: {rec['status']} | estimado {rec['estimado']} | "
                   f"medido {rec['medido']} | delta {rec['delta']}", flush=True)
-    sh([sys.executable, "python/calibrate.py", "--inputs", str(tel), "--out", "data/calibracion.json"])
-print("LISTO · pega el log y guion_produccion.telemetria.jsonl en el chat para cerrar la calibracion.", flush=True)
+    sh([sys.executable, "scripts/receive_telemetry.py", "--inputs", str(tel)])
+    print("=== CALIBRACION_JSONL_INICIO (copia todo hasta FIN) ===", flush=True)
+    print(tel.read_text(encoding="utf-8").strip(), flush=True)
+    print("=== CALIBRACION_JSONL_FIN ===", flush=True)
+print("LISTO · pega el bloque CALIBRACION_JSONL en el chat o en la caja de Importar telemetria del Studio.", flush=True)
