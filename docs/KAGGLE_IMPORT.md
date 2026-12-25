@@ -1,5 +1,7 @@
 # Importar el notebook a Kaggle en 3 clics (sin terminal ni token)
 
+> Vista general de todas las vías GPU reales (Kaggle API/MCP/Import, Colab 1 clic, PC local): `docs/RUTA_GPU_REAL.md`.
+
 1. Abre `https://www.kaggle.com` y entra a tu cuenta.
 2. **+ Create** → **Import Notebook** → pestaña **GitHub** → pega:
    ```

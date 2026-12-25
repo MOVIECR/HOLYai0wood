@@ -1,9 +1,11 @@
-# HOLYai0wood · UNA SOLA CELDA PARA KAGGLE T4×2 ($0)
-# Copia y pega TODO este bloque en la primera celda de un notebook de Kaggle,
-# selecciona Accelerator = T4 x2 y pulsa Shift+Enter. Sin terminal, sin tokens.
+# HOLYai0wood · UNA SOLA CELDA · Kaggle T4x2 / Colab T4 / PC con GPU ($0)
+# Copia y pega TODO este bloque en la primera celda, elige acelerador T4 GPU
+# y pulsa Shift+Enter. Sin terminal, sin tokens, sin claves.
+# Misma celda genera colab/HOLYai0wood_H3_T4.ipynb (make_colab_notebook.py).
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -13,19 +15,32 @@ def sh(cmd, **kw):
     print("$", " ".join(map(str, cmd)), flush=True)
     return subprocess.run(list(map(str, cmd)), text=True, capture_output=True, **kw)
 
-print("== A · HARDWARE ==")
+print("== A · AUDITORIA REAL DE HARDWARE (antes de asignar cualquier bloque) ==")
 for cmd in (["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"],
             ["free", "-h"], ["df", "-h", "."]):
     r = sh(cmd)
     print((r.stdout or r.stderr).strip()[:1000], flush=True)
 
-vram = int(sh(["nvidia-smi", "--query-gpu=memory.total", "--format=csv,noheader,nounits"]).stdout.splitlines()[0])
-PERFIL = "kaggle_t4" if vram >= 12000 else "local_low_vram"
-print("VRAM MB:", vram, "| perfil:", PERFIL, flush=True)
+gpu_line = sh(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"]).stdout.strip().splitlines()[0]
+vram = int(gpu_line.rsplit(",", 1)[-1].strip())
+meminfo = dict(line.split(":") for line in Path("/proc/meminfo").read_text().splitlines() if ":" in line)
+ram = int(meminfo["MemTotal"].split()[0]) // 1024
+disk = shutil.disk_usage(Path.cwd()).free // (1024 * 1024)
+print(f"GPU={gpu_line} | VRAM={vram} MB | RAM={ram} MB | DISCO_LIBRE={disk} MB", flush=True)
+if vram < 8000:
+    raise RuntimeError(f"VRAM insuficiente ({vram} MB): se requieren >= 8000 MB para MiniMax-H3")
+
+# Perfil segun VRAM y RAM reales (nunca segun suposicion)
+PERFIL = ("local_high_vram" if vram >= 14000 and ram >= 24000
+          else "kaggle_t4" if vram >= 12000 and ram >= 16000
+          else "local_low_vram")
+print("PERFIL AUTODETECTADO:", PERFIL, flush=True)
 
 print("== 1 · DEPENDENCIAS Y REPO ==")
 sh([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt"])
-ROOT = Path("/kaggle/working/HOLYai0wood")
+WORK = Path("/kaggle/working") if Path("/kaggle/working").exists() else (
+       Path("/content") if Path("/content").exists() else Path.cwd())
+ROOT = WORK / "HOLYai0wood"
 if not ROOT.exists():
     r = sh(["git", "clone", "https://github.com/MOVIECR/HOLYai0wood.git", str(ROOT)])
     if r.returncode: raise RuntimeError(r.stderr)
@@ -34,7 +49,18 @@ os.chdir(ROOT)
 sys.path.insert(0, str(ROOT))
 from python import pipeline as pl
 
-print("== 2 · GUION Y AUDITORIA ==")
+print("== 2 · CONTRATO + AUDITORIA DE HUELLA ANTES DE DESCARGAR PESOS ==")
+auto = pl.auto_select_model(PERFIL)
+print("modelo automatico:", auto[0] if auto else "NINGUNO Cabe", flush=True)
+if auto is None:
+    raise RuntimeError("Ningun checkpoint cabe en VRAM/RAM reales: abortar sin descargar GB")
+modelo = auto[0]
+metrics = auto[1]
+print(f"estimado: VRAM {metrics['vram_peak_mb']}/{metrics['vram_budget_mb']} MB | "
+      f"RAM {metrics['ram_peak_mb']}/{metrics['ram_budget_mb']} MB | "
+      f"{metrics['ms_per_frame']} ms/frame | estado={metrics['estado']}", flush=True)
+assert metrics["vram_peak_mb"] <= vram and metrics["ram_peak_mb"] <= ram, "excede hardware real"
+
 contract = pl.local_screenplay({
     "title": "Romero en ruinas",
     "genre": "zombis gore, blanco y negro con rojo saturado, 35mm, estilo Romero y Tarantino",
@@ -43,59 +69,75 @@ contract = pl.local_screenplay({
     "continuity": "Elena_abrigo_gris_y_Clara_vestido_rojo", "lighting": "nocturna_fria",
     "dialogue": ["¿Quién queda ahí fuera?", "Cierra la puerta. No mires atrás.",
                  "¡No es humana!", "¡Atrás! ¡Atrás!", "Cuenta los cartuchos.", "Seguimos aquí."],
-    "perfil": PERFIL,
+    "perfil": PERFIL, "modelo": modelo,
 })
 guion, audit = pl.validate_guion(contract)
 assert guion is not None, audit["errors"]
+m = audit["metrics"]
+print(f"PLANOS={len(guion.escenas)} FRAMES={m['total_frames']} | "
+      f"estimado VRAM/RAM={m['vram_peak_mb']}/{m['ram_peak_mb']} MB | "
+      f"{m['ms_per_frame']} ms/frame | ~{m['estimated_render_minutes']} min | "
+      f"estado={m['estado']} | costo=$0.00", flush=True)
+assert m["estado"] == "optimo", "auditoria rechazo el bloque"
 Path("guion_produccion.json").write_text(json.dumps(contract, ensure_ascii=False, indent=2), encoding="utf-8")
-print("estado:", audit["metrics"]["estado"], "| VRAM/RAM pico:",
-      audit["metrics"]["vram_peak_mb"], "/", audit["metrics"]["ram_peak_mb"], "MB",
-      "| ms/frame:", audit["metrics"]["ms_per_frame"], flush=True)
 
-print("== 3 · DESCUBRIR PESOS (sin nombres inventados) ==")
+print("== 3 · DESCARGAR PESOS EXACTOS DEL CHECKPOINT AUDITADO ==")
+repo, quant = modelo.split(":", 1)
+weights = None
 try:
     from huggingface_hub import HfApi, hf_hub_download
-    api = HfApi()
-    files = api.list_repo_files("unsloth/MiniMax-H3-GGUF")
-    want = "Q4_K_M" if vram >= 12000 else ("Q4_K_S" if vram >= 9000 else "Q3_K_M")
-    picks = [f for f in files if want.lower() in f.lower() and f.lower().endswith(".gguf")]
-    print("candidatos Q4_K:", picks[:5], flush=True)
+    files = HfApi().list_repo_files(repo)
+    picks = [f for f in files if quant.lower() in f.lower() and f.lower().endswith(".gguf")]
+    print("repo:", repo, "| quant:", quant, "| archivos:", picks[:5], flush=True)
     if picks:
-        weights = hf_hub_download("unsloth/MiniMax-H3-GGUF", picks[0])
-        print("pesos:", weights, flush=True)
+        weights = hf_hub_download(repo, picks[0])
+        print("pesos locales:", weights, flush=True)
 except Exception as exc:
-    print("descarga HF no completada:", exc, flush=True)
+    print("FALLO descarga HF:", repr(exc), flush=True)
 
-print("== 4 · MOTOR Y RENDER ==")
+print("== 4 · COMPILAR sd.cpp CUDA Y LEVANTAR sd-server :8368 ==")
 engine_ok = False
-if sh(["bash", "-lc", "command -v cmake && command -v nvcc"]).returncode == 0:
+if weights and sh(["bash", "-lc", "command -v cmake && command -v nvcc"]).returncode == 0:
+    build = WORK / "sdcpp"
     r = sh(["bash", "-lc",
-            "git clone --depth 1 https://github.com/leejet/stable-diffusion.cpp.git /kaggle/working/sdcpp "
-            "&& cmake -B /kaggle/working/sdcpp/build -DSD_CUDA=ON "
-            "&& cmake --build /kaggle/working/sdcpp/build -j"])
+            f"git clone --depth 1 https://github.com/leejet/stable-diffusion.cpp.git {build} "
+            f"&& cmake -B {build}/build -DSD_CUDA=ON && cmake --build {build}/build -j"])
     print("build sd.cpp rc:", r.returncode, (r.stderr or "")[-800:], flush=True)
-    if r.returncode == 0 and "weights" in globals():
-        srv = subprocess.Popen(["/kaggle/working/sdcpp/build/bin/sd-server", "-m", weights,
-                                "--host", "127.0.0.1", "--port", "8368", "--lowvram",
-                                "--disable-pinned-memory"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        for _ in range(30):
+    if r.returncode == 0:
+        max_vram = max(4, (vram - 1024) // 1024)
+        cmd = [str(build / "build/bin/sd-server"), "-m", weights,
+               "--host", "127.0.0.1", "--port", "8368",
+               "--offload-to-cpu", "--max-vram", str(max_vram),
+               "--lowvram", "--disable-pinned-memory", "--fast-disk"]
+        srv = subprocess.Popen(cmd, stdout=(WORK / "sd_server.log").open("w"),
+                               stderr=subprocess.STDOUT)
+        for _ in range(60):
             if sh(["curl", "-s", "-m", "1", "http://127.0.0.1:8368/sdcpp/v1/capabilities"]).stdout:
                 engine_ok = True
                 break
             time.sleep(1)
-        print("sd-server listo:", engine_ok, flush=True)
-
-if engine_ok:
-    sh([sys.executable, "python/pipeline.py", "--contract", "guion_produccion.json",
-        "--out", "guion_produccion.json", "--render", "--engine-url", "http://127.0.0.1:8368"])
+        print("sd-server listo:", engine_ok, "| pid:", srv.pid,
+              "| log:", WORK / "sd_server.log", flush=True)
 else:
-    print("Motor GPU no iniciado: se genera la demo reproducible en concept frames.", flush=True)
-    sh([sys.executable, "scripts/build_demo_film.py", "--contract", "guion_produccion.json",
-        "--out", "data/demo/romero_en_ruinas_demo.mp4"])
+    print("sin pesos o sin CUDA: no se inicia motor GPU", flush=True)
 
-print("== 5 · TELEMETRIA Y CALIBRACION ==", flush=True)
+print("== 5 · RENDER MEDIDO (estimado vs medido por plano) ==")
+if engine_ok:
+    r = sh([sys.executable, "python/pipeline.py", "--contract", "guion_produccion.json",
+            "--out", "guion_produccion.json", "--render", "--engine-url",
+            "http://127.0.0.1:8368", "--width", "768", "--height", "448", "--measure"])
+    print((r.stdout or "")[-3000:], flush=True)
+    if r.returncode: print("pipeline stderr:", (r.stderr or "")[-1500:], flush=True)
+else:
+    print("SIN RENDER GPU REAL: no se fabrican metricas medidas.", flush=True)
+
+print("== 6 · TELEMETRIA Y CALIBRACION ==")
 tel = Path("guion_produccion.telemetria.jsonl")
 if tel.exists():
-    print(tel.read_text(encoding="utf-8")[-3000:], flush=True)
+    lineas = [json.loads(x) for x in tel.read_text(encoding="utf-8").splitlines() if x.strip()]
+    for rec in lineas:
+        if not rec.get("preview"):
+            print(f"plano {rec['plano_id']}: {rec['status']} | estimado {rec['estimado']} | "
+                  f"medido {rec['medido']} | delta {rec['delta']}", flush=True)
     sh([sys.executable, "python/calibrate.py", "--inputs", str(tel), "--out", "data/calibracion.json"])
-print("LISTO · pega esta salida en el chat para calibrar el auditor.", flush=True)
+print("LISTO · pega el log y guion_produccion.telemetria.jsonl en el chat para cerrar la calibracion.", flush=True)

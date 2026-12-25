@@ -165,6 +165,18 @@ class TestLocalEngineEndToEnd(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
 
+    def test_colab_notebook_parity(self):
+        root = Path(__file__).parents[1]
+        source = (root / "kaggle" / "ONE_CELL.py").read_text(encoding="utf-8")
+        nb = json.loads((root / "colab" / "HOLYai0wood_H3_T4.ipynb").read_text(encoding="utf-8"))
+        self.assertEqual(nb["nbformat"], 4)
+        self.assertEqual(len(nb["cells"]), 2)
+        self.assertEqual("".join(nb["cells"][1]["source"]), source)
+        self.assertIn("nvidia-smi", source)
+        self.assertIn("auto_select_model", source)
+        self.assertIn("guion_produccion.telemetria.jsonl", source)
+        compile(source, "ONE_CELL.py", "exec")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
