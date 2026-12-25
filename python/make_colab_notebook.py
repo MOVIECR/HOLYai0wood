@@ -31,8 +31,9 @@ def build() -> dict:
     ]
     return {
         "cells": [
-            {"cell_type": "markdown", "metadata": {}, "source": markdown},
-            {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": code},
+            {"cell_type": "markdown", "id": "holyai0wood-instrucciones", "metadata": {}, "source": markdown},
+            {"cell_type": "code", "id": "holyai0wood-celda-unica", "execution_count": None,
+             "metadata": {}, "outputs": [], "source": code},
         ],
         "metadata": {
             "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
