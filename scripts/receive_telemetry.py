@@ -42,10 +42,13 @@ def main() -> int:
         if not sintetico:
             reales.append(r)
 
-    result = cal.calibrate(reales, Path(args.out))
+    result = cal.calibrate(reales, Path(args.out), write=False)
     if not result["calibrado"]:
         print("Sin mediciones reales: data/calibracion.json no se modifica.", file=sys.stderr)
         return 1
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     informe = {
         "recibido_utc": datetime.now(timezone.utc).isoformat(),

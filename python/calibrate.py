@@ -45,7 +45,7 @@ def load_records(inputs: list[str]) -> list[dict]:
     return records
 
 
-def calibrate(records: list[dict], out: Path) -> dict:
+def calibrate(records: list[dict], out: Path, *, write: bool = True) -> dict:
     vram_ratios, ms_ratios, vram_deltas, ms_deltas = [], [], [], []
     for r in records:
         est, med = r.get("estimado", {}), r.get("medido", {})
@@ -70,8 +70,9 @@ def calibrate(records: list[dict], out: Path) -> dict:
         "delta_medio_ms_per_frame": round(statistics.mean(ms_deltas), 1) if ms_deltas else None,
         "presupuesto_usado_usd": 0.0,
     }
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if write:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return result
 
 

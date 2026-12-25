@@ -25,7 +25,7 @@ Enlace exacto:
    **Selecciona desde `CALIBRACION_JSONL_INICIO` hasta `CALIBRACION_JSONL_FIN` → `Ctrl+C` → pégalo en este chat.**
 
 ## Si prefieres no copiar de la consola
-Panel izquierdo **Archivos** → carpeta `/content/HOLYai0wood` → botón derecho sobre `guion_produccion.telemetria.jsonl` → **Descargar** → adjunta ese archivo en este chat o súbelo a `data/colab_real/` en la rama. En cuanto aterrice ahí, el workflow `.github/workflows/calibracion.yml` lo detecta y escribe `data/calibracion.json` + `data/calibracion_informe.json` automáticamente.
+Panel izquierdo **Archivos** → carpeta `/content/HOLYai0wood` → botón derecho sobre `guion_produccion.telemetria.jsonl` → **Descargar** → adjunta ese archivo en este chat o súbelo a `data/colab_real/` en la rama (`.gitignore` permite `*.jsonl` ahí y en `data/kaggle_real/`). En cuanto aterrice ahí, el workflow `.github/workflows/calibracion.yml` lo detecta y escribe `data/calibracion.json` + `data/calibracion_informe.json` automáticamente. Verificado: con un JSONL sintético el run falla en el paso de calibración y **no escribe** `data/calibracion.json`.
 
 ## También desde el Studio (sin chat)
 Abre el Studio (`http://localhost:3000`) → sección **03 · Telemetría & Viabilidad** → despliega **Importar telemetría real (JSONL de Colab / Kaggle T4)** → pega el bloque → **Calibrar con estas mediciones**. Endpoint: `POST /api/calibracion/import`; rechaza concept previews y mediciones sintéticas (`ms<10` sin VRAM).
