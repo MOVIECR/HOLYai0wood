@@ -13,7 +13,7 @@ import { KaggleApiClient, KaggleApiError, loadKaggleToken, maskToken, normalizeN
 import { listBackends, detectLocalCompute } from './compute_registry.js';
 import { buildCpuPlan } from './cpu_orchestrator.js';
 import { GpuWatchdog } from './watchdog.js';
-import { PROYECTO, readMemory, topMemory, runIteration } from './cognitive_brain.js';
+import { PROYECTO, readMemory, topMemory, runIteration, ingestAuditLog, measureAll } from './cognitive_brain.js';
 import { buildContractTemplate, localScreenplay, validateContract } from './contract.js';
 import { GroqScreenwriter, GROQ_MODELS } from './groq.js';
 import { ResearchWindow } from './research.js';
@@ -533,6 +533,7 @@ export function createServer(config = getConfig()) {
       // ---------- Cerebro Cognitivo (Vigía que aprende del proyecto) ----------
       if (pathname === '/api/cognitive' && req.method === 'GET') {
         const state = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cognitive_state.json'), 'utf8')); } catch { return null; } })();
+        const audit = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'colab_real', 'audit_ultimo.json'), 'utf8')); } catch { return null; } })();
         json(res, 200, {
           proyecto: PROYECTO,
           backends: listBackends(process.env),
@@ -540,6 +541,8 @@ export function createServer(config = getConfig()) {
           memoria_top: topMemory(10),
           iteracion: state,
           guion_inicial: 'guion_produccion.json',
+          mediciones: measureAll(),
+          auditoria_colab: audit,
         });
         return;
       }
@@ -552,6 +555,98 @@ export function createServer(config = getConfig()) {
           reward: body.reward && typeof body.reward.value === 'number' ? body.reward : null,
         });
         json(res, 200, result);
+        return;
+      }
+
+      // Ingesta de log literal de Colab/Kaggle: medir todo, diagnosticar y aprender.
+      if (pathname === '/api/cognitive/audit' && req.method === 'POST') {
+        const raw = await readRawBody(req);
+        let body = {};
+        try { body = JSON.parse(raw); } catch { body = { log: raw }; }
+        const log = body.log ?? body.text ?? raw;
+        if (!String(log).trim()) { json(res, 400, { error: 'Pega el log de auditoría de Colab/Kaggle' }); return; }
+        const t0 = performance.now();
+        const result = ingestAuditLog(log, {
+          id: body.id || `ITER_HOLY_${String(Date.now()).slice(-6)}`,
+          dryRun: Boolean(body.dry_run),
+          state: (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cognitive_state.json'), 'utf8')); } catch { return {}; } })(),
+        });
+        result.latencia_ingesta_ms = Number((performance.now() - t0).toFixed(2));
+        json(res, 200, result);
+        return;
+      }
+
+      // Demo «Romero en ruinas»: vídeo real, metadatos medidos y diff exacto del guion.
+      if (pathname === '/api/demo/metadata' && req.method === 'GET') {
+        const meta = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'demo', 'telemetria_demo.json'), 'utf8')); } catch { return null; } })();
+        const contract = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'guion_produccion.json'), 'utf8')); } catch { return null; } })();
+        json(res, 200, { demo: meta, contrato: contract, mediciones: measureAll().corto });
+        return;
+      }
+
+      if (pathname === '/api/demo/video' && (req.method === 'GET' || req.method === 'HEAD')) {
+        const video = path.join(ROOT, 'data', 'demo', 'romero_en_ruinas_demo.mp4');
+        if (!fs.existsSync(video)) { json(res, 404, { error: 'Demo no encontrada' }); return; }
+        const size = fs.statSync(video).size;
+        const range = req.headers.range;
+        const headers = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' };
+        if (range) {
+          const [s, e] = range.replace(/bytes=/, '').split('-');
+          const start = Number(s) || 0;
+          const end = e ? Math.min(Number(e), size - 1) : size - 1;
+          if (start >= size || end < start) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }); res.end(); return; }
+          res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
+          if (req.method === 'HEAD') { res.end(); return; }
+          fs.createReadStream(video, { start, end }).pipe(res);
+        } else {
+          res.writeHead(200, { ...headers, 'Content-Length': size });
+          if (req.method === 'HEAD') { res.end(); return; }
+          fs.createReadStream(video).pipe(res);
+        }
+        return;
+      }
+
+      if (pathname === '/api/demo/script-diff' && req.method === 'GET') {
+        const antes = {
+          genre: 'zombis gore, blanco y negro con rojo saturado, 35mm, estilo Romero y Tarantino',
+          lighting: 'nocturna_fria',
+          estilo_render: 'B/N + ROJO',
+          escenas: [
+            'grano 35mm blanco y negro con charcos de rojo',
+            'sangre fresca en la piedra',
+            'sangre arterial rojo saturado sobre blanco y negro',
+            'contraluz rojo',
+            'salpicaduras rojas',
+            'plano final en blanco y negro con sangre en la lente',
+          ],
+        };
+        const brief = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'brief_demo.json'), 'utf8')); } catch { return {}; } })();
+        const contract = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'guion_produccion.json'), 'utf8')); } catch { return {}; } })();
+        const demo = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'demo', 'telemetria_demo.json'), 'utf8')); } catch { return {}; } })();
+        const cambios = [
+          { campo: 'brief.genre', antes: antes.genre, ahora: brief.genre, motivo: 'Prohibido blanco y negro; ultra gore a todo color' },
+          { campo: 'brief.lighting', antes: antes.lighting, ahora: brief.lighting, motivo: 'Contraste cromático rojo/ámbar/verde morgue' },
+          { campo: 'brief.scenes[0..5]', antes: antes.escenas.join(' | '), ahora: (brief.scenes || []).join(' | '), motivo: 'Vísceras, desgarros y sangre arterial en los 6 planos' },
+          { campo: 'guion_produccion.json → escenas[i].prompt_visual', antes: '...blanco y negro con rojo saturado...', ahora: '...ultra gore a todo color... SÍN blanco y negro', motivo: 'Cada prompt del contrato arrastra el estilo al motor MiniMax-H3' },
+          { campo: 'scripts/build_demo_film.py --style', antes: 'bn_rojo (concept frames B/N)', ahora: demo.estilo || 'ultra_gore_color', motivo: 'Demo visible en el reproductor: color + densidad de gore x2' },
+          { campo: 'kaggle/ONE_CELL.py · cmake', antes: 'cmake -B /content/sdcpp/build -DSD_CUDA=ON (rc=1)', ahora: 'cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON', motivo: 'Corrige CMake Error: source directory /content/HOLYai0wood sin CMakeLists.txt' },
+        ];
+        json(res, 200, {
+          guion: 'guion_produccion.json',
+          obra: 'Romero en ruinas',
+          planos: contract.escenas?.length ?? 0,
+          frames_contrato: 1356,
+          duracion_segundos: 64.5,
+          blanco_y_negro: demo.blanco_y_negro ?? false,
+          ultra_gore: demo.ultra_gore ?? true,
+          cambios,
+          donde_modificar: [
+            'data/brief_demo.json (genre, lighting, scenes)',
+            'guion_produccion.json (escenas[i].prompt_visual) → regenerar con python3 python/pipeline.py --brief data/brief_demo.json --out guion_produccion.json',
+            'kaggle/ONE_CELL.py (genre embebido + fix cmake -S)',
+            'scripts/build_demo_film.py (--style ultra_gore_color)',
+          ],
+        });
         return;
       }
 

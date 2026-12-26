@@ -64,7 +64,7 @@ assert metrics["vram_peak_mb"] <= vram and metrics["ram_peak_mb"] <= ram, "exced
 
 contract = pl.local_screenplay({
     "title": "Romero en ruinas",
-    "genre": "zombis gore, blanco y negro con rojo saturado, 35mm, estilo Romero y Tarantino",
+    "genre": "zombis ultra gore a todo color, sangre arterial y viscera, sin blanco y negro, 35mm, estilo Romero y Tarantino",
     "synopsis": "Una ciudad muerta. Elena y Clara, dos supervivientes, defienden una iglesia abandonada.",
     "num_scenes": 6, "clip_seconds": 10, "language": "es", "tone": "tenso",
     "continuity": "Elena_abrigo_gris_y_Clara_vestido_rojo", "lighting": "nocturna_fria",
@@ -98,15 +98,20 @@ except Exception as exc:
 
 print("== 4 · COMPILAR sd.cpp CUDA Y LEVANTAR sd-server :8368 ==")
 engine_ok = False
-if weights and sh(["bash", "-lc", "command -v cmake && command -v nvcc"]).returncode != 0:
+if weights and sh(["bash", "-lc", "export PATH=/usr/local/cuda/bin:$PATH; command -v cmake && command -v nvcc"]).returncode != 0:
     print("cmake ausente: instalando cmake/ninja via pip ($0)", flush=True)
     sh([sys.executable, "-m", "pip", "install", "-q", "cmake", "ninja"])
-if weights and sh(["bash", "-lc", "command -v cmake && command -v nvcc"]).returncode == 0:
+if weights and sh(["bash", "-lc", "export PATH=/usr/local/cuda/bin:$PATH; command -v cmake && command -v nvcc"]).returncode == 0:
     build = WORK / "sdcpp"
+    # -S OBLIGATORIO: sin -S, CMake toma el cwd (/content/HOLYai0wood) como fuente
+    # y falla con 'does not appear to contain CMakeLists.txt'.
     r = sh(["bash", "-lc",
-            f"git clone --depth 1 https://github.com/leejet/stable-diffusion.cpp.git {build} "
-            f"&& cmake -B {build}/build -DSD_CUDA=ON && cmake --build {build}/build -j"])
-    print("build sd.cpp rc:", r.returncode, (r.stderr or "")[-800:], flush=True)
+            f"export PATH=/usr/local/cuda/bin:$PATH; "
+            f"(test -f {build}/CMakeLists.txt || git clone --depth 1 "
+            f"https://github.com/leejet/stable-diffusion.cpp.git {build}) "
+            f"&& cmake -S {build} -B {build}/build -DSD_CUDA=ON "
+            f"&& cmake --build {build}/build -j"])
+    print("build sd.cpp rc:", r.returncode, (r.stderr or "")[-1500:], flush=True)
     if r.returncode == 0:
         max_vram = max(4, (vram - 1024) // 1024)
         cmd = [str(build / "build/bin/sd-server"), "-m", weights,

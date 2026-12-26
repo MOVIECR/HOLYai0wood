@@ -1,0 +1,102 @@
+{
+  "proyecto_id": "romero_en_ruinas",
+  "telemetria_cerebro": {
+    "estado_sistema": "optimo",
+    "herramientas_descubiertas": [
+      "guionista_local:0.0"
+    ],
+    "presupuesto_usado_usd": 0.0
+  },
+  "configuracion_hardware": {
+    "perfil": "kaggle_t4",
+    "modelo_seleccionado": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
+    "pasos_inferencia": 8,
+    "usar_light_vae": true
+  },
+  "escenas": [
+    {
+      "plano_id": 1,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "Una ciudad muerta, plano 1 de 6, cámara continua 24 fps, iluminacion nocturna_fria_con_contraluz_rojo_y_amber, coherencia Elena_abrigo_gris_y_Clara_vestido_rojo, estilo zombis ultra gore a todo color, sangre arterial, desgarros y vísceras, paleta roja, ámbar y verde morgue, 35mm, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "¿Quién queda ahí fuera?",
+        "tono": "tenso"
+      },
+      "estado_markov": {
+        "iluminacion": "nocturna_fria_con_contraluz_rojo_y_amber",
+        "continuidad_sujeto": "Elena_abrigo_gris_y_Clara_vestido_rojo"
+      }
+    },
+    {
+      "plano_id": 2,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "Elena y Clara, dos supervivientes hermosas y armadas, defienden una iglesia abandonada contra una horda de infectados mientras cae la noche, plano 2 de 6, cámara continua 24 fps, iluminacion nocturna_fria_con_contraluz_rojo_y_amber, coherencia Elena_abrigo_gris_y_Clara_vestido_rojo, estilo zombis ultra gore a todo color, sangre arterial, desgarros y vísceras, paleta roja, ámbar y verde morgue, 35mm, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Cierra la puerta. No mires atrás.",
+        "tono": "tenso"
+      },
+      "estado_markov": {
+        "iluminacion": "nocturna_fria_con_contraluz_rojo_y_amber",
+        "continuidad_sujeto": "Elena_abrigo_gris_y_Clara_vestido_rojo"
+      }
+    },
+    {
+      "plano_id": 3,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "Una ciudad muerta, plano 3 de 6, cámara continua 24 fps, iluminacion nocturna_fria_con_contraluz_rojo_y_amber, coherencia Elena_abrigo_gris_y_Clara_vestido_rojo, estilo zombis ultra gore a todo color, sangre arterial, desgarros y vísceras, paleta roja, ámbar y verde morgue, 35mm, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "¡No es humana!",
+        "tono": "tenso"
+      },
+      "estado_markov": {
+        "iluminacion": "nocturna_fria_con_contraluz_rojo_y_amber",
+        "continuidad_sujeto": "Elena_abrigo_gris_y_Clara_vestido_rojo"
+      }
+    },
+    {
+      "plano_id": 4,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "Elena y Clara, dos supervivientes hermosas y armadas, defienden una iglesia abandonada contra una horda de infectados mientras cae la noche, plano 4 de 6, cámara continua 24 fps, iluminacion nocturna_fria_con_contraluz_rojo_y_amber, coherencia Elena_abrigo_gris_y_Clara_vestido_rojo, estilo zombis ultra gore a todo color, sangre arterial, desgarros y vísceras, paleta roja, ámbar y verde morgue, 35mm, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "¡Atrás! ¡Atrás!",
+        "tono": "tenso"
+      },
+      "estado_markov": {
+        "iluminacion": "nocturna_fria_con_contraluz_rojo_y_amber",
+        "continuidad_sujeto": "Elena_abrigo_gris_y_Clara_vestido_rojo"
+      }
+    },
+    {
+      "plano_id": 5,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "Una ciudad muerta, plano 5 de 6, cámara continua 24 fps, iluminacion nocturna_fria_con_contraluz_rojo_y_amber, coherencia Elena_abrigo_gris_y_Clara_vestido_rojo, estilo zombis ultra gore a todo color, sangre arterial, desgarros y vísceras, paleta roja, ámbar y verde morgue, 35mm, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Cuenta los cartuchos.",
+        "tono": "tenso"
+      },
+      "estado_markov": {
+        "iluminacion": "nocturna_fria_con_contraluz_rojo_y_amber",
+        "continuidad_sujeto": "Elena_abrigo_gris_y_Clara_vestido_rojo"
+      }
+    },
+    {
+      "plano_id": 6,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "Elena y Clara, dos supervivientes hermosas y armadas, defienden una iglesia abandonada contra una horda de infectados mientras cae la noche, plano 6 de 6, cámara continua 24 fps, iluminacion nocturna_fria_con_contraluz_rojo_y_amber, coherencia Elena_abrigo_gris_y_Clara_vestido_rojo, estilo zombis ultra gore a todo color, sangre arterial, desgarros y vísceras, paleta roja, ámbar y verde morgue, 35mm, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Seguimos aquí.",
+        "tono": "tenso"
+      },
+      "estado_markov": {
+        "iluminacion": "nocturna_fria_con_contraluz_rojo_y_amber",
+        "continuidad_sujeto": "Elena_abrigo_gris_y_Clara_vestido_rojo"
+      }
+    }
+  ]
+}

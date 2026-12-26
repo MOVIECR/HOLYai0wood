@@ -53,12 +53,12 @@
           </div>
           <div class="field">
             <label for="g-genre">Género / estilo</label>
-            <input id="g-genre" type="text" value="zombis gore, blanco y negro con rojo saturado, 35mm">
+            <input id="g-genre" type="text" value="zombis ultra gore a todo color, sangre arterial, desgarros y vísceras, sin blanco y negro, 35mm, estilo Romero y Tarantino">
           </div>
         </div>
         <div class="field">
           <label for="g-synopsis">Sinopsis / idea <span class="hint">el punto de partida del guion</span></label>
-          <textarea id="g-synopsis" rows="4" placeholder="Una ciudad abandonada, un grupo de supervivientes y una iglesia convertida en refugio…"></textarea>
+          <textarea id="g-synopsis" rows="4">Una ciudad muerta. Elena y Clara, dos supervivientes hermosas y armadas, defienden una iglesia abandonada contra una horda de infectados mientras cae la noche.</textarea>
         </div>
         <div class="field-row">
           <div class="field">
@@ -73,11 +73,11 @@
         <div class="field-row">
           <div class="field">
             <label for="g-subject">Continuidad del sujeto</label>
-            <input id="g-subject" type="text" value="protagonista_abrigo_gris">
+            <input id="g-subject" type="text" value="Elena_abrigo_gris_y_Clara_vestido_rojo">
           </div>
           <div class="field">
             <label for="g-lighting">Iluminación base</label>
-            <input id="g-lighting" type="text" value="nocturna_fria">
+            <input id="g-lighting" type="text" value="nocturna_fria_con_contraluz_rojo_y_amber">
           </div>
         </div>
         <div class="field-row">
@@ -92,7 +92,12 @@
         </div>
         <div class="field">
           <label for="g-dialogue">Diálogo (opcional, uno por línea)</label>
-          <textarea id="g-dialogue" rows="2" placeholder="¿Quién queda ahí fuera?"></textarea>
+          <textarea id="g-dialogue" rows="2">¿Quién queda ahí fuera?
+Cierra la puerta. No mires atrás.
+¡No es humana!
+¡Atrás! ¡Atrás!
+Cuenta los cartuchos.
+Seguimos aquí.</textarea>
         </div>
 
         <div class="panel-heading" style="margin-top:18px"><span class="chapter">02</span><h2>Hardware &amp; Groq ($0)</h2></div>
@@ -133,6 +138,23 @@
       </div>
 
       <div class="column-stack">
+        <div class="panel" id="demo-panel">
+          <div class="panel-heading"><span class="chapter">▶</span><h2>Corto · «Romero en ruinas»</h2>
+            <a id="demo-download" class="btn btn-ghost btn-sm" style="margin-left:auto" href="/api/demo/video" download="romero_en_ruinas_demo.mp4">Descargar MP4</a>
+          </div>
+          <video id="demo-video" controls preload="metadata" poster=""
+            style="width:100%;max-height:360px;background:#08080a;border-radius:6px" src="/api/demo/video"></video>
+          <div id="demo-meta" class="research-summary">Cargando metadatos reales…</div>
+          <details id="demo-diff-box" class="research-out">
+            <summary>Qué se modificó del guion (B/N + rojo → ULTRA GORE a TODO COLOR)</summary>
+            <div id="demo-diff" class="research-out"></div>
+          </details>
+          <div class="brain-actions" style="flex-wrap:wrap;gap:6px">
+            <button id="demo-diff-load" class="btn btn-ghost btn-sm" type="button">Ver cambios exactos del guion</button>
+            <button id="demo-apply-contract" class="btn btn-primary btn-sm" type="button">Cargar guion_produccion.json en el editor</button>
+          </div>
+        </div>
+
         <div class="panel">
           <div class="panel-heading"><span class="chapter">03</span><h2>Telemetría &amp; Viabilidad</h2>
             <button id="g-research" class="btn btn-ghost btn-sm" type="button" style="margin-left:auto">Investigar repos</button>
@@ -176,6 +198,16 @@
           </div>
           <pre id="k-cpu-out" class="research-out" style="white-space:pre-wrap">Activo: Colab CPU 12 h hasta confirmar GPU T4 · $0.00 · Guion primero: guion_produccion.json («Romero en ruinas»)</pre>
           <pre id="k-cognitive-out" class="research-out" style="white-space:pre-wrap"></pre>
+          <details class="research-out" style="margin-top:8px">
+            <summary>Medir todo: pegar log literal de auditoría Colab/Kaggle (incluye errores CMake)</summary>
+            <textarea id="k-audit-log" class="json-editor" rows="6" spellcheck="false"
+              placeholder="Pega aquí el bloque completo == A · AUDITORIA REAL DE HARDWARE == ... == 6 · TELEMETRIA Y CALIBRACION =="></textarea>
+            <div class="brain-actions">
+              <button id="k-audit-ingest" class="btn btn-primary btn-sm" type="button">Medir, diagnosticar y aprender del log</button>
+              <button id="k-cognitive-measure" class="btn btn-ghost btn-sm" type="button">Medir entorno actual</button>
+            </div>
+            <pre id="k-audit-out" class="research-out" style="white-space:pre-wrap"></pre>
+          </details>
         </div>
 
         <div class="panel">

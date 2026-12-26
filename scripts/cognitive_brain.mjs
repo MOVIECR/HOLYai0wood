@@ -6,7 +6,9 @@ import {
   PROYECTO, MEMORIA_TSV, BIBLIA, COGNITIVE_STATE,
   readMemory, topMemory, addMemory, createReputations, trustScore,
   reinforce, PageHinkley, scoutImprovements, formatIteration, runIteration,
+  ingestAuditLog,
 } from '../src/cognitive_brain.js';
+import { measureAll } from '../src/audit_intel.js';
 import { listBackends } from '../src/compute_registry.js';
 
 const args = process.argv.slice(2);
@@ -71,6 +73,25 @@ if (flag('--drift')) {
   for (const x of String(val('--drift', '')).split(',').map(Number).filter(Number.isFinite)) {
     console.log(JSON.stringify(ph.update(x)));
   }
+  process.exit(0);
+}
+if (flag('--measure')) {
+  console.log(JSON.stringify(measureAll(), null, 2));
+  process.exit(0);
+}
+if (flag('--audit')) {
+  const file = val('--audit');
+  const raw = file === 'stdin' || !fs.existsSync(file)
+    ? fs.readFileSync(0, 'utf8') : fs.readFileSync(file, 'utf8');
+  const res = ingestAuditLog(raw, {
+    id: val('--id', `ITER_HOLY_${String(Date.now()).slice(-6)}`),
+    file: TSV, outFile: STATE,
+  });
+  console.log(res.block);
+  console.log('\n--- AUDITORIA MEDIDA ---');
+  console.log(JSON.stringify({ hardware: res.auditoria.hardware, contrato: res.auditoria.contrato,
+    compilacion: res.auditoria.compilacion, render: res.auditoria.render,
+    diagnosticos: res.diagnosticos.map(d => ({ id: d.id, impact_score: d.impact_score, causa: d.causa })) }, null, 2));
   process.exit(0);
 }
 

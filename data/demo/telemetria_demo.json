@@ -1,0 +1,40 @@
+{
+  "archivo": "data/demo/romero_en_ruinas_demo.mp4",
+  "duracion_segundos": 64.5,
+  "frames_totales": 1548,
+  "resolucion": "768x448",
+  "fps": 24,
+  "planos": 6,
+  "composicion_ms_por_frame": 11.99,
+  "tamano_mb": 8.37,
+  "presupuesto_usado_usd": 0.0,
+  "motor": "concept frames PIL + ffmpeg (sin GPU)",
+  "estilo": "ultra_gore_color",
+  "blanco_y_negro": false,
+  "ultra_gore": true,
+  "telemetria_estimada": {
+    "weights_mb": 10900,
+    "te_offload_mb": 0,
+    "vram_peak_mb": 5674,
+    "ram_peak_mb": 11790,
+    "ms_per_frame": 294,
+    "vram_budget_mb": 15000,
+    "ram_budget_mb": 29000,
+    "margen_vram_mb": 9326,
+    "margen_ram_mb": 17210,
+    "compute_compatible": true,
+    "estado": "optimo",
+    "presupuesto_usado_usd": 0.0,
+    "frame_grid_24fps": [
+      226,
+      226,
+      226,
+      226,
+      226,
+      226
+    ],
+    "total_frames": 1356,
+    "estimated_render_ms": 398664,
+    "estimated_render_minutes": 6.64
+  }
+}

@@ -130,10 +130,32 @@ async function init() {
     $('g-groq-key').value = localStorage.getItem(GROQ_KEY_STORE) || '';
     $('g-profile').value = 'kaggle_t4';
     syncHardwareForm('kaggle_t4');
-    const [cal, brain] = await Promise.all([api('/api/calibracion'), api('/api/brain')]);
+    const [cal, brain, demo, cog] = await Promise.all([
+      api('/api/calibracion'), api('/api/brain'),
+      api('/api/demo/metadata'), api('/api/cognitive'),
+    ]);
     $('g-calib').textContent = cal.calibrado
       ? `Calibración activa · ${cal.muestras} muestras · vram_scale ${cal.vram_scale} · ms_scale ${cal.ms_scale}`
       : `Calibración pendiente de telemetría real · investigación: ${brain.investigacion?.count || 0} repos (${brain.investigacion?.integrables || 0} integrables)`;
+    if (demo.contrato) $('g-json').value = JSON.stringify(demo.contrato, null, 2);
+    const d = demo.mediciones || demo.demo || {};
+    $('demo-meta').innerHTML = `<strong>${esc(d.resolucion || '768x448')} · ${esc(d.fps || 24)} fps · ${esc(d.frames_totales || 0)} frames · ${esc(d.duracion_segundos || 0)} s · ${esc(d.tamano_mb || 0)} MB</strong>
+      · Estilo: <strong>${esc(d.estilo || 'ultra_gore_color')}</strong> (blanco y negro: ${d.blanco_y_negro ? 'SÍ' : 'NO'}, ultra gore: ${d.ultra_gore ? 'SÍ' : 'NO'})
+      · Motor: ${esc(d.motor || 'concept frames PIL + ffmpeg')} · $0.00<br>
+      Medición local: CPU ${esc(cog.mediciones?.entorno_local?.cpu || '?')} · ${esc(cog.mediciones?.entorno_local?.nucleos || '?')} núcleos ·
+      RAM ${esc(cog.mediciones?.entorno_local?.ram_total_mb || '?')} MB · GPU local: ${cog.mediciones?.entorno_local?.gpu_local ? 'SÍ' : 'NO'} ·
+      memoria TSV: ${cog.memoria_total || 0} reglas`;
+    if (cog.auditoria_colab) {
+      $('k-audit-out').textContent = `Última auditoría Colab ingestada:\n` + JSON.stringify({
+        gpu: cog.auditoria_colab.hardware?.gpu_nombre,
+        vram_mb: cog.auditoria_colab.hardware?.vram_mb,
+        ram_mb: cog.auditoria_colab.hardware?.ram_mb,
+        modelo: cog.auditoria_colab.contrato?.modelo_automatico,
+        build_rc: cog.auditoria_colab.compilacion?.rc,
+        render_real: cog.auditoria_colab.render?.inferencia_real,
+        diagnosticos: cog.auditoria_colab.diagnosticos?.map(x => `${x.id} (impact=${x.impact_score})`),
+      }, null, 2);
+    }
   } catch (err) {
     toast(`Catálogo no disponible: ${err.message}`, 'error');
   }
@@ -217,6 +239,68 @@ $('k-cognitive-iter').addEventListener('click', async () => {
   } catch (err) {
     $('k-cognitive-out').textContent = `Error: ${err.message}`;
     toast(err.message, 'error');
+  }
+});
+
+function renderScriptDiff(data) {
+  $('demo-diff-box').open = true;
+  $('demo-diff').innerHTML = `<div class="research-summary">
+      <strong>guion_produccion.json</strong> · ${data.planos} planos · ${data.frames_contrato} frames · ${data.duracion_segundos} s
+      · blanco y negro: <strong>${data.blanco_y_negro ? 'SÍ' : 'NO'}</strong> · ultra gore: <strong>${data.ultra_gore ? 'SÍ' : 'NO'}</strong>
+    </div>` + data.cambios.map(c => `<div class="research-item">
+      <strong>${esc(c.campo)}</strong><br>
+      <span>ANTES: ${esc(c.antes)}</span><br>
+      <span>AHORA: ${esc(c.ahora)}</span><br>
+      <span>${esc(c.motivo)}</span>
+    </div>`).join('') + `<div class="research-summary">Dónde modificar: ${data.donde_modificar.map(esc).join(' · ')}</div>`;
+}
+
+$('demo-diff-load').addEventListener('click', async () => {
+  try { renderScriptDiff(await api('/api/demo/script-diff')); }
+  catch (err) { toast(err.message, 'error'); }
+});
+
+$('demo-apply-contract').addEventListener('click', async () => {
+  try {
+    const data = await api('/api/demo/metadata');
+    $('g-json').value = JSON.stringify(data.contrato, null, 2);
+    document.querySelector('[data-view="guion"]').click();
+    toast('guion_produccion.json (ultra gore a todo color) cargado en el editor', 'ok');
+  } catch (err) { toast(err.message, 'error'); }
+});
+
+$('k-cognitive-measure').addEventListener('click', async () => {
+  try {
+    const cog = await api('/api/cognitive');
+    $('k-cognitive-out').textContent = JSON.stringify(cog.mediciones, null, 2);
+    toast('Mediciones reales del entorno actualizadas', 'ok');
+  } catch (err) { toast(err.message, 'error'); }
+});
+
+$('k-audit-ingest').addEventListener('click', async () => {
+  const log = $('k-audit-log').value.trim();
+  if (!log) { toast('Pega primero el log literal de Colab/Kaggle', 'error'); return; }
+  const btn = $('k-audit-ingest');
+  btn.disabled = true;
+  btn.textContent = 'Midiendo…';
+  try {
+    const r = await api('/api/cognitive/audit', { method: 'POST', body: { log } });
+    $('k-audit-out').textContent = r.block + '\n\n--- DATOS MEDIDOS DEL LOG ---\n' + JSON.stringify({
+      hardware: r.auditoria.hardware,
+      contrato: r.auditoria.contrato,
+      descarga: r.auditoria.descarga,
+      compilacion: r.auditoria.compilacion,
+      render: r.auditoria.render,
+      diagnosticos: r.diagnosticos.map(d => ({ id: d.id, impact_score: d.impact_score, causa: d.causa })),
+      latencia_ingesta_ms: r.latencia_ingesta_ms,
+    }, null, 2);
+    toast(`Auditoría aprendida: ${r.diagnosticos.length} diagnósticos · ${r.memoria_total} reglas`, 'ok');
+  } catch (err) {
+    $('k-audit-out').textContent = `Error: ${err.message}`;
+    toast(err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Medir, diagnosticar y aprender del log';
   }
 });
 

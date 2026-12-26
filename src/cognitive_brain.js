@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listBackends } from './compute_registry.js';
+import { parseAuditLog, diagnoseAudit, measureAll } from './audit_intel.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const MEMORIA_TSV = path.join(ROOT, 'CEREBRO', 'memoria.tsv');
@@ -14,7 +15,7 @@ export const COGNITIVE_STATE = path.join(ROOT, 'data', 'cognitive_state.json');
 export const PROYECTO = {
   nombre: 'HOLYai0wood Studio',
   obra: 'Romero en ruinas',
-  objetivo: '6 planos MiniMax-H3 reales (video + audio estéreo, diálogo es, B/N + rojo saturado, 35mm)',
+  objetivo: '6 planos MiniMax-H3 reales (video + audio estéreo, diálogo es, ULTRA GORE a TODO COLOR, 35mm; sin blanco y negro)',
   restricciones: ['$0.00', '100% open source', 'sin alucinaciones de hardware', 'sin datos simulados'],
   contrato: 'guion_produccion.json (única fuente de verdad entre etapas)',
   cerebros: ['Vigía GPU (src/watchdog.js)', 'Orquesta CPU (src/cpu_orchestrator.js)'],
@@ -110,6 +111,7 @@ export function scoutImprovements(state = {}, reputations = createReputations())
   const bench = readJsonSafe(path.join(ROOT, 'data', 'cpu_benchmark.json'));
   const watch = readJsonSafe(path.join(ROOT, 'data', 'watchdog.json'));
   const research = readJsonSafe(path.join(ROOT, 'data', 'research.json'));
+  const audit = readJsonSafe(path.join(ROOT, 'data', 'colab_real', 'audit_ultimo.json'));
   const cpuRecs = (() => {
     try {
       return fs.readFileSync(path.join(ROOT, 'data', 'colab_real', 'guion_produccion.telemetria.jsonl'), 'utf8')
@@ -149,9 +151,14 @@ export function scoutImprovements(state = {}, reputations = createReputations())
       aisle: 'research',
     });
   }
+  if (audit?.diagnosticos?.length) {
+    for (const diag of audit.diagnosticos) {
+      if (!ideas.some(x => x.id === diag.id)) ideas.push({ ...diag });
+    }
+  }
   const ranked = ideas.sort((a, b) => b.impact_score - a.impact_score);
   const learned = ranked.map(x => `${x.id}: ${x.evidencia} (impact=${x.impact_score})`);
-  const applied = ranked.filter(x => x.aisle === 'cpu').map(x => x.accion);
+  const applied = ranked.filter(x => x.id.startsWith('cmake_') || x.aisle === 'cpu').map(x => x.accion);
   if (!applied.length) applied.push('Memoria TSV actualizada; sin cambios de código hasta medición GPU real.');
   const meilleur = Object.entries(reputations).sort((a, b) => sampleBeta(b[1]) - sampleBeta(a[1]))[0];
   return {
@@ -211,3 +218,32 @@ export function runIteration({ id = 'ITER_HOLY_001', state = {}, file = MEMORIA_
   }
   return result;
 }
+
+/** Ingesta literal de un log de auditoría Colab/Kaggle: mide todo, diagnostica y aprende. */
+export function ingestAuditLog(raw, { id = `ITER_HOLY_${String(Date.now()).slice(-6)}`,
+  file = MEMORIA_TSV, outFile = COGNITIVE_STATE, state = null, dryRun = false } = {}) {
+  const parsed = parseAuditLog(raw);
+  const diagnosticos = diagnoseAudit(parsed);
+  const record = { ...parsed, diagnosticos };
+  const auditFile = path.join(ROOT, 'data', 'colab_real', 'audit_ultimo.json');
+  const memory_commit = [];
+  if (!dryRun) {
+    fs.mkdirSync(path.dirname(auditFile), { recursive: true });
+    fs.writeFileSync(auditFile, JSON.stringify(record, null, 2) + '\n', 'utf8');
+    for (const d of diagnosticos) {
+      const m = addMemory({ contexto: d.aisle, regla: `${d.id} => ${d.accion}`,
+        impact_score: d.impact_score, file });
+      if (m.added) memory_commit.push(m.line);
+    }
+  }
+  const prev = state || readJsonSafe(outFile, {});
+  const result = runIteration({ id, state: prev, file, outFile: dryRun ? null : outFile });
+  result.auditoria = record;
+  result.diagnosticos = diagnosticos;
+  result.mediciones = measureAll();
+  result.memoria_commit_auditoria = memory_commit;
+  result.dry_run = dryRun;
+  return result;
+}
+
+export { parseAuditLog, diagnoseAudit, measureAll };

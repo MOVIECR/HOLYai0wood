@@ -9,8 +9,10 @@
   100% open source, presupuesto **$0**, sin inventar mediciones ni hardware.
 - **Guion de arranque (primer guion en pruebas):** **`guion_produccion.json` — «Romero en ruinas»**,
   6 planos / 1356 frames estimados / 64,5 s a 24 fps / 768×448; Elena (abrigo gris) y Clara (vestido rojo),
-  B/N + rojo saturado, 35mm. Demo PIL+ffmpeg ya renderizada: `data/demo/romero_en_ruinas_demo.mp4`
-  (68,75 s, 1650 frames, 9,48 ms/frame, 8,48 MB, **no MiniMax-H3**).
+  **ULTRA GORE a TODO COLOR** (sin blanco y negro), 35mm. Demo PIL+ffmpeg ya renderizada:
+  `data/demo/romero_en_ruinas_demo.mp4` (64,5 s, 1548 frames = 1356 del contrato + 192 cartelas,
+  11,99 ms/frame, 8,37 MB, `estilo=ultra_gore_color`, `blanco_y_negro=false`, **no MiniMax-H3**),
+  visible en el panel «▶ Corto · Romero en ruinas» del Studio (`/api/demo/video`, soporta Range).
 
 ## 2. Arquitectura técnica (cómo funciona)
 - `src/server.js` + `public/` · panel interactivo, endpoints `/api/computo`, `/api/watchdog/probe`,
@@ -23,9 +25,12 @@
      `data/watchdog.json`, `--update --max-hours 12` sobre kernel Kaggle existente.
   2. **Orquesta CPU 12 h** (`src/cpu_orchestrator.js`, `python/cpu_benchmark.py`,
      `colab/ONE_CELL_CPU.py`): 4 especialistas MoA + 6 etapas + gate por `inferencia_real`.
-- **Cerebro Cognitivo** (`src/cognitive_brain.js`, `scripts/cognitive_brain.mjs`): memoria TSV
-  (`CEREBRO/memoria.tsv`), grafo de conocimiento (`CEREBRO/grafo.json`), reputaciones
-  Beta(α, β) con Thompson Sampling, Page-Hinkley para drift y búsqueda de mejoras por iteración.
+- **Cerebro Cognitivo** (`src/cognitive_brain.js`, `src/audit_intel.js`, `scripts/cognitive_brain.mjs`):
+  memoria TSV (`CEREBRO/memoria.tsv`), grafo (`CEREBRO/grafo.json`), reputaciones Beta(α, β) con
+  Thompson Sampling, Page-Hinkley para drift, **instrumentación total** (`measureAll()`: CPU, RAM,
+  disco, `/dev/dri`, ffprobe real del MP4, contrato, telemetría, watchdog, calibración) e
+  **ingesta de logs literales** (`parseAuditLog` + `diagnoseAudit` → `data/colab_real/audit_ultimo.json`,
+  `POST /api/cognitive/audit`, CLI `--audit <archivo>`, `--measure`).
 - **Anti-sintético:** `scripts/receive_telemetry.py` y `src/calibrate.js` exigen
   `inferencia_real === true`; excluyen `preview===true`, `sintetico`, `vram==null && ms<10`
   y `concept_cpu` (ms mediana 1.375). `data/calibracion.json` solo se escribe con datos reales.
@@ -36,7 +41,8 @@
 | Colab CPU 12 h | `nproc=2`, `12 Gi` RAM, `108 G` disco, `GPU_LOCAL: False`, `$0.00`; composición `1356 frames / 41731 ms = 31 ms/frame` | baseline concept, `inferencia_real:false`, `receive_telemetry.py rc=1` |
 | Kaggle T4 | `whoami=andreyrojas`, cuota `0s/108000s`, 2 sesiones GPU ocupadas → `Maximum batch GPU session count of 2 reached`; «No Active Events» en UI | no hay slot desde sandbox (`ECONNRESET`); usar Colab T4 o cancelar sesiones en UI |
 | Sandbox local | `cores:2`, `RAM 3940 MB`, sin `/dev/dri`, sin `/dev/nvidia*`, sin `cmake` | sin GPU local; `concept_frames_stdlib 186 ms/frame` |
-| Pendiente | `data/calibracion.json` ausente (`calibrado:false, muestras:0`) | **no hay ninguna medición MiniMax-H3 GPU todavía** |
+| Colab T4 (log real pegado, `ITER_HOLY_003`) | `Tesla T4 15360 MiB, driver 580.82.07`, `RAM 12975 MB`, `DISCO_LIBRE 115238 MB`, `PERFIL=local_low_vram`; `modelo=unsloth/MiniMax-H3-GGUF:Q2_K`, `estimado VRAM/RAM=3375/7511 MB`, `202 ms/frame`, `~4.57 min`, `optimo`, `$0.00`; pesos `6.72 GB @ 195 MB/s`; **`build sd.cpp rc: 1`** `CMake Error: source directory "/content/HOLYai0wood" does not appear to contain CMakeLists.txt` | causa raíz: `cmake -B ...` sin `-S /content/sdcpp`; **corregido** a `cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON` en `kaggle/ONE_CELL.py` + notebook regenerado |
+| Pendiente | `data/calibracion.json` ausente (`calibrado:false, muestras:0`); `SIN RENDER GPU REAL` | **no hay ninguna medición MiniMax-H3 GPU todavía**; al re-ejecutar la celda corregida se reutiliza la caché de 6,72 GB y se genera `CALIBRACION_JSONL` |
 
 ## 4. Protocolo de arranque iterativo
 1. Fijar guion: `guion_produccion.json` («Romero en ruinas», 6 planos) — único punto de partida.
@@ -66,6 +72,15 @@ Linear (seguimiento de mejoras), Gmail/Calendar (alertas y agenda de iteraciones
 10. `google_calendar` → evento recurrente diario `1cvdenhbul77cvdeev91iruahg` (7 días desde 2026-12-27): iteración del Cerebro Vigía.
 
 ## 6. Lecciones de memoria (X-RAY · impacto)
+- **Estilo del corto fijado por el usuario:** PROHIBIDO blanco y negro; **ULTRA GORE a TODO COLOR**.
+  Se modifica `data/brief_demo.json` (genre/lighting/scenes) → `guion_produccion.json`
+  (`escenas[i].prompt_visual`), `kaggle/ONE_CELL.py` (genre embebido) y
+  `scripts/build_demo_film.py --style ultra_gore_color` (color + densidad de gore ×2).
+  El Studio muestra el diff exacto en `/api/demo/script-diff` y reproduce el MP4 en `/api/demo/video`.
+- **CMake en Colab/Kaggle:** `cmake -B <build>` sin `-S <src>` usa el cwd del repo como fuente y falla
+  (`rc: 1`). Siempre `cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON`.
+- Medir todo antes de actuar: `node scripts/cognitive_brain.mjs --measure` y pegar el log en
+  `/api/cognitive/audit`; las estimaciones de huella NO son mediciones (`inferencia_real:false`).
 - La evidencia manda sobre la opinión: jamás marcar `calibrado:true` con `inferencia_real:false`.
 - `--update` sobre kernel existente en vez de crear notebooks nuevos (`429 Too many new notebooks created`).
 - Commits del puente con `[skip-kaggle] [skip-calibracion]` para no disparar workflows.

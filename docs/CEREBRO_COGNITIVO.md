@@ -6,10 +6,42 @@ grafo, bloque `[ITERATION_ID]`, evidencia > opinión) y de `Arquitectura_Orquest
 (MoA, Thompson Sampling Beta(α, β), Page-Hinkley, RLAIF, memoria dual), adaptados a $0 y sin copiar
 credenciales de terceros.
 
-## Guion primero (fijado)
+## Guion primero (fijado) y estilo revisado
 **`guion_produccion.json` — «Romero en ruinas»**, 6 planos / 1356 frames / 64,5 s a 24 fps / 768×448,
-Elena (abrigo gris) + Clara (vestido rojo), B/N + rojo saturado, 35mm, diálogo es.
-Demo PIL+ffmpeg disponible en `data/demo/romero_en_ruinas_demo.mp4` (**no** MiniMax-H3).
+Elena (abrigo gris) + Clara (vestido rojo), **ULTRA GORE a TODO COLOR (sin blanco y negro)**,
+35mm, diálogo es. El usuario prohibió el B/N y exigió ultra gore.
+
+**Corto visible en el Studio**: `data/demo/romero_en_ruinas_demo.mp4` servido en `/api/demo/video`
+(con soporte HTTP Range) y reproducido en el panel «▶ Corto · Romero en ruinas». Medido con ffprobe:
+64,5 s, 768×448, 1088 kbps, 1548 frames (1356 del contrato + 192 cartelas), 8,37 MB,
+11,99 ms/frame, `estilo=ultra_gore_color`, `blanco_y_negro=false`, `ultra_gore=true`, $0.00
+(**concept frames PIL + ffmpeg, NO MiniMax-H3**).
+
+### Qué se modificó del guion (`GET /api/demo/script-diff`)
+| Archivo / campo | Antes | Ahora |
+|---|---|---|
+| `data/brief_demo.json` → `genre` | «zombis gore, blanco y negro con rojo saturado, 35mm…» | «zombis ultra gore a todo color, sangre arterial, desgarros y vísceras… SIN blanco y negro» |
+| `brief.lighting` | `nocturna_fria` | `nocturna_fria_con_contraluz_rojo_y_amber` |
+| `brief.scenes[0..5]` | B/N + acentos rojos | todo color, vísceras, desgarros y sangre arterial en los 6 planos |
+| `guion_produccion.json` → `escenas[i].prompt_visual` | «…blanco y negro con rojo saturado…» | «…ultra gore a todo color… SIN blanco y negro» |
+| `kaggle/ONE_CELL.py` → genre embebido | B/N + rojo | ultra gore a todo color |
+| `scripts/build_demo_film.py` | `bn_rojo` | `--style ultra_gore_color`, densidad de gore ×2, etalonaje cromático |
+| `kaggle/ONE_CELL.py` → compilación | `cmake -B /content/sdcpp/build -DSD_CUDA=ON` (`rc=1`) | `cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON` |
+
+## Medir todo e inteligencia del cerebro (`src/audit_intel.js`)
+- `measureAll()` mide CPU/núcleos, RAM total/libre, disco libre, `/dev/dri` y `/dev/nvidia*`,
+  sonda real del MP4 con ffmpeg (duración, bitrate, resolución), contrato, `telemetria_demo.json`,
+  `data/calibracion.json`, `cpu_benchmark.json`, `watchdog.json`,telemetría JSONL y última auditoría.
+- `parseAuditLog(log)` + `diagnoseAudit()` extraen **toda** magnitud literal de un log de Colab/Kaggle
+  (hardware, perfil autodetectado, huella estimada, descarga GB/MB·s⁻¹, `rc` de compilación,
+  `CMake Error`, render por plano) y generan reglas con `impact_score` e `APPLIED`.
+- Endpoints: `GET /api/cognitive` (incluye `mediciones`), `POST /api/cognitive/audit` (`dry_run`
+  opcional), `GET /api/demo/video`, `GET /api/demo/metadata`, `GET /api/demo/script-diff`.
+- CLI: `node scripts/cognitive_brain.mjs --measure` y `--audit <archivo>` (o `stdin`).
+- **`ITER_HOLY_003`** aprendió del log T4 real del usuario: `Tesla T4 15360 MiB`, `RAM 12975 MB`,
+  `Q2_K`, `3375/7511 MB`, `202 ms/frame`, `6.72 GB @ 195 MB/s`, `rc=1`,
+  `cmake_source_dir_faltante (impact=10)`, `render_gpu_no_ejecutado (impact=9)`. La celda corregida
+  ya está en `colab/HOLYai0wood_H3_T4.ipynb` y reutiliza la caché de pesos.
 
 ## Componentes
 | Archivo | Rol |
@@ -59,4 +91,5 @@ Los 10 conectores están `enabled` y fueron invocados por API en `ITER_HOLY_001`
 | 10 | `google_calendar` | Evento diario de iteración del Cerebro Vigía (7 días) |
 
 ## Pruebas
-`npm test` → **57/57** (8 nuevos tests en `test/cognitive_brain.test.js`); `python3 -m unittest discover -s python` → **10/10**.
+`npm test` → **62/62** (8 en `test/cognitive_brain.test.js` + 5 nuevos en `test/audit_intel.test.js`);
+`python3 -m unittest discover -s python` → **10/10**; 3 notebooks validados con `nbformat.validate`.

@@ -96,8 +96,9 @@ def main() -> int:
     args = p.parse_args()
     contract = json.loads(Path(args.contract).read_text(encoding="utf-8")) if args.contract else pl.local_screenplay({
         "title": "Romero en ruinas",
+        "genre": "zombis ultra gore a todo color, sangre arterial y viscera, sin blanco y negro, 35mm, estilo Romero y Tarantino",
         "synopsis": "Un grupo de supervivientes defiende una iglesia abandonada mientras la ciudad cae.",
-        "num_scenes": 4, "clip_seconds": 10, "perfil": "kaggle_t4",
+        "num_scenes": 6, "clip_seconds": 10, "perfil": "kaggle_t4",
     })
     nb = build_notebook(contract, args.engine_cmd, args.engine_url, args.branch)
     out = Path(args.out)

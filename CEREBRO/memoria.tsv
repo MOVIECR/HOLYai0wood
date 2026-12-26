@@ -1,2 +1,6 @@
 2026-12-26T17:54:30.960Z|gpu|calibracion_gpu_pendiente => Ejecutar celda T4 en Colab o que el Vigía libere slot Kaggle para medir VRAM/RAM/ms reales por plano.|10
 2026-12-26T17:54:30.960Z|cpu|benchmark_sin_inferencia_neuronal => Proveer --engine-cmd con sd.cpp/diffusers/ComfyUI CPU real para medir inferencia; no declarar render neuronal sobre concept frames.|8
+2026-12-26T18:32:49.201Z|gpu|cmake_source_dir_faltante => Usar cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON (ya corregido en kaggle/ONE_CELL.py y colab/HOLYai0wood_H3_T4.ipynb).|10
+2026-12-26T18:32:49.201Z|gpu|render_gpu_no_ejecutado => Volver a ejecutar la celda T4 corregida y pegar CALIBRACION_JSONL para calibrar con inferencia_real:true.|9
+2026-12-26T18:32:49.201Z|gpu|perfil_autodetectado_local_low_vram => El autoselector eligió Q2_K y auditó la huella antes de descargar: 3375/4096 MB VRAM, 7511/16000 MB RAM, estado=optimo.|7
+2026-12-26T18:32:49.201Z|gpu|pesos_reales_descargados => Reutilizar la caché al re-ejecutar: no vuelve a descargar los 6.72 GB.|6

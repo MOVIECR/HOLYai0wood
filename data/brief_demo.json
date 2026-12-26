@@ -1,0 +1,22 @@
+{
+  "title": "Romero en ruinas",
+  "genre": "zombis ultra gore a todo color, sangre arterial, desgarros y vísceras, paleta roja, ámbar y verde morgue, 35mm, estilo Romero y Tarantino, SIN blanco y negro",
+  "synopsis": "Una ciudad muerta. Elena y Clara, dos supervivientes hermosas y armadas, defienden una iglesia abandonada contra una horda de infectados mientras cae la noche.",
+  "language": "es",
+  "tone": "tenso",
+  "continuity": "Elena_abrigo_gris_y_Clara_vestido_rojo",
+  "lighting": "nocturna_fria_con_contraluz_rojo_y_amber",
+  "numScenes": 6,
+  "clipSeconds": 10,
+  "dialogue": ["¿Quién queda ahí fuera?", "Cierra la puerta. No mires atrás.", "¡No es humana!", "¡Atrás! ¡Atrás!", "Cuenta los cartuchos.", "Seguimos aquí."],
+  "perfil": "kaggle_t4",
+  "subject": "Elena_abrigo_gris_y_Clara_vestido_rojo",
+  "scenes": [
+    "Plano abierto a TODO COLOR de la calle principal: farolas ámbar parpadean en niebla verdosa, siluetas de zombis avanzan con jirones de piel y sangre fresca, charcos de sangre arterial reflejan la luz roja, grano 35mm cromático",
+    "Elena (abrigo gris) y Clara (vestido rojo) en la sacristía a todo color, iluminadas por linterna cálida y contraluz rojo, sangre espesa y vísceras sobre la piedra, primeros planos tensos con salpicaduras arteriales",
+    "Impacto ultra gore en primer plano a todo color: mandíbula desgarrada, sangre arterial rojo brillante y tejido expuesto sobre piel pálida verdosa, cámara lenta y corte seco estilo Tarantino",
+    "La puerta de madera cede: astillas, manos ensangrentadas de infectados forzando la entrada, vísceras arrastradas, contraluz rojo y ámbar, humo y polvo suspendido, todo color",
+    "Tiroteo en el pasillo de la iglesia a todo color: fogonazos ámbar, casquillos en el aire, explosiones de sangre arterial y restos orgánicos contra los muros, cámara inclinada y montaje frenético",
+    "Amanecer rojo y ámbar sobre el campanario a todo color: Elena y Clara en silueta, la horda ensangrentada abajo, plano final con sangre brillante en la lente, sin blanco y negro"
+  ]
+}

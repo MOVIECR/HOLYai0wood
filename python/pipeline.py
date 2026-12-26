@@ -300,8 +300,8 @@ def local_screenplay(brief: dict[str, Any]) -> dict[str, Any]:
     hw = ConfiguracionHardware(perfil=perfil, modelo_seleccionado=modelo,
                                pasos_inferencia=pasos, usar_light_vae=light_vae)
     sentences = brief.get("escenas") or [s.strip() for s in re.split(r"[.!?\n]+", brief.get("synopsis", "")) if s.strip()]
-    count = max(1, min(12, int(brief.get("num_scenes", len(sentences) or 4))))
-    clip = max(5, min(15, float(brief.get("clip_seconds", 10))))
+    count = max(1, min(12, int(brief.get("num_scenes", brief.get("numScenes", len(sentences) or 4)))))
+    clip = max(5, min(15, float(brief.get("clip_seconds", brief.get("clipSeconds", 10)))))
     frames = align_h3_frames(clip)
     subject = brief.get("continuity") or "sujeto_principal"
     lighting = brief.get("lighting") or "nocturna_fria"
@@ -658,8 +658,11 @@ async def run(args: argparse.Namespace) -> int:
         if args.synopsis:
             brief["synopsis"] = args.synopsis
         brief.update({"perfil": args.profile,
-                      "pasos_inferencia": args.steps, "usar_light_vae": args.light_vae,
-                      "num_scenes": args.num_scenes, "clip_seconds": args.clip_seconds})
+                      "pasos_inferencia": args.steps, "usar_light_vae": args.light_vae})
+        if args.num_scenes:
+            brief["num_scenes"] = args.num_scenes
+        if args.clip_seconds != 10.0:
+            brief["clip_seconds"] = args.clip_seconds
         if args.model:
             brief["modelo"] = args.model
         api_key = args.groq_key or os.environ.get("GROQ_API_KEY", "")

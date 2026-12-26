@@ -31,12 +31,56 @@ except ImportError:
     sys.exit("Instala imageio-ffmpeg: python -m pip install imageio-ffmpeg")
 
 W, H, FPS = 768, 448, 24
-RED = (186, 16, 28)
-RED_HI = (232, 42, 48)
+RED = (198, 14, 26)
+RED_HI = (245, 42, 44)
 BONE = (214, 214, 208)
 DARK = (12, 12, 14)
+AMBER = (236, 164, 62)
+FLESH = (132, 148, 108)
 FONT_SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 FONT_MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+
+# Estilo del contrato: por defecto TODO COLOR + ULTRA GORE (nunca B/N).
+STYLE = "ultra_gore_color"
+GORE_MULT = 2.0
+
+
+def detect_style(contract: dict) -> str:
+    text = json.dumps(contract.get("escenas", []), ensure_ascii=False).lower()
+    if "sin blanco y negro" in text or "todo color" in text or "ultra gore" in text:
+        return "ultra_gore_color"
+    if "blanco y negro" in text:
+        return "bn_rojo"
+    return "ultra_gore_color"
+
+
+def grade_color(img: Image.Image) -> Image.Image:
+    """Etalonaje cromatico nocturno: sombras verde-azuladas, medios ambar, rojo arterial intacto."""
+    if STYLE != "ultra_gore_color":
+        return img
+    lr = [min(255, int(v * 1.10 + 8)) for v in range(256)]
+    lg = [min(255, int(v * 0.90 + 3)) for v in range(256)]
+    lb = [min(255, int(v * 1.22 + 10)) for v in range(256)]
+    r, g, b = img.split()
+    return Image.merge("RGB", (r.point(lr), g.point(lg), b.point(lb)))
+
+
+def viscera(draw: ImageDraw.ImageDraw, cx: int, cy: int, radius: int, rng: random.Random):
+    """Restos organicos y regueros arteriales para el modo ultra gore."""
+    if STYLE != "ultra_gore_color":
+        return
+    for _ in range(max(3, int(5 * GORE_MULT))):
+        ang = rng.uniform(0, math.tau)
+        dist = rng.uniform(radius * 0.2, radius * 1.3)
+        px, py = cx + math.cos(ang) * dist, cy + math.sin(ang) * dist
+        draw.line([(cx, cy), (px, py)], fill=(118, 12, 22), width=rng.randint(2, 5))
+        draw.ellipse([px - 3, py - 2, px + 5, py + 4], fill=(176, 48, 58))
+    for _ in range(max(2, int(3 * GORE_MULT))):
+        sx = cx + rng.randint(-radius, radius)
+        sy = cy + rng.randint(-radius // 2, radius // 2)
+        draw.polygon([(sx, sy), (sx + rng.randint(8, 22), sy + rng.randint(4, 14)),
+                      (sx + rng.randint(-8, 12), sy + rng.randint(18, 36))],
+                     fill=(152, 34, 46), outline=(92, 16, 24))
 
 
 def font(path: str, size: int):
@@ -77,7 +121,7 @@ def zombie(draw: ImageDraw.ImageDraw, x: int, y: int, scale: float, shade: int, 
     """Silueta encorvada con brazos extendidos."""
     h = int(96 * scale)
     w = int(26 * scale)
-    c = (shade, shade, shade)
+    c = (int(shade * 0.78), int(shade * 1.18), int(shade * 0.68)) if STYLE == "ultra_gore_color" else (shade, shade, shade)
     # torso inclinado
     draw.polygon([(x - w, y), (x + w, y), (x + w * 0.6 + 8 * scale, y - h * 0.72),
                   (x - w * 0.7 + 8 * scale, y - h * 0.72)], fill=c)
@@ -93,12 +137,17 @@ def zombie(draw: ImageDraw.ImageDraw, x: int, y: int, scale: float, shade: int, 
               fill=c, width=max(2, int(5 * scale)))
     draw.line([(x - w * 0.2, y - h * 0.6), (x + int(36 * scale * arms), y - h * 0.45)],
               fill=c, width=max(2, int(4 * scale)))
+    if STYLE == "ultra_gore_color":
+        # heridas abiertas y sangre arterial sobre la piel verdosa
+        draw.line([(x - w * 0.3, y - h * 0.55), (x + w * 0.4, y - h * 0.28)], fill=RED, width=max(1, int(3 * scale)))
+        draw.ellipse([x + 4 * scale - hr * 0.4, y - h * 0.72 - hr * 0.9,
+                      x + 4 * scale + hr * 0.4, y - h * 0.72 - hr * 0.2], fill=RED_HI)
 
 
 def survivor(draw: ImageDraw.ImageDraw, x: int, y: int, scale: float, dress: bool, rim=RED_HI):
     """Figura femenina estilizada (Elena abrigo gris / Clara vestido rojo) con contraluz."""
     h = int(132 * scale)
-    body = RED if dress else (74, 74, 76)
+    body = (212, 20, 34) if dress else ((62, 78, 98) if STYLE == "ultra_gore_color" else (74, 74, 76))
     if dress:
         draw.polygon([(x - 9 * scale, y - h * 0.68), (x + 9 * scale, y - h * 0.68),
                       (x + 22 * scale, y), (x - 22 * scale, y)], fill=body)
@@ -109,7 +158,8 @@ def survivor(draw: ImageDraw.ImageDraw, x: int, y: int, scale: float, dress: boo
         draw.line([(x + 6 * scale, y - int(8 * scale)), (x + 8 * scale, y)], fill=(48, 48, 50), width=max(2, int(5 * scale)))
     # cabello y rostro iluminado
     r = int(10 * scale)
-    draw.ellipse([x - r, y - h * 0.92, x + r, y - h * 0.72], fill=(196, 192, 186))
+    draw.ellipse([x - r, y - h * 0.92, x + r, y - h * 0.72],
+                 fill=(222, 186, 158) if STYLE == "ultra_gore_color" else (196, 192, 186))
     draw.arc([x - r - 2, y - h * 0.96, x + r + 2, y - h * 0.72], 180, 360, fill=(20, 20, 22), width=max(2, int(4 * scale)))
     # contorno de luz roja
     draw.line([(x + 10 * scale, y - h * 0.72), (x + 15 * scale, y - int(10 * scale))], fill=rim, width=max(1, int(2 * scale)))
@@ -118,6 +168,8 @@ def survivor(draw: ImageDraw.ImageDraw, x: int, y: int, scale: float, dress: boo
 
 
 def blood_splatter(draw: ImageDraw.ImageDraw, cx: int, cy: int, radius: int, rng: random.Random, density: int = 24):
+    density = int(density * (GORE_MULT if STYLE == "ultra_gore_color" else 1))
+    radius = int(radius * (1.25 if STYLE == "ultra_gore_color" else 1))
     for _ in range(density):
         ang = rng.uniform(0, math.tau)
         dist = rng.uniform(radius * 0.2, radius * 1.8)
@@ -126,17 +178,20 @@ def blood_splatter(draw: ImageDraw.ImageDraw, cx: int, cy: int, radius: int, rng
         r = rng.uniform(1.5, max(2.5, radius * 0.13))
         draw.ellipse([px - r, py - r, px + r, py + r], fill=RED if rng.random() > 0.25 else RED_HI)
     draw.ellipse([cx - radius * 0.45, cy - radius * 0.35, cx + radius * 0.45, cy + radius * 0.35], fill=RED)
+    viscera(draw, cx, cy, radius, rng)
 
 
 def background(scene_idx: int, rng: random.Random) -> Image.Image:
-    """Fondo estático por plano en blanco y negro con acentos rojos."""
+    """Fondo estático por plano: ultra gore a todo color (o B/N+rojo si el contrato lo pide)."""
     img = Image.new("RGB", (W, H), DARK)
     d = ImageDraw.Draw(img)
+    color = STYLE == "ultra_gore_color"
     if scene_idx == 0:  # calle nocturna
         for y in range(0, H // 2):
             v = int(10 + 26 * (y / (H // 2)))
-            d.line([(0, y), (W, y)], fill=(v, v, v))
-        d.polygon([(0, H), (W, H), (W * 0.62, H // 2), (W * 0.38, H // 2)], fill=(38, 38, 40))
+            d.line([(0, y), (W, y)], fill=(int(v * 0.72), v, int(v * 1.42)) if color else (v, v, v))
+        d.polygon([(0, H), (W, H), (W * 0.62, H // 2), (W * 0.38, H // 2)],
+                  fill=(34, 42, 52) if color else (38, 38, 40))
         for bx in [0, 90, 190, 520, 630]:
             bw = rng.randint(70, 115)
             bh = rng.randint(150, 260)
@@ -147,8 +202,13 @@ def background(scene_idx: int, rng: random.Random) -> Image.Image:
                         d.rectangle([wx, wy, wx + 8, wy + 12], fill=(120, 118, 112))
         for lx in [150, 430, 610]:
             d.line([(lx, 130), (lx, H // 2 + 30)], fill=(70, 70, 72), width=3)
-            d.ellipse([lx - 14, 118, lx + 14, 146], fill=(190, 186, 178))
+            d.ellipse([lx - 14, 118, lx + 14, 146], fill=AMBER if color else (190, 186, 178))
+            if color:
+                d.ellipse([lx - 42, 92, lx + 42, 176], fill=(96, 62, 26))
+                d.ellipse([lx - 24, 108, lx + 24, 156], fill=(168, 112, 44))
         d.polygon([(W * 0.42, H - 20), (W * 0.58, H - 20), (W * 0.55, H - 65), (W * 0.45, H - 65)], fill=RED)
+        if color:
+            blood_splatter(d, W * 0.5, H - 40, 48, rng, 28)
     elif scene_idx == 1:  # sacristía
         for y in range(0, H, 28):
             for x in range(0, W, 64):
@@ -243,6 +303,8 @@ def draw_frame(scene_idx: int, local_frame: int, total_frames: int, scene: dict,
     elif scene_idx == 2:
         pulse = 0.5 + 0.5 * math.sin(local_frame * 0.16)
         blood_splatter(d, int(W * 0.46), 195, int(26 + 54 * pulse), rng, 14)
+        if STYLE == "ultra_gore_color":
+            viscera(d, int(W * 0.46), 215, int(60 + 40 * pulse), rng)
         for _ in range(6):
             sx = rng.randint(int(W * 0.35), int(W * 0.65))
             d.line([(sx, 140), (sx + rng.randint(-60, 60), rng.randint(260, H))], fill=RED_HI, width=rng.randint(2, 5))
@@ -288,7 +350,8 @@ def draw_frame(scene_idx: int, local_frame: int, total_frames: int, scene: dict,
         if t > 0.7:
             d.rectangle([0, 0, W, H], outline=RED, width=6)
 
-    # Grano 35mm, parpadeo y viñeta
+    # Etalonaje todo color + grano 35mm, parpadeo y viñeta
+    img = grade_color(img)
     grain = grains[local_frame % len(grains)]
     img = Image.blend(img, Image.merge("RGB", (grain, grain, grain)), 0.14)
     flick = 1 + 0.03 * math.sin(local_frame * 0.31)
@@ -347,7 +410,9 @@ def end_card(metrics: dict, brain: dict, frames: int) -> Image.Image:
     ]
     for i, line in enumerate(lines):
         d.text((52, 140 + i * 36), line, font=font(FONT_MONO, 15), fill=(176, 174, 168))
-    d.text((52, H - 54), "HOLYai0wood · DEMO 01 · CONCEPT FRAMES (SIN GPU)", font=font(FONT_MONO, 12), fill=RED_HI)
+    tag = "ULTRA GORE TODO COLOR" if STYLE == "ultra_gore_color" else "B/N + ROJO"
+    d.text((52, H - 54), f"HOLYai0wood · DEMO 01 · {tag} · CONCEPT FRAMES (SIN GPU)",
+           font=font(FONT_MONO, 12), fill=RED_HI)
     return img
 
 
@@ -379,14 +444,18 @@ def write_audio(path: Path, duration: float, gunshot_at: float):
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Demo cinematográfica HOLYai0wood desde guion_produccion.json")
-    p.add_argument("--contract", default="data/guion_demo.json")
+    p.add_argument("--contract", default="guion_produccion.json")
     p.add_argument("--film-id", default="")
     p.add_argument("--out", default="data/demo/romero_en_ruinas_demo.mp4")
+    p.add_argument("--style", default="auto", choices=["auto", "ultra_gore_color", "bn_rojo"])
     args = p.parse_args()
 
     contract = json.loads(Path(args.contract).read_text(encoding="utf-8"))
     if "contract" in contract:
         contract = contract["contract"]
+    global STYLE, GORE_MULT
+    STYLE = detect_style(contract) if args.style == "auto" else args.style
+    GORE_MULT = 2.0 if STYLE == "ultra_gore_color" else 1.0
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
     import pipeline as pl
     guion, audit = pl.validate_guion(contract)
@@ -428,8 +497,10 @@ def main() -> int:
         proc.stdin.write(img.tobytes())
 
     try:
+        subtitle = ("DEMO 01 · ULTRA GORE · TODO COLOR · 35MM" if STYLE == "ultra_gore_color"
+                    else "DEMO 01 · ZOMBIS · 35MM · B/N + ROJO")
         for _ in range(title_frames):
-            push(title_card("Romero en ruinas", "DEMO 01 · ZOMBIS · 35MM · B/N + ROJO", audit["metrics"], total))
+            push(title_card("Romero en ruinas", subtitle, audit["metrics"], total))
         for idx, scene in enumerate(scenes):
             for k in range(card_frames):
                 push(draw_frame(idx, 0, scene_frames[idx], scene, random.Random(idx * 100 + k), vignette, grains))
@@ -459,6 +530,9 @@ def main() -> int:
         "tamano_mb": round(out.stat().st_size / 1048576, 2),
         "presupuesto_usado_usd": 0.0,
         "motor": "concept frames PIL + ffmpeg (sin GPU)",
+        "estilo": STYLE,
+        "blanco_y_negro": STYLE == "bn_rojo",
+        "ultra_gore": STYLE == "ultra_gore_color",
         "telemetria_estimada": audit["metrics"],
     }
     (out.parent / "telemetria_demo.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
