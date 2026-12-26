@@ -53,7 +53,7 @@ Token: ${maskToken(token) || 'AUSENTE (~/.kaggle/access_token)'}`);
   if (opts['dry-run']) {
     const payload = pushPayload({ slug: opts.user ? `${opts.user}/${slug}` : slug, text: normalizeNotebook(notebook) });
     const textBytes = payload.text.length;
-    out({ dry_run: true, endpoint: `${baseUrl}/v1/kernels/push`,
+    out({ dry_run: true, endpoint: `${baseUrl}/v1/kernels.KernelsApiService/SaveKernel`,
       auth: `Bearer ${maskToken(token) || '<token>'}`,
       payload: { ...payload, text: `<${textBytes} bytes de notebook>` } });
     return 0;
