@@ -140,9 +140,41 @@ test('runAndCollect espera slot GPU cuando Kaggle devuelve maximo de sesiones', 
     const client = new KaggleApiClient({ baseUrl: base, token: TOKEN, timeoutMs: 5000 });
     await assert.rejects(() => client.runAndCollect({
       slug: 'teacher_user/demo', notebookPath: path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'),
-      outDir: dir, slotWaitMs: 1000, pollIntervalMs: 10,
+      outDir: dir, slotWaitMs: 1000, slotPollMs: 10, pollIntervalMs: 10,
     }), /ECONNRESET|fetch failed/);
     assert.equal(saves, 2);
+  } finally { await close(server); fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('runAndCollect con existingRef actualiza mismo notebook sin crear uno nuevo', async () => {
+  const pushes = [];
+  const server = http.createServer(async (req, res) => {
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    const body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {};
+    const send = d => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(d)); };
+    if (req.url.includes('GetKernelSessionStatus')) send({ status: 'COMPLETE' });
+    else if (req.url.endsWith('/GetKernel')) send({ metadata: { ref: 'teacher_user/demo', title: 'Demo existente' } });
+    else if (req.url.includes('SaveKernel')) {
+      pushes.push(body);
+      if (pushes.length === 1) { send({ error: 'Maximum batch GPU session count of 2 reached.' }); return; }
+      send({ ref: `/code/${body.slug}` });
+    }
+    else send({ log: 'ok', files: [] });
+  });
+  const base = await listen(server);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holy-upd-'));
+  try {
+    const client = new KaggleApiClient({ baseUrl: base, token: TOKEN, timeoutMs: 5000 });
+    const res = await client.runAndCollect({
+      existingRef: 'teacher_user/demo',
+      notebookPath: path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'),
+      outDir: dir, slotWaitMs: 1000, slotPollMs: 10, pollIntervalMs: 10,
+    });
+    assert.equal(res.ref, 'teacher_user/demo');
+    assert.equal(pushes.length, 2);
+    assert.ok(pushes.every(p => p.slug === 'teacher_user/demo' && p.title === 'Demo existente'));
+    assert.ok(pushes.every(p => p.kernel_execution_type === 'SAVE_AND_RUN_ALL'));
   } finally { await close(server); fs.rmSync(dir, { recursive: true, force: true }); }
 });
 

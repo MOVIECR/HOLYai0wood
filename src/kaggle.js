@@ -199,7 +199,8 @@ export class KaggleApiClient {
     return Buffer.from(await res.arrayBuffer());
   }
 
-  async runAndCollect({ slug, title, notebookPath, outDir, reuseRef = '', slotWaitMs = 0,
+  async runAndCollect({ slug, title, notebookPath, outDir, reuseRef = '', existingRef = '',
+    slotWaitMs = 0, slotPollMs = 120000,
     pollIntervalMs = 30000, maxWaitMs = 90 * 60 * 1000, onProgress = () => {} }) {
     let ref, url;
     if (reuseRef) {
@@ -207,15 +208,17 @@ export class KaggleApiClient {
       url = `https://www.kaggle.com/code/${ref}`;
       onProgress({ phase: 'reused', ref, url });
     } else {
+      if (existingRef) {
+        const meta = await this.getKernel(existingRef);
+        slug = normalizeRef(meta.metadata?.ref || existingRef);
+        title = meta.metadata?.title || title;
+        onProgress({ phase: 'updating_existing', slug, title });
+      }
       const text = normalizeNotebook(notebookPath || path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'));
-      let pushed, slotStart = Date.now(), waiting = false, attempt = 0;
+      let pushed, slotStart = Date.now(), waiting = false;
       while (true) {
         try {
-          const owner = String(slug || '').split('/')[0];
-          const baseSlug = String(slug || '').split('/')[1] || 'holyai0wood-t4';
-          const trySlug = attempt ? `${owner}/${baseSlug.slice(0, 40)}-${attempt}` : slug;
-          const tryTitle = attempt ? `${String(title).slice(0, 47)}#${attempt}` : title;
-          const candidate = await this.kernelsPush({ slug: trySlug, title: tryTitle, text });
+          const candidate = await this.kernelsPush({ slug, title, text });
           if (candidate.error && /Maximum batch GPU session count/i.test(candidate.error)) {
             throw new KaggleApiError(candidate.error);
           }
@@ -224,8 +227,7 @@ export class KaggleApiClient {
         } catch (err) {
           if (/Maximum batch GPU session count/i.test(err.message) && Date.now() - slotStart < slotWaitMs) {
             if (!waiting) { onProgress({ phase: 'waiting_gpu_slot', slug }); waiting = true; }
-            attempt++;
-            await sleep(pollIntervalMs);
+            await sleep(slotPollMs);
             continue;
           }
           throw err;
