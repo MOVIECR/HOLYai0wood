@@ -49,9 +49,24 @@ jobs:
           python -m pip install -q pydantic httpx
 
       - name: Verificar conectividad con Kaggle API
+        id: who
+        continue-on-error: true
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
-        run: node scripts/kaggle_api.mjs whoami
+        run: |
+          set +e
+          node scripts/kaggle_api.mjs whoami > /tmp/who.json 2>&1
+          RC=$?
+          echo "result=$(head -c 400 /tmp/who.json | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          cat /tmp/who.json
+          exit $RC
+
+      - name: "DIAG_KAGGLE_WHOAMI => ${{ steps.who.outputs.result }}"
+        run: |
+          if [ "${{ steps.who.outcome }}" = "failure" ]; then
+            echo "::error::Falló la verificación con Kaggle API"
+            exit 1
+          fi
 
       - name: Registrar diagnostico de fallo en la rama
         if: failure()
