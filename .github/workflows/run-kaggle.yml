@@ -13,6 +13,10 @@ on:
       usuario_kaggle:
         description: 'Usuario de Kaggle (opcional; se infiere del token)'
         required: false
+      kernel_ref:
+        description: 'Reutilizar kernel existente usuario/slug (sin crear sesion GPU nueva)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -88,19 +92,25 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
           USUARIO_INPUT: ${{ github.event.inputs.usuario_kaggle || vars.KAGGLE_USERNAME || secrets.KAGGLE_USERNAME || '' }}
+          KERNEL_REF: ${{ github.event.inputs.kernel_ref || vars.KERNEL_REF || 'andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2' }}
         run: |
           set -euo pipefail
           USER="${USUARIO_INPUT}"
           if [ -z "$USER" ]; then
             USER="$(node scripts/kaggle_api.mjs whoami | python3 -c 'import json,sys; print(json.load(sys.stdin).get("usuario") or "")')"
           fi
-          if [ -z "$USER" ]; then
-            echo "::error::No se pudo inferir el usuario de Kaggle; indica el input usuario_kaggle."
-            exit 1
-          fi
-          echo "USUARIO_KAGGLE=$USER" >> "$GITHUB_ENV"
+          echo "USUARIO_KAGGLE=$USER KERNEL_REF=$KERNEL_REF" >> "$GITHUB_ENV"
           mkdir -p data/kaggle_real
-          node scripts/kaggle_api.mjs run --user "$USER" --wait-min 90 --out data/kaggle_real > /tmp/runk.log 2>&1 || {
+          if [ -n "$KERNEL_REF" ]; then
+            RUN_ARGS="--ref $KERNEL_REF"
+          else
+            if [ -z "$USER" ]; then
+              echo "::error::No se pudo inferir el usuario de Kaggle; indica el input usuario_kaggle."
+              exit 1
+            fi
+            RUN_ARGS="--user $USER"
+          fi
+          bash -lc "node scripts/kaggle_api.mjs run $RUN_ARGS --wait-min 90 --out data/kaggle_real" > /tmp/runk.log 2>&1 || {
             echo "result=$(tail -c 600 /tmp/runk.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
             cat /tmp/runk.log
             exit 1

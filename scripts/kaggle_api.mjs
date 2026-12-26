@@ -100,10 +100,11 @@ Token: ${maskToken(token) || 'AUSENTE (~/.kaggle/access_token)'}`);
     return 0;
   }
   if (cmd === 'run') {
-    if (!opts.user) throw new KaggleApiError('Indica --user <tu_usuario_de_kaggle>');
+    if (!opts.ref && !opts.user) throw new KaggleApiError('Indica --user <tu_usuario_de_kaggle> o --ref <usuario/slug>');
     const dir = path.resolve(opts.out || path.join(ROOT, 'data', 'kaggle_real'));
     const res = await client.runAndCollect({
-      slug: `${opts.user}/${slug}`, title, notebookPath: notebook, outDir: dir,
+      slug: opts.user ? `${opts.user}/${slug}` : '', title, notebookPath: notebook, outDir: dir,
+      reuseRef: opts.ref || '',
       maxWaitMs: Math.max(1, Number(opts['wait-min']) || 90) * 60 * 1000,
       pollIntervalMs: Math.max(2, Number(opts['poll-sec']) || 30) * 1000,
       onProgress: p => console.error(`[kaggle] ${JSON.stringify(p)}`),

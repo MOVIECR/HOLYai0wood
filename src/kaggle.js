@@ -192,13 +192,21 @@ export class KaggleApiClient {
     return Buffer.from(await res.arrayBuffer());
   }
 
-  async runAndCollect({ slug, title, notebookPath, outDir,
+  async runAndCollect({ slug, title, notebookPath, outDir, reuseRef = '',
     pollIntervalMs = 30000, maxWaitMs = 90 * 60 * 1000, onProgress = () => {} }) {
-    const text = normalizeNotebook(notebookPath || path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'));
-    const pushed = await this.kernelsPush({ slug, title, text });
-    if (pushed.error) throw new KaggleApiError(`Kaggle push: ${pushed.error}`);
-    const ref = normalizeRef(pushed.ref) || slug;
-    onProgress({ phase: 'pushed', ref, url: pushed.url, version_number: pushed.version_number });
+    let ref, url;
+    if (reuseRef) {
+      ref = normalizeRef(reuseRef);
+      url = `https://www.kaggle.com/code/${ref}`;
+      onProgress({ phase: 'reused', ref, url });
+    } else {
+      const text = normalizeNotebook(notebookPath || path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'));
+      const pushed = await this.kernelsPush({ slug, title, text });
+      if (pushed.error) throw new KaggleApiError(`Kaggle push: ${pushed.error}`);
+      ref = normalizeRef(pushed.ref) || slug;
+      url = pushed.url || `https://www.kaggle.com/code/${ref}`;
+      onProgress({ phase: 'pushed', ref, url, version_number: pushed.version_number });
+    }
     const started = Date.now();
     let status = 'QUEUED';
     while (Date.now() - started < maxWaitMs) {
@@ -227,7 +235,7 @@ export class KaggleApiClient {
       saved.push(name);
     }
     const telemetryPath = path.join(dir, 'guion_produccion.telemetria.jsonl');
-    return { ref, url: pushed.url || `https://www.kaggle.com/code/${ref}`, status,
+    return { ref, url, status,
       files: saved, log: out.log || '', telemetryPath, telemetryFound: fs.existsSync(telemetryPath) };
   }
 }

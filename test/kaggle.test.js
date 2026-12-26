@@ -102,6 +102,20 @@ test('KaggleApiClient habla el protocolo POST oficial y recoge telemetria real',
   } finally { await close(mock.server); fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('runAndCollect con reuseRef no crea sesion GPU nueva', async () => {
+  const mock = mockKaggleApi();
+  const base = await listen(mock.server);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holy-reuse-'));
+  try {
+    const client = new KaggleApiClient({ baseUrl: base, token: TOKEN, timeoutMs: 5000 });
+    const res = await client.runAndCollect({ reuseRef: '/code/teacher_user/demo', outDir: dir, pollIntervalMs: 10 });
+    assert.equal(res.ref, 'teacher_user/demo');
+    assert.equal(res.status, 'COMPLETE');
+    assert.equal(res.telemetryFound, true);
+    assert.ok(!mock.seen.some(x => x.url.includes('SaveKernel')));
+  } finally { await close(mock.server); fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('KaggleApiClient reintenta 429 y no filtra el token en errores 401', async () => {
   const mock = mockKaggleApi({ status429Once: true });
   const base = await listen(mock.server);
