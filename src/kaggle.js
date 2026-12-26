@@ -47,6 +47,10 @@ export function loadKaggleToken(explicit = '') {
   return '';
 }
 
+export function normalizeRef(ref) {
+  return String(ref || '').replace(/^\/+/, '').replace(/^code\//, '').split('/').slice(0, 2).join('/');
+}
+
 export function normalizeNotebook(notebookPath) {
   const raw = fs.readFileSync(notebookPath, 'utf8');
   const nb = JSON.parse(raw);
@@ -166,13 +170,13 @@ export class KaggleApiClient {
   }
 
   kernelsStatus(ref) {
-    const [user_name, kernel_slug] = String(ref).split('/');
+    const [user_name, kernel_slug] = normalizeRef(ref).split('/');
     if (!user_name || !kernel_slug) throw new KaggleApiError('Referencia inválida: usar usuario/slug');
     return this.request('/v1/kernels.KernelsApiService/GetKernelSessionStatus', { user_name, kernel_slug });
   }
 
   kernelsOutput(ref, { pageToken = '', pageSize = 50 } = {}) {
-    const [user_name, kernel_slug] = String(ref).split('/');
+    const [user_name, kernel_slug] = normalizeRef(ref).split('/');
     if (!user_name || !kernel_slug) throw new KaggleApiError('Referencia inválida: usar usuario/slug');
     const body = { user_name, kernel_slug, page_size: pageSize };
     if (pageToken) body.page_token = pageToken;
@@ -193,7 +197,7 @@ export class KaggleApiClient {
     const text = normalizeNotebook(notebookPath || path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'));
     const pushed = await this.kernelsPush({ slug, title, text });
     if (pushed.error) throw new KaggleApiError(`Kaggle push: ${pushed.error}`);
-    const ref = pushed.ref || slug;
+    const ref = normalizeRef(pushed.ref) || slug;
     onProgress({ phase: 'pushed', ref, url: pushed.url, version_number: pushed.version_number });
     const started = Date.now();
     let status = 'QUEUED';

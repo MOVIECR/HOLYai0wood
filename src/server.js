@@ -8,7 +8,7 @@ import { scanModelDir } from './catalog.js';
 import { listRecipes, HARDWARE_PROFILES, SOURCES } from './recipes.js';
 import { listProfiles, DEPLOYMENT_PROFILES, MODEL_CATALOG, estimateFootprint, setCalibration, getCalibration } from './profiles.js';
 import { parseTelemetryJsonl, calibrateRecords } from './calibrate.js';
-import { KaggleApiClient, KaggleApiError, loadKaggleToken, maskToken, normalizeNotebook } from './kaggle.js';
+import { KaggleApiClient, KaggleApiError, loadKaggleToken, maskToken, normalizeNotebook, normalizeRef } from './kaggle.js';
 import { buildContractTemplate, localScreenplay, validateContract } from './contract.js';
 import { GroqScreenwriter, GROQ_MODELS } from './groq.js';
 import { ResearchWindow } from './research.js';
@@ -470,8 +470,8 @@ export function createServer(config = getConfig()) {
         try {
           const pushed = await client.kernelsPush({ slug, text: normalizeNotebook(nbPath) });
           if (pushed.error) { json(res, 502, { error: `Kaggle: ${pushed.error}` }); return; }
-          json(res, 200, { ...pushed, ref: pushed.ref || slug,
-            url: pushed.url || `https://www.kaggle.com/code/${slug}` });
+          const ref = normalizeRef(pushed.ref) || slug;
+          json(res, 200, { ...pushed, ref, url: pushed.url || `https://www.kaggle.com/code/${ref}` });
         } catch (err) {
           json(res, err.code === 'AUTH' ? 401 : 502, { error: err.message, code: err.code || 'API_ERROR' });
         }

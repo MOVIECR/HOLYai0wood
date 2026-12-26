@@ -39,7 +39,7 @@ function mockKaggleApi({ onRequest = () => {}, status429Once = false } = {}) {
     } else if (req.url === '/v1/kernels.KernelsApiService/ListKernels' && req.method === 'POST') {
       send({ kernels: [{ ref: 'teacher_user/holyai0wood-h3-t4-demo' }] });
     } else if (req.url === '/v1/kernels.KernelsApiService/SaveKernel' && req.method === 'POST') {
-      send({ ref: body.slug, url: `https://www.kaggle.com/code/${body.slug}`, version_number: 1 });
+      send({ ref: `/code/${body.slug}`, url: `https://www.kaggle.com/code/${body.slug}`, version_number: 1 });
     } else if (req.url === '/v1/kernels.KernelsApiService/GetKernelSessionStatus' && req.method === 'POST') {
       if (status429Once && !status429used) {
         status429used = true;
