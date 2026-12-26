@@ -81,6 +81,10 @@ Token: ${maskToken(token) || 'AUSENTE (~/.kaggle/access_token)'}`);
     out(await client.kernelsStatus(opts._[1]));
     return 0;
   }
+  if (cmd === 'quota') {
+    out(await client.request('/v1/kernels.KernelsApiService/GetAcceleratorQuotaStatistics', {}));
+    return 0;
+  }
   if (cmd === 'get') {
     if (!opts._[1]) throw new KaggleApiError('Indica get <usuario/slug>');
     out(await client.getKernel(opts._[1]));
