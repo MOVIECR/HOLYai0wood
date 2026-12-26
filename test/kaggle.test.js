@@ -117,6 +117,35 @@ test('runAndCollect con reuseRef no crea sesion GPU nueva', async () => {
   } finally { await close(mock.server); fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('runAndCollect espera slot GPU cuando Kaggle devuelve maximo de sesiones', async () => {
+  let saves = 0;
+  const server = http.createServer(async (req, res) => {
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    const body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {};
+    const send = d => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(d)); };
+    if (req.url.includes('SaveKernel')) {
+      saves++;
+      if (saves === 1) { send({ error: 'Maximum batch GPU session count of 2 reached.' }); return; }
+      send({ ref: `/code/${body.slug}`, version_number: 2 });
+    } else if (req.url.includes('GetKernelSessionStatus')) send({ status: 'COMPLETE' });
+    else if (req.url.includes('ListKernelSessionOutput')) send({
+      log: 'ok', files: [{ file_name: 'guion_produccion.telemetria.jsonl', url: 'http://127.0.0.1:1/x' }],
+    });
+    else send({});
+  });
+  const base = await listen(server);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holy-slot-'));
+  try {
+    const client = new KaggleApiClient({ baseUrl: base, token: TOKEN, timeoutMs: 5000 });
+    await assert.rejects(() => client.runAndCollect({
+      slug: 'teacher_user/demo', notebookPath: path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'),
+      outDir: dir, slotWaitMs: 1000, pollIntervalMs: 10,
+    }), /ECONNRESET|fetch failed/);
+    assert.equal(saves, 2);
+  } finally { await close(server); fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('KaggleApiClient reintenta 429 y no filtra el token en errores 401', async () => {
   const mock = mockKaggleApi({ status429Once: true });
   const base = await listen(mock.server);
