@@ -37,6 +37,9 @@ Sección **03 · Telemetría & Viabilidad → Herramienta Kaggle API**:
 ## Uso 100% en la nube (GitHub Actions)
 `.github/workflows/run-kaggle.yml` ya usa esta herramienta: crea el secreto `KAGGLE_API_TOKEN` en *Settings → Secrets and variables → Actions* y cliquea *Actions → HOLYai0wood Studio · Puente Kaggle T4x2 → Run workflow*. El runner ejecuta `node scripts/kaggle_api.mjs run --user <infierido>` y commitea telemetría + calibración a esta rama (`docs/GITHUB_ACTIONS_BRIDGE.md`).
 
+## Bloqueo de sesiones GPU en la cuenta (estado actual)
+El token `andreyrojas` funciona (`whoami` OK, `quotaRefreshTime: 2027-01-02`, `gpuQuota.timeUsed: 0s` de `108000s`), el notebook se subió a `https://www.kaggle.com/code/andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2` con `kernel_execution_type: SAVE_AND_RUN_ALL`, y el runner reintentó **30 minutos** actualizando ese mismo kernel (run `51969355458`) sin crear notebooks nuevos. Kaggle respondió siempre `Maximum batch GPU session count of 2 reached.`: hay **2 sesiones batch GPU ocupadas** en la cuenta que no se liberan solas. Para reanudar: cancelar esas 2 ejecuciones en la UI de Kaggle y cliquea *Actions → HOLYai0wood Studio · Puente Kaggle T4x2 → Run workflow*, o usar la ruta Colab (`docs/COLAB_CIERRE.md`), que tiene cuota GPU independiente y entrega el mismo JSONL.
+
 ## Verificación real ejecutada
 - `npm test` → **42/42** (incluye `test/kaggle.test.js`: mock Kaggle API verify Bearer, normalización de celdas, push→status→output→telemetría, retry 429, 401 sin fuga de token, CLI `--dry-run` y endpoints `/api/kaggle/*` con calibración aplicada).
 - `node scripts/kaggle_api.mjs push --user demo --dry-run` → `POST https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel`, `machine_shape: NvidiaTeslaT4`, `enable_gpu: true`.
