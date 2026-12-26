@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-VERSION = "v3.3 · cmake -S · submodulos ggml · ultra gore a todo color"
+VERSION = "v3.4 · cmake -S · submodulos ggml · ultra gore a todo color"
 print("HOLYai0wood CELDA", VERSION, flush=True)
 
 def sh(cmd, **kw):
@@ -99,7 +99,11 @@ try:
     print("repo:", repo, "| quant:", quant, "| archivos:", picks[:5], flush=True)
     if picks:
         weights = hf_hub_download(repo, picks[0])
-        print("pesos locales:", weights, flush=True)
+        # MiniMax-H3 requiere 4 componentes (difusor, LLM/Qwen3-VL, VAE video, VAE audio).
+        llm = hf_hub_download(repo, "qwen3vl_32b_minimax_h3-Q2_K_M.gguf")
+        vae = hf_hub_download(repo, "vae/minimax_h3_video_vae_fp16.safetensors")
+        avae = hf_hub_download(repo, "vae/minimax_h3_audio_vae_fp32.safetensors")
+        print("pesos locales:", weights, llm, vae, avae, flush=True)
 except Exception as exc:
     print("FALLO descarga HF:", repr(exc), flush=True)
 
@@ -135,15 +139,17 @@ if weights and sh(["bash", "-lc", "export PATH=/usr/local/cuda/bin:$PATH; comman
             f"export PATH=/usr/local/cuda/bin:$PATH; "
             f"{cmake_cmd} && cmake --build {build}/build -j{jobs}"])
     print("build sd.cpp rc:", r.returncode, (r.stderr or "")[-1500:], flush=True)
-    if r.returncode == 0:
-        max_vram = max(4, (vram - 1024) // 1024)
-        cmd = [str(build / "build/bin/sd-server"), "-m", weights,
-               "--host", "127.0.0.1", "--port", "8368",
-               "--offload-to-cpu", "--max-vram", str(max_vram),
-               "--lowvram", "--disable-pinned-memory", "--fast-disk"]
+    if r.returncode == 0 and weights:
+        cmd = [str(build / "build/bin/sd-server"),
+               "--diffusion-model", str(weights), "--llm", str(llm),
+               "--vae", str(vae), "--audio-vae", str(avae),
+               "--listen-ip", "127.0.0.1", "--listen-port", "8368",
+               "--backend", "cuda0", "--params-backend", "disk", "--max-vram", "-1",
+               "--sampling-method", "euler", "--cfg-scale", "1"]
         srv = subprocess.Popen(cmd, stdout=(WORK / "sd_server.log").open("w"),
                                stderr=subprocess.STDOUT)
-        for _ in range(60):
+        for _ in range(90):
+            if srv.poll() is not None: break
             if sh(["curl", "-s", "-m", "1", "http://127.0.0.1:8368/sdcpp/v1/capabilities"]).stdout:
                 engine_ok = True
                 break

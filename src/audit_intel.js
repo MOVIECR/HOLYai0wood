@@ -21,7 +21,7 @@ export function parseAuditLog(raw) {
   const text = String(raw || '');
   const errores = [];
   for (const line of text.split('\n')) {
-    if (/CMake Error|Error:|Traceback|FALLO |rc:\s*[1-9]|SIN RENDER GPU REAL|Maximum batch GPU session|HTTP 000|ECONNRESET|does not contain a CMakeLists|CUTLASS headers not found|FileNotFoundError/.test(line)) {
+    if (/CMake Error|Error:|Traceback|FALLO |rc:\s*[1-9]|SIN RENDER GPU REAL|Maximum batch GPU session|HTTP 000|ECONNRESET|does not contain a CMakeLists|CUTLASS headers not found|FileNotFoundError|Startup model validation failed|No current model is configured|sd_ctx_create failed/.test(line)) {
       errores.push(line.trim().slice(0, 400));
     }
   }
@@ -114,6 +114,14 @@ export function diagnoseAudit(parsed) {
       evidencia: `rc=${parsed.compilacion?.rc} · ${cloneError}`,
       causa: 'git clone intentó recrear /content/sdcpp que ya existe a medias de una sesión anterior (rc=128).',
       accion: 'Si /content/sdcpp no tiene CMakeLists.txt: rm -rf /content/sdcpp y re-clonar; luego cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON && cmake --build ... -j2 (celda colab/REPARAR_Y_RENDER_T4.py).',
+    });
+  }
+  if ((parsed.errores || []).some(e => /Startup model validation failed|No current model is configured|sd_ctx_create failed|model version.*Unknown/.test(e))) {
+    d.push({
+      id: 'minimax_h3_componentes_faltantes', impact_score: 10, aisle: 'gpu',
+      evidencia: (parsed.errores || []).filter(e => /Startup model|No current model|sd_ctx_create/.test(e)).slice(0, 2).join(' | '),
+      causa: 'MiniMax-H3 en sd.cpp necesita 4 componentes; un único GGUF de difusor no basta para crear el contexto.',
+      accion: 'Descargar de unsloth/MiniMax-H3-GGUF: minimax_h3_fl2va_pruned-Q2_K.gguf, qwen3vl_32b_minimax_h3-Q2_K_M.gguf, vae/minimax_h3_video_vae_fp16.safetensors, vae/minimax_h3_audio_vae_fp32.safetensors; arrancar sd-server con --diffusion-model, --llm, --vae, --audio-vae, --listen-ip/--listen-port, --backend cuda0 --params-backend disk --max-vram -1 (celda v3.4).',
     });
   }
   if ((parsed.errores || []).some(e => /does not contain a CMakeLists\.txt file|CUTLASS headers not found/.test(e))) {

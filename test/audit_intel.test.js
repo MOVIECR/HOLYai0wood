@@ -116,7 +116,9 @@ FileNotFoundError: [Errno 2] No such file or directory: 'nvidia-smi'`;
   assert.match(g.accion, /T4 GPU/);
   const cell = fs.readFileSync(path.join(ROOT, 'colab', 'CELL_COPY_PASTE_T4.py'), 'utf8');
   assert.match(cell, /SIN GPU EN ESTA SESION DE COLAB/);
-  assert.match(cell, /v3\.3/);
+  assert.match(cell, /v3\.4/);
+  assert.match(cell, /--diffusion-model/);
+  assert.match(cell, /--params-backend/, '25,6 GB de pesos con 12,7 GB RAM');
 });
 
 test('diagnoseAudit detecta submodulos ggml/CUTLASS faltantes tras clone --depth 1', () => {
@@ -138,8 +140,22 @@ CMake Error at cmake/cutlass.cmake:14 (message):
   assert.match(sm.accion, /submodule update --init --recursive --depth 1 ggml/);
   assert.match(sm.accion, /-DSD_CUDA_CUTLASS_PATH=/);
   const cell = fs.readFileSync(path.join(ROOT, 'colab', 'CELL_COPY_PASTE_T4.py'), 'utf8');
-  assert.match(cell, /v3\.3/);
+  assert.match(cell, /v3\.4/);
+  assert.match(cell, /--diffusion-model/);
+  assert.match(cell, /--params-backend/, '25,6 GB de pesos con 12,7 GB RAM');
   assert.match(cell, /-DSD_SERVER_BUILD_FRONTEND=OFF/);
+});
+
+test('diagnoseAudit detecta contexto MiniMax-H3 incompleto (falta LLM o VAE)', () => {
+  const log = `HOLYai0wood CELDA v3.3 · cmake -S · submodulos ggml · ultra gore color
+$ /content/sdcpp/build/bin/sd-server -m minimax_h3_fl2va_pruned-Q2_K.gguf ...
+E   Startup model validation failed: Unknown
+sd-server listo: False`;
+  const d = diagnoseAudit(parseAuditLog(log));
+  const h3 = d.find(x => x.id === 'minimax_h3_componentes_faltantes');
+  assert.ok(h3, 'detecta 4 componentes requeridos');
+  assert.equal(h3.impact_score, 10);
+  assert.match(h3.accion, /qwen3vl_32b_minimax_h3-Q2_K_M\.gguf/);
 });
 
 test('measureAll mide entorno real, corto a todo color ultra gore y contrato de 6 planos', () => {

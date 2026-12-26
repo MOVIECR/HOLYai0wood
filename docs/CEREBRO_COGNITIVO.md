@@ -53,6 +53,12 @@ Elena (abrigo gris) + Clara (vestido rojo), **ULTRA GORE a TODO COLOR (sin blanc
   Celdas **v3.3**: `git -C /content/sdcpp submodule update --init --recursive --depth 1 ggml` +
   `-DSD_SERVER_BUILD_FRONTEND=OFF -DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF`.
   El aviso `HF_TOKEN` es informativo: las descargas anónimas funcionan a 119 MB/s y cuestan $0.
+- **Hallazgo de arquitectura (v3.4):** la documentación oficial de `stable-diffusion.cpp` exige
+  **4 componentes** para MiniMax-H3 (`--diffusion-model`, `--llm`, `--vae`, `--audio-vae`), no un
+  único GGUF; total 25,6 GB frente a 12,7 GB de RAM → `--backend cuda0 --params-backend disk
+  --max-vram -1`. Flags `--host/--port/--lowvram/--disable-pinned-memory/--fast-disk` quedan
+  obsoletos (`--listen-ip/--listen-port`). La API nativa usa `video_frames` +
+  `sample_params.guidance.txt_cfg` y devuelve `result.b64_json`: `python/pipeline.py` adaptado.
 - **Corrección de fallos en cadena:** `kaggle/ONE_CELL.py` limpia `/content/sdcpp` si no contiene
   `CMakeLists.txt`, usa `cmake -S ... -B ... -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON` y compila `-j2`
   (evita OOM con 12 Gi RAM). Para la sesión Colab ya abierta existe la **celda de reparación**
@@ -108,5 +114,5 @@ Los 10 conectores están `enabled` y fueron invocados por API en `ITER_HOLY_001`
 | 10 | `google_calendar` | Evento diario de iteración del Cerebro Vigía (7 días) |
 
 ## Pruebas
-`npm test` → **65/65** (8 en `test/cognitive_brain.test.js` + 8 en `test/audit_intel.test.js`);
+`npm test` → **66/66** (8 en `test/cognitive_brain.test.js` + 9 en `test/audit_intel.test.js`);
 `python3 -m unittest discover -s python` → **10/10**; 4 notebooks validados con `nbformat.validate`.

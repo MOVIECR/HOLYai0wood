@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import base64
 import json
 import math
 import os
@@ -493,16 +494,20 @@ async def render_via_sdcpp(client: httpx.AsyncClient, base_url: str, guion: Guio
     hw = guion.configuracion_hardware
     is_video = frames > 5
     endpoint = "vid_gen" if is_video else "img_gen"
+    # Esquema nativo actual de sd.cpp (from_json_str): sample_params + video_frames,
+    # no los campos heredados steps/cfg/n_frames/mode.
     payload = {
         "prompt": escena.prompt_visual,
-        "mode": "video" if is_video else "image",
         "width": width, "height": height,
-        "steps": hw.pasos_inferencia,
-        "cfg": 1.0,
         "seed": -1,
+        "sample_params": {
+            "sample_method": "euler",
+            "sample_steps": hw.pasos_inferencia,
+            "guidance": {"txt_cfg": 1.0},
+        },
     }
     if is_video:
-        payload["n_frames"] = frames
+        payload["video_frames"] = frames
         payload["fps"] = 24
     res = await client.post(f"{base_url.rstrip('/')}/sdcpp/v1/{endpoint}", json=payload, timeout=30)
     res.raise_for_status()
@@ -515,13 +520,19 @@ async def render_via_sdcpp(client: httpx.AsyncClient, base_url: str, guion: Guio
             if status["status"] != "completed":
                 return "error", str(status.get("error") or status["status"])
             result = status.get("result") or {}
-            filename = result.get("filename") or result.get("files", [{}])[0].get("filename")
+            # sd-server devuelve los bytes codificados en b64_json (vid_gen) o images[].b64_json (img_gen).
+            b64 = result.get("b64_json") or (result.get("images") or [{}])[0].get("b64_json")
+            if b64:
+                out_file.write_bytes(base64.b64decode(b64))
+                return "ok", json.dumps({k: v for k, v in result.items() if k != "b64_json"})[:2000]
+            filename = result.get("filename") or (result.get("files") or [{}])[0].get("filename")
             if filename:
                 media = await client.get(f"{base_url.rstrip('/')}/sdcpp/v1/view",
                                          params={"filename": filename}, timeout=60)
                 if media.is_success:
                     out_file.write_bytes(media.content)
-            return "ok", json.dumps(result)[:2000]
+                    return "ok", json.dumps(result)[:2000]
+            return "error", "job completado sin medios (b64_json/filename)"
     return "error", "sdcpp job timeout"
 
 

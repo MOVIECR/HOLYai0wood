@@ -6,7 +6,7 @@
 import glob, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
-print("HOLYai0wood REPARACION T4 v3.3 · cmake -S · submodulos ggml · ultra gore color", flush=True)
+print("HOLYai0wood REPARACION T4 v3.4 · cmake -S · submodulos ggml · ultra gore color", flush=True)
 
 def sh(cmd):
     print("$", " ".join(map(str, cmd)), flush=True)
@@ -51,13 +51,14 @@ print(f"PLANOS={len(guion.escenas)} FRAMES={m['total_frames']} | estimado VRAM/R
 Path("guion_produccion.json").write_text(json.dumps(contract, ensure_ascii=False, indent=2), encoding="utf-8")
 
 print("== 2 · PESOS EN CACHÉ (sin re-descargar) ==")
+from huggingface_hub import hf_hub_download
+REPO = "unsloth/MiniMax-H3-GGUF"
 found = glob.glob("/root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/*/minimax_h3_fl2va_pruned-Q2_K.gguf")
-if found:
-    weights = Path(found[0])
-else:
-    from huggingface_hub import hf_hub_download
-    weights = Path(hf_hub_download("unsloth/MiniMax-H3-GGUF", "minimax_h3_fl2va_pruned-Q2_K.gguf"))
-print("pesos locales:", weights, flush=True)
+weights = Path(found[0]) if found else Path(hf_hub_download(REPO, "minimax_h3_fl2va_pruned-Q2_K.gguf"))
+llm = Path(hf_hub_download(REPO, "qwen3vl_32b_minimax_h3-Q2_K_M.gguf"))
+vae = Path(hf_hub_download(REPO, "vae/minimax_h3_video_vae_fp16.safetensors"))
+avae = Path(hf_hub_download(REPO, "vae/minimax_h3_audio_vae_fp32.safetensors"))
+print("pesos locales:", weights.name, llm.name, vae.name, avae.name, flush=True)
 
 print("== 3 · REPARAR CLONE + COMPILAR sd.cpp CUDA ==")
 build = WORK / "sdcpp"
@@ -84,18 +85,21 @@ assert r.returncode == 0, "compilación sd.cpp falló; revisa stderr arriba"
 
 srv_bin = build / "build" / "bin" / "sd-server"
 assert srv_bin.exists(), f"no apareció {srv_bin}"
-max_vram = max(4, (vram - 1024) // 1024)
-srv = subprocess.Popen([str(srv_bin), "-m", weights, "--host", "127.0.0.1", "--port", "8368",
-                        "--offload-to-cpu", "--max-vram", str(max_vram),
-                        "--lowvram", "--disable-pinned-memory", "--fast-disk"],
+srv = subprocess.Popen([str(srv_bin),
+                        "--diffusion-model", str(weights), "--llm", str(llm),
+                        "--vae", str(vae), "--audio-vae", str(avae),
+                        "--listen-ip", "127.0.0.1", "--listen-port", "8368",
+                        "--backend", "cuda0", "--params-backend", "disk", "--max-vram", "-1",
+                        "--sampling-method", "euler", "--cfg-scale", "1"],
                        stdout=(WORK / "sd_server.log").open("w"), stderr=subprocess.STDOUT)
 engine_ok = False
 for _ in range(90):
+    if srv.poll() is not None: break
     if sh(["curl", "-s", "-m", "1", "http://127.0.0.1:8368/sdcpp/v1/capabilities"]).stdout:
         engine_ok = True
         break
     time.sleep(1)
-print("sd-server listo:", engine_ok, "pid:", srv.pid, flush=True)
+print("sd-server listo:", engine_ok, "pid:", srv.pid, "rc:", srv.poll(), flush=True)
 assert engine_ok, "sd-server no respondió: revisa /content/sd_server.log"
 
 print("== 4 · RENDER MEDIDO POR PLANO (inferencia_real:true) ==")

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Pruebas de P1 (telemetría estimado vs medido) y P2 (adapters + purga)."""
 import asyncio
+import base64
 import json
 import sys
 import tempfile
@@ -111,12 +112,15 @@ class TestSdcppAdapter(unittest.TestCase):
         def handler(req: httpx.Request) -> httpx.Response:
             calls.append((req.method, req.url.path))
             if req.url.path.endswith("/vid_gen"):
+                body = json.loads(req.content)
+                self.assertEqual(body["video_frames"], 226)
+                self.assertEqual(body["sample_params"]["guidance"]["txt_cfg"], 1.0)
+                self.assertNotIn("n_frames", body)
                 return httpx.Response(202, json={"id": "job_1", "status": "queued"})
             if req.url.path.endswith("/jobs/job_1"):
                 return httpx.Response(200, json={"status": "completed",
-                                                 "result": {"filename": "shot.mp4"}})
-            if req.url.path.endswith("/view"):
-                return httpx.Response(200, content=b"MP4DATA")
+                                                 "result": {"frame_count": 226,
+                                                            "b64_json": base64.b64encode(b"MP4DATA").decode()}})
             return httpx.Response(404)
 
         transport = httpx.MockTransport(handler)
@@ -131,7 +135,7 @@ class TestSdcppAdapter(unittest.TestCase):
             status, detail = asyncio.run(call())
             self.assertEqual(status, "ok")
             self.assertEqual(out.read_bytes(), b"MP4DATA")
-            self.assertIn("shot.mp4", detail)
+            self.assertIn("frame_count", detail)
             self.assertIn(("POST", "/sdcpp/v1/vid_gen"), calls)
 
 

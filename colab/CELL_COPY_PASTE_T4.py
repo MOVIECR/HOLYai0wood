@@ -1,11 +1,11 @@
-# HOLYai0wood · PEGAR Y EJECUTAR EN COLAB T4 ($0) · v3.3
-# Ultra gore a TODO COLOR · cmake -S · submodulos ggml · reutiliza pesos Q2_K
+# HOLYai0wood · PEGAR Y EJECUTAR EN COLAB T4 ($0) · v3.4
+# Ultra gore a TODO COLOR · 4 componentes MiniMax-H3 · params-backend disk · Q2_K
 import glob, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 def sh(c):
     print("$", " ".join(map(str, c)), flush=True)
     return subprocess.run(list(map(str, c)), text=True, capture_output=True)
-print("HOLYai0wood CELDA v3.3 · cmake -S · submodulos ggml · ultra gore color", flush=True)
+print("HOLYai0wood CELDA v3.4 · cmake -S · submodulos ggml · ultra gore color", flush=True)
 r_gpu = sh(['nvidia-smi','--query-gpu=name,memory.total','--format=csv,noheader,nounits'])
 if r_gpu.returncode != 0 or not r_gpu.stdout.strip():
     raise RuntimeError("SIN GPU EN ESTA SESION DE COLAB: Entorno -> Cambiar tipo de entorno -> "
@@ -29,12 +29,15 @@ g, a = pl.validate_guion(c); assert g is not None, a['errors']
 m = a['metrics']
 print(f"PLANOS=6 FRAMES={m['total_frames']} | estimado VRAM/RAM={m['vram_peak_mb']}/{m['ram_peak_mb']} MB | {m['ms_per_frame']} ms/frame | {m['estado']}", flush=True)
 Path('guion_produccion.json').write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding='utf-8')
+from huggingface_hub import hf_hub_download
+REPO = 'unsloth/MiniMax-H3-GGUF'
 f = glob.glob('/root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/*/minimax_h3_fl2va_pruned-Q2_K.gguf')
-if f: weights = Path(f[0])
-else:
-    from huggingface_hub import hf_hub_download
-    weights = Path(hf_hub_download('unsloth/MiniMax-H3-GGUF','minimax_h3_fl2va_pruned-Q2_K.gguf'))
-print('pesos:', weights, flush=True)
+weights = Path(f[0]) if f else Path(hf_hub_download(REPO, 'minimax_h3_fl2va_pruned-Q2_K.gguf'))
+# MiniMax-H3 en sd.cpp requiere 4 componentes (difusor, LLM/Qwen3-VL, VAE video, VAE audio).
+llm  = Path(hf_hub_download(REPO, 'qwen3vl_32b_minimax_h3-Q2_K_M.gguf'))
+vae  = Path(hf_hub_download(REPO, 'vae/minimax_h3_video_vae_fp16.safetensors'))
+avae = Path(hf_hub_download(REPO, 'vae/minimax_h3_audio_vae_fp32.safetensors'))
+print('pesos:', weights, llm.name, vae.name, avae.name, flush=True)
 b = W / 'sdcpp'
 if not (b / 'CMakeLists.txt').is_file():
     shutil.rmtree(b, ignore_errors=True)
@@ -51,16 +54,21 @@ cmake_flags = ('-DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=O
 r = sh(['bash','-lc',f'cmake -S {b} -B {b}/build {cmake_flags} && cmake --build {b}/build -j{jobs}'])
 print('build sd.cpp rc:', r.returncode, (r.stderr or '')[-1200:], flush=True)
 assert r.returncode == 0
-srv = subprocess.Popen([str(b/'build/bin/sd-server'),'-m',str(weights),'--host','127.0.0.1','--port','8368',
-    '--offload-to-cpu','--max-vram',str(max(4,(vram-1024)//1024)),'--lowvram','--disable-pinned-memory','--fast-disk'],
+# --params-backend disk: 25,6 GB de pesos con 12,7 GB de RAM; T4 15 GB para compute.
+srv = subprocess.Popen([str(b/'build/bin/sd-server'),
+    '--diffusion-model',str(weights),'--llm',str(llm),'--vae',str(vae),'--audio-vae',str(avae),
+    '--listen-ip','127.0.0.1','--listen-port','8368',
+    '--backend','cuda0','--params-backend','disk','--max-vram','-1',
+    '--sampling-method','euler','--cfg-scale','1'],
     stdout=(W/'sd_server.log').open('w'), stderr=subprocess.STDOUT)
 ok = False
 for _ in range(90):
     time.sleep(1)
+    if srv.poll() is not None: break
     if sh(['curl','-s','-m','1','http://127.0.0.1:8368/sdcpp/v1/capabilities']).stdout:
         ok = True
         break
-print('sd-server listo:', ok, '| pid:', srv.pid, flush=True)
+print('sd-server listo:', ok, '| pid:', srv.pid, '| rc:', srv.poll(), flush=True)
 assert ok, 'revisa /content/sd_server.log'
 r = sh([sys.executable,'python/pipeline.py','--contract','guion_produccion.json','--out','guion_produccion.json',
         '--render','--engine-url','http://127.0.0.1:8368','--width','768','--height','448','--measure'])

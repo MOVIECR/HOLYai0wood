@@ -89,6 +89,14 @@ Linear (seguimiento de mejoras), Gmail/Calendar (alertas y agenda de iteraciones
   (`git -C /content/sdcpp submodule update --init --recursive --depth 1 ggml`). CUTLASS, frontend,
   WebP/WebM/Opus son opcionales y se desactivan con flags vacíos/OFF para no descargar GB extra.
 - El aviso `HF_TOKEN` de Hugging Face es informativo: sin token funciona anónimo ($0, 119 MB/s).
+- **MiniMax-H3 = 4 componentes en sd.cpp** (doc oficial y wiki): `minimax_h3_fl2va_pruned-Q2_K.gguf`
+  (6,72 GB, ya en caché) + `qwen3vl_32b_minimax_h3-Q2_K_M.gguf` (13,10 GB) +
+  `vae/minimax_h3_video_vae_fp16.safetensors` (5,21 GB) +
+  `vae/minimax_h3_audio_vae_fp32.safetensors` (0,61 GB), todos en `unsloth/MiniMax-H3-GGUF`.
+  Con 12,7 GB RAM, arrancar `sd-server` con `--diffusion-model … --llm … --vae … --audio-vae …
+  --listen-ip 127.0.0.1 --listen-port 8368 --backend cuda0 --params-backend disk --max-vram -1
+  --sampling-method euler --cfg-scale 1`. API nativa: `POST /sdcpp/v1/vid_gen` con `video_frames`,
+  `fps`, `sample_params.sample_method/sample_steps/guidance.txt_cfg`; resultado `result.b64_json`.
 - Medir todo antes de actuar: `node scripts/cognitive_brain.mjs --measure` y pegar el log en
   `/api/cognitive/audit`; las estimaciones de huella NO son mediciones (`inferencia_real:false`).
 - La evidencia manda sobre la opinión: jamás marcar `calibrado:true` con `inferencia_real:false`.
