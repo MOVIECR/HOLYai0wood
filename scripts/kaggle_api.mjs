@@ -114,6 +114,7 @@ Token: ${maskToken(token) || 'AUSENTE (~/.kaggle/access_token)'}`);
     const res = await client.runAndCollect({
       slug: opts.user ? `${opts.user}/${slug}` : '', title, notebookPath: notebook, outDir: dir,
       reuseRef: opts.ref || '',
+      slotWaitMs: Math.max(0, Number(opts['slot-wait-min']) || 0) * 60 * 1000,
       maxWaitMs: Math.max(1, Number(opts['wait-min']) || 90) * 60 * 1000,
       pollIntervalMs: Math.max(2, Number(opts['poll-sec']) || 30) * 1000,
       onProgress: p => console.error(`[kaggle] ${JSON.stringify(p)}`),

@@ -148,7 +148,7 @@ jobs:
             fi
             RUN_ARGS="--user $USER"
           fi
-          bash -lc "node scripts/kaggle_api.mjs run $RUN_ARGS --wait-min 90 --out data/kaggle_real" > /tmp/runk.log 2>&1 || {
+          bash -lc "node scripts/kaggle_api.mjs run $RUN_ARGS --wait-min 90 --slot-wait-min 25 --out data/kaggle_real" > /tmp/runk.log 2>&1 || {
             echo "result=$(tail -c 600 /tmp/runk.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
             cat /tmp/runk.log
             exit 1

@@ -199,7 +199,7 @@ export class KaggleApiClient {
     return Buffer.from(await res.arrayBuffer());
   }
 
-  async runAndCollect({ slug, title, notebookPath, outDir, reuseRef = '',
+  async runAndCollect({ slug, title, notebookPath, outDir, reuseRef = '', slotWaitMs = 0,
     pollIntervalMs = 30000, maxWaitMs = 90 * 60 * 1000, onProgress = () => {} }) {
     let ref, url;
     if (reuseRef) {
@@ -208,7 +208,18 @@ export class KaggleApiClient {
       onProgress({ phase: 'reused', ref, url });
     } else {
       const text = normalizeNotebook(notebookPath || path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'));
-      const pushed = await this.kernelsPush({ slug, title, text });
+      let pushed, slotStart = Date.now(), waiting = false;
+      while (true) {
+        try { pushed = await this.kernelsPush({ slug, title, text }); break; }
+        catch (err) {
+          if (/Maximum batch GPU session count/i.test(err.message) && Date.now() - slotStart < slotWaitMs) {
+            if (!waiting) { onProgress({ phase: 'waiting_gpu_slot', slug }); waiting = true; }
+            await sleep(pollIntervalMs);
+            continue;
+          }
+          throw err;
+        }
+      }
       if (pushed.error) throw new KaggleApiError(`Kaggle push: ${pushed.error}`);
       ref = normalizeRef(pushed.ref) || slug;
       url = pushed.url || `https://www.kaggle.com/code/${ref}`;
