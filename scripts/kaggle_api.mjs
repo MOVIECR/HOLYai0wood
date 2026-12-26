@@ -109,7 +109,9 @@ Token: ${maskToken(token) || 'AUSENTE (~/.kaggle/access_token)'}`);
     return 0;
   }
   if (cmd === 'run') {
-    if (!opts.ref && !opts.user) throw new KaggleApiError('Indica --user <tu_usuario_de_kaggle> o --ref <usuario/slug>');
+    if (!opts.ref && !opts.user && !opts.update) {
+      throw new KaggleApiError('Indica --user <tu_usuario_de_kaggle>, --ref <usuario/slug> o --update <usuario/slug>');
+    }
     const dir = path.resolve(opts.out || path.join(ROOT, 'data', 'kaggle_real'));
     const res = await client.runAndCollect({
       slug: opts.user ? `${opts.user}/${slug}` : '', title, notebookPath: notebook, outDir: dir,
