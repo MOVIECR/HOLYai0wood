@@ -53,6 +53,18 @@
 Drive/Docs/Notion/Slides (documentación y entrega), Sheets/Supabase (tabla de mediciones y memoria),
 Linear (seguimiento de mejoras), Gmail/Calendar (alertas y agenda de iteraciones), Dropbox (copia de respaldo).
 
+### Registro de uso efectivo (ITER_HOLY_001, verificado vía API)
+1. `google_drive` → `HOLYai0wood_memoria.tsv` (`19x4pLxY7X9_I6UY7CdV2zzc4_pIUeppe`): respaldo memoria TSV.
+2. `dropbox` → `/HOLYai0wood/memoria.tsv` (`id:E2MGRAFRbGEAAAAAAAAABQ`): copia externa.
+3. `google_sheets` → `HOLYai0wood · Romero en ruinas · Mediciones reales` (`13FpKLgzDRUK_Ui5XaNgkmZSDnIy5eumFi93XD3rrDUU`, hojas Mediciones/Iteraciones): 3 filas de mediciones honestas, `inferencia_real=false` en CPU.
+4. `linear` → equipo `Holyaiwood` (`HOL`), issue `HOL-2` (`d1a6f0c9-f0a8-4478-b302-837431c985e1`): activar GPU T4 y calibrar con `inferencia_real:true`.
+5. `notion` → página `HOLYai0wood · Cerebro Vigía Cognitivo · ITER_HOLY_001` (`442ac979-5866-8195-9a3b-f55fa04955df`): estado verificado y siguiente paso humano.
+6. `google_docs` → `HOLYai0wood · Protocolo de arranque «Romero en ruinas»` (`17GUOuInIv_yz0iEOJ2HCuudjGflR0cOaQrYqxHfOZrU`): protocolo literal de ejecución Colab T4.
+7. `google_slides` → `HOLYai0wood · Romero en ruinas · Arranque GPU T4` (`1fuXeCMX7uziqAV8AUm_myqhyylM81LHHaJnaVPW1Diw`): diapositiva de arranque.
+8. `supabase` → proyecto `holyai0wood-cognitivo` (`aehqjsijoutvdmuoxjef`): tablas `memoria_tsv`, `mediciones_reales`, `iteraciones`; 2 mediciones y `ITER_HOLY_001` cargados.
+9. `gmail` → borrador `r6183978792125798016` (asunto «HOLYai0wood · Activar GPU T4 y calibrar Romero en ruinas»): alerta lista para envío, **no enviada** sin confirmación del usuario.
+10. `google_calendar` → evento recurrente diario `1cvdenhbul77cvdeev91iruahg` (7 días desde 2026-12-27): iteración del Cerebro Vigía.
+
 ## 6. Lecciones de memoria (X-RAY · impacto)
 - La evidencia manda sobre la opinión: jamás marcar `calibrado:true` con `inferencia_real:false`.
 - `--update` sobre kernel existente en vez de crear notebooks nuevos (`429 Too many new notebooks created`).

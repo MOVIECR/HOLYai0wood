@@ -41,5 +41,22 @@ Demo PIL+ffmpeg disponible en `data/demo/romero_en_ruinas_demo.mp4` (**no** Mini
 4. Escribir `CEREBRO/memoria.tsv`, `CEREBRO/grafo.json`, `data/cognitive_state.json` y emitir el bloque `[ITERATION_ID]`.
 5. Repetir al llegar `CALIBRACION_JSONL` real (`inferencia_real:true`), que habilita `data/calibracion.json`.
 
+## Recuento de los 10 conectores activos y uso efectivo
+Los 10 conectores están `enabled` y fueron invocados por API en `ITER_HOLY_001` (registro con IDs en
+`CEREBRO/BIBLIA_HOLYAI0WOOD.md` §5):
+
+| # | Conector | Uso efectivo |
+|---|---|---|
+| 1 | `google_drive` | Respaldo `HOLYai0wood_memoria.tsv` |
+| 2 | `dropbox` | Copia `/HOLYai0wood/memoria.tsv` |
+| 3 | `google_sheets` | Hoja «Mediciones» con 3 filas honestas (`inferencia_real=false` en CPU) |
+| 4 | `linear` | `HOL-2` para activar GPU T4 y calibrar |
+| 5 | `notion` | Página `ITER_HOLY_001` con estado verificado |
+| 6 | `google_docs` | Protocolo literal de arranque Colab T4 |
+| 7 | `google_slides` | Diapositiva de arranque «Romero en ruinas» |
+| 8 | `supabase` | Proyecto `holyai0wood-cognitivo` con tablas `memoria_tsv`, `mediciones_reales`, `iteraciones` |
+| 9 | `gmail` | Borrador de alerta (no enviado sin confirmación del usuario) |
+| 10 | `google_calendar` | Evento diario de iteración del Cerebro Vigía (7 días) |
+
 ## Pruebas
 `npm test` → **57/57** (8 nuevos tests en `test/cognitive_brain.test.js`); `python3 -m unittest discover -s python` → **10/10**.
