@@ -36,16 +36,17 @@ PERFIL = ("local_high_vram" if vram >= 14000 and ram >= 24000
           else "local_low_vram")
 print("PERFIL AUTODETECTADO:", PERFIL, flush=True)
 
-print("== 1 · DEPENDENCIAS Y REPO ==")
-sh([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt"])
+print("== 1 · REPO Y DEPENDENCIAS ==")
 WORK = Path("/kaggle/working") if Path("/kaggle/working").exists() else (
        Path("/content") if Path("/content").exists() else Path.cwd())
 ROOT = WORK / "HOLYai0wood"
 if not ROOT.exists():
-    r = sh(["git", "clone", "https://github.com/MOVIECR/HOLYai0wood.git", str(ROOT)])
+    r = sh(["git", "clone", "--branch", "arena/d26a3883-holyai0wood", "--single-branch",
+            "https://github.com/MOVIECR/HOLYai0wood.git", str(ROOT)])
     if r.returncode: raise RuntimeError(r.stderr)
-sh(["git", "-C", str(ROOT), "checkout", "arena/d26a3883-holyai0wood"])
 os.chdir(ROOT)
+r = sh([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt"])
+if r.returncode: raise RuntimeError("pip install falló: " + (r.stderr or "")[-800:])
 sys.path.insert(0, str(ROOT))
 from python import pipeline as pl
 
@@ -97,6 +98,9 @@ except Exception as exc:
 
 print("== 4 · COMPILAR sd.cpp CUDA Y LEVANTAR sd-server :8368 ==")
 engine_ok = False
+if weights and sh(["bash", "-lc", "command -v cmake && command -v nvcc"]).returncode != 0:
+    print("cmake ausente: instalando cmake/ninja via pip ($0)", flush=True)
+    sh([sys.executable, "-m", "pip", "install", "-q", "cmake", "ninja"])
 if weights and sh(["bash", "-lc", "command -v cmake && command -v nvcc"]).returncode == 0:
     build = WORK / "sdcpp"
     r = sh(["bash", "-lc",
