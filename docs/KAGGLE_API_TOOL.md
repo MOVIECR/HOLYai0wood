@@ -1,4 +1,4 @@
-# Herramienta Kaggle Public API (HOLYai0wood)
+# HOLYai0wood Studio · Herramienta Kaggle Public API
 
 Cliente propio en `src/kaggle.js` + CLI `scripts/kaggle_api.mjs` + endpoints del Studio. Implementa el **protocolo exacto del cliente oficial `kaggle 2.2.6` / `kagglesdk`**: todos los endpoints son `POST` con JSON y `Authorization: Bearer <KGAT_...>` (no GET con query string).
 
@@ -35,7 +35,7 @@ Sección **03 · Telemetría & Viabilidad → Herramienta Kaggle API**:
 4. **Traer telemetría y calibrar** (`POST /api/kaggle/collect`) → descarga a `data/kaggle_real/` y aplica `setCalibration` en vivo (`GET /api/calibracion`).
 
 ## Uso 100% en la nube (GitHub Actions)
-`.github/workflows/run-kaggle.yml` ya usa esta herramienta: crea el secreto `KAGGLE_API_TOKEN` en *Settings → Secrets and variables → Actions* y cliquea *Actions → Puente Kaggle T4x2 · HOLYai0wood → Run workflow*. El runner ejecuta `node scripts/kaggle_api.mjs run --user <infierido>` y commitea telemetría + calibración a esta rama (`docs/GITHUB_ACTIONS_BRIDGE.md`).
+`.github/workflows/run-kaggle.yml` ya usa esta herramienta: crea el secreto `KAGGLE_API_TOKEN` en *Settings → Secrets and variables → Actions* y cliquea *Actions → HOLYai0wood Studio · Puente Kaggle T4x2 → Run workflow*. El runner ejecuta `node scripts/kaggle_api.mjs run --user <infierido>` y commitea telemetría + calibración a esta rama (`docs/GITHUB_ACTIONS_BRIDGE.md`).
 
 ## Verificación real ejecutada
 - `npm test` → **42/42** (incluye `test/kaggle.test.js`: mock Kaggle API verify Bearer, normalización de celdas, push→status→output→telemetría, retry 429, 401 sin fuga de token, CLI `--dry-run` y endpoints `/api/kaggle/*` con calibración aplicada).

@@ -17,7 +17,7 @@ step: Subir artifacto                              completed success
    - **Name:** `KAGGLE_API_TOKEN` (exacto, sin espacios)
    - **Secret:** el contenido de `~/.kaggle/access_token` en tu PC (`cat ~/.kaggle/access_token`, copias y pegas; **no lo pegues en este chat**).
    - Botón **Add secret**.
-2. Abre pestaña **Actions** → izquierda **Puente Kaggle T4x2 · HOLYai0wood** → botón **Run workflow** → rama `arena/d26a3883-holyai0wood` → **Run workflow**.
+2. Abre pestaña **Actions** → izquierda **HOLYai0wood Studio · Puente Kaggle T4x2** → botón **Run workflow** → rama `arena/d26a3883-holyai0wood` → **Run workflow**.
    *(Alternativa: cualquier `git push` a esta rama también dispara el puente automáticamente.)*
 
 ## Qué hace el workflow sin que hagas nada más

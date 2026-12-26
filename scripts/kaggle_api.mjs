@@ -37,7 +37,7 @@ async function main() {
   const slug = opts.slug || 'holyai0wood-h3-t4-demo';
 
   if (cmd === 'help' || cmd === '--help') {
-    console.log(`HOLYai0wood Kaggle API Tool
+    console.log(`HOLYai0wood Studio · Kaggle API Tool
   whoami                       Verifica token e infiere usuario
   list [--user U]              Lista kernels
   push --user U [--slug S]     Sube y ejecuta el notebook en T4x2
