@@ -92,7 +92,7 @@ test('KaggleApiClient habla el protocolo POST oficial y recoge telemetria real',
     assert.ok(post.every(x => x.auth === `Bearer ${TOKEN}`));
     assert.equal(post[0].body.token, TOKEN);
     const pushed = post.find(x => x.url === '/v1/kernels.KernelsApiService/SaveKernel').body;
-    assert.equal(pushed.machine_shape, 'T4x2');
+    assert.equal(pushed.machine_shape, 'NvidiaTeslaT4');
     assert.equal(pushed.enable_gpu, true);
     assert.equal(pushed.enable_internet, true);
     assert.equal(pushed.kernel_type, 'notebook');
@@ -135,7 +135,7 @@ test('CLI --dry-run y loadKaggleToken sin red', () => {
   assert.equal(out.dry_run, true);
   assert.equal(out.endpoint, 'https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel');
   assert.equal(out.payload.slug, 'demo/holyai0wood-h3-t4-demo');
-  assert.equal(out.payload.machine_shape, 'T4x2');
+  assert.equal(out.payload.machine_shape, 'NvidiaTeslaT4');
   assert.ok(!out.auth.includes(TOKEN));
   assert.deepEqual(pushPayload({ slug: 'u/k', text: '{}' }).kernel_type, 'notebook');
   assert.equal(typeof normalizeNotebook(path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb')), 'string');

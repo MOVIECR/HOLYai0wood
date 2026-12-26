@@ -58,8 +58,8 @@ export function normalizeNotebook(notebookPath) {
   return JSON.stringify(nb);
 }
 
-export function pushPayload({ slug, title = 'HOLYai0wood · Romero en ruinas · T4x2', text,
-  machineShape = 'T4x2', isPrivate = true, enableInternet = true, timeoutSeconds = 7200 }) {
+export function pushPayload({ slug, title = 'HOLYai0wood Studio · Romero en ruinas · T4x2', text,
+  machineShape = 'NvidiaTeslaT4', isPrivate = true, enableInternet = true, timeoutSeconds = 7200 }) {
   return {
     slug,
     new_title: title,
@@ -124,7 +124,8 @@ export class KaggleApiClient {
     let data = {};
     try { data = text ? JSON.parse(text) : {}; } catch { data = { raw: text.slice(0, 500) }; }
     if (!res.ok || (typeof data.code === 'number' && data.code >= 400)) {
-      const msg = data.message || data.error || `HTTP ${res.status}`;
+      const detail = v => (v && typeof v === 'object' ? JSON.stringify(v) : String(v || ''));
+      const msg = detail(data.message) || detail(data.error) || `HTTP ${res.status}`;
       throw new KaggleApiError(`Kaggle API ${endpoint}: ${msg}`, {
         code: res.status === 401 || res.status === 403 ? 'AUTH' : 'API_ERROR',
         status: res.status,

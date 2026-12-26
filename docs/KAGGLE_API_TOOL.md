@@ -5,7 +5,7 @@ Cliente propio en `src/kaggle.js` + CLI `scripts/kaggle_api.mjs` + endpoints del
 | Endpoint | Cuerpo | Uso |
 | --- | --- | --- |
 | `/v1/kernels.KernelsApiService/ListKernels` | `{group:'my', page_size}` | verificar token e inferir usuario |
-| `/v1/kernels.KernelsApiService/SaveKernel` | `{slug, new_title, text, language:'python', kernel_type:'notebook', is_private, enable_gpu, enable_internet, machine_shape:'T4x2', session_timeout_seconds}` | subir + ejecutar `colab/HOLYai0wood_H3_T4.ipynb` (misma celda que `kaggle/ONE_CELL.py`) |
+| `/v1/kernels.KernelsApiService/SaveKernel` | `{slug, new_title, text, language:'python', kernel_type:'notebook', is_private, enable_gpu, enable_internet, machine_shape:'NvidiaTeslaT4', session_timeout_seconds}` | subir + ejecutar `colab/HOLYai0wood_H3_T4.ipynb` (misma celda que `kaggle/ONE_CELL.py`) |
 | `/v1/kernels.KernelsApiService/GetKernelSessionStatus` | `{user_name, kernel_slug}` | polling hasta `COMPLETE` |
 | `/v1/kernels.KernelsApiService/ListKernelSessionOutput` | `{user_name, kernel_slug, page_size}` | lista de archivos + `log` |
 | `files[].url` | `GET` | descarga `guion_produccion.telemetria.jsonl` y `log.txt` |
@@ -39,5 +39,5 @@ Sección **03 · Telemetría & Viabilidad → Herramienta Kaggle API**:
 
 ## Verificación real ejecutada
 - `npm test` → **42/42** (incluye `test/kaggle.test.js`: mock Kaggle API verify Bearer, normalización de celdas, push→status→output→telemetría, retry 429, 401 sin fuga de token, CLI `--dry-run` y endpoints `/api/kaggle/*` con calibración aplicada).
-- `node scripts/kaggle_api.mjs push --user demo --dry-run` → `POST https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel`, `machine_shape: T4x2`, `enable_gpu: true`.
+- `node scripts/kaggle_api.mjs push --user demo --dry-run` → `POST https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel`, `machine_shape: NvidiaTeslaT4`, `enable_gpu: true`.
 - `bash scripts/kaggle-env.sh node scripts/kaggle_api.mjs whoami` desde este sandbox → `{"error":"Sin conectividad con Kaggle API (/v1/kernels.KernelsApiService/ListKernels): ECONNRESET","code":"EGRESS"}`: la herramienta está lista y el único bloqueo es el firewall de salida del contenedor, no la API.
