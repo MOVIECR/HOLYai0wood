@@ -173,7 +173,7 @@ test('runAndCollect con existingRef actualiza mismo notebook sin crear uno nuevo
     });
     assert.equal(res.ref, 'teacher_user/demo');
     assert.equal(pushes.length, 2);
-    assert.ok(pushes.every(p => p.slug === 'teacher_user/demo' && p.title === 'Demo existente'));
+    assert.ok(pushes.every(p => p.slug === 'teacher_user/demo' && p.new_title === 'Demo existente'));
     assert.ok(pushes.every(p => p.kernel_execution_type === 'SAVE_AND_RUN_ALL'));
   } finally { await close(server); fs.rmSync(dir, { recursive: true, force: true }); }
 });
