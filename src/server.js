@@ -577,14 +577,17 @@ export function createServer(config = getConfig()) {
       }
 
       if (pathname === '/api/cognitive/repair-cell' && req.method === 'GET') {
-        const cell = fs.readFileSync(path.join(ROOT, 'colab', 'REPARAR_Y_RENDER_T4.py'), 'utf8');
+        const compacta = fs.readFileSync(path.join(ROOT, 'colab', 'CELL_COPY_PASTE_T4.py'), 'utf8');
+        const completa = fs.readFileSync(path.join(ROOT, 'colab', 'REPARAR_Y_RENDER_T4.py'), 'utf8');
         json(res, 200, {
-          archivo: 'colab/REPARAR_Y_RENDER_T4.py',
+          archivo: 'colab/CELL_COPY_PASTE_T4.py',
+          alternativa: 'colab/REPARAR_Y_RENDER_T4.py',
           notebook: 'colab/REPARAR_T4.ipynb',
           colab_url: 'https://colab.research.google.com/github/MOVIECR/HOLYai0wood/blob/arena/d26a3883-holyai0wood/colab/REPARAR_T4.ipynb',
           corrige: ['cmake sin -S (rc=1)', 'git clone a /content/sdcpp existente (rc=128)'],
           reutiliza_pesos: 'minimax_h3_fl2va_pruned-Q2_K.gguf (6,72 GB en caché HF)',
-          celda: cell,
+          celda: compacta,
+          celda_completa: completa,
         });
         return;
       }

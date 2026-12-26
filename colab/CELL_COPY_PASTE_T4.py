@@ -1,0 +1,59 @@
+# HOLYai0wood · PEGAR Y EJECUTAR EN COLAB T4 ($0) · v3.1
+# Ultra gore a TODO COLOR · cmake -S · clone idempotente · reutiliza pesos Q2_K
+import glob, json, os, shutil, subprocess, sys, time
+from pathlib import Path
+def sh(c):
+    print("$", " ".join(map(str, c)), flush=True)
+    return subprocess.run(list(map(str, c)), text=True, capture_output=True)
+print("HOLYai0wood CELDA v3.1 · cmake -S · ultra gore color", flush=True)
+W = Path('/content'); R = W / 'HOLYai0wood'
+if not (R / 'python/pipeline.py').exists():
+    assert not sh(['git','clone','--branch','arena/d26a3883-holyai0wood','--single-branch',
+                   'https://github.com/MOVIECR/HOLYai0wood.git',str(R)]).returncode
+os.chdir(R); sys.path.insert(0, str(R))
+from python import pipeline as pl
+vram = int(sh(['nvidia-smi','--query-gpu=memory.total','--format=csv,noheader,nounits']).stdout.strip().splitlines()[0].rsplit(',',1)[-1])
+assert vram >= 8000, f'VRAM {vram} MB insuficiente'
+c = pl.local_screenplay({
+  'title':'Romero en ruinas','num_scenes':6,'clip_seconds':10,'language':'es','tone':'tenso',
+  'genre':'zombis ultra gore a todo color, sangre arterial, desgarros y vísceras, sin blanco y negro, 35mm, estilo Romero y Tarantino',
+  'continuity':'Elena_abrigo_gris_y_Clara_vestido_rojo','lighting':'nocturna_fria_con_contraluz_rojo_y_amber',
+  'dialogue':['¿Quién queda ahí fuera?','Cierra la puerta. No mires atrás.','¡No es humana!','¡Atrás! ¡Atrás!','Cuenta los cartuchos.','Seguimos aquí.'],
+  'perfil':'local_low_vram','modelo':'unsloth/MiniMax-H3-GGUF:Q2_K'})
+g, a = pl.validate_guion(c); assert g is not None, a['errors']
+m = a['metrics']
+print(f"PLANOS=6 FRAMES={m['total_frames']} | estimado VRAM/RAM={m['vram_peak_mb']}/{m['ram_peak_mb']} MB | {m['ms_per_frame']} ms/frame | {m['estado']}", flush=True)
+Path('guion_produccion.json').write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding='utf-8')
+f = glob.glob('/root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/*/minimax_h3_fl2va_pruned-Q2_K.gguf')
+if f: weights = Path(f[0])
+else:
+    from huggingface_hub import hf_hub_download
+    weights = Path(hf_hub_download('unsloth/MiniMax-H3-GGUF','minimax_h3_fl2va_pruned-Q2_K.gguf'))
+print('pesos:', weights, flush=True)
+b = W / 'sdcpp'
+if not (b / 'CMakeLists.txt').is_file():
+    shutil.rmtree(b, ignore_errors=True)
+    assert not sh(['git','clone','--depth','1','https://github.com/leejet/stable-diffusion.cpp.git',str(b)]).returncode
+os.environ['PATH'] = '/usr/local/cuda/bin:' + os.environ.get('PATH','')
+jobs = max(1, min(2, os.cpu_count() or 2))
+r = sh(['bash','-lc',f'cmake -S {b} -B {b}/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON && cmake --build {b}/build -j{jobs}'])
+print('build sd.cpp rc:', r.returncode, (r.stderr or '')[-1200:], flush=True)
+assert r.returncode == 0
+srv = subprocess.Popen([str(b/'build/bin/sd-server'),'-m',str(weights),'--host','127.0.0.1','--port','8368',
+    '--offload-to-cpu','--max-vram',str(max(4,(vram-1024)//1024)),'--lowvram','--disable-pinned-memory','--fast-disk'],
+    stdout=(W/'sd_server.log').open('w'), stderr=subprocess.STDOUT)
+ok = False
+for _ in range(90):
+    time.sleep(1)
+    if sh(['curl','-s','-m','1','http://127.0.0.1:8368/sdcpp/v1/capabilities']).stdout:
+        ok = True
+        break
+print('sd-server listo:', ok, '| pid:', srv.pid, flush=True)
+assert ok, 'revisa /content/sd_server.log'
+r = sh([sys.executable,'python/pipeline.py','--contract','guion_produccion.json','--out','guion_produccion.json',
+        '--render','--engine-url','http://127.0.0.1:8368','--width','768','--height','448','--measure'])
+print((r.stdout or '')[-2500:], flush=True)
+if r.returncode: print('stderr:', (r.stderr or '')[-1200:], flush=True)
+t = Path('guion_produccion.telemetria.jsonl')
+print('== CALIBRACION_JSONL ==', flush=True)
+print(t.read_text(encoding='utf-8') if t.exists() else 'SIN TELEMETRIA REAL', flush=True)
