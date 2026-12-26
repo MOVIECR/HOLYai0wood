@@ -1,11 +1,11 @@
-# HOLYai0wood · PEGAR Y EJECUTAR EN COLAB T4 ($0) · v3.2
-# Ultra gore a TODO COLOR · cmake -S · clone idempotente · reutiliza pesos Q2_K
+# HOLYai0wood · PEGAR Y EJECUTAR EN COLAB T4 ($0) · v3.3
+# Ultra gore a TODO COLOR · cmake -S · submodulos ggml · reutiliza pesos Q2_K
 import glob, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 def sh(c):
     print("$", " ".join(map(str, c)), flush=True)
     return subprocess.run(list(map(str, c)), text=True, capture_output=True)
-print("HOLYai0wood CELDA v3.2 · cmake -S · ultra gore color", flush=True)
+print("HOLYai0wood CELDA v3.3 · cmake -S · submodulos ggml · ultra gore color", flush=True)
 r_gpu = sh(['nvidia-smi','--query-gpu=name,memory.total','--format=csv,noheader,nounits'])
 if r_gpu.returncode != 0 or not r_gpu.stdout.strip():
     raise RuntimeError("SIN GPU EN ESTA SESION DE COLAB: Entorno -> Cambiar tipo de entorno -> "
@@ -39,9 +39,16 @@ b = W / 'sdcpp'
 if not (b / 'CMakeLists.txt').is_file():
     shutil.rmtree(b, ignore_errors=True)
     assert not sh(['git','clone','--depth','1','https://github.com/leejet/stable-diffusion.cpp.git',str(b)]).returncode
+# El clone --depth 1 NO trae submodulos: ggml es obligatorio (cmake/ggml.cmake:5).
+if not (b / 'ggml' / 'CMakeLists.txt').is_file():
+    print('inicializando submodule ggml...', flush=True)
+    assert not sh(['git','-C',str(b),'submodule','update','--init','--recursive','--depth','1','ggml']).returncode
 os.environ['PATH'] = '/usr/local/cuda/bin:' + os.environ.get('PATH','')
 jobs = max(1, min(2, os.cpu_count() or 2))
-r = sh(['bash','-lc',f'cmake -S {b} -B {b}/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON && cmake --build {b}/build -j{jobs}'])
+# CUTLASS/frontend/webp/webm/opus son opcionales: se desactivan para no bajar submodulos enormes.
+cmake_flags = ('-DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=OFF '
+               '-DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF')
+r = sh(['bash','-lc',f'cmake -S {b} -B {b}/build {cmake_flags} && cmake --build {b}/build -j{jobs}'])
 print('build sd.cpp rc:', r.returncode, (r.stderr or '')[-1200:], flush=True)
 assert r.returncode == 0
 srv = subprocess.Popen([str(b/'build/bin/sd-server'),'-m',str(weights),'--host','127.0.0.1','--port','8368',

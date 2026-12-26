@@ -21,7 +21,7 @@ export function parseAuditLog(raw) {
   const text = String(raw || '');
   const errores = [];
   for (const line of text.split('\n')) {
-    if (/CMake Error|Error:|Traceback|FALLO |rc:\s*[1-9]|SIN RENDER GPU REAL|Maximum batch GPU session|HTTP 000|ECONNRESET/.test(line)) {
+    if (/CMake Error|Error:|Traceback|FALLO |rc:\s*[1-9]|SIN RENDER GPU REAL|Maximum batch GPU session|HTTP 000|ECONNRESET|does not contain a CMakeLists|CUTLASS headers not found|FileNotFoundError/.test(line)) {
       errores.push(line.trim().slice(0, 400));
     }
   }
@@ -114,6 +114,14 @@ export function diagnoseAudit(parsed) {
       evidencia: `rc=${parsed.compilacion?.rc} · ${cloneError}`,
       causa: 'git clone intentó recrear /content/sdcpp que ya existe a medias de una sesión anterior (rc=128).',
       accion: 'Si /content/sdcpp no tiene CMakeLists.txt: rm -rf /content/sdcpp y re-clonar; luego cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON && cmake --build ... -j2 (celda colab/REPARAR_Y_RENDER_T4.py).',
+    });
+  }
+  if ((parsed.errores || []).some(e => /does not contain a CMakeLists\.txt file|CUTLASS headers not found/.test(e))) {
+    d.push({
+      id: 'sdcpp_submodulos_faltantes', impact_score: 10, aisle: 'gpu',
+      evidencia: (parsed.errores || []).filter(e => /ggml|CUTLASS/.test(e)).slice(0, 2).join(' | '),
+      causa: 'git clone --depth 1 sin --recurse-submodules deja /content/sdcpp/ggml y thirdparty/cutlass vacíos.',
+      accion: 'git -C /content/sdcpp submodule update --init --recursive --depth 1 ggml y cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=OFF -DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF (celda v3.3).',
     });
   }
   if (parsed.compilacion?.cmake_error && /does not appear to contain CMakeLists/.test(parsed.compilacion.cmake_error)) {

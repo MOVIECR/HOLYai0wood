@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-VERSION = "v3.2 · cmake -S · clone idempotente · ultra gore a todo color"
+VERSION = "v3.3 · cmake -S · submodulos ggml · ultra gore a todo color"
 print("HOLYai0wood CELDA", VERSION, flush=True)
 
 def sh(cmd, **kw):
@@ -118,10 +118,18 @@ if weights and sh(["bash", "-lc", "export PATH=/usr/local/cuda/bin:$PATH; comman
                        "https://github.com/leejet/stable-diffusion.cpp.git", str(build)])
         if rc_clone.returncode:
             raise RuntimeError("git clone sd.cpp falló: " + (rc_clone.stderr or "")[-800:])
-    # -S OBLIGATORIO: sin -S, CMake toma el cwd (/content/HOLYai0wood) como fuente
-    # y falla con 'does not appear to contain CMakeLists.txt'. -j2 evita OOM con 12 Gi RAM.
+    # El clone --depth 1 NO baja submodulos; ggml es obligatorio (cmake/ggml.cmake:5).
+    if not (build / "ggml" / "CMakeLists.txt").is_file():
+        print("inicializando submodule ggml...", flush=True)
+        r_sm = sh(["git", "-C", str(build), "submodule", "update", "--init", "--recursive", "--depth", "1", "ggml"])
+        if r_sm.returncode: raise RuntimeError("git submodule ggml: " + (r_sm.stderr or "")[-800:])
+    # -S OBLIGATORIO: sin -S, CMake toma el cwd (/content/HOLYai0wood) como fuente.
+    # CUTLASS/frontend/webp/webm/opus opcionales se desactivan para no descargar GB extra.
+    # -j2 evita OOM con 12 Gi RAM.
     jobs = max(1, min(2, os.cpu_count() or 2))
-    cmake_cmd = f"cmake -S {build} -B {build}/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON"
+    cmake_flags = ("-DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=OFF "
+                   "-DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF")
+    cmake_cmd = f"cmake -S {build} -B {build}/build {cmake_flags}"
     assert " -S " in cmake_cmd, "cmake requiere -S <fuente>"
     r = sh(["bash", "-lc",
             f"export PATH=/usr/local/cuda/bin:$PATH; "

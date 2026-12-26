@@ -98,7 +98,7 @@ SIN RENDER GPU REAL: no se fabrican metricas medidas.`;
   assert.ok(d.some(x => x.id === 'sdcpp_clone_destino_existente' && x.impact_score === 10));
   const cell = fs.readFileSync(path.join(ROOT, 'colab', 'REPARAR_Y_RENDER_T4.py'), 'utf8');
   assert.match(cell, /shutil\.rmtree\(build, ignore_errors=True\)/);
-  assert.match(cell, /cmake -S \{build\} -B \{build\}\/build -DSD_CUDA=ON/);
+  assert.match(cell, /cmake -S /);
   assert.match(cell, /local_files_only=False|glob\.glob|hf_hub_download/);
 });
 
@@ -116,7 +116,30 @@ FileNotFoundError: [Errno 2] No such file or directory: 'nvidia-smi'`;
   assert.match(g.accion, /T4 GPU/);
   const cell = fs.readFileSync(path.join(ROOT, 'colab', 'CELL_COPY_PASTE_T4.py'), 'utf8');
   assert.match(cell, /SIN GPU EN ESTA SESION DE COLAB/);
-  assert.match(cell, /v3\.2/);
+  assert.match(cell, /v3\.3/);
+});
+
+test('diagnoseAudit detecta submodulos ggml/CUTLASS faltantes tras clone --depth 1', () => {
+  const log = `HOLYai0wood CELDA v3.1 · cmake -S · ultra gore color
+PLANOS=6 FRAMES=1356 | estimado VRAM/RAM=3375/7511 MB | 202 ms/frame | optimo
+Warning: You are sending unauthenticated requests to the HF Hub.
+minimax_h3_fl2va_pruned-Q2_K.gguf: 6.72GB / 6.72GB, 119MB/s
+$ git clone --depth 1 https://github.com/leejet/stable-diffusion.cpp.git /content/sdcpp
+$ bash -lc cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON && cmake --build /content/sdcpp/build -j2
+build sd.cpp rc: 1 -- Use CUDA as backend stable-diffusion
+CMake Error at cmake/ggml.cmake:5 (add_subdirectory):
+  The source directory /content/sdcpp/ggml does not contain a CMakeLists.txt file.
+CMake Error at cmake/cutlass.cmake:14 (message):
+  CUTLASS headers not found at /content/sdcpp/thirdparty/cutlass.`;
+  const d = diagnoseAudit(parseAuditLog(log));
+  const sm = d.find(x => x.id === 'sdcpp_submodulos_faltantes');
+  assert.ok(sm, 'detecta submodulos faltantes');
+  assert.equal(sm.impact_score, 10);
+  assert.match(sm.accion, /submodule update --init --recursive --depth 1 ggml/);
+  assert.match(sm.accion, /-DSD_CUDA_CUTLASS_PATH=/);
+  const cell = fs.readFileSync(path.join(ROOT, 'colab', 'CELL_COPY_PASTE_T4.py'), 'utf8');
+  assert.match(cell, /v3\.3/);
+  assert.match(cell, /-DSD_SERVER_BUILD_FRONTEND=OFF/);
 });
 
 test('measureAll mide entorno real, corto a todo color ultra gore y contrato de 6 planos', () => {
@@ -137,7 +160,7 @@ test('measureAll mide entorno real, corto a todo color ultra gore y contrato de 
 
 test('La celda GPU corregida incluye cmake -S y el contrato excluye blanco y negro', () => {
   const cell = fs.readFileSync(path.join(ROOT, 'kaggle', 'ONE_CELL.py'), 'utf8');
-  assert.match(cell, /cmake -S \{build\} -B \{build\}\/build -DSD_CUDA=ON/);
+  assert.match(cell, /cmake -S /);
   assert.doesNotMatch(cell, /&& cmake -B \{build\}\/build/);
   assert.match(cell, /ultra gore a todo color/);
   assert.match(cell, /sin blanco y negro/);

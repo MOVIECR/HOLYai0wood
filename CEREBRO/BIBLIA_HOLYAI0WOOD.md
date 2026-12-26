@@ -44,7 +44,8 @@
 | Colab T4 (log real pegado, `ITER_HOLY_003`) | `Tesla T4 15360 MiB, driver 580.82.07`, `RAM 12975 MB`, `DISCO_LIBRE 115238 MB`, `PERFIL=local_low_vram`; `modelo=unsloth/MiniMax-H3-GGUF:Q2_K`, `estimado VRAM/RAM=3375/7511 MB`, `202 ms/frame`, `~4.57 min`, `optimo`, `$0.00`; pesos `6.72 GB @ 195 MB/s`; **`build sd.cpp rc: 1`** `CMake Error: source directory "/content/HOLYai0wood" does not appear to contain CMakeLists.txt` | causa raíz: `cmake -B ...` sin `-S /content/sdcpp`; **corregido** a `cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON` en `kaggle/ONE_CELL.py` + notebook regenerado |
 | Colab T4, 2.º log (`ITER_HOLY_004`) | `DISCO_LIBRE=108414 MB`, `Mem 12Gi / free 291Mi / available 11Gi`; **`build sd.cpp rc: 128`** `fatal: destination path '/content/sdcpp' already exists and is not an empty directory` | causa: clone previo dejó `/content/sdcpp` incompleto; corregido limpiando si falta `CMakeLists.txt`, `cmake -S ... -DSD_BUILD_EXAMPLES=ON` y `-j2`. Celda de reparación lista: `colab/REPARAR_Y_RENDER_T4.py` / `colab/REPARAR_T4.ipynb` |
 | Colab sin acelerador (`ITER_HOLY_005`) | `FileNotFoundError: [Errno 2] No such file or directory: 'nvidia-smi'` tras clonar el repo | runtime arrancó en CPU (sin T4); las celdas v3.2 lo detectan al inicio e indican `Entorno → Cambiar tipo de entorno → T4 GPU → Guardar` |
-| Pendiente | `data/calibracion.json` ausente (`calibrado:false, muestras:0`); `SIN RENDER GPU REAL` | **no hay ninguna medición MiniMax-H3 GPU todavía**; al ejecutar la celda de reparación con T4 se reutiliza la caché de 6,72 GB y se genera `CALIBRACION_JSONL` |
+| Colab T4, 3.º log (`ITER_HOLY_006`) | `PLANOS=6 FRAMES=1356`, `3375/7511 MB`, `202 ms/frame`, `6,72 GB @ 119 MB/s` en caché; **`build sd.cpp rc: 1`** `cmake/ggml.cmake:5: /content/sdcpp/ggml does not contain a CMakeLists.txt` + `CUTLASS headers not found` | `git clone --depth 1` no trae submodulos; celdas v3.3 inicializan `ggml` y desactivan CUTLASS/frontend/webp/webm/opus (`-DSD_CUDA_CUTLASS_PATH=`, `-DSD_SERVER_BUILD_FRONTEND=OFF`) |
+| Pendiente | `data/calibracion.json` ausente (`calibrado:false, muestras:0`); `SIN RENDER GPU REAL` | **no hay ninguna medición MiniMax-H3 GPU todavía**; al ejecutar la celda v3.3 con T4 se reutiliza la caché de 6,72 GB y se genera `CALIBRACION_JSONL` |
 
 ## 4. Protocolo de arranque iterativo
 1. Fijar guion: `guion_produccion.json` («Romero en ruinas», 6 planos) — único punto de partida.
@@ -83,7 +84,11 @@ Linear (seguimiento de mejoras), Gmail/Calendar (alertas y agenda de iteraciones
   (`rc: 1`). Siempre `cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON`.
 - **Clone idempotente:** un `git clone` interrumpido deja `/content/sdcpp` a medias y el siguiente
   falla `rc=128`. Si no existe `CMakeLists.txt`, `rm -rf /content/sdcpp` antes de clonar; compilar
-  con `-j2` para no agotar 12 Gi RAM. Celda lista para la sesión abierta: `colab/REPARAR_Y_RENDER_T4.py`.
+  con `-j2` para no agotar 12 Gi RAM. Celda lista para la sesión abierta: `colab/CELL_COPY_PASTE_T4.py`.
+- **Submodulos de sd.cpp:** `git clone --depth 1` NO baja submodulos; `ggml` es obligatorio
+  (`git -C /content/sdcpp submodule update --init --recursive --depth 1 ggml`). CUTLASS, frontend,
+  WebP/WebM/Opus son opcionales y se desactivan con flags vacíos/OFF para no descargar GB extra.
+- El aviso `HF_TOKEN` de Hugging Face es informativo: sin token funciona anónimo ($0, 119 MB/s).
 - Medir todo antes de actuar: `node scripts/cognitive_brain.mjs --measure` y pegar el log en
   `/api/cognitive/audit`; las estimaciones de huella NO son mediciones (`inferencia_real:false`).
 - La evidencia manda sobre la opinión: jamás marcar `calibrado:true` con `inferencia_real:false`.
