@@ -175,6 +175,12 @@ export class KaggleApiClient {
     return this.request('/v1/kernels.KernelsApiService/GetKernelSessionStatus', { user_name, kernel_slug });
   }
 
+  getKernel(ref) {
+    const [user_name, kernel_slug] = normalizeRef(ref).split('/');
+    if (!user_name || !kernel_slug) throw new KaggleApiError('Referencia inválida: usar usuario/slug');
+    return this.request('/v1/kernels.KernelsApiService/GetKernel', { user_name, kernel_slug });
+  }
+
   kernelsOutput(ref, { pageToken = '', pageSize = 50 } = {}) {
     const [user_name, kernel_slug] = normalizeRef(ref).split('/');
     if (!user_name || !kernel_slug) throw new KaggleApiError('Referencia inválida: usar usuario/slug');
@@ -209,18 +215,28 @@ export class KaggleApiClient {
     }
     const started = Date.now();
     let status = 'QUEUED';
+    let out = null;
     while (Date.now() - started < maxWaitMs) {
       const s = await this.kernelsStatus(ref);
-      status = String(s.status || 'UNKNOWN').toUpperCase();
+      // GetKernelSessionStatus omite "status" cuando es QUEUED (default protobuf).
+      status = s.status ? String(s.status).toUpperCase() : 'QUEUED';
       onProgress({ phase: 'status', ref, status, failure_message: s.failure_message || null });
-      if (status === 'COMPLETE') break;
       if (['ERROR', 'FAILED', 'CANCELLED', 'KERNEL_ERROR'].includes(status)) {
         throw new KaggleApiError(`Kaggle kernel ${status}: ${s.failure_message || 'sin detalle'}`, { code: 'KERNEL' });
       }
+      try {
+        const candidate = await this.kernelsOutput(ref);
+        if ((candidate.files || []).some(f => /telemetria\.jsonl$/i.test(f.file_name || ''))) {
+          out = candidate;
+          status = 'COMPLETE';
+          break;
+        }
+      } catch { /* output aún no disponible */ }
+      if (status === 'COMPLETE') break;
       await sleep(pollIntervalMs);
     }
     if (status !== 'COMPLETE') throw new KaggleApiError(`Timeout esperando Kaggle (${status})`, { code: 'TIMEOUT' });
-    const out = await this.kernelsOutput(ref);
+    out = out || await this.kernelsOutput(ref);
     const files = out.files || [];
     const dir = path.resolve(outDir || path.join(ROOT, 'data', 'kaggle_real'));
     fs.mkdirSync(dir, { recursive: true });

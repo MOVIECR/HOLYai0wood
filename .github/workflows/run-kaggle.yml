@@ -98,6 +98,20 @@ jobs:
       - name: "RAW_STATUS_KAGGLE => ${{ steps.rawstatus.outputs.result }}"
         run: echo "estado crudo registrado"
 
+      - name: Inspeccionar GetKernel y outputs del kernel
+        id: rawkernel
+        continue-on-error: true
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: |
+          GET="$(node scripts/kaggle_api.mjs get andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2 2>&1 | head -c 600 | tr '\n' ' ')"
+          echo "get=$GET" >> "$GITHUB_OUTPUT"
+          OUTS="$(node scripts/kaggle_api.mjs output andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2 2>&1 | head -c 300 | tr '\n' ' ')"
+          echo "status=$OUTS" >> "$GITHUB_OUTPUT"
+
+      - name: "RAW_GET_KERNEL => ${{ steps.rawkernel.outputs.get }}"
+        run: echo "metadatos registrados"
+
       - name: Push + ejecucion T4x2 + telemetria + calibracion (Kaggle API Tool)
         id: runk
         continue-on-error: true
