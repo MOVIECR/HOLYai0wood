@@ -460,7 +460,9 @@ export function createServer(config = getConfig()) {
         const body = await readJson(req);
         const user = String(body.user || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
         if (!user) { json(res, 400, { error: 'Indica tu usuario de Kaggle en el campo user' }); return; }
-        const slug = `${user}/${String(body.slug || 'holyai0wood-h3-t4-demo').replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+        const suffix = new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 12);
+        const slug = `${user}/${String(body.slug || `holyai0wood-t4-${suffix}`).replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+        const title = String(body.title || `HOLYai0wood Studio · Romero en ruinas · T4x2 · ${suffix}`);
         const nbRel = String(body.notebook || 'colab/HOLYai0wood_H3_T4.ipynb');
         const nbPath = path.resolve(ROOT, nbRel);
         if (!nbPath.startsWith(ROOT + path.sep) || !fs.existsSync(nbPath)) {
@@ -468,7 +470,7 @@ export function createServer(config = getConfig()) {
         }
         const client = new KaggleApiClient({ token: loadKaggleToken(body.token || ''), baseUrl: body.baseUrl });
         try {
-          const pushed = await client.kernelsPush({ slug, text: normalizeNotebook(nbPath) });
+          const pushed = await client.kernelsPush({ slug, title, text: normalizeNotebook(nbPath) });
           if (pushed.error) { json(res, 502, { error: `Kaggle: ${pushed.error}` }); return; }
           const ref = normalizeRef(pushed.ref) || slug;
           json(res, 200, { ...pushed, ref, url: pushed.url || `https://www.kaggle.com/code/${ref}` });

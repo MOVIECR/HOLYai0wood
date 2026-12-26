@@ -34,7 +34,9 @@ async function main() {
   const token = loadKaggleToken();
   const baseUrl = opts.base || process.env.KAGGLE_API_BASE || 'https://api.kaggle.com';
   const notebook = path.resolve(opts.notebook || path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'));
-  const slug = opts.slug || 'holyai0wood-h3-t4-demo';
+  const suffix = new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 12);
+  const slug = opts.slug || `holyai0wood-t4-${suffix}`;
+  const title = opts.title || `HOLYai0wood Studio · Romero en ruinas · T4x2 · ${suffix}`;
 
   if (cmd === 'help' || cmd === '--help') {
     console.log(`HOLYai0wood Studio · Kaggle API Tool
@@ -71,7 +73,7 @@ Token: ${maskToken(token) || 'AUSENTE (~/.kaggle/access_token)'}`);
   }
   if (cmd === 'push') {
     if (!opts.user) throw new KaggleApiError('Indica --user <tu_usuario_de_kaggle>');
-    out(await client.kernelsPush({ slug: `${opts.user}/${slug}`, text: normalizeNotebook(notebook) }));
+    out(await client.kernelsPush({ slug: `${opts.user}/${slug}`, title, text: normalizeNotebook(notebook) }));
     return 0;
   }
   if (cmd === 'status') {
@@ -101,7 +103,7 @@ Token: ${maskToken(token) || 'AUSENTE (~/.kaggle/access_token)'}`);
     if (!opts.user) throw new KaggleApiError('Indica --user <tu_usuario_de_kaggle>');
     const dir = path.resolve(opts.out || path.join(ROOT, 'data', 'kaggle_real'));
     const res = await client.runAndCollect({
-      slug: `${opts.user}/${slug}`, notebookPath: notebook, outDir: dir,
+      slug: `${opts.user}/${slug}`, title, notebookPath: notebook, outDir: dir,
       maxWaitMs: Math.max(1, Number(opts['wait-min']) || 90) * 60 * 1000,
       pollIntervalMs: Math.max(2, Number(opts['poll-sec']) || 30) * 1000,
       onProgress: p => console.error(`[kaggle] ${JSON.stringify(p)}`),

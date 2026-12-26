@@ -128,7 +128,8 @@ test('CLI --dry-run y loadKaggleToken sin red', () => {
   const f = path.join(os.tmpdir(), `holy-token-${process.pid}.txt`);
   fs.writeFileSync(f, TOKEN + '\n', { mode: 0o600 });
   try { assert.equal(loadKaggleToken(f), TOKEN); } finally { fs.rmSync(f); }
-  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'kaggle_api.mjs'), 'push', '--user', 'demo', '--dry-run'],
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'kaggle_api.mjs'), 'push', '--user', 'demo',
+    '--slug', 'holyai0wood-h3-t4-demo', '--dry-run'],
     { cwd: ROOT, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   const out = JSON.parse(r.stdout);
