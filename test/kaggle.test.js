@@ -34,7 +34,9 @@ function mockKaggleApi({ onRequest = () => {}, status429Once = false } = {}) {
       res.writeHead(status, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify(data));
     };
-    if (req.url === '/v1/kernels.KernelsApiService/ListKernels' && req.method === 'POST') {
+    if (req.url === '/v1/security.OAuthService/IntrospectToken' && req.method === 'POST') {
+      send({ active: true, username: 'teacher_user', user_id: 12345, exp: 0 });
+    } else if (req.url === '/v1/kernels.KernelsApiService/ListKernels' && req.method === 'POST') {
       send({ kernels: [{ ref: 'teacher_user/holyai0wood-h3-t4-demo' }] });
     } else if (req.url === '/v1/kernels.KernelsApiService/SaveKernel' && req.method === 'POST') {
       send({ ref: body.slug, url: `https://www.kaggle.com/code/${body.slug}`, version_number: 1 });
@@ -85,10 +87,10 @@ test('KaggleApiClient habla el protocolo POST oficial y recoge telemetria real',
 
     const post = mock.seen.filter(x => x.method === 'POST');
     assert.deepEqual(post.map(x => x.url), [
-      '/v1/kernels.KernelsApiService/ListKernels', '/v1/kernels.KernelsApiService/SaveKernel', '/v1/kernels.KernelsApiService/GetKernelSessionStatus', '/v1/kernels.KernelsApiService/ListKernelSessionOutput',
+      '/v1/security.OAuthService/IntrospectToken', '/v1/kernels.KernelsApiService/SaveKernel', '/v1/kernels.KernelsApiService/GetKernelSessionStatus', '/v1/kernels.KernelsApiService/ListKernelSessionOutput',
     ]);
     assert.ok(post.every(x => x.auth === `Bearer ${TOKEN}`));
-    assert.equal(post[0].body.group, 'PROFILE');
+    assert.equal(post[0].body.token, TOKEN);
     const pushed = post.find(x => x.url === '/v1/kernels.KernelsApiService/SaveKernel').body;
     assert.equal(pushed.machine_shape, 'T4x2');
     assert.equal(pushed.enable_gpu, true);

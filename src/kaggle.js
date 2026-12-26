@@ -144,7 +144,16 @@ export class KaggleApiClient {
     return this.request('/v1/kernels.KernelsApiService/ListKernels', body);
   }
 
+  introspect() {
+    // RPC exacto usado por kaggle 2.2.6 para resolver el username del token
+    return this.request('/v1/security.OAuthService/IntrospectToken', { token: this.token });
+  }
+
   async inferUsername() {
+    try {
+      const info = await this.introspect();
+      if (info.active && info.username) return String(info.username);
+    } catch { /* fallback a ListKernels */ }
     const data = await this.kernelsList({ group: 'PROFILE', pageSize: 20 });
     const refs = (data.kernels || []).map(k => k.ref || k.slug || '').filter(Boolean);
     if (refs.length) return refs[0].split('/')[0];
