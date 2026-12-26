@@ -5,3 +5,4 @@
 2026-12-26T18:32:49.201Z|gpu|perfil_autodetectado_local_low_vram => El autoselector eligió Q2_K y auditó la huella antes de descargar: 3375/4096 MB VRAM, 7511/16000 MB RAM, estado=optimo.|7
 2026-12-26T18:32:49.201Z|gpu|pesos_reales_descargados => Reutilizar la caché al re-ejecutar: no vuelve a descargar los 6.72 GB.|6
 2026-12-26T18:55:41.821Z|gpu|sdcpp_clone_destino_existente => Si /content/sdcpp no tiene CMakeLists.txt: rm -rf /content/sdcpp y re-clonar; luego cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON && cmake --build ... -j2 (celda colab/REPARAR_Y_RENDER_T4.py).|10
+2026-12-26T20:15:45.484Z|gpu|colab_sin_acelerador_gpu => En Colab: Entorno → Cambiar tipo de entorno → Acelerador de hardware: T4 GPU → Guardar (reinicia runtime) → ejecutar de nuevo.|10

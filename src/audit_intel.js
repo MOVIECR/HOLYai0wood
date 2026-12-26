@@ -99,6 +99,14 @@ export function parseAuditLog(raw) {
 /** Convierte errores y magnitudes en reglas accionables con impacto y evidencia literal. */
 export function diagnoseAudit(parsed) {
   const d = [];
+  if ((parsed.errores || []).some(e => /FileNotFoundError.*nvidia-smi|No such file or directory: 'nvidia-smi'/.test(e))) {
+    d.push({
+      id: 'colab_sin_acelerador_gpu', impact_score: 10, aisle: 'gpu',
+      evidencia: "FileNotFoundError: [Errno 2] No such file or directory: 'nvidia-smi'",
+      causa: 'El entorno de ejecución de Colab arrancó SIN acelerador (None/CPU); no hay driver NVIDIA montado.',
+      accion: 'En Colab: Entorno → Cambiar tipo de entorno → Acelerador de hardware: T4 GPU → Guardar (reinicia runtime) → ejecutar de nuevo.',
+    });
+  }
   const cloneError = (parsed.errores || []).find(e => /fatal: destination path .* already exists/.test(e));
   if (cloneError) {
     d.push({

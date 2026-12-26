@@ -1,92 +1,68 @@
 {
   "origen": "log_colab_kaggle_pasteado",
-  "parseado_en": "2026-12-26T18:55:49.156Z",
-  "lineas_totales": 31,
+  "parseado_en": "2026-12-26T20:15:52.839Z",
+  "lineas_totales": 19,
   "hardware": {
-    "gpu_line": "Tesla T4, 15360 | VRAM=15360 MB | RAM=12975 MB | DISCO_LIBRE=108414 MB",
-    "gpu_nombre": "Tesla T4",
-    "driver_version": "580.82.07",
-    "vram_mb": 15360,
-    "ram_mb": 12975,
-    "ram_total": "12Gi",
-    "ram_available": "11Gi",
-    "disco_libre_mb": 108414,
-    "disco_linea": "113G  6.8G  106G   6%",
-    "perfil_autodetectado": "local_low_vram"
+    "gpu_line": null,
+    "gpu_nombre": null,
+    "driver_version": null,
+    "vram_mb": null,
+    "ram_mb": null,
+    "ram_total": null,
+    "ram_available": null,
+    "disco_libre_mb": null,
+    "disco_linea": null,
+    "perfil_autodetectado": null
   },
   "contrato": {
-    "modelo_automatico": "unsloth/MiniMax-H3-GGUF:Q2_K",
-    "estimado_linea": "VRAM 3375/4096 MB | RAM 7511/16000 MB | 202 ms/frame | estado=optimo",
-    "vram_estimada_mb": 3375,
-    "vram_budget_mb": 4096,
-    "ram_estimada_mb": 7511,
-    "ram_budget_mb": 16000,
-    "ms_por_frame_estimado": 202,
-    "estado_estimado": "optimo",
-    "planos": 6,
-    "frames": 1356,
-    "minutos_estimados": 4.57,
+    "modelo_automatico": null,
+    "estimado_linea": null,
+    "vram_estimada_mb": null,
+    "vram_budget_mb": null,
+    "ram_estimada_mb": null,
+    "ram_budget_mb": null,
+    "ms_por_frame_estimado": null,
+    "estado_estimado": null,
+    "planos": null,
+    "frames": null,
+    "minutos_estimados": null,
     "costo_usd": 0,
     "frames_por_plano": null
   },
   "descarga": {
-    "repo": "unsloth/MiniMax-H3-GGUF",
-    "quant": "Q2_K",
+    "repo": null,
+    "quant": null,
     "archivos": null,
-    "pesos_locales": "/root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/minimax_h3_fl2va_pruned-Q2_K.gguf",
+    "pesos_locales": null,
     "tamano_descargado": null,
     "velocidad": null,
     "hf_sin_token": false
   },
   "compilacion": {
-    "cmd": "$ bash -lc command -v cmake && command -v nvcc",
-    "rc": 128,
+    "cmd": null,
+    "rc": null,
     "cmake_error": null,
     "source_dir_erroneo": null
   },
   "render": {
-    "sin_render_real": true,
-    "ligandos": true,
+    "sin_render_real": false,
+    "ligandos": false,
     "por_plano": [],
     "mediciones_reales": 0,
     "inferencia_real": false
   },
   "errores": [
-    "build sd.cpp rc: 128 fatal: destination path '/content/sdcpp' already exists and is not an empty directory.",
-    "SIN RENDER GPU REAL: no se fabrican metricas medidas."
+    "FileNotFoundError                         Traceback (most recent call last)",
+    "FileNotFoundError: [Errno 2] No such file or directory: 'nvidia-smi'"
   ],
   "diagnosticos": [
     {
-      "id": "sdcpp_clone_destino_existente",
+      "id": "colab_sin_acelerador_gpu",
       "impact_score": 10,
       "aisle": "gpu",
-      "evidencia": "rc=128 · build sd.cpp rc: 128 fatal: destination path '/content/sdcpp' already exists and is not an empty directory.",
-      "causa": "git clone intentó recrear /content/sdcpp que ya existe a medias de una sesión anterior (rc=128).",
-      "accion": "Si /content/sdcpp no tiene CMakeLists.txt: rm -rf /content/sdcpp y re-clonar; luego cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON && cmake --build ... -j2 (celda colab/REPARAR_Y_RENDER_T4.py)."
-    },
-    {
-      "id": "render_gpu_no_ejecutado",
-      "impact_score": 9,
-      "aisle": "gpu",
-      "evidencia": "SIN RENDER GPU REAL: no se fabrican metricas medidas; calibrado debe permanecer false.",
-      "causa": "sd.cpp no compiló, por lo que sd-server :8368 no levantó y pipeline.py no muestreó VRAM/RAM/ms.",
-      "accion": "Volver a ejecutar la celda T4 corregida y pegar CALIBRACION_JSONL para calibrar con inferencia_real:true."
-    },
-    {
-      "id": "perfil_autodetectado_local_low_vram",
-      "impact_score": 7,
-      "aisle": "gpu",
-      "evidencia": "VRAM=15360 MB RAM=12975 MB perfil=local_low_vram",
-      "causa": "La RAM detectada (12 Gi) no alcanza el umbral de kaggle_t4 (16 Gi), aunque la T4 tenga 15 GB VRAM.",
-      "accion": "El autoselector eligió Q2_K y auditó la huella antes de descargar: 3375/4096 MB VRAM, 7511/16000 MB RAM, estado=optimo."
-    },
-    {
-      "id": "pesos_reales_descargados",
-      "impact_score": 6,
-      "aisle": "gpu",
-      "evidencia": "unsloth/MiniMax-H3-GGUF:Q2_K → minimax_h3_fl2va_pruned-Q2_K.gguf (en caché)",
-      "causa": "Checkpoint GGUF real ya en caché local de la sesión Colab.",
-      "accion": "Reutilizar la caché al re-ejecutar: no vuelve a descargar los 6.72 GB."
+      "evidencia": "FileNotFoundError: [Errno 2] No such file or directory: 'nvidia-smi'",
+      "causa": "El entorno de ejecución de Colab arrancó SIN acelerador (None/CPU); no hay driver NVIDIA montado.",
+      "accion": "En Colab: Entorno → Cambiar tipo de entorno → Acelerador de hardware: T4 GPU → Guardar (reinicia runtime) → ejecutar de nuevo."
     }
   ]
 }

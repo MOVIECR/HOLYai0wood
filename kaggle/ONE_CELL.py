@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-VERSION = "v3.0 · cmake -S · clone idempotente · ultra gore a todo color"
+VERSION = "v3.2 · cmake -S · clone idempotente · ultra gore a todo color"
 print("HOLYai0wood CELDA", VERSION, flush=True)
 
 def sh(cmd, **kw):
@@ -24,7 +24,11 @@ for cmd in (["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--fo
     r = sh(cmd)
     print((r.stdout or r.stderr).strip()[:1000], flush=True)
 
-gpu_line = sh(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"]).stdout.strip().splitlines()[0]
+probe_gpu = sh(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"])
+if probe_gpu.returncode != 0 or not probe_gpu.stdout.strip():
+    raise RuntimeError("SIN GPU EN ESTA SESION: Colab -> Entorno -> Cambiar tipo de entorno -> "
+                       "Acelerador T4 GPU -> Guardar (reinicia) -> ejecutar de nuevo. nvidia-smi no existe.")
+gpu_line = probe_gpu.stdout.strip().splitlines()[0]
 vram = int(gpu_line.rsplit(",", 1)[-1].strip())
 meminfo = dict(line.split(":") for line in Path("/proc/meminfo").read_text().splitlines() if ":" in line)
 ram = int(meminfo["MemTotal"].split()[0]) // 1024

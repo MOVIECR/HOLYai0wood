@@ -44,6 +44,9 @@ Elena (abrigo gris) + Clara (vestido rojo), **ULTRA GORE a TODO COLOR (sin blanc
 - **`ITER_HOLY_004`** aprendió del segundo log T4 real: `DISCO_LIBRE=108414 MB`, `RAM libre 291 MiB`,
   `build sd.cpp rc: 128 fatal: destination path '/content/sdcpp' already exists and is not an empty directory`,
   `sdcpp_clone_destino_existente (impact=10)`.
+- **`ITER_HOLY_005`** aprendió del tercer log: `FileNotFoundError: 'nvidia-smi'` →
+  `colab_sin_acelerador_gpu (impact=10)`, es decir el runtime de Colab arrancó **sin T4**.
+  Todas las celdas v3.2 detectan esto al inicio y dicen literalmente qué menú pulsar antes de seguir.
 - **Corrección de fallos en cadena:** `kaggle/ONE_CELL.py` limpia `/content/sdcpp` si no contiene
   `CMakeLists.txt`, usa `cmake -S ... -B ... -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON` y compila `-j2`
   (evita OOM con 12 Gi RAM). Para la sesión Colab ya abierta existe la **celda de reparación**
@@ -99,5 +102,5 @@ Los 10 conectores están `enabled` y fueron invocados por API en `ITER_HOLY_001`
 | 10 | `google_calendar` | Evento diario de iteración del Cerebro Vigía (7 días) |
 
 ## Pruebas
-`npm test` → **63/63** (8 en `test/cognitive_brain.test.js` + 6 en `test/audit_intel.test.js`);
+`npm test` → **64/64** (8 en `test/cognitive_brain.test.js` + 7 en `test/audit_intel.test.js`);
 `python3 -m unittest discover -s python` → **10/10**; 4 notebooks validados con `nbformat.validate`.

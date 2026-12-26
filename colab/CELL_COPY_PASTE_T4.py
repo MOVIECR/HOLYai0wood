@@ -1,18 +1,23 @@
-# HOLYai0wood · PEGAR Y EJECUTAR EN COLAB T4 ($0) · v3.1
+# HOLYai0wood · PEGAR Y EJECUTAR EN COLAB T4 ($0) · v3.2
 # Ultra gore a TODO COLOR · cmake -S · clone idempotente · reutiliza pesos Q2_K
 import glob, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 def sh(c):
     print("$", " ".join(map(str, c)), flush=True)
     return subprocess.run(list(map(str, c)), text=True, capture_output=True)
-print("HOLYai0wood CELDA v3.1 · cmake -S · ultra gore color", flush=True)
+print("HOLYai0wood CELDA v3.2 · cmake -S · ultra gore color", flush=True)
+r_gpu = sh(['nvidia-smi','--query-gpu=name,memory.total','--format=csv,noheader,nounits'])
+if r_gpu.returncode != 0 or not r_gpu.stdout.strip():
+    raise RuntimeError("SIN GPU EN ESTA SESION DE COLAB: Entorno -> Cambiar tipo de entorno -> "
+                       "Acelerador T4 GPU -> Guardar (reinicia el entorno) -> volver a ejecutar esta celda.")
+print("GPU detectada:", r_gpu.stdout.strip(), flush=True)
 W = Path('/content'); R = W / 'HOLYai0wood'
 if not (R / 'python/pipeline.py').exists():
     assert not sh(['git','clone','--branch','arena/d26a3883-holyai0wood','--single-branch',
                    'https://github.com/MOVIECR/HOLYai0wood.git',str(R)]).returncode
 os.chdir(R); sys.path.insert(0, str(R))
 from python import pipeline as pl
-vram = int(sh(['nvidia-smi','--query-gpu=memory.total','--format=csv,noheader,nounits']).stdout.strip().splitlines()[0].rsplit(',',1)[-1])
+vram = int(r_gpu.stdout.strip().splitlines()[0].rsplit(',',1)[-1])
 assert vram >= 8000, f'VRAM {vram} MB insuficiente'
 c = pl.local_screenplay({
   'title':'Romero en ruinas','num_scenes':6,'clip_seconds':10,'language':'es','tone':'tenso',

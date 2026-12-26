@@ -6,7 +6,7 @@
 import glob, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
-print("HOLYai0wood REPARACION T4 v3.0 · cmake -S · clone idempotente · ultra gore color", flush=True)
+print("HOLYai0wood REPARACION T4 v3.2 · cmake -S · clone idempotente · ultra gore color", flush=True)
 
 def sh(cmd):
     print("$", " ".join(map(str, cmd)), flush=True)
@@ -24,7 +24,10 @@ sys.path.insert(0, str(ROOT))
 print("== A · HARDWARE REAL ==")
 for cmd in (["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"], ["free", "-h"], ["df", "-h", "."]):
     print((sh(cmd).stdout or sh(cmd).stderr).strip()[:600], flush=True)
-vram = int(sh(["nvidia-smi", "--query-gpu=memory.total", "--format=csv,noheader,nounits"]).stdout.strip().splitlines()[0].rsplit(",", 1)[-1])
+gpu_probe = sh(["nvidia-smi", "--query-gpu=memory.total", "--format=csv,noheader,nounits"])
+if gpu_probe.returncode != 0 or not gpu_probe.stdout.strip():
+    raise RuntimeError("SIN GPU: Entorno -> Cambiar tipo de entorno -> T4 GPU -> Guardar -> ejecutar de nuevo.")
+vram = int(gpu_probe.stdout.strip().splitlines()[0].rsplit(",", 1)[-1])
 assert vram >= 8000, f"VRAM insuficiente: {vram} MB"
 print("VRAM MB:", vram, flush=True)
 

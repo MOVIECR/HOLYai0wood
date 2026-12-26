@@ -102,6 +102,23 @@ SIN RENDER GPU REAL: no se fabrican metricas medidas.`;
   assert.match(cell, /local_files_only=False|glob\.glob|hf_hub_download/);
 });
 
+test('diagnoseAudit detecta sesión Colab sin acelerador (nvidia-smi ausente)', () => {
+  const log = `HOLYai0wood CELDA v3.1 · cmake -S · ultra gore color
+$ git clone --branch arena/d26a3883-holyai0wood --single-branch https://github.com/MOVIECR/HOLYai0wood.git /content/HOLYai0wood
+$ nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits
+---------------------------------------------------------------------------
+FileNotFoundError                         Traceback (most recent call last)
+FileNotFoundError: [Errno 2] No such file or directory: 'nvidia-smi'`;
+  const d = diagnoseAudit(parseAuditLog(log));
+  const g = d.find(x => x.id === 'colab_sin_acelerador_gpu');
+  assert.ok(g, 'detecta falta de GPU');
+  assert.equal(g.impact_score, 10);
+  assert.match(g.accion, /T4 GPU/);
+  const cell = fs.readFileSync(path.join(ROOT, 'colab', 'CELL_COPY_PASTE_T4.py'), 'utf8');
+  assert.match(cell, /SIN GPU EN ESTA SESION DE COLAB/);
+  assert.match(cell, /v3\.2/);
+});
+
 test('measureAll mide entorno real, corto a todo color ultra gore y contrato de 6 planos', () => {
   const m = measureAll();
   assert.ok(m.entorno_local.nucleos >= 1);
