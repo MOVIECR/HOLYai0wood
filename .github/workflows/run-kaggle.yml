@@ -86,6 +86,18 @@ jobs:
           git commit -m "Diagnostico puente Kaggle [skip-kaggle]" || true
           git push origin "HEAD:${{ github.ref_name }}" || true
 
+      - name: Inspeccionar estado crudo del kernel
+        id: rawstatus
+        continue-on-error: true
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: |
+          OUT="$(node scripts/kaggle_api.mjs status andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2 2>&1 | head -c 500 | tr '\n' ' ')"
+          echo "result=$OUT" >> "$GITHUB_OUTPUT"
+
+      - name: "RAW_STATUS_KAGGLE => ${{ steps.rawstatus.outputs.result }}"
+        run: echo "estado crudo registrado"
+
       - name: Push + ejecucion T4x2 + telemetria + calibracion (Kaggle API Tool)
         id: runk
         continue-on-error: true
@@ -110,7 +122,7 @@ jobs:
             fi
             RUN_ARGS="--user $USER"
           fi
-          bash -lc "node scripts/kaggle_api.mjs run $RUN_ARGS --wait-min 90 --out data/kaggle_real" > /tmp/runk.log 2>&1 || {
+          bash -lc "node scripts/kaggle_api.mjs run $RUN_ARGS --wait-min 2 --out data/kaggle_real" > /tmp/runk.log 2>&1 || {
             echo "result=$(tail -c 600 /tmp/runk.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
             cat /tmp/runk.log
             exit 1
