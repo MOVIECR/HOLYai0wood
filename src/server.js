@@ -13,6 +13,7 @@ import { KaggleApiClient, KaggleApiError, loadKaggleToken, maskToken, normalizeN
 import { listBackends, detectLocalCompute } from './compute_registry.js';
 import { buildCpuPlan } from './cpu_orchestrator.js';
 import { GpuWatchdog } from './watchdog.js';
+import { PROYECTO, readMemory, topMemory, runIteration } from './cognitive_brain.js';
 import { buildContractTemplate, localScreenplay, validateContract } from './contract.js';
 import { GroqScreenwriter, GROQ_MODELS } from './groq.js';
 import { ResearchWindow } from './research.js';
@@ -526,6 +527,31 @@ export function createServer(config = getConfig()) {
         } catch (err) {
           json(res, err.code === 'AUTH' ? 401 : 502, { error: err.message, code: err.code || 'API_ERROR' });
         }
+        return;
+      }
+
+      // ---------- Cerebro Cognitivo (Vigía que aprende del proyecto) ----------
+      if (pathname === '/api/cognitive' && req.method === 'GET') {
+        const state = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cognitive_state.json'), 'utf8')); } catch { return null; } })();
+        json(res, 200, {
+          proyecto: PROYECTO,
+          backends: listBackends(process.env),
+          memoria_total: readMemory().length,
+          memoria_top: topMemory(10),
+          iteracion: state,
+          guion_inicial: 'guion_produccion.json',
+        });
+        return;
+      }
+
+      if (pathname === '/api/cognitive/iterate' && req.method === 'POST') {
+        const body = await readJson(req);
+        const result = runIteration({
+          id: body.id || `ITER_HOLY_${String(Date.now()).slice(-6)}`,
+          state: (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cognitive_state.json'), 'utf8')); } catch { return {}; } })(),
+          reward: body.reward && typeof body.reward.value === 'number' ? body.reward : null,
+        });
+        json(res, 200, result);
         return;
       }
 

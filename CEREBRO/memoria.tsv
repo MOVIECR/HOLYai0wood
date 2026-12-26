@@ -1,0 +1,2 @@
+2026-12-26T17:54:30.960Z|gpu|calibracion_gpu_pendiente => Ejecutar celda T4 en Colab o que el Vigía libere slot Kaggle para medir VRAM/RAM/ms reales por plano.|10
+2026-12-26T17:54:30.960Z|cpu|benchmark_sin_inferencia_neuronal => Proveer --engine-cmd con sd.cpp/diffusers/ComfyUI CPU real para medir inferencia; no declarar render neuronal sobre concept frames.|8

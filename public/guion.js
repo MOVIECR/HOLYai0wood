@@ -209,6 +209,17 @@ $('k-cpu-orch').addEventListener('click', async () => {
   }
 });
 
+$('k-cognitive-iter').addEventListener('click', async () => {
+  try {
+    const r = await api('/api/cognitive/iterate', { method: 'POST', body: {} });
+    $('k-cognitive-out').textContent = r.block + '\n\nMemoria TSV: ' + r.memoria_total + ' reglas';
+    toast('Cerebro cognitivo iteró y actualizó memoria', 'ok');
+  } catch (err) {
+    $('k-cognitive-out').textContent = `Error: ${err.message}`;
+    toast(err.message, 'error');
+  }
+});
+
 $('g-profile').addEventListener('change', e => syncHardwareForm(e.target.value));
 $('g-groq-key').addEventListener('change', e => {
   localStorage.setItem(GROQ_KEY_STORE, e.target.value.trim());
