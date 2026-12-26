@@ -159,7 +159,7 @@ test('Studio /api/kaggle/* recoge output y aplica calibracion', async () => {
   try {
     const st = await (await fetch(`${studioBase}/api/kaggle/token`)).json();
     assert.equal(typeof st.token_present, 'boolean');
-    const pushed = await (await post('/api/kaggle/push', { user: 'teacher_user' })).json();
+    const pushed = await (await post('/api/kaggle/push', { user: 'teacher_user', slug: 'holyai0wood-h3-t4-demo' })).json();
     assert.equal(pushed.ref, 'teacher_user/holyai0wood-h3-t4-demo');
     const status = await (await post('/api/kaggle/status', { ref: pushed.ref })).json();
     assert.equal(status.status, 'COMPLETE');

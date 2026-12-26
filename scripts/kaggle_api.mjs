@@ -36,7 +36,7 @@ async function main() {
   const notebook = path.resolve(opts.notebook || path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'));
   const suffix = new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 12);
   const slug = opts.slug || `holyai0wood-t4-${suffix}`;
-  const title = opts.title || `HOLYai0wood Studio · Romero en ruinas · T4x2 · ${suffix}`;
+  const title = opts.title || `HOLYai0wood Studio · T4x2 · ${suffix}`;
 
   if (cmd === 'help' || cmd === '--help') {
     console.log(`HOLYai0wood Studio · Kaggle API Tool

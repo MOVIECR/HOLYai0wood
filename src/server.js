@@ -462,7 +462,7 @@ export function createServer(config = getConfig()) {
         if (!user) { json(res, 400, { error: 'Indica tu usuario de Kaggle en el campo user' }); return; }
         const suffix = new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 12);
         const slug = `${user}/${String(body.slug || `holyai0wood-t4-${suffix}`).replace(/[^a-zA-Z0-9_-]/g, '-')}`;
-        const title = String(body.title || `HOLYai0wood Studio · Romero en ruinas · T4x2 · ${suffix}`);
+        const title = String(body.title || `HOLYai0wood Studio · T4x2 · ${suffix}`);
         const nbRel = String(body.notebook || 'colab/HOLYai0wood_H3_T4.ipynb');
         const nbPath = path.resolve(ROOT, nbRel);
         if (!nbPath.startsWith(ROOT + path.sep) || !fs.existsSync(nbPath)) {
