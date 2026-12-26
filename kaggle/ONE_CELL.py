@@ -11,6 +11,9 @@ import sys
 import time
 from pathlib import Path
 
+VERSION = "v3.0 · cmake -S · clone idempotente · ultra gore a todo color"
+print("HOLYai0wood CELDA", VERSION, flush=True)
+
 def sh(cmd, **kw):
     print("$", " ".join(map(str, cmd)), flush=True)
     return subprocess.run(list(map(str, cmd)), text=True, capture_output=True, **kw)
@@ -114,10 +117,11 @@ if weights and sh(["bash", "-lc", "export PATH=/usr/local/cuda/bin:$PATH; comman
     # -S OBLIGATORIO: sin -S, CMake toma el cwd (/content/HOLYai0wood) como fuente
     # y falla con 'does not appear to contain CMakeLists.txt'. -j2 evita OOM con 12 Gi RAM.
     jobs = max(1, min(2, os.cpu_count() or 2))
+    cmake_cmd = f"cmake -S {build} -B {build}/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON"
+    assert " -S " in cmake_cmd, "cmake requiere -S <fuente>"
     r = sh(["bash", "-lc",
             f"export PATH=/usr/local/cuda/bin:$PATH; "
-            f"cmake -S {build} -B {build}/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON "
-            f"&& cmake --build {build}/build -j{jobs}"])
+            f"{cmake_cmd} && cmake --build {build}/build -j{jobs}"])
     print("build sd.cpp rc:", r.returncode, (r.stderr or "")[-1500:], flush=True)
     if r.returncode == 0:
         max_vram = max(4, (vram - 1024) // 1024)

@@ -6,6 +6,8 @@
 import glob, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
+print("HOLYai0wood REPARACION T4 v3.0 · cmake -S · clone idempotente · ultra gore color", flush=True)
+
 def sh(cmd):
     print("$", " ".join(map(str, cmd)), flush=True)
     return subprocess.run(list(map(str, cmd)), text=True, capture_output=True)
