@@ -83,6 +83,8 @@ jobs:
           git push origin "HEAD:${{ github.ref_name }}" || true
 
       - name: Push + ejecucion T4x2 + telemetria + calibracion (Kaggle API Tool)
+        id: runk
+        continue-on-error: true
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
           USUARIO_INPUT: ${{ github.event.inputs.usuario_kaggle || vars.KAGGLE_USERNAME || secrets.KAGGLE_USERNAME || '' }}
@@ -98,8 +100,20 @@ jobs:
           fi
           echo "USUARIO_KAGGLE=$USER" >> "$GITHUB_ENV"
           mkdir -p data/kaggle_real
-          node scripts/kaggle_api.mjs run --user "$USER" --wait-min 90 --out data/kaggle_real | tee kaggle_tool_result.json
+          node scripts/kaggle_api.mjs run --user "$USER" --wait-min 90 --out data/kaggle_real > /tmp/runk.log 2>&1 || {
+            echo "result=$(tail -c 600 /tmp/runk.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+            cat /tmp/runk.log
+            exit 1
+          }
+          tee kaggle_tool_result.json < /tmp/runk.log
           ls -la data/kaggle_real
+
+      - name: "DIAG_KAGGLE_RUN => ${{ steps.runk.outputs.result }}"
+        run: |
+          if [ "${{ steps.runk.outcome }}" = "failure" ]; then
+            echo "::error::Falló la ejecución en Kaggle"
+            exit 1
+          fi
 
       - name: Subir artifacto (aunque el commit no tenga permisos)
         if: always()
