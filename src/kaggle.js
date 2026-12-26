@@ -208,10 +208,14 @@ export class KaggleApiClient {
       onProgress({ phase: 'reused', ref, url });
     } else {
       const text = normalizeNotebook(notebookPath || path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'));
-      let pushed, slotStart = Date.now(), waiting = false;
+      let pushed, slotStart = Date.now(), waiting = false, attempt = 0;
       while (true) {
         try {
-          const candidate = await this.kernelsPush({ slug, title, text });
+          const owner = String(slug || '').split('/')[0];
+          const baseSlug = String(slug || '').split('/')[1] || 'holyai0wood-t4';
+          const trySlug = attempt ? `${owner}/${baseSlug.slice(0, 40)}-${attempt}` : slug;
+          const tryTitle = attempt ? `${String(title).slice(0, 47)}#${attempt}` : title;
+          const candidate = await this.kernelsPush({ slug: trySlug, title: tryTitle, text });
           if (candidate.error && /Maximum batch GPU session count/i.test(candidate.error)) {
             throw new KaggleApiError(candidate.error);
           }
@@ -220,6 +224,7 @@ export class KaggleApiClient {
         } catch (err) {
           if (/Maximum batch GPU session count/i.test(err.message) && Date.now() - slotStart < slotWaitMs) {
             if (!waiting) { onProgress({ phase: 'waiting_gpu_slot', slug }); waiting = true; }
+            attempt++;
             await sleep(pollIntervalMs);
             continue;
           }
