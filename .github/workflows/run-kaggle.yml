@@ -32,25 +32,31 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
-      - name: Python 3.11 + cliente oficial Kaggle
+      - name: Verificar secreto KAGGLE_API_TOKEN
         env:
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
         run: |
           set -euo pipefail
           if [ -z "${KAGGLE_API_TOKEN}" ]; then
-            echo "::error::Falta el secreto KAGGLE_API_TOKEN. Crealo en Settings → Secrets and variables → Actions."
+            echo "SECRETO_PRESENTE=false"
+            echo "::error::Falta el secreto KAGGLE_API_TOKEN (o KAGGLE_KEY). Crealo en Settings → Secrets and variables → Actions."
             exit 1
           fi
+          echo "SECRETO_PRESENTE=true LONGITUD=${#KAGGLE_API_TOKEN}"
           mkdir -p "$HOME/.kaggle"
           printf '%s' "$KAGGLE_API_TOKEN" > "$HOME/.kaggle/access_token"
           chmod 600 "$HOME/.kaggle/access_token"
           python -m pip install -q pydantic httpx
-          node scripts/kaggle_api.mjs whoami
+
+      - name: Verificar conectividad con Kaggle API
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: node scripts/kaggle_api.mjs whoami
 
       - name: Push + ejecucion T4x2 + telemetria + calibracion (Kaggle API Tool)
         env:
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-          USUARIO_INPUT: ${{ github.event.inputs.usuario_kaggle || vars.KAGGLE_USERNAME || '' }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+          USUARIO_INPUT: ${{ github.event.inputs.usuario_kaggle || vars.KAGGLE_USERNAME || secrets.KAGGLE_USERNAME || '' }}
         run: |
           set -euo pipefail
           USER="${USUARIO_INPUT}"
