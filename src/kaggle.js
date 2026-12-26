@@ -75,6 +75,7 @@ export function pushPayload({ slug, title = 'HOLYai0wood Studio · Romero en rui
     enable_internet: enableInternet,
     machine_shape: machineShape,
     session_timeout_seconds: timeoutSeconds,
+    kernel_execution_type: 'SAVE_AND_RUN_ALL',
   };
 }
 

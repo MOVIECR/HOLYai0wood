@@ -96,6 +96,7 @@ test('KaggleApiClient habla el protocolo POST oficial y recoge telemetria real',
     assert.equal(pushed.enable_gpu, true);
     assert.equal(pushed.enable_internet, true);
     assert.equal(pushed.kernel_type, 'notebook');
+    assert.equal(pushed.kernel_execution_type, 'SAVE_AND_RUN_ALL');
     const nb = JSON.parse(pushed.text);
     assert.ok(nb.cells.every(c => typeof c.source === 'string'));
     assert.ok(nb.cells.every(c => c.outputs === undefined || c.outputs.length === 0));
