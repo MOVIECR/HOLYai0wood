@@ -138,12 +138,14 @@ export class KaggleApiClient {
     const body = { page_size: pageSize };
     if (user) body.user = user;
     if (search) body.search = search;
-    if (group) body.group = group;
+    // kagglesdk KernelsListViewType: PROFILE (mine), EVERYONE, COLLABORATION, ...
+    const groups = { my: 'PROFILE', mine: 'PROFILE', profile: 'PROFILE', everyone: 'EVERYONE' };
+    if (group) body.group = groups[String(group).toLowerCase()] || String(group).toUpperCase();
     return this.request('/api/v1/kernels/list', body);
   }
 
   async inferUsername() {
-    const data = await this.kernelsList({ group: 'my', pageSize: 20 });
+    const data = await this.kernelsList({ group: 'PROFILE', pageSize: 20 });
     const refs = (data.kernels || []).map(k => k.ref || k.slug || '').filter(Boolean);
     if (refs.length) return refs[0].split('/')[0];
     return '';

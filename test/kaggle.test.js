@@ -88,6 +88,7 @@ test('KaggleApiClient habla el protocolo POST oficial y recoge telemetria real',
       '/api/v1/kernels/list', '/api/v1/kernels/push', '/api/v1/kernels/status', '/api/v1/kernels/output',
     ]);
     assert.ok(post.every(x => x.auth === `Bearer ${TOKEN}`));
+    assert.equal(post[0].body.group, 'PROFILE');
     const pushed = post.find(x => x.url === '/api/v1/kernels/push').body;
     assert.equal(pushed.machine_shape, 'T4x2');
     assert.equal(pushed.enable_gpu, true);
