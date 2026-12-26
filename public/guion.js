@@ -188,6 +188,27 @@ $('k-collect').addEventListener('click', async () => {
   } catch (err) { showKaggle({ error: err.message }); toast(err.message, 'error'); }
 });
 
+$('k-watchdog-probe').addEventListener('click', async () => {
+  try { showKaggle(await api('/api/watchdog/probe', { method: 'POST', body: {} })); }
+  catch (err) { showKaggle({ error: err.message }); toast(err.message, 'error'); }
+});
+$('k-cpu-orch').addEventListener('click', async () => {
+  try {
+    const plan = await api('/api/cpu-orchestrate', { method: 'POST', body: { horas: 12 } });
+    $('k-cpu-out').textContent = JSON.stringify({
+      cerebro: plan.cerebro, activo: plan.backend_activo,
+      decision: plan.decision, benchmark: plan.benchmark,
+      profesionales: plan.profesionales.map(p => p.rol),
+      etapas: plan.etapas.map(e => `${e.id}. ${e.nombre} → ${e.salida}`),
+      vigia_gpu: plan.vigia_gpu, presupuesto_usd: plan.presupuesto_usd,
+    }, null, 2);
+    toast('Orquesta CPU preparada', 'ok');
+  } catch (err) {
+    $('k-cpu-out').textContent = `Error: ${err.message}`;
+    toast(err.message, 'error');
+  }
+});
+
 $('g-profile').addEventListener('change', e => syncHardwareForm(e.target.value));
 $('g-groq-key').addEventListener('change', e => {
   localStorage.setItem(GROQ_KEY_STORE, e.target.value.trim());

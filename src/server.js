@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,6 +10,9 @@ import { listRecipes, HARDWARE_PROFILES, SOURCES } from './recipes.js';
 import { listProfiles, DEPLOYMENT_PROFILES, MODEL_CATALOG, estimateFootprint, setCalibration, getCalibration } from './profiles.js';
 import { parseTelemetryJsonl, calibrateRecords } from './calibrate.js';
 import { KaggleApiClient, KaggleApiError, loadKaggleToken, maskToken, normalizeNotebook, normalizeRef } from './kaggle.js';
+import { listBackends, detectLocalCompute } from './compute_registry.js';
+import { buildCpuPlan } from './cpu_orchestrator.js';
+import { GpuWatchdog } from './watchdog.js';
 import { buildContractTemplate, localScreenplay, validateContract } from './contract.js';
 import { GroqScreenwriter, GROQ_MODELS } from './groq.js';
 import { ResearchWindow } from './research.js';
@@ -522,6 +526,47 @@ export function createServer(config = getConfig()) {
         } catch (err) {
           json(res, err.code === 'AUTH' ? 401 : 502, { error: err.message, code: err.code || 'API_ERROR' });
         }
+        return;
+      }
+
+      // ---------- Cerebro Vigía GPU + Orquesta CPU ----------
+      if (pathname === '/api/computo' && req.method === 'GET') {
+        json(res, 200, { backends: listBackends(process.env), local: detectLocalCompute(),
+          activo: 'colab_cpu_12h', presupuesto_usd: 0 });
+        return;
+      }
+
+      if (pathname === '/api/watchdog/probe' && req.method === 'POST') {
+        const body = await readJson(req);
+        const client = new KaggleApiClient({ token: loadKaggleToken(body.token || ''), baseUrl: body.baseUrl });
+        const wd = new GpuWatchdog({ kaggle: client, stateFile: path.join(config.dataDir, 'watchdog.json') });
+        try { json(res, 200, await wd.check({ launch: false })); }
+        catch (err) { json(res, err.code === 'AUTH' ? 401 : 502, { error: err.message, code: err.code || 'API_ERROR' }); }
+        return;
+      }
+
+      if (pathname === '/api/cpu-orchestrate' && req.method === 'POST') {
+        const body = await readJson(req);
+        const args = ['python/cpu_benchmark.py', '--out', 'data/cpu_benchmark.json'];
+        if (body.engineCmd) args.push('--engine-cmd', String(body.engineCmd));
+        const r = await new Promise(resolve => {
+          const p = spawn('python3', args, { cwd: ROOT });
+          let stdout = '', stderr = '';
+          p.stdout.on('data', d => { stdout += d; });
+          p.stderr.on('data', d => { stderr += d; });
+          const timer = setTimeout(() => p.kill(), 120000);
+          p.on('close', code => { clearTimeout(timer); resolve({ code, stdout, stderr }); });
+        });
+        let benchmark = null;
+        if (r.code === 0) {
+          try { benchmark = JSON.parse(await fs.promises.readFile(path.join(ROOT, 'data/cpu_benchmark.json'), 'utf8')); }
+          catch { benchmark = null; }
+        }
+        const plan = buildCpuPlan({ hardware: detectLocalCompute(), benchmark, horas: Number(body.horas) || 12 });
+        await fs.promises.mkdir(config.dataDir, { recursive: true });
+        await fs.promises.writeFile(path.join(config.dataDir, 'cpu_orquestacion.json'),
+          JSON.stringify(plan, null, 2) + '\n', 'utf8');
+        json(res, 200, { ...plan, benchmark_error: r.code === 0 ? null : (r.stderr || 'benchmark falló').slice(-500) });
         return;
       }
 

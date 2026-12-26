@@ -31,6 +31,7 @@ export function calibrateRecords(records) {
   for (const r of records) {
     const est = r.estimado || {}, med = r.medido || {};
     const isSynthetic = med.vram_peak_mb == null && (med.ms_per_frame || 0) < 10;
+    const conceptCpu = r.inferencia_real === false;
     porPlano.push({
       plano_id: r.plano_id ?? null,
       status: r.status ?? null,
@@ -45,8 +46,9 @@ export function calibrateRecords(records) {
         ms_per_frame: med.ms_per_frame ?? null,
       },
       sintetico: isSynthetic,
+      concept_cpu: conceptCpu,
     });
-    if (isSynthetic) continue;
+    if (isSynthetic || conceptCpu) continue;
     if (est.vram_peak_mb && med.vram_peak_mb) {
       vramRatios.push(med.vram_peak_mb / est.vram_peak_mb);
       vramDeltas.push(med.vram_peak_mb - est.vram_peak_mb);

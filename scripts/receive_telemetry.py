@@ -32,14 +32,16 @@ def main() -> int:
     for r in records:
         est, med = r.get("estimado", {}), r.get("medido", {})
         sintetico = med.get("vram_peak_mb") is None and (med.get("ms_per_frame") or 0) < 10
+        concept_cpu = r.get("inferencia_real") is False
         por_plano.append({
             "plano_id": r.get("plano_id"),
             "status": r.get("status"),
             "estimado": {k: est.get(k) for k in ("vram_peak_mb", "ram_peak_mb", "ms_per_frame")},
             "medido": {k: med.get(k) for k in ("vram_peak_mb", "ram_peak_mb", "ms_per_frame")},
             "sintetico": sintetico,
+            "concept_cpu": concept_cpu,
         })
-        if not sintetico:
+        if not sintetico and not concept_cpu:
             reales.append(r)
 
     result = cal.calibrate(reales, Path(args.out), write=False)
