@@ -576,6 +576,19 @@ export function createServer(config = getConfig()) {
         return;
       }
 
+      if (pathname === '/api/cognitive/repair-cell' && req.method === 'GET') {
+        const cell = fs.readFileSync(path.join(ROOT, 'colab', 'REPARAR_Y_RENDER_T4.py'), 'utf8');
+        json(res, 200, {
+          archivo: 'colab/REPARAR_Y_RENDER_T4.py',
+          notebook: 'colab/REPARAR_T4.ipynb',
+          colab_url: 'https://colab.research.google.com/github/MOVIECR/HOLYai0wood/blob/arena/d26a3883-holyai0wood/colab/REPARAR_T4.ipynb',
+          corrige: ['cmake sin -S (rc=1)', 'git clone a /content/sdcpp existente (rc=128)'],
+          reutiliza_pesos: 'minimax_h3_fl2va_pruned-Q2_K.gguf (6,72 GB en caché HF)',
+          celda: cell,
+        });
+        return;
+      }
+
       // Demo «Romero en ruinas»: vídeo real, metadatos medidos y diff exacto del guion.
       if (pathname === '/api/demo/metadata' && req.method === 'GET') {
         const meta = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'demo', 'telemetria_demo.json'), 'utf8')); } catch { return null; } })();

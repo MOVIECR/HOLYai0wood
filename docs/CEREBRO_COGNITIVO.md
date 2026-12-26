@@ -38,10 +38,18 @@ Elena (abrigo gris) + Clara (vestido rojo), **ULTRA GORE a TODO COLOR (sin blanc
 - Endpoints: `GET /api/cognitive` (incluye `mediciones`), `POST /api/cognitive/audit` (`dry_run`
   opcional), `GET /api/demo/video`, `GET /api/demo/metadata`, `GET /api/demo/script-diff`.
 - CLI: `node scripts/cognitive_brain.mjs --measure` y `--audit <archivo>` (o `stdin`).
-- **`ITER_HOLY_003`** aprendió del log T4 real del usuario: `Tesla T4 15360 MiB`, `RAM 12975 MB`,
+- **`ITER_HOLY_003`** aprendió del primer log T4 real: `Tesla T4 15360 MiB`, `RAM 12975 MB`,
   `Q2_K`, `3375/7511 MB`, `202 ms/frame`, `6.72 GB @ 195 MB/s`, `rc=1`,
-  `cmake_source_dir_faltante (impact=10)`, `render_gpu_no_ejecutado (impact=9)`. La celda corregida
-  ya está en `colab/HOLYai0wood_H3_T4.ipynb` y reutiliza la caché de pesos.
+  `cmake_source_dir_faltante (impact=10)`, `render_gpu_no_ejecutado (impact=9)`.
+- **`ITER_HOLY_004`** aprendió del segundo log T4 real: `DISCO_LIBRE=108414 MB`, `RAM libre 291 MiB`,
+  `build sd.cpp rc: 128 fatal: destination path '/content/sdcpp' already exists and is not an empty directory`,
+  `sdcpp_clone_destino_existente (impact=10)`.
+- **Corrección de fallos en cadena:** `kaggle/ONE_CELL.py` limpia `/content/sdcpp` si no contiene
+  `CMakeLists.txt`, usa `cmake -S ... -B ... -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON` y compila `-j2`
+  (evita OOM con 12 Gi RAM). Para la sesión Colab ya abierta existe la **celda de reparación**
+  `colab/REPARAR_Y_RENDER_T4.py` / `colab/REPARAR_T4.ipynb` (botón «Celda reparación T4 (copiar)»
+  en el Studio, `GET /api/cognitive/repair-cell`): no re-descarga los 6,72 GB, levanta sd-server :8368
+  y renderiza el contrato ultra gore con `--measure` para imprimir `CALIBRACION_JSONL`.
 
 ## Componentes
 | Archivo | Rol |
@@ -91,5 +99,5 @@ Los 10 conectores están `enabled` y fueron invocados por API en `ITER_HOLY_001`
 | 10 | `google_calendar` | Evento diario de iteración del Cerebro Vigía (7 días) |
 
 ## Pruebas
-`npm test` → **62/62** (8 en `test/cognitive_brain.test.js` + 5 nuevos en `test/audit_intel.test.js`);
-`python3 -m unittest discover -s python` → **10/10**; 3 notebooks validados con `nbformat.validate`.
+`npm test` → **63/63** (8 en `test/cognitive_brain.test.js` + 6 en `test/audit_intel.test.js`);
+`python3 -m unittest discover -s python` → **10/10**; 4 notebooks validados con `nbformat.validate`.

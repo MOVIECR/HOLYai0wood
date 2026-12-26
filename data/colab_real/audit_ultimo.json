@@ -1,17 +1,17 @@
 {
   "origen": "log_colab_kaggle_pasteado",
-  "parseado_en": "2026-12-26T18:33:17.243Z",
-  "lineas_totales": 42,
+  "parseado_en": "2026-12-26T18:55:49.156Z",
+  "lineas_totales": 31,
   "hardware": {
-    "gpu_line": "Tesla T4, 15360 | VRAM=15360 MB | RAM=12975 MB | DISCO_LIBRE=115238 MB",
+    "gpu_line": "Tesla T4, 15360 | VRAM=15360 MB | RAM=12975 MB | DISCO_LIBRE=108414 MB",
     "gpu_nombre": "Tesla T4",
     "driver_version": "580.82.07",
     "vram_mb": 15360,
     "ram_mb": 12975,
     "ram_total": "12Gi",
     "ram_available": "11Gi",
-    "disco_libre_mb": 115238,
-    "disco_linea": "113G   86M  113G   1%",
+    "disco_libre_mb": 108414,
+    "disco_linea": "113G  6.8G  106G   6%",
     "perfil_autodetectado": "local_low_vram"
   },
   "contrato": {
@@ -34,21 +34,15 @@
     "quant": "Q2_K",
     "archivos": null,
     "pesos_locales": "/root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/minimax_h3_fl2va_pruned-Q2_K.gguf",
-    "tamano_descargado": {
-      "valor": 6.72,
-      "unidad": "GB"
-    },
-    "velocidad": {
-      "valor": 195,
-      "unidad": "MB/s"
-    },
-    "hf_sin_token": true
+    "tamano_descargado": null,
+    "velocidad": null,
+    "hf_sin_token": false
   },
   "compilacion": {
     "cmd": "$ bash -lc command -v cmake && command -v nvcc",
-    "rc": 1,
-    "cmake_error": "CMake Error: The source directory \"/content/HOLYai0wood\" does not appear to contain CMakeLists.txt.",
-    "source_dir_erroneo": "/content/HOLYai0wood"
+    "rc": 128,
+    "cmake_error": null,
+    "source_dir_erroneo": null
   },
   "render": {
     "sin_render_real": true,
@@ -58,18 +52,17 @@
     "inferencia_real": false
   },
   "errores": [
-    "build sd.cpp rc: 1 Cloning into '/content/sdcpp'...",
-    "CMake Error: The source directory \"/content/HOLYai0wood\" does not appear to contain CMakeLists.txt.",
+    "build sd.cpp rc: 128 fatal: destination path '/content/sdcpp' already exists and is not an empty directory.",
     "SIN RENDER GPU REAL: no se fabrican metricas medidas."
   ],
   "diagnosticos": [
     {
-      "id": "cmake_source_dir_faltante",
+      "id": "sdcpp_clone_destino_existente",
       "impact_score": 10,
       "aisle": "gpu",
-      "evidencia": "rc=1 · CMake Error: The source directory \"/content/HOLYai0wood\" does not appear to contain CMakeLists.txt. · directorio usado=/content/HOLYai0wood",
-      "causa": "cmake -B <build>/build sin -S <src> toma el cwd del repo (/content/HOLYai0wood) como directorio fuente.",
-      "accion": "Usar cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON (ya corregido en kaggle/ONE_CELL.py y colab/HOLYai0wood_H3_T4.ipynb)."
+      "evidencia": "rc=128 · build sd.cpp rc: 128 fatal: destination path '/content/sdcpp' already exists and is not an empty directory.",
+      "causa": "git clone intentó recrear /content/sdcpp que ya existe a medias de una sesión anterior (rc=128).",
+      "accion": "Si /content/sdcpp no tiene CMakeLists.txt: rm -rf /content/sdcpp y re-clonar; luego cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON && cmake --build ... -j2 (celda colab/REPARAR_Y_RENDER_T4.py)."
     },
     {
       "id": "render_gpu_no_ejecutado",
@@ -91,7 +84,7 @@
       "id": "pesos_reales_descargados",
       "impact_score": 6,
       "aisle": "gpu",
-      "evidencia": "unsloth/MiniMax-H3-GGUF:Q2_K → minimax_h3_fl2va_pruned-Q2_K.gguf (6.72 GB)",
+      "evidencia": "unsloth/MiniMax-H3-GGUF:Q2_K → minimax_h3_fl2va_pruned-Q2_K.gguf (en caché)",
       "causa": "Checkpoint GGUF real ya en caché local de la sesión Colab.",
       "accion": "Reutilizar la caché al re-ejecutar: no vuelve a descargar los 6.72 GB."
     }

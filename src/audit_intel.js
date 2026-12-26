@@ -99,6 +99,15 @@ export function parseAuditLog(raw) {
 /** Convierte errores y magnitudes en reglas accionables con impacto y evidencia literal. */
 export function diagnoseAudit(parsed) {
   const d = [];
+  const cloneError = (parsed.errores || []).find(e => /fatal: destination path .* already exists/.test(e));
+  if (cloneError) {
+    d.push({
+      id: 'sdcpp_clone_destino_existente', impact_score: 10, aisle: 'gpu',
+      evidencia: `rc=${parsed.compilacion?.rc} · ${cloneError}`,
+      causa: 'git clone intentó recrear /content/sdcpp que ya existe a medias de una sesión anterior (rc=128).',
+      accion: 'Si /content/sdcpp no tiene CMakeLists.txt: rm -rf /content/sdcpp y re-clonar; luego cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON && cmake --build ... -j2 (celda colab/REPARAR_Y_RENDER_T4.py).',
+    });
+  }
   if (parsed.compilacion?.cmake_error && /does not appear to contain CMakeLists/.test(parsed.compilacion.cmake_error)) {
     d.push({
       id: 'cmake_source_dir_faltante', impact_score: 10, aisle: 'gpu',
@@ -126,7 +135,9 @@ export function diagnoseAudit(parsed) {
   if (parsed.descarga?.pesos_locales) {
     d.push({
       id: 'pesos_reales_descargados', impact_score: 6, aisle: 'gpu',
-      evidencia: `${parsed.descarga.repo}:${parsed.descarga.quant} → ${parsed.descarga.pesos_locales.split('/').pop()} (${parsed.descarga.tamano_descargado?.valor ?? '?'} ${parsed.descarga.tamano_descargado?.unidad ?? 'GB'})`,
+      evidencia: `${parsed.descarga.repo}:${parsed.descarga.quant} → ${parsed.descarga.pesos_locales.split('/').pop()}` +
+        (parsed.descarga.tamano_descargado
+          ? ` (${parsed.descarga.tamano_descargado.valor} ${parsed.descarga.tamano_descargado.unidad})` : ' (en caché)'),
       causa: 'Checkpoint GGUF real ya en caché local de la sesión Colab.',
       accion: 'Reutilizar la caché al re-ejecutar: no vuelve a descargar los 6.72 GB.',
     });

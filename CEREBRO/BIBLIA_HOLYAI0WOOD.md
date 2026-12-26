@@ -42,7 +42,8 @@
 | Kaggle T4 | `whoami=andreyrojas`, cuota `0s/108000s`, 2 sesiones GPU ocupadas → `Maximum batch GPU session count of 2 reached`; «No Active Events» en UI | no hay slot desde sandbox (`ECONNRESET`); usar Colab T4 o cancelar sesiones en UI |
 | Sandbox local | `cores:2`, `RAM 3940 MB`, sin `/dev/dri`, sin `/dev/nvidia*`, sin `cmake` | sin GPU local; `concept_frames_stdlib 186 ms/frame` |
 | Colab T4 (log real pegado, `ITER_HOLY_003`) | `Tesla T4 15360 MiB, driver 580.82.07`, `RAM 12975 MB`, `DISCO_LIBRE 115238 MB`, `PERFIL=local_low_vram`; `modelo=unsloth/MiniMax-H3-GGUF:Q2_K`, `estimado VRAM/RAM=3375/7511 MB`, `202 ms/frame`, `~4.57 min`, `optimo`, `$0.00`; pesos `6.72 GB @ 195 MB/s`; **`build sd.cpp rc: 1`** `CMake Error: source directory "/content/HOLYai0wood" does not appear to contain CMakeLists.txt` | causa raíz: `cmake -B ...` sin `-S /content/sdcpp`; **corregido** a `cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON` en `kaggle/ONE_CELL.py` + notebook regenerado |
-| Pendiente | `data/calibracion.json` ausente (`calibrado:false, muestras:0`); `SIN RENDER GPU REAL` | **no hay ninguna medición MiniMax-H3 GPU todavía**; al re-ejecutar la celda corregida se reutiliza la caché de 6,72 GB y se genera `CALIBRACION_JSONL` |
+| Colab T4, 2.º log (`ITER_HOLY_004`) | `DISCO_LIBRE=108414 MB`, `Mem 12Gi / free 291Mi / available 11Gi`; **`build sd.cpp rc: 128`** `fatal: destination path '/content/sdcpp' already exists and is not an empty directory` | causa: clone previo dejó `/content/sdcpp` incompleto; corregido limpiando si falta `CMakeLists.txt`, `cmake -S ... -DSD_BUILD_EXAMPLES=ON` y `-j2`. Celda de reparación lista: `colab/REPARAR_Y_RENDER_T4.py` / `colab/REPARAR_T4.ipynb` |
+| Pendiente | `data/calibracion.json` ausente (`calibrado:false, muestras:0`); `SIN RENDER GPU REAL` | **no hay ninguna medición MiniMax-H3 GPU todavía**; al ejecutar la celda de reparación se reutiliza la caché de 6,72 GB y se genera `CALIBRACION_JSONL` |
 
 ## 4. Protocolo de arranque iterativo
 1. Fijar guion: `guion_produccion.json` («Romero en ruinas», 6 planos) — único punto de partida.
@@ -78,7 +79,10 @@ Linear (seguimiento de mejoras), Gmail/Calendar (alertas y agenda de iteraciones
   `scripts/build_demo_film.py --style ultra_gore_color` (color + densidad de gore ×2).
   El Studio muestra el diff exacto en `/api/demo/script-diff` y reproduce el MP4 en `/api/demo/video`.
 - **CMake en Colab/Kaggle:** `cmake -B <build>` sin `-S <src>` usa el cwd del repo como fuente y falla
-  (`rc: 1`). Siempre `cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON`.
+  (`rc: 1`). Siempre `cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON`.
+- **Clone idempotente:** un `git clone` interrumpido deja `/content/sdcpp` a medias y el siguiente
+  falla `rc=128`. Si no existe `CMakeLists.txt`, `rm -rf /content/sdcpp` antes de clonar; compilar
+  con `-j2` para no agotar 12 Gi RAM. Celda lista para la sesión abierta: `colab/REPARAR_Y_RENDER_T4.py`.
 - Medir todo antes de actuar: `node scripts/cognitive_brain.mjs --measure` y pegar el log en
   `/api/cognitive/audit`; las estimaciones de huella NO son mediciones (`inferencia_real:false`).
 - La evidencia manda sobre la opinión: jamás marcar `calibrado:true` con `inferencia_real:false`.

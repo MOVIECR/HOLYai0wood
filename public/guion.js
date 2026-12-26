@@ -269,6 +269,20 @@ $('demo-apply-contract').addEventListener('click', async () => {
   } catch (err) { toast(err.message, 'error'); }
 });
 
+$('k-repair-cell').addEventListener('click', async () => {
+  try {
+    const r = await api('/api/cognitive/repair-cell');
+    $('k-repair-out').textContent = `CELDA DE REPARACIÓN T4 (${r.archivo}) · corrige: ${r.corrige.join(' + ')}\n` +
+      `Reutiliza: ${r.reutiliza_pesos}\nNotebook: ${r.colab_url}\n\n` + r.celda;
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(r.celda);
+      toast('Celda de reparación T4 copiada al portapapeles', 'ok');
+    } else {
+      toast('Celda de reparación T4 mostrada abajo', 'ok');
+    }
+  } catch (err) { toast(err.message, 'error'); }
+});
+
 $('k-cognitive-measure').addEventListener('click', async () => {
   try {
     const cog = await api('/api/cognitive');

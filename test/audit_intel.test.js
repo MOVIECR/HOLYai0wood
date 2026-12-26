@@ -85,6 +85,23 @@ test('diagnoseAudit deduce la causa raíz y la mejora aplicable con evidencia', 
   assert.ok(d.some(x => x.id === 'pesos_reales_descargados'));
 });
 
+test('diagnoseAudit detecta clone rc=128 a /content/sdcpp ya existente', () => {
+  const log = `GPU=Tesla T4, 15360 | VRAM=15360 MB | RAM=12975 MB | DISCO_LIBRE=108414 MB
+PERFIL AUTODETECTADO: local_low_vram
+$ bash -lc git clone --depth 1 https://github.com/leejet/stable-diffusion.cpp.git /content/sdcpp && cmake -B /content/sdcpp/build -DSD_CUDA=ON && cmake --build /content/sdcpp/build -j
+build sd.cpp rc: 128 fatal: destination path '/content/sdcpp' already exists and is not an empty directory.
+SIN RENDER GPU REAL: no se fabrican metricas medidas.`;
+  const p = parseAuditLog(log);
+  assert.equal(p.hardware.disco_libre_mb, 108414);
+  assert.equal(p.compilacion.rc, 128);
+  const d = diagnoseAudit(p);
+  assert.ok(d.some(x => x.id === 'sdcpp_clone_destino_existente' && x.impact_score === 10));
+  const cell = fs.readFileSync(path.join(ROOT, 'colab', 'REPARAR_Y_RENDER_T4.py'), 'utf8');
+  assert.match(cell, /shutil\.rmtree\(build, ignore_errors=True\)/);
+  assert.match(cell, /cmake -S \{build\} -B \{build\}\/build -DSD_CUDA=ON/);
+  assert.match(cell, /local_files_only=False|glob\.glob|hf_hub_download/);
+});
+
 test('measureAll mide entorno real, corto a todo color ultra gore y contrato de 6 planos', () => {
   const m = measureAll();
   assert.ok(m.entorno_local.nucleos >= 1);
@@ -140,6 +157,10 @@ test('Studio expone vídeo con Range, diff del guion y auditoría dry-run sin co
     assert.ok(audit.diagnosticos.some(d => d.id === 'cmake_source_dir_faltante'));
     assert.equal(audit.mediciones.evidencia.calibrado, false);
     assert.equal(fs.existsSync(path.join(ROOT, 'data', 'calibracion.json')), false);
+
+    const repair = await (await fetch(`${base}/api/cognitive/repair-cell`)).json();
+    assert.match(repair.celda, /cmake -S \{build\}/);
+    assert.equal(repair.corrige.length, 2);
 
     const cog = await (await fetch(`${base}/api/cognitive`)).json();
     assert.ok(cog.mediciones.corto.ultra_gore);

@@ -103,14 +103,21 @@ if weights and sh(["bash", "-lc", "export PATH=/usr/local/cuda/bin:$PATH; comman
     sh([sys.executable, "-m", "pip", "install", "-q", "cmake", "ninja"])
 if weights and sh(["bash", "-lc", "export PATH=/usr/local/cuda/bin:$PATH; command -v cmake && command -v nvcc"]).returncode == 0:
     build = WORK / "sdcpp"
+    # El clone previo puede haber dejado /content/sdcpp a medias (git clone rc=128).
+    if not (build / "CMakeLists.txt").is_file():
+        print("sdcpp incompleto o inexistente: limpiando y clonando de nuevo", flush=True)
+        shutil.rmtree(build, ignore_errors=True)
+        rc_clone = sh(["git", "clone", "--depth", "1",
+                       "https://github.com/leejet/stable-diffusion.cpp.git", str(build)])
+        if rc_clone.returncode:
+            raise RuntimeError("git clone sd.cpp falló: " + (rc_clone.stderr or "")[-800:])
     # -S OBLIGATORIO: sin -S, CMake toma el cwd (/content/HOLYai0wood) como fuente
-    # y falla con 'does not appear to contain CMakeLists.txt'.
+    # y falla con 'does not appear to contain CMakeLists.txt'. -j2 evita OOM con 12 Gi RAM.
+    jobs = max(1, min(2, os.cpu_count() or 2))
     r = sh(["bash", "-lc",
             f"export PATH=/usr/local/cuda/bin:$PATH; "
-            f"(test -f {build}/CMakeLists.txt || git clone --depth 1 "
-            f"https://github.com/leejet/stable-diffusion.cpp.git {build}) "
-            f"&& cmake -S {build} -B {build}/build -DSD_CUDA=ON "
-            f"&& cmake --build {build}/build -j"])
+            f"cmake -S {build} -B {build}/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON "
+            f"&& cmake --build {build}/build -j{jobs}"])
     print("build sd.cpp rc:", r.returncode, (r.stderr or "")[-1500:], flush=True)
     if r.returncode == 0:
         max_vram = max(4, (vram - 1024) // 1024)
