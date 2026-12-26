@@ -34,11 +34,11 @@ function mockKaggleApi({ onRequest = () => {}, status429Once = false } = {}) {
       res.writeHead(status, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify(data));
     };
-    if (req.url === '/api/v1/kernels/list' && req.method === 'POST') {
+    if (req.url === '/v1/kernels/list' && req.method === 'POST') {
       send({ kernels: [{ ref: 'teacher_user/holyai0wood-h3-t4-demo' }] });
-    } else if (req.url === '/api/v1/kernels/push' && req.method === 'POST') {
+    } else if (req.url === '/v1/kernels/push' && req.method === 'POST') {
       send({ ref: body.slug, url: `https://www.kaggle.com/code/${body.slug}`, version_number: 1 });
-    } else if (req.url === '/api/v1/kernels/status' && req.method === 'POST') {
+    } else if (req.url === '/v1/kernels/status' && req.method === 'POST') {
       if (status429Once && !status429used) {
         status429used = true;
         res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '0' });
@@ -46,7 +46,7 @@ function mockKaggleApi({ onRequest = () => {}, status429Once = false } = {}) {
         return;
       }
       send({ status: 'COMPLETE' });
-    } else if (req.url === '/api/v1/kernels/output' && req.method === 'POST') {
+    } else if (req.url === '/v1/kernels/output' && req.method === 'POST') {
       send({ log: 'ROOT=ok\n== 5 · RENDER MEDIDO ==', files: [
         { file_name: 'guion_produccion.telemetria.jsonl', url: '/output/guion_produccion.telemetria.jsonl' },
         { file_name: 'log.txt', url: '/output/log.txt' },
@@ -85,11 +85,11 @@ test('KaggleApiClient habla el protocolo POST oficial y recoge telemetria real',
 
     const post = mock.seen.filter(x => x.method === 'POST');
     assert.deepEqual(post.map(x => x.url), [
-      '/api/v1/kernels/list', '/api/v1/kernels/push', '/api/v1/kernels/status', '/api/v1/kernels/output',
+      '/v1/kernels/list', '/v1/kernels/push', '/v1/kernels/status', '/v1/kernels/output',
     ]);
     assert.ok(post.every(x => x.auth === `Bearer ${TOKEN}`));
     assert.equal(post[0].body.group, 'PROFILE');
-    const pushed = post.find(x => x.url === '/api/v1/kernels/push').body;
+    const pushed = post.find(x => x.url === '/v1/kernels/push').body;
     assert.equal(pushed.machine_shape, 'T4x2');
     assert.equal(pushed.enable_gpu, true);
     assert.equal(pushed.enable_internet, true);
@@ -107,7 +107,7 @@ test('KaggleApiClient reintenta 429 y no filtra el token en errores 401', async 
     const client = new KaggleApiClient({ baseUrl: base, token: TOKEN, timeoutMs: 5000 });
     const s = await client.kernelsStatus('teacher_user/demo');
     assert.equal(s.status, 'COMPLETE');
-    assert.equal(mock.seen.filter(x => x.url === '/api/v1/kernels/status').length, 2);
+    assert.equal(mock.seen.filter(x => x.url === '/v1/kernels/status').length, 2);
   } finally { await close(mock.server); }
 
   const denied = http.createServer((req, res) => {
@@ -131,7 +131,7 @@ test('CLI --dry-run y loadKaggleToken sin red', () => {
   assert.equal(r.status, 0, r.stderr);
   const out = JSON.parse(r.stdout);
   assert.equal(out.dry_run, true);
-  assert.equal(out.endpoint, 'https://www.kaggle.com/api/v1/kernels/push');
+  assert.equal(out.endpoint, 'https://api.kaggle.com/v1/kernels/push');
   assert.equal(out.payload.slug, 'demo/holyai0wood-h3-t4-demo');
   assert.equal(out.payload.machine_shape, 'T4x2');
   assert.ok(!out.auth.includes(TOKEN));

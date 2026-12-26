@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { ROOT } from './config.js';
 
-export const KAGGLE_API_BASE = process.env.KAGGLE_API_BASE || 'https://www.kaggle.com';
+export const KAGGLE_API_BASE = process.env.KAGGLE_API_BASE || 'https://api.kaggle.com';
 
 export class KaggleApiError extends Error {
   constructor(message, { code = 'API_ERROR', status = null, retryAfter = null } = {}) {
@@ -141,7 +141,7 @@ export class KaggleApiClient {
     // kagglesdk KernelsListViewType: PROFILE (mine), EVERYONE, COLLABORATION, ...
     const groups = { my: 'PROFILE', mine: 'PROFILE', profile: 'PROFILE', everyone: 'EVERYONE' };
     if (group) body.group = groups[String(group).toLowerCase()] || String(group).toUpperCase();
-    return this.request('/api/v1/kernels/list', body);
+    return this.request('/v1/kernels/list', body);
   }
 
   async inferUsername() {
@@ -152,13 +152,13 @@ export class KaggleApiClient {
   }
 
   kernelsPush(options) {
-    return this.request('/api/v1/kernels/push', pushPayload(options));
+    return this.request('/v1/kernels/push', pushPayload(options));
   }
 
   kernelsStatus(ref) {
     const [user_name, kernel_slug] = String(ref).split('/');
     if (!user_name || !kernel_slug) throw new KaggleApiError('Referencia inválida: usar usuario/slug');
-    return this.request('/api/v1/kernels/status', { user_name, kernel_slug });
+    return this.request('/v1/kernels/status', { user_name, kernel_slug });
   }
 
   kernelsOutput(ref, { pageToken = '', pageSize = 50 } = {}) {
@@ -166,7 +166,7 @@ export class KaggleApiClient {
     if (!user_name || !kernel_slug) throw new KaggleApiError('Referencia inválida: usar usuario/slug');
     const body = { user_name, kernel_slug, page_size: pageSize };
     if (pageToken) body.page_token = pageToken;
-    return this.request('/api/v1/kernels/output', body);
+    return this.request('/v1/kernels/output', body);
   }
 
   async downloadOutput(url, { authenticated = false } = {}) {

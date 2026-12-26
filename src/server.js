@@ -434,7 +434,7 @@ export function createServer(config = getConfig()) {
       if (pathname === '/api/kaggle/token' && (req.method === 'GET' || req.method === 'POST')) {
         const body = req.method === 'POST' ? await readJson(req) : {};
         const token = loadKaggleToken(body.token || '');
-        const baseUrl = String(body.baseUrl || process.env.KAGGLE_API_BASE || 'https://www.kaggle.com').replace(/\/+$/, '');
+        const baseUrl = String(body.baseUrl || process.env.KAGGLE_API_BASE || 'https://api.kaggle.com').replace(/\/+$/, '');
         const client = new KaggleApiClient({ token, baseUrl });
         if (!token) {
           json(res, 200, { token_present: false, token_mask: '', api_base: baseUrl,
