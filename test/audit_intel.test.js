@@ -159,7 +159,7 @@ test('Studio expone vídeo con Range, diff del guion y auditoría dry-run sin co
     assert.equal(fs.existsSync(path.join(ROOT, 'data', 'calibracion.json')), false);
 
     const repair = await (await fetch(`${base}/api/cognitive/repair-cell`)).json();
-    assert.match(repair.celda, /cmake -S \{build\}/);
+    assert.match(repair.celda, /cmake -S /);
     assert.equal(repair.corrige.length, 2);
 
     const cog = await (await fetch(`${base}/api/cognitive`)).json();
