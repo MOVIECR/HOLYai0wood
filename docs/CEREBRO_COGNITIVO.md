@@ -76,6 +76,13 @@ Elena (abrigo gris) + Clara (vestido rojo), **ULTRA GORE a TODO COLOR (sin blanc
   categoría gratuita; **no es un bug del cuaderno**. Alternativas $0: liberar 2 sesiones GPU en la
   UI de Kaggle y usar `kaggle/holyai0wood_h3_t4.ipynb`, esperar a que Colab restaure la cuota, o
   ejecutar el mismo cuaderno v4.0 en GPU propia.
+- **Corrección del usuario («No todo debe de ser open source y gratis»):** se habilita cómputo
+  **de pago con clave propia**, sin tocar el contrato $0 ni usar credenciales ajenas.
+  `scripts/render_fal_h3.py` renderiza los 6 planos con MiniMax-H3 serverless en fal.ai
+  (`768P` ≈ $0,06/s → **$3,60** por 60 s; `480P` ≈ $0,05/s → $3,00), registra
+  `inferencia_real:true`, `ms_per_frame` y `costo_usd` reales, y deja `vram_mb/ram_mb=null`
+  (servidor remoto: sin huella local inventada). Alternativa de pago con medición completa
+  VRAM/RAM: GPU alquilada (RunPod/Vast/Colab Pro) ejecutando el cuaderno v4.0.
 - **Corrección de fallos en cadena:** `kaggle/ONE_CELL.py` limpia `/content/sdcpp` si no contiene
   `CMakeLists.txt`, usa `cmake -S ... -B ... -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON` y compila `-j2`
   (evita OOM con 12 Gi RAM). Para la sesión Colab ya abierta existe la **celda de reparación**
@@ -132,4 +139,4 @@ Los 10 conectores están `enabled` y fueron invocados por API en `ITER_HOLY_001`
 
 ## Pruebas
 `npm test` → **68/68** (8 en `test/cognitive_brain.test.js` + 11 en `test/audit_intel.test.js`);
-`python3 -m unittest discover -s python` → **10/10**; 4 notebooks validados con `nbformat.validate`.
+`python3 -m unittest discover -s python` → **12/12**; 4 notebooks validados con `nbformat.validate`.

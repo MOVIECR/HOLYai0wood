@@ -6,7 +6,10 @@
 ## 1. Identidad y propósito
 - **Proyecto:** HOLYai0wood Studio (`MOVIECR/HOLYai0wood`, rama `arena/d26a3883-holyai0wood`).
 - **Meta:** judicial cinematográfico completo con MiniMax-H3 (video + audio estéreo, diálogo en español),
-  100% open source, presupuesto **$0**, sin inventar mediciones ni hardware.
+  100% open source, presupuesto **$0** en el contrato; el usuario autorizó además
+  **cómputo de pago con clave propia** («No todo debe de ser open source y gratis»):
+  `scripts/render_fal_h3.py` (fal.ai MiniMax-H3 ≈ $3,60 por 60 s a 768P) o GPU alquilada
+  ejecutando el cuaderno v4.0. Sin inventar mediciones ni hardware; sin credenciales ajenas.
 - **Guion de arranque (primer guion en pruebas):** **`guion_produccion.json` — «Romero en ruinas»**,
   6 planos / 1356 frames estimados / 64,5 s a 24 fps / 768×448; Elena (abrigo gris) y Clara (vestido rojo),
   **ULTRA GORE a TODO COLOR** (sin blanco y negro), 35mm. Demo PIL+ffmpeg ya renderizada:
