@@ -174,6 +174,18 @@ AssertionError: revisa /content/sd_server.log`;
   assert.match(d.accion, /--params-backend disk/);
 });
 
+test('diagnoseAudit distingue cuota GPU agotada de Colab (externo, no bug del cuaderno)', () => {
+  const log = `Cannot connect to GPU backend
+You cannot currently connect to a GPU due to usage limits in Colab.
+Learn more: https://research.google.com/colaboratory/faq.html#usage-limits`;
+  const d = diagnoseAudit(parseAuditLog(log));
+  const q = d.find(x => x.id === 'colab_cuota_gpu_agotada');
+  assert.ok(q, 'detecta límite de cuota');
+  assert.equal(q.impact_score, 10);
+  assert.match(q.accion, /Kaggle T4x2/);
+  assert.doesNotMatch(q.accion, /recompilar/);
+});
+
 test('measureAll mide entorno real, corto a todo color ultra gore y contrato de 6 planos', () => {
   const m = measureAll();
   assert.ok(m.entorno_local.nucleos >= 1);

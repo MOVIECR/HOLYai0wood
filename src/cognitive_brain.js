@@ -158,7 +158,7 @@ export function scoutImprovements(state = {}, reputations = createReputations())
   }
   const ranked = ideas.sort((a, b) => b.impact_score - a.impact_score);
   const learned = ranked.map(x => `${x.id}: ${x.evidencia} (impact=${x.impact_score})`);
-  const applied = ranked.filter(x => /^(cmake_|sdcpp_|sd_server_|colab_sin_|minimax_h3_)/.test(x.id) || x.aisle === 'cpu').map(x => x.accion);
+  const applied = ranked.filter(x => /^(cmake_|sdcpp_|sd_server_|colab_sin_|colab_cuota_|minimax_h3_)/.test(x.id) || x.aisle === 'cpu').map(x => x.accion);
   if (!applied.length) applied.push('Memoria TSV actualizada; sin cambios de código hasta medición GPU real.');
   const meilleur = Object.entries(reputations).sort((a, b) => sampleBeta(b[1]) - sampleBeta(a[1]))[0];
   return {

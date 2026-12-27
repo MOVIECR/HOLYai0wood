@@ -46,7 +46,8 @@
 | Colab sin acelerador (`ITER_HOLY_005`) | `FileNotFoundError: [Errno 2] No such file or directory: 'nvidia-smi'` tras clonar el repo | runtime arrancó en CPU (sin T4); las celdas v3.2 lo detectan al inicio e indican `Entorno → Cambiar tipo de entorno → T4 GPU → Guardar` |
 | Colab T4, 3.º log (`ITER_HOLY_006`) | `PLANOS=6 FRAMES=1356`, `3375/7511 MB`, `202 ms/frame`, `6,72 GB @ 119 MB/s` en caché; **`build sd.cpp rc: 1`** `cmake/ggml.cmake:5: /content/sdcpp/ggml does not contain a CMakeLists.txt` + `CUTLASS headers not found` | `git clone --depth 1` no trae submodulos; celdas v3.3 inicializan `ggml` y desactivan CUTLASS/frontend/webp/webm/opus (`-DSD_CUDA_CUTLASS_PATH=`, `-DSD_SERVER_BUILD_FRONTEND=OFF`) |
 | Colab T4, 4.º log (`ITER_HOLY_007`) | **`build sd.cpp rc: 0`** (compilación CUDA OK), pero `sd-server listo: False` con un `-m` y flags obsoletos | v3.4 arranca con los 4 componentes y flags actuales; imprime `sd_server.log` si falla |
-| Pendiente | `data/calibracion.json` ausente (`calibrado:false, muestras:0`); `SIN RENDER GPU REAL` | **no hay ninguna medición MiniMax-H3 GPU todavía**; al ejecutar la celda v3.4 con T4 se reutilizan caché y build y se genera `CALIBRACION_JSONL` |
+| Colab, cuota (`ITER_HOLY_008`) | `Cannot connect to GPU backend · due to usage limits in Colab` | **límite externo de Google, no bug del cuaderno**: Kaggle T4×2 (liberar 2 sesiones en UI), esperar reposición de cuota o GPU propia con el mismo cuaderno v4.0 |
+| Pendiente | `data/calibracion.json` ausente (`calibrado:false, muestras:0`); `SIN RENDER GPU REAL` | **no hay ninguna medición MiniMax-H3 GPU todavía**; al ejecutar el cuaderno v4.0 con T4 se genera `CALIBRACION_JSONL` |
 
 ## 4. Protocolo de arranque iterativo
 1. Fijar guion: `guion_produccion.json` («Romero en ruinas», 6 planos) — único punto de partida.

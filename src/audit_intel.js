@@ -27,7 +27,7 @@ export function parseAuditLog(raw) {
   const text = String(raw || '');
   const errores = [];
   for (const line of text.split('\n')) {
-    if (/CMake Error|Error:|Traceback|FALLO |rc:\s*[1-9]|SIN RENDER GPU REAL|Maximum batch GPU session|HTTP 000|ECONNRESET|does not contain a CMakeLists|CUTLASS headers not found|FileNotFoundError|Startup model validation failed|No current model is configured|sd_ctx_create failed|sd-server listo:\s*False/.test(line)) {
+    if (/CMake Error|Error:|Traceback|FALLO |rc:\s*[1-9]|SIN RENDER GPU REAL|Maximum batch GPU session|Cannot connect to GPU backend|due to usage limits in Colab|HTTP 000|ECONNRESET|does not contain a CMakeLists|CUTLASS headers not found|FileNotFoundError|Startup model validation failed|No current model is configured|sd_ctx_create failed|sd-server listo:\s*False/.test(line)) {
       errores.push(line.trim().slice(0, 400));
     }
   }
@@ -105,6 +105,14 @@ export function parseAuditLog(raw) {
 /** Convierte errores y magnitudes en reglas accionables con impacto y evidencia literal. */
 export function diagnoseAudit(parsed) {
   const d = [];
+  if ((parsed.errores || []).some(e => /Cannot connect to GPU backend|due to usage limits in Colab/.test(e))) {
+    d.push({
+      id: 'colab_cuota_gpu_agotada', impact_score: 10, aisle: 'gpu',
+      evidencia: (parsed.errores || []).filter(e => /usage limits in Colab|Cannot connect to GPU backend/.test(e)).join(' | '),
+      causa: 'Cuota dinámica de Colab gratuito agotada: Google no garantiza GPU ni publica límites. No es un fallo del cuaderno.',
+      accion: 'No cambiar código: usar Kaggle T4x2 (cancelar 2 sesiones GPU activas en la UI para liberar slot), esperar a que Colab restaure cuota, o ejecutar el mismo cuaderno v4.0 en GPU propia vía local runtime. Colab Pro/Enterprise ofrece capacidad garantizada de pago.',
+    });
+  }
   if ((parsed.errores || []).some(e => /FileNotFoundError.*nvidia-smi|No such file or directory: 'nvidia-smi'/.test(e))) {
     d.push({
       id: 'colab_sin_acelerador_gpu', impact_score: 10, aisle: 'gpu',
