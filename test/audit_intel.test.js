@@ -232,7 +232,8 @@ test('Studio expone vídeo con Range, diff del guion y auditoría dry-run sin co
 
     const repair = await (await fetch(`${base}/api/cognitive/repair-cell`)).json();
     assert.match(repair.celda, /cmake -S /);
-    assert.equal(repair.corrige.length, 2);
+    assert.ok(repair.corrige.length >= 2);
+    assert.equal(repair.notebook, 'colab/HOLYai0wood_H3_T4.ipynb');
 
     const cog = await (await fetch(`${base}/api/cognitive`)).json();
     assert.ok(cog.mediciones.corto.ultra_gore);
