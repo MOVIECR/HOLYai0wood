@@ -158,6 +158,20 @@ sd-server listo: False`;
   assert.match(h3.accion, /qwen3vl_32b_minimax_h3-Q2_K_M\.gguf/);
 });
 
+test('parseAuditLog conserva build sd.cpp rc: 0 (cero no es null) y diagnostica sd-server sin arrancar', () => {
+  const log = `HOLYai0wood CELDA v3.3 · cmake -S · submodulos ggml · ultra gore color
+build sd.cpp rc: 0 ED=false]" at line 788 of /content/sdcpp/src/core/cuda/sage_kernels.cuh
+$ curl -s -m 1 http://127.0.0.1:8368/sdcpp/v1/capabilities
+sd-server listo: False | pid: 42746
+AssertionError: revisa /content/sd_server.log`;
+  const p = parseAuditLog(log);
+  assert.equal(p.compilacion.rc, 0);
+  const d = diagnoseAudit(p).find(x => x.id === 'sd_server_no_arranca');
+  assert.ok(d, 'detecta build OK pero servidor caído');
+  assert.equal(d.impact_score, 10);
+  assert.match(d.accion, /--params-backend disk/);
+});
+
 test('measureAll mide entorno real, corto a todo color ultra gore y contrato de 6 planos', () => {
   const m = measureAll();
   assert.ok(m.entorno_local.nucleos >= 1);

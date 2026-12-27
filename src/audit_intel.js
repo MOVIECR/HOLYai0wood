@@ -7,7 +7,13 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const num = s => (s == null || s === '' ? null : Number(String(s).replace(/[^\d.]/g, '')) || null);
+const num = s => {
+  if (s == null) return null;
+  const clean = String(s).replace(/[^\d.]/g, '');
+  if (!clean) return null;
+  const n = Number(clean);
+  return Number.isFinite(n) ? n : null;
+};
 const grab = (text, re, group = 1) => {
   const m = text.match(re);
   return m ? (m[group] ?? m[0]).trim() : null;
@@ -21,7 +27,7 @@ export function parseAuditLog(raw) {
   const text = String(raw || '');
   const errores = [];
   for (const line of text.split('\n')) {
-    if (/CMake Error|Error:|Traceback|FALLO |rc:\s*[1-9]|SIN RENDER GPU REAL|Maximum batch GPU session|HTTP 000|ECONNRESET|does not contain a CMakeLists|CUTLASS headers not found|FileNotFoundError|Startup model validation failed|No current model is configured|sd_ctx_create failed/.test(line)) {
+    if (/CMake Error|Error:|Traceback|FALLO |rc:\s*[1-9]|SIN RENDER GPU REAL|Maximum batch GPU session|HTTP 000|ECONNRESET|does not contain a CMakeLists|CUTLASS headers not found|FileNotFoundError|Startup model validation failed|No current model is configured|sd_ctx_create failed|sd-server listo:\s*False/.test(line)) {
       errores.push(line.trim().slice(0, 400));
     }
   }
@@ -114,6 +120,14 @@ export function diagnoseAudit(parsed) {
       evidencia: `rc=${parsed.compilacion?.rc} · ${cloneError}`,
       causa: 'git clone intentó recrear /content/sdcpp que ya existe a medias de una sesión anterior (rc=128).',
       accion: 'Si /content/sdcpp no tiene CMakeLists.txt: rm -rf /content/sdcpp y re-clonar; luego cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON && cmake --build ... -j2 (celda colab/REPARAR_Y_RENDER_T4.py).',
+    });
+  }
+  if (parsed.compilacion?.rc === 0 && (parsed.errores || []).some(e => /sd-server listo:\s*False/.test(e))) {
+    d.push({
+      id: 'sd_server_no_arranca', impact_score: 10, aisle: 'gpu',
+      evidencia: 'build sd.cpp rc: 0 | sd-server listo: False (sin /sdcpp/v1/capabilities)',
+      causa: 'Binario compilado arrancó con un solo -m y flags obsoletos; MiniMax-H3 exige 4 componentes y --listen-ip/--listen-port.',
+      accion: 'Arrancar sd-server con --diffusion-model, --llm, --vae, --audio-vae (unsloth/MiniMax-H3-GGUF), --listen-ip 127.0.0.1 --listen-port 8368, --backend cuda0 --params-backend disk --max-vram -1 --sampling-method euler --cfg-scale 1 (celda v3.4).',
     });
   }
   if ((parsed.errores || []).some(e => /Startup model validation failed|No current model is configured|sd_ctx_create failed|model version.*Unknown/.test(e))) {

@@ -100,6 +100,9 @@ for _ in range(90):
         break
     time.sleep(1)
 print("sd-server listo:", engine_ok, "pid:", srv.pid, "rc:", srv.poll(), flush=True)
+if not engine_ok:
+    print("== sd_server.log (tail) ==", flush=True)
+    print((WORK / "sd_server.log").read_text(errors="replace")[-2500:], flush=True)
 assert engine_ok, "sd-server no respondió: revisa /content/sd_server.log"
 
 print("== 4 · RENDER MEDIDO POR PLANO (inferencia_real:true) ==")

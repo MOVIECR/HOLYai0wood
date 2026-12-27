@@ -1,12 +1,12 @@
 {
   "origen": "log_colab_kaggle_pasteado",
-  "parseado_en": "2026-12-26T21:08:04.945Z",
-  "lineas_totales": 39,
+  "parseado_en": "2026-12-27T01:04:31.101Z",
+  "lineas_totales": 15,
   "hardware": {
     "gpu_line": null,
     "gpu_nombre": null,
     "driver_version": null,
-    "vram_mb": 119,
+    "vram_mb": 15360,
     "ram_mb": null,
     "ram_total": null,
     "ram_available": null,
@@ -39,14 +39,14 @@
       "unidad": "GB"
     },
     "velocidad": {
-      "valor": 119,
+      "valor": 199,
       "unidad": "MB/s"
     },
     "hf_sin_token": true
   },
   "compilacion": {
-    "cmd": "$ bash -lc cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON && cmake --build /content/sdcpp/build -j2",
-    "rc": 1,
+    "cmd": "$ bash -lc cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=OFF -DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF && cmake --build /content/sdcpp/build -j2",
+    "rc": 0,
     "cmake_error": null,
     "source_dir_erroneo": null
   },
@@ -58,22 +58,17 @@
     "inferencia_real": false
   },
   "errores": [
-    "build sd.cpp rc: 1 -- Use CUDA as backend stable-diffusion",
-    "CMake Error at cmake/ggml.cmake:5 (add_subdirectory):",
-    "does not contain a CMakeLists.txt file.",
-    "CMake Error at cmake/ggml.cmake:9 (add_library):",
-    "CMake Error at cmake/cutlass.cmake:14 (message):",
-    "CUTLASS headers not found at /content/sdcpp/thirdparty/cutlass.  Run git",
-    "AssertionError                            Traceback (most recent call last)"
+    "sd-server listo: False | pid: 42746",
+    "AssertionError: revisa /content/sd_server.log"
   ],
   "diagnosticos": [
     {
-      "id": "sdcpp_submodulos_faltantes",
+      "id": "sd_server_no_arranca",
       "impact_score": 10,
       "aisle": "gpu",
-      "evidencia": "CMake Error at cmake/ggml.cmake:5 (add_subdirectory): | CMake Error at cmake/ggml.cmake:9 (add_library):",
-      "causa": "git clone --depth 1 sin --recurse-submodules deja /content/sdcpp/ggml y thirdparty/cutlass vacíos.",
-      "accion": "git -C /content/sdcpp submodule update --init --recursive --depth 1 ggml y cmake -S /content/sdcpp -B /content/sdcpp/build -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=OFF -DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF (celda v3.3)."
+      "evidencia": "build sd.cpp rc: 0 | sd-server listo: False (sin /sdcpp/v1/capabilities)",
+      "causa": "Binario compilado arrancó con un solo -m y flags obsoletos; MiniMax-H3 exige 4 componentes y --listen-ip/--listen-port.",
+      "accion": "Arrancar sd-server con --diffusion-model, --llm, --vae, --audio-vae (unsloth/MiniMax-H3-GGUF), --listen-ip 127.0.0.1 --listen-port 8368, --backend cuda0 --params-backend disk --max-vram -1 --sampling-method euler --cfg-scale 1 (celda v3.4)."
     }
   ]
 }

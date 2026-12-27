@@ -59,6 +59,9 @@ Elena (abrigo gris) + Clara (vestido rojo), **ULTRA GORE a TODO COLOR (sin blanc
   --max-vram -1`. Flags `--host/--port/--lowvram/--disable-pinned-memory/--fast-disk` quedan
   obsoletos (`--listen-ip/--listen-port`). La API nativa usa `video_frames` +
   `sample_params.guidance.txt_cfg` y devuelve `result.b64_json`: `python/pipeline.py` adaptado.
+- **`ITER_HOLY_007` · hito:** **`build sd.cpp rc: 0`** en T4 (compilación CUDA completa resuelta),
+  pero `sd-server listo: False` con los flags v3.3 → `sd_server_no_arranca (impact=10)` y corrección
+  aplicada en v3.4. Se corrigió además `num()` para que `rc: 0` no se parsee como `null`.
 - **Corrección de fallos en cadena:** `kaggle/ONE_CELL.py` limpia `/content/sdcpp` si no contiene
   `CMakeLists.txt`, usa `cmake -S ... -B ... -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON` y compila `-j2`
   (evita OOM con 12 Gi RAM). Para la sesión Colab ya abierta existe la **celda de reparación**
@@ -114,5 +117,5 @@ Los 10 conectores están `enabled` y fueron invocados por API en `ITER_HOLY_001`
 | 10 | `google_calendar` | Evento diario de iteración del Cerebro Vigía (7 días) |
 
 ## Pruebas
-`npm test` → **66/66** (8 en `test/cognitive_brain.test.js` + 9 en `test/audit_intel.test.js`);
+`npm test` → **67/67** (8 en `test/cognitive_brain.test.js` + 10 en `test/audit_intel.test.js`);
 `python3 -m unittest discover -s python` → **10/10**; 4 notebooks validados con `nbformat.validate`.

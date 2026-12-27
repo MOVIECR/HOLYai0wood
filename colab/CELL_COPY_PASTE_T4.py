@@ -69,6 +69,9 @@ for _ in range(90):
         ok = True
         break
 print('sd-server listo:', ok, '| pid:', srv.pid, '| rc:', srv.poll(), flush=True)
+if not ok:
+    print('== sd_server.log (tail) ==', flush=True)
+    print((W/'sd_server.log').read_text(errors='replace')[-2500:], flush=True)
 assert ok, 'revisa /content/sd_server.log'
 r = sh([sys.executable,'python/pipeline.py','--contract','guion_produccion.json','--out','guion_produccion.json',
         '--render','--engine-url','http://127.0.0.1:8368','--width','768','--height','448','--measure'])
