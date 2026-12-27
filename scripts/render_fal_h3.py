@@ -111,6 +111,13 @@ def main() -> int:
     if not key:
         print("FAL_KEY ausente: exporta tu propia clave de fal.ai antes de ejecutar", file=sys.stderr)
         return 2
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
+    from pipeline import validate_guion
+    _, audit = validate_guion(contract)
+    est = audit["metrics"]
+    estimado = {"vram_peak_mb": est["vram_peak_mb"], "ram_peak_mb": est["ram_peak_mb"],
+                "ms_per_frame": est["ms_per_frame"]}
+
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     tel = out / "telemetria.jsonl"
     if tel.exists():
@@ -137,6 +144,9 @@ def main() -> int:
             "duration_s": args.duration,
             "frames": args.duration * 24,
             "ms_per_frame": round(elapsed_ms / (args.duration * 24)),
+            "estimado": estimado,
+            "medido": {"vram_peak_mb": None, "ram_peak_mb": None,
+                       "ms_per_frame": round(elapsed_ms / (args.duration * 24))},
             "elapsed_ms": elapsed_ms,
             "bytes": size,
             "costo_usd": round(args.duration * PRECIO_POR_SEGUNDO[args.resolution], 2),
