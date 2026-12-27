@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-VERSION = "v3.4 · cmake -S · submodulos ggml · ultra gore a todo color"
+VERSION = "v4.0 · binario CUDA12 precompilado · ultra gore a todo color"
 print("HOLYai0wood CELDA", VERSION, flush=True)
 
 def sh(cmd, **kw):
@@ -107,14 +107,38 @@ try:
 except Exception as exc:
     print("FALLO descarga HF:", repr(exc), flush=True)
 
-print("== 4 · COMPILAR sd.cpp CUDA Y LEVANTAR sd-server :8368 ==")
+print("== 4 · sd-server CUDA12 (binario oficial precompilado, sin compilar) ==")
+import glob
+import zipfile
 engine_ok = False
-if weights and sh(["bash", "-lc", "export PATH=/usr/local/cuda/bin:$PATH; command -v cmake && command -v nvcc"]).returncode != 0:
-    print("cmake ausente: instalando cmake/ninja via pip ($0)", flush=True)
-    sh([sys.executable, "-m", "pip", "install", "-q", "cmake", "ninja"])
-if weights and sh(["bash", "-lc", "export PATH=/usr/local/cuda/bin:$PATH; command -v cmake && command -v nvcc"]).returncode == 0:
+srv_bin = WORK / "sdcpp/build/bin/sd-server"
+if srv_bin.is_file():
+    print("build sd.cpp rc: 0 (binario ya compilado, reutilizando)", flush=True)
+elif weights:
+    REL = "master-1339-75c49f8"
+    URL = (f"https://github.com/leejet/stable-diffusion.cpp/releases/download/{REL}/"
+           f"sd-{REL}-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip")
+    z = WORK / "sdcpp_cuda12.zip"; out = WORK / "sdcpp_prebuilt"
+    print("descargando sd-server CUDA12 precompilado (sin compilar)...", flush=True)
+    r_dl = sh(["curl", "-fL", "--retry", "2", "-o", str(z), URL])
+    print("descarga binario rc:", r_dl.returncode, flush=True)
+    if r_dl.returncode == 0 and z.stat().st_size > 100_000_000:
+        out.mkdir(exist_ok=True)
+        with zipfile.ZipFile(z) as zf:
+            zf.extractall(out)
+        found_bin = glob.glob(str(out / "**" / "sd-server"), recursive=True)
+        if found_bin:
+            srv_bin = Path(found_bin[0]); os.chmod(srv_bin, 0o755)
+            libs = {str(p.parent) for p in out.rglob("libcudart.so*")}
+            if libs:
+                os.environ["LD_LIBRARY_PATH"] = ":".join(sorted(libs) + [os.environ.get("LD_LIBRARY_PATH", "")])
+            print("sd-server precompilado:", srv_bin, "| libcudart:", bool(libs), flush=True)
+# Último recurso: compilar desde fuente con progreso en vivo (sin capturar salida).
+if weights and not srv_bin.is_file():
+    if sh(["bash", "-lc", "export PATH=/usr/local/cuda/bin:$PATH; command -v cmake && command -v nvcc"]).returncode != 0:
+        print("cmake ausente: instalando cmake/ninja via pip ($0)", flush=True)
+        sh([sys.executable, "-m", "pip", "install", "-q", "cmake", "ninja"])
     build = WORK / "sdcpp"
-    # El clone previo puede haber dejado /content/sdcpp a medias (git clone rc=128).
     if not (build / "CMakeLists.txt").is_file():
         print("sdcpp incompleto o inexistente: limpiando y clonando de nuevo", flush=True)
         shutil.rmtree(build, ignore_errors=True)
@@ -122,42 +146,44 @@ if weights and sh(["bash", "-lc", "export PATH=/usr/local/cuda/bin:$PATH; comman
                        "https://github.com/leejet/stable-diffusion.cpp.git", str(build)])
         if rc_clone.returncode:
             raise RuntimeError("git clone sd.cpp falló: " + (rc_clone.stderr or "")[-800:])
-    # El clone --depth 1 NO baja submodulos; ggml es obligatorio (cmake/ggml.cmake:5).
     if not (build / "ggml" / "CMakeLists.txt").is_file():
         print("inicializando submodule ggml...", flush=True)
         r_sm = sh(["git", "-C", str(build), "submodule", "update", "--init", "--recursive", "--depth", "1", "ggml"])
         if r_sm.returncode: raise RuntimeError("git submodule ggml: " + (r_sm.stderr or "")[-800:])
-    # -S OBLIGATORIO: sin -S, CMake toma el cwd (/content/HOLYai0wood) como fuente.
-    # CUTLASS/frontend/webp/webm/opus opcionales se desactivan para no descargar GB extra.
-    # -j2 evita OOM con 12 Gi RAM.
     jobs = max(1, min(2, os.cpu_count() or 2))
     cmake_flags = ("-DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=OFF "
                    "-DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF")
     cmake_cmd = f"cmake -S {build} -B {build}/build {cmake_flags}"
     assert " -S " in cmake_cmd, "cmake requiere -S <fuente>"
-    r = sh(["bash", "-lc",
-            f"export PATH=/usr/local/cuda/bin:$PATH; "
-            f"{cmake_cmd} && cmake --build {build}/build -j{jobs}"])
-    print("build sd.cpp rc:", r.returncode, (r.stderr or "")[-1500:], flush=True)
-    if r.returncode == 0 and weights:
-        cmd = [str(build / "build/bin/sd-server"),
-               "--diffusion-model", str(weights), "--llm", str(llm),
-               "--vae", str(vae), "--audio-vae", str(avae),
-               "--listen-ip", "127.0.0.1", "--listen-port", "8368",
-               "--backend", "cuda0", "--params-backend", "disk", "--max-vram", "-1",
-               "--sampling-method", "euler", "--cfg-scale", "1"]
-        srv = subprocess.Popen(cmd, stdout=(WORK / "sd_server.log").open("w"),
-                               stderr=subprocess.STDOUT)
-        for _ in range(90):
-            if srv.poll() is not None: break
-            if sh(["curl", "-s", "-m", "1", "http://127.0.0.1:8368/sdcpp/v1/capabilities"]).stdout:
-                engine_ok = True
-                break
-            time.sleep(1)
-        print("sd-server listo:", engine_ok, "| pid:", srv.pid,
-              "| log:", WORK / "sd_server.log", flush=True)
+    build_sh = (f"set -o pipefail; export PATH=/usr/local/cuda/bin:$PATH; "
+                f"{cmake_cmd} && cmake --build {build}/build -j{jobs} 2>&1 | tee {WORK}/build.log "
+                f"| grep --line-buffered -E '^\\[ *[0-9]+%\\]|error:|Error|fatal error|Built target'")
+    r = subprocess.run(["bash", "-lc", build_sh], text=True)
+    print("build sd.cpp rc:", r.returncode, flush=True)
+    if r.returncode == 0:
+        srv_bin = build / "build/bin/sd-server"
+if weights and srv_bin.is_file():
+    cmd = [str(srv_bin),
+           "--diffusion-model", str(weights), "--llm", str(llm),
+           "--vae", str(vae), "--audio-vae", str(avae),
+           "--listen-ip", "127.0.0.1", "--listen-port", "8368",
+           "--backend", "cuda0", "--params-backend", "disk", "--max-vram", "-1",
+           "--sampling-method", "euler", "--cfg-scale", "1"]
+    srv = subprocess.Popen(cmd, stdout=(WORK / "sd_server.log").open("w"),
+                           stderr=subprocess.STDOUT)
+    for _ in range(90):
+        if srv.poll() is not None: break
+        if sh(["curl", "-s", "-m", "1", "http://127.0.0.1:8368/sdcpp/v1/capabilities"]).stdout:
+            engine_ok = True
+            break
+        time.sleep(1)
+    print("sd-server listo:", engine_ok, "| pid:", srv.pid, "| rc:", srv.poll(),
+          "| log:", WORK / "sd_server.log", flush=True)
+    if not engine_ok:
+        print("== sd_server.log (tail) ==", flush=True)
+        print((WORK / "sd_server.log").read_text(errors="replace")[-2500:], flush=True)
 else:
-    print("sin pesos o sin CUDA: no se inicia motor GPU", flush=True)
+    print("sin pesos o sin binario: no se inicia motor GPU", flush=True)
 
 print("== 5 · RENDER MEDIDO (estimado vs medido por plano) ==")
 if engine_ok:

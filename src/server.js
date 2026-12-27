@@ -582,10 +582,12 @@ export function createServer(config = getConfig()) {
         json(res, 200, {
           archivo: 'colab/CELL_COPY_PASTE_T4.py',
           alternativa: 'colab/REPARAR_Y_RENDER_T4.py',
-          notebook: 'colab/REPARAR_T4.ipynb',
-          colab_url: 'https://colab.research.google.com/github/MOVIECR/HOLYai0wood/blob/arena/d26a3883-holyai0wood/colab/REPARAR_T4.ipynb',
-          corrige: ['cmake sin -S (rc=1)', 'git clone a /content/sdcpp existente (rc=128)'],
-          reutiliza_pesos: 'minimax_h3_fl2va_pruned-Q2_K.gguf (6,72 GB en caché HF)',
+          notebook: 'colab/HOLYai0wood_H3_T4.ipynb',
+          colab_url: 'https://colab.research.google.com/github/MOVIECR/HOLYai0wood/blob/arena/d26a3883-holyai0wood/colab/HOLYai0wood_H3_T4.ipynb',
+          corrige: ['cmake sin -S (rc=1)', 'git clone a /content/sdcpp existente (rc=128)',
+                    'submodulo ggml vacio', 'binario CUDA12 precompilado sin compilar',
+                    '4 componentes MiniMax-H3', 'flags y API nativa sd.cpp actuales'],
+          reutiliza_pesos: '4 componentes de unsloth/MiniMax-H3-GGUF (25,6 GB en caché HF)',
           celda: compacta,
           celda_completa: completa,
         });
