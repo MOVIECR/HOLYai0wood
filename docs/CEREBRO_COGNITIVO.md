@@ -66,6 +66,11 @@ Elena (abrigo gris) + Clara (vestido rojo), **ULTRA GORE a TODO COLOR (sin blanc
   la compilación es **normal**: `nvcc`/`g++` compilan en CPU; la GPU se activa al arrancar
   `sd-server`. La compilación ahora hace streaming en vivo del `%` (`tee /content/build.log |
   grep --line-buffered`) en lugar de capturar toda la salida hasta el final.
+- **v4.0 · salto de compilación:** hay un **binario CUDA12 oficial precompilado** en
+  `leejet/stable-diffusion.cpp` release `master-1339-75c49f8`
+  (`sd-master-75c49f8-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip`, 1,18 GB, incluye `libcudart`).
+  La celda v4.0 lo descarga en ~20 s en vez de compilar CUDA 30+ min en CPU; compilar desde
+  fuente queda solo como último recurso.
 - **Corrección de fallos en cadena:** `kaggle/ONE_CELL.py` limpia `/content/sdcpp` si no contiene
   `CMakeLists.txt`, usa `cmake -S ... -B ... -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON` y compila `-j2`
   (evita OOM con 12 Gi RAM). Para la sesión Colab ya abierta existe la **celda de reparación**
