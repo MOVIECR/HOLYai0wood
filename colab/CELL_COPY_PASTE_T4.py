@@ -47,13 +47,16 @@ if not (b / 'ggml' / 'CMakeLists.txt').is_file():
     print('inicializando submodule ggml...', flush=True)
     assert not sh(['git','-C',str(b),'submodule','update','--init','--recursive','--depth','1','ggml']).returncode
 os.environ['PATH'] = '/usr/local/cuda/bin:' + os.environ.get('PATH','')
-jobs = max(1, min(2, os.cpu_count() or 2))
-# CUTLASS/frontend/webp/webm/opus son opcionales: se desactivan para no bajar submodulos enormes.
-cmake_flags = ('-DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=OFF '
-               '-DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF')
-r = sh(['bash','-lc',f'cmake -S {b} -B {b}/build {cmake_flags} && cmake --build {b}/build -j{jobs}'])
-print('build sd.cpp rc:', r.returncode, (r.stderr or '')[-1200:], flush=True)
-assert r.returncode == 0
+if (b/'build/bin/sd-server').is_file():
+    print('build sd.cpp rc: 0 (binario ya compilado, reutilizando)', flush=True)
+else:
+    jobs = max(1, min(2, os.cpu_count() or 2))
+    # CUTLASS/frontend/webp/webm/opus son opcionales: se desactivan para no bajar submodulos enormes.
+    cmake_flags = ('-DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=OFF '
+                   '-DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF')
+    r = sh(['bash','-lc',f'cmake -S {b} -B {b}/build {cmake_flags} && cmake --build {b}/build -j{jobs}'])
+    print('build sd.cpp rc:', r.returncode, (r.stderr or '')[-1200:], flush=True)
+    assert r.returncode == 0
 # --params-backend disk: 25,6 GB de pesos con 12,7 GB de RAM; T4 15 GB para compute.
 srv = subprocess.Popen([str(b/'build/bin/sd-server'),
     '--diffusion-model',str(weights),'--llm',str(llm),'--vae',str(vae),'--audio-vae',str(avae),

@@ -74,14 +74,17 @@ if not (build / "ggml" / "CMakeLists.txt").is_file():
     assert not sh(["git", "-C", str(build), "submodule", "update", "--init", "--recursive", "--depth", "1", "ggml"]).returncode
 env_path = "/usr/local/cuda/bin:" + os.environ.get("PATH", "")
 os.environ["PATH"] = env_path
-jobs = max(1, min(2, os.cpu_count() or 2))
-flags = ("-DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=OFF "
-         "-DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF")
-r = sh(["bash", "-lc",
-        f"cmake -S {build} -B {build}/build {flags} "
-        f"&& cmake --build {build}/build -j{jobs}"])
-print("build sd.cpp rc:", r.returncode, (r.stderr or "")[-1500:], flush=True)
-assert r.returncode == 0, "compilación sd.cpp falló; revisa stderr arriba"
+if (build / "build/bin/sd-server").is_file():
+    print("build sd.cpp rc: 0 (binario ya compilado, reutilizando)", flush=True)
+else:
+    jobs = max(1, min(2, os.cpu_count() or 2))
+    flags = ("-DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=OFF "
+             "-DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF")
+    r = sh(["bash", "-lc",
+            f"cmake -S {build} -B {build}/build {flags} "
+            f"&& cmake --build {build}/build -j{jobs}"])
+    print("build sd.cpp rc:", r.returncode, (r.stderr or "")[-1500:], flush=True)
+    assert r.returncode == 0, "compilación sd.cpp falló; revisa stderr arriba"
 
 srv_bin = build / "build" / "bin" / "sd-server"
 assert srv_bin.exists(), f"no apareció {srv_bin}"
