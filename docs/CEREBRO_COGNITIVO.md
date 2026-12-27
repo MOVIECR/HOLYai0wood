@@ -137,6 +137,30 @@ Los 10 conectores están `enabled` y fueron invocados por API en `ITER_HOLY_001`
 | 9 | `gmail` | Borrador de alerta (no enviado sin confirmación del usuario) |
 | 10 | `google_calendar` | Evento diario de iteración del Cerebro Vigía (7 días) |
 
+## Radiografía de cómputo gratuito (dic 2026, verificada en web)
+| Servicio | Hardware | Límite real | Utilidad para HOLYai0wood |
+| --- | --- | --- | --- |
+| Kaggle Notebooks | T4×2 (2×16 GB), 4 vCPU, 29 GB RAM | ~30 h/semana (resetea sábado 00:00 UTC), 12 h/sesión, teléfono verificado, máx. 2 sesiones GPU concurrentes | **Mejor ruta $0**: kernel `andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2` + cuaderno v4.0 |
+| Google Colab gratis | T4 "cuando haya" + CPU | 12 h máx, cuota GPU no publicada/dinámica; hoy devuelve `Cannot connect to GPU backend due to usage limits`; CPU sí conecta | Guion, auditoría, armado y espera de reposición de cuota |
+| Hugging Face ZeroGPU | RTX Pro 6000 Blackwell (48/96 GB) | 5 min/día gratis (2 min anónimo), solo Gradio `@spaces.GPU`, llamada por defecto 60 s | Prueba de 1 plano corto, no los 60 s completos |
+| Paperspace Gradient Free | M4000 8 GB + C4 CPU | 6 h/sesión, 5 GB, cola compartida, workspace privado | Modelos SD1.5/SDXL; 8 GB no alcanza para H3 completo |
+| Lightning AI Free | 1 Studio CPU 4 vCPU/16 GB | 24/7 con reinicio cada 4 h; GPU de pago ~$0,55/h | CPU de apoyo |
+| Modal Starter | GPU serverless | $30/mes en créditos (no ilimitada gratis) | Render pagado sin gestionar VM |
+| SageMaker Studio Lab | — | Cerrado a nuevos usuarios | No disponible |
+| HF Inference API | — | Sin crédito gratis (HTTP 402) | No disponible |
+
+Fuentes: [Colab FAQ](https://research.google.com/colaboratory/faq.html), [Kaggle GPU tips](https://www.kaggle.com/docs/efficient-gpu-usage),
+[HF ZeroGPU docs](https://huggingface.co/docs/hub/en/spaces-zerogpu), [Free GPU Cloud 2026](https://gpupicks.com/free-gpu-cloud/),
+[Free GPU 9 opciones](https://fastero.com/blog/free-gpu), [Paperspace](https://fastero.com/blog/paperspace-gradient),
+[Free compute 2026](https://billiem.uk/posts/free-compute-august-2026/), [GitHub Actions gratis](https://caps.omcreek.com/services/github-actions-codespaces/).
+
+**CPU gratis: sí, abundante, pero no para inferencia neuronal de H3.** Ya ejecutamos gratis en CPU:
+guion MoA, validación Pydantic y auditoría de huella, 68/68 Node + 12/12 Python, notebooks,
+concept frames (31 ms/frame Colab CPU; ~165 ms/frame sandbox) y el demo `romero_en_ruinas_demo.mp4`
+(64,5 s / 8,37 MB). MiniMax-H3 necesita 25,6 GB de pesos (Q2_K 6,72 + Qwen3-VL 13,1 + VAEs 5,8)
+y 1356 frames × 8 pasos: sin CUDA no hay render de película en tiempo razonable; no se inventa un
+tiempo estimado sin medirlo.
+
 ## Pruebas
 `npm test` → **68/68** (8 en `test/cognitive_brain.test.js` + 11 en `test/audit_intel.test.js`);
 `python3 -m unittest discover -s python` → **12/12**; 4 notebooks validados con `nbformat.validate`.
