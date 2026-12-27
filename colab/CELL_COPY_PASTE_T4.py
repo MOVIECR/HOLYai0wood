@@ -1,11 +1,11 @@
-# HOLYai0wood · PEGAR Y EJECUTAR EN COLAB T4 ($0) · v3.4
-# Ultra gore a TODO COLOR · 4 componentes MiniMax-H3 · params-backend disk · Q2_K
+# HOLYai0wood · PEGAR Y EJECUTAR EN COLAB T4 ($0) · v3.5
+# Ultra gore a TODO COLOR · 4 componentes MiniMax-H3 · params-backend disk · build en vivo
 import glob, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 def sh(c):
     print("$", " ".join(map(str, c)), flush=True)
     return subprocess.run(list(map(str, c)), text=True, capture_output=True)
-print("HOLYai0wood CELDA v3.4 · cmake -S · submodulos ggml · ultra gore color", flush=True)
+print("HOLYai0wood CELDA v3.5 · cmake -S · submodulos ggml · ultra gore color", flush=True)
 r_gpu = sh(['nvidia-smi','--query-gpu=name,memory.total','--format=csv,noheader,nounits'])
 if r_gpu.returncode != 0 or not r_gpu.stdout.strip():
     raise RuntimeError("SIN GPU EN ESTA SESION DE COLAB: Entorno -> Cambiar tipo de entorno -> "
@@ -54,8 +54,18 @@ else:
     # CUTLASS/frontend/webp/webm/opus son opcionales: se desactivan para no bajar submodulos enormes.
     cmake_flags = ('-DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=OFF '
                    '-DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF')
-    r = sh(['bash','-lc',f'cmake -S {b} -B {b}/build {cmake_flags} && cmake --build {b}/build -j{jobs}'])
-    print('build sd.cpp rc:', r.returncode, (r.stderr or '')[-1200:], flush=True)
+    print('compilando CUDA con -j2 (usa CPU: el aviso «entorno GPU sin usar GPU» es normal '
+          'hasta que arranque sd-server); progreso en vivo:', flush=True)
+    # Sin capture_output: el % de compilación se ve en vivo en la celda; log completo en /content/build.log.
+    build_sh = (f'set -o pipefail; cmake -S {b} -B {b}/build {cmake_flags} '
+                f'&& cmake --build {b}/build -j{jobs} 2>&1 '
+                f'| tee {W}/build.log '
+                f'| grep --line-buffered -E "^\\[ *[0-9]+%\\]|error:|Error|fatal error|Built target"')
+    r = subprocess.run(['bash','-lc',build_sh], text=True)
+    if r.returncode:
+        print('== build.log (tail) ==', flush=True)
+        print((W/'build.log').read_text(errors='replace')[-2500:], flush=True)
+    print('build sd.cpp rc:', r.returncode, flush=True)
     assert r.returncode == 0
 # --params-backend disk: 25,6 GB de pesos con 12,7 GB de RAM; T4 15 GB para compute.
 srv = subprocess.Popen([str(b/'build/bin/sd-server'),

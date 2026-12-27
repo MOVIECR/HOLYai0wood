@@ -62,6 +62,10 @@ Elena (abrigo gris) + Clara (vestido rojo), **ULTRA GORE a TODO COLOR (sin blanc
 - **`ITER_HOLY_007` · hito:** **`build sd.cpp rc: 0`** en T4 (compilación CUDA completa resuelta),
   pero `sd-server listo: False` con los flags v3.3 → `sd_server_no_arranca (impact=10)` y corrección
   aplicada en v3.4. Se corrigió además `num()` para que `rc: 0` no se parsee como `null`.
+- **v3.5:** el aviso de Colab «estás usando un entorno con GPU pero no estás usando la GPU» durante
+  la compilación es **normal**: `nvcc`/`g++` compilan en CPU; la GPU se activa al arrancar
+  `sd-server`. La compilación ahora hace streaming en vivo del `%` (`tee /content/build.log |
+  grep --line-buffered`) en lugar de capturar toda la salida hasta el final.
 - **Corrección de fallos en cadena:** `kaggle/ONE_CELL.py` limpia `/content/sdcpp` si no contiene
   `CMakeLists.txt`, usa `cmake -S ... -B ... -DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON` y compila `-j2`
   (evita OOM con 12 Gi RAM). Para la sesión Colab ya abierta existe la **celda de reparación**

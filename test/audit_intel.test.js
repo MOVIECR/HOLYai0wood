@@ -116,7 +116,7 @@ FileNotFoundError: [Errno 2] No such file or directory: 'nvidia-smi'`;
   assert.match(g.accion, /T4 GPU/);
   const cell = fs.readFileSync(path.join(ROOT, 'colab', 'CELL_COPY_PASTE_T4.py'), 'utf8');
   assert.match(cell, /SIN GPU EN ESTA SESION DE COLAB/);
-  assert.match(cell, /v3\.4/);
+  assert.match(cell, /v3\.5/);
   assert.match(cell, /--diffusion-model/);
   assert.match(cell, /--params-backend/, '25,6 GB de pesos con 12,7 GB RAM');
 });
@@ -140,7 +140,7 @@ CMake Error at cmake/cutlass.cmake:14 (message):
   assert.match(sm.accion, /submodule update --init --recursive --depth 1 ggml/);
   assert.match(sm.accion, /-DSD_CUDA_CUTLASS_PATH=/);
   const cell = fs.readFileSync(path.join(ROOT, 'colab', 'CELL_COPY_PASTE_T4.py'), 'utf8');
-  assert.match(cell, /v3\.4/);
+  assert.match(cell, /v3\.5/);
   assert.match(cell, /--diffusion-model/);
   assert.match(cell, /--params-backend/, '25,6 GB de pesos con 12,7 GB RAM');
   assert.match(cell, /-DSD_SERVER_BUILD_FRONTEND=OFF/);

@@ -6,7 +6,7 @@
 import glob, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
-print("HOLYai0wood REPARACION T4 v3.4 · cmake -S · submodulos ggml · ultra gore color", flush=True)
+print("HOLYai0wood REPARACION T4 v3.5 · cmake -S · submodulos ggml · ultra gore color", flush=True)
 
 def sh(cmd):
     print("$", " ".join(map(str, cmd)), flush=True)
@@ -80,10 +80,13 @@ else:
     jobs = max(1, min(2, os.cpu_count() or 2))
     flags = ("-DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=OFF "
              "-DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF")
-    r = sh(["bash", "-lc",
-            f"cmake -S {build} -B {build}/build {flags} "
-            f"&& cmake --build {build}/build -j{jobs}"])
-    print("build sd.cpp rc:", r.returncode, (r.stderr or "")[-1500:], flush=True)
+    print("compilando CUDA con -j2 (CPU: aviso «GPU sin usar» normal hasta arrancar sd-server)", flush=True)
+    build_sh = (f"set -o pipefail; cmake -S {build} -B {build}/build {flags} "
+                f"&& cmake --build {build}/build -j{jobs} 2>&1 "
+                f"| tee {WORK}/build.log "
+                f"| grep --line-buffered -E '^\\[ *[0-9]+%\\]|error:|Error|fatal error|Built target'")
+    r = subprocess.run(["bash", "-lc", build_sh], text=True)
+    print("build sd.cpp rc:", r.returncode, flush=True)
     assert r.returncode == 0, "compilación sd.cpp falló; revisa stderr arriba"
 
 srv_bin = build / "build" / "bin" / "sd-server"
