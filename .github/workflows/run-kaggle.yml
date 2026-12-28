@@ -28,7 +28,7 @@ concurrency:
 jobs:
   puente-kaggle:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     if: "!contains(github.event.head_commit.message, '[skip-kaggle]')"
     steps:
       - name: Checkout de la rama
@@ -150,7 +150,7 @@ jobs:
             fi
             RUN_ARGS="--user $USER"
           fi
-          bash -lc "node scripts/kaggle_api.mjs run $RUN_ARGS --wait-min 90 --slot-wait-min 30 --out data/kaggle_real" > /tmp/runk.log 2>&1 || {
+          bash -lc "node scripts/kaggle_api.mjs run $RUN_ARGS --wait-min 300 --slot-wait-min 60 --out data/kaggle_real" > /tmp/runk.log 2>&1 || {
             echo "result=$(tail -c 600 /tmp/runk.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
             cat /tmp/runk.log
             exit 1

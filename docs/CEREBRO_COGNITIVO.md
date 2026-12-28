@@ -171,3 +171,14 @@ Diagnóstico de red verificado (sandbox): el DNS resuelve; el TCP conecta pero e
 Plan B en vivo: relevo GitHub Actions (`.github/workflows/run-kaggle.yml`); el runner sí llega a api.kaggle.com. Run `52344672087`: secreto OK, `whoami=andreyrojas`, kernel `COMPLETE` (sin sesiones activas), cuota GPU 123,9 s/108 000 s; push+ejecución T4×2 en curso (la máquina Kaggle aporta 2×16 GB VRAM y 29–30 GB RAM; este sandbox orquesta con 4 GB).
 Investigación GitHub del cerebro: la cancelación de sesión Kaggle por API sigue abierta (#1169/#1172 en kaggle-cli: exige `kernel_session_id` numérico) → por eso se cancela en la UI; 66 issues de MiniMax-H3 en sd.cpp sin bloqueo para nuestro flujo Q2_K; ZeroGPU/Gradio con tracking activo (#9824).
 Uso: `node scripts/workaround_brain.mjs [--launch] [--sesiones 0] [--colab agotada] [--json]`.
+
+## Repos Hugging Face baja VRAM para MiniMax-H3 (verificados dic 2026) — veredicto para nuestro flujo sd.cpp GGUF
+| Repo | Qué es en realidad | ¿Usable en sd.cpp/T4 hoy? |
+| --- | --- | --- |
+| `unsloth/MiniMax-H3-GGUF` (Q2_K 6,7 GB → Q4_K_M 10,6 GB) | GGUF oficial de nuestro flujo; el contrato ya apunta a Q4_K_M y la celda usa Q2_K | **SÍ, sin cambios.** Q2_K = mínimo VRAM para la 1ª calibración; Q4_K_M = upgrade de calidad tras calibrar |
+| `Abiray/MiniMax-H3-Pruned-GGUF` (Q3_K_M 8,9 GB → Q8_0 21,6 GB) | GGUF "wan" para ComfyUI-GGUF, arquitectura pruned de terceros | **No verificada en sd.cpp** (distinto tensor layout probable) y Q3_K_M (8,9 GB) > nuestro Q2_K (6,7 GB): sin ventaja de VRAM |
+| `IHaBiS/MiniMax-H3-FITQ` (FITQ-compact 10,98 GiB, pico 2,25 GiB VRAM) | Safetensors INT8-ConvRot GPTAQ para ComfyUI-FITQ/comfy-kitchen (Ampere+), incl. pi-H3 2 pasos | **No en T4**: runtime ComfyUI distinto y su ventaja exige tensor cores INT8 Ampere+; la T4 es Turing (sm75) |
+| `DeepBeepMeep/MiniMax-H3` (+LightVAE Lite) | Pesos para WanGP; LightVAE = decoder 12 capas BF16/INT8 para WanGP | **No**: LightVAE no es el VAE que sd.cpp carga (arquitectura distinta); implicaría cambiar de runtime a WanGP |
+| `Comfy-Org/MiniMax-H3` (INT8-ConvRot/FP8/NVFP4) | Safetensors oficiales para ComfyUI moderna; FP8/INT8-ConvRot recomp. cu130 | **No en T4**: FP8 sin hardware en Turing; todo el flujo es ComfyUI, no sd.cpp GGUF |
+
+Conclusión: ningún repo reduce la VRAM por debajo de nuestro Q2_K actual dentro del flujo sd.cpp; el bloqueo real del run 52344672087 fue la **cola QUEUED de Kaggle (90 min sin arrancar)**, no el modelo. Puente ampliado a `--wait-min 300` (job 330 min) y relanzado en modo monitor `--ref` (espera la sesión ya pusheada, sin crear versión nueva).
