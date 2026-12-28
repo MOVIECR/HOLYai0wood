@@ -8,6 +8,10 @@ name: HOLYai0wood · Render Modal (GPU serverless)
 #   MODAL_TOKEN_ID / MODAL_TOKEN_SECRET   (modal.com → Settings → Tokens)
 
 on:
+  # push solo registra el workflow en esta rama (el job exige workflow_dispatch)
+  push:
+    branches: [arena/d26a3883-holyai0wood]
+    paths: [.github/workflows/modal-render.yml]
   workflow_dispatch:
     inputs:
       gpu:
@@ -28,6 +32,7 @@ concurrency:
 
 jobs:
   render-modal:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
