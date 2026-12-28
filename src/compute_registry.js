@@ -34,7 +34,7 @@ export const BACKENDS = [
   { id: 'modal_starter', label: 'Modal Starter · $30/mes créditos', kind: 'creditos',
     vram_mb: 0, ram_mb: 0, max_hours: 0, cost_usd: 30,
     entry: 'https://modal.com/pricing',
-    nota: 'Créditos mensuales, no GPU ilimitada gratuita; útil para render pagado sin gestionar servidor' },
+    nota: 'Starter incluye $30/mes de cómputo (verificado en modal.com/pricing): T4 ~$0,54/h, L4 ~$0,74/h + CPU/RAM por segundo. Ruta lista en scripts/modal_h3.py: token solo en ~/.modal.toml (nunca en el chat); pesos 25,6 GB en Volumen persistente' },
   { id: 'local_cpu', label: 'CPU local', kind: 'cpu',
     vram_mb: 0, ram_mb: 0, max_hours: 0, cost_usd: 0,
     entry: 'scripts/cpu_benchmark.py',

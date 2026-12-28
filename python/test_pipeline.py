@@ -98,8 +98,10 @@ class TestKaggleNotebook(unittest.TestCase):
         self.assertEqual(nb["metadata"]["accelerator"], "NVIDIA T4 x2")
         sources = "\n".join("".join(c["source"]) for c in nb["cells"])
         self.assertIn("guion_produccion.json", sources)
-        self.assertIn("--contract guion_produccion.json --out guion_produccion.json --render", sources)
-        self.assertIn("python/calibrate.py", sources)
+        # v4.0 (fuente única ONE_CELL): sd-server real + pipeline con --engine-url
+        self.assertIn("--engine-url", sources)
+        self.assertIn("sd-server listo", sources)
+        self.assertIn("CALIBRACION_JSONL", sources)
         self.assertIn("nvidia-smi", sources)
 
 
