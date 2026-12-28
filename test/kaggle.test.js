@@ -117,6 +117,26 @@ test('runAndCollect con reuseRef no crea sesion GPU nueva', async () => {
   } finally { await close(mock.server); fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('runAndCollect en ERROR adjunta la cola del log del kernel al mensaje', async () => {
+  const server = http.createServer(async (req, res) => {
+    let body = '';
+    for await (const chunk of req) body += chunk;
+    const send = data => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(data)); };
+    if (req.url.includes('GetKernelSessionStatus')) send({ status: 'ERROR' }); // sin failure_message, como en vivo
+    else if (req.url.includes('ListKernelSessionOutput')) send({ log: 'Traceback: FileNotFoundError: sd-server no encontrado', files: [] });
+    else send({});
+  });
+  const base = await listen(server);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holy-errlog-'));
+  try {
+    const client = new KaggleApiClient({ baseUrl: base, token: TOKEN, timeoutMs: 5000 });
+    await assert.rejects(
+      () => client.runAndCollect({ reuseRef: '/code/teacher_user/demo', outDir: dir, pollIntervalMs: 10 }),
+      err => /Kaggle kernel ERROR/.test(err.message) && /sd-server no encontrado/.test(err.message),
+    );
+  } finally { await close(server); fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('runAndCollect espera slot GPU cuando Kaggle devuelve maximo de sesiones', async () => {
   let saves = 0;
   const server = http.createServer(async (req, res) => {

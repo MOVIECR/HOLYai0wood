@@ -247,7 +247,13 @@ export class KaggleApiClient {
       status = s.status ? String(s.status).toUpperCase() : 'QUEUED';
       onProgress({ phase: 'status', ref, status, failure_message: s.failure_message || null });
       if (['ERROR', 'FAILED', 'CANCELLED', 'KERNEL_ERROR'].includes(status)) {
-        throw new KaggleApiError(`Kaggle kernel ${status}: ${s.failure_message || 'sin detalle'}`, { code: 'KERNEL' });
+        // failure_message suele venir null: el motivo real está en el log de salida del kernel.
+        let detalle = s.failure_message || 'sin detalle';
+        try {
+          const salida = await this.kernelsOutput(ref);
+          if (salida?.log) detalle += ` | log kernel: ${String(salida.log).slice(-600)}`;
+        } catch { /* output aún no disponible */ }
+        throw new KaggleApiError(`Kaggle kernel ${status}: ${detalle}`, { code: 'KERNEL' });
       }
       try {
         const candidate = await this.kernelsOutput(ref);

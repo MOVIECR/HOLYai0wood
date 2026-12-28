@@ -165,6 +165,22 @@ jobs:
             exit 1
           fi
 
+      - name: Recoger log del kernel si fallo (output API)
+        if: failure()
+        continue-on-error: true
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: |
+          set +e
+          mkdir -p data/kaggle_real
+          node scripts/kaggle_api.mjs output andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2 --out data/kaggle_real > data/kaggle_real/output_cmd.json 2>&1 || true
+          head -c 1500 data/kaggle_real/output_cmd.json; echo
+          git config user.name "holyai0wood-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/kaggle_real || true
+          git commit -m "Log kernel Kaggle tras fallo [skip-kaggle]" || true
+          git push origin "HEAD:${{ github.ref_name }}" || true
+
       - name: Subir artifacto (aunque el commit no tenga permisos)
         if: always()
         uses: actions/upload-artifact@v4
