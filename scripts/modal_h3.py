@@ -253,13 +253,13 @@ def build_app():
         vol.commit()
         return inv
 
-    @app.function(volumes={VOL_PATH: vol}, timeout=7200, memory=24576, gpu="L4")
+    @app.function(volumes={VOL_PATH: vol}, timeout=7200, memory=16384, gpu="L4")
     def renderizar_l4(guion: dict) -> list:
         regs = renderizar_en_volumen(Path(VOL_PATH), guion, "L4")
         vol.commit()
         return regs
 
-    @app.function(volumes={VOL_PATH: vol}, timeout=7200, memory=24576, gpu="T4")
+    @app.function(volumes={VOL_PATH: vol}, timeout=7200, memory=16384, gpu="T4")
     def renderizar_t4(guion: dict) -> list:
         regs = renderizar_en_volumen(Path(VOL_PATH), guion, "T4")
         vol.commit()
