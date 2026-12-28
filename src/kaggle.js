@@ -51,6 +51,22 @@ export function normalizeRef(ref) {
   return String(ref || '').replace(/^\/+/, '').replace(/^code\//, '').split('/').slice(0, 2).join('/');
 }
 
+// La cola cruda del log suele ser el epilogo de NbConvert (html): buscamos el ultimo marcador de error.
+export function extraerColaLog(log, max = 1400) {
+  const texto = String(log || '');
+  if (texto.length <= max) return texto;
+  const marcadores = ['Traceback', 'RuntimeError', 'AssertionError', 'CalledProcessError',
+    'FileNotFoundError', 'VRAM insuficiente', 'Ningun checkpoint', 'excede hardware',
+    'auditoria rechazo', 'pip install falló', 'FALLO descarga HF'];
+  let idx = -1;
+  for (const m of marcadores) idx = Math.max(idx, texto.lastIndexOf(m));
+  if (idx >= 0) {
+    const inicio = Math.max(0, idx - 200);
+    return texto.slice(inicio, inicio + max);
+  }
+  return texto.slice(-max);
+}
+
 export function normalizeNotebook(notebookPath) {
   const raw = fs.readFileSync(notebookPath, 'utf8');
   const nb = JSON.parse(raw);
@@ -251,7 +267,7 @@ export class KaggleApiClient {
         let detalle = s.failure_message || 'sin detalle';
         try {
           const salida = await this.kernelsOutput(ref);
-          if (salida?.log) detalle += ` | log kernel: ${String(salida.log).slice(-600)}`;
+          if (salida?.log) detalle += ` | log kernel: ${extraerColaLog(salida.log)}`;
         } catch { /* output aún no disponible */ }
         throw new KaggleApiError(`Kaggle kernel ${status}: ${detalle}`, { code: 'KERNEL' });
       }

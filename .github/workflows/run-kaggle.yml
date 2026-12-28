@@ -84,7 +84,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add data/kaggle_real || true
           git commit -m "Diagnostico puente Kaggle [skip-kaggle]" || true
-          git push origin "HEAD:${{ github.ref_name }}" || true
+          git pull --rebase origin "${{ github.ref_name }}" || true; git push origin "HEAD:${{ github.ref_name }}" || true
 
       - name: Inspeccionar estado crudo del kernel
         id: rawstatus
@@ -179,7 +179,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add data/kaggle_real || true
           git commit -m "Log kernel Kaggle tras fallo [skip-kaggle]" || true
-          git push origin "HEAD:${{ github.ref_name }}" || true
+          git pull --rebase origin "${{ github.ref_name }}" || true; git push origin "HEAD:${{ github.ref_name }}" || true
 
       - name: Subir artifacto (aunque el commit no tenga permisos)
         if: always()
@@ -204,4 +204,4 @@ jobs:
             exit 0
           fi
           git commit -m "Telemetria real Kaggle T4x2 [skip-kaggle]"
-          git push origin "HEAD:${{ github.ref_name }}"
+          git pull --rebase origin "${{ github.ref_name }}" || true; git push origin "HEAD:${{ github.ref_name }}"

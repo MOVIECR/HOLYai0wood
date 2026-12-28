@@ -123,7 +123,7 @@ test('runAndCollect en ERROR adjunta la cola del log del kernel al mensaje', asy
     for await (const chunk of req) body += chunk;
     const send = data => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(data)); };
     if (req.url.includes('GetKernelSessionStatus')) send({ status: 'ERROR' }); // sin failure_message, como en vivo
-    else if (req.url.includes('ListKernelSessionOutput')) send({ log: 'Traceback: FileNotFoundError: sd-server no encontrado', files: [] });
+    else if (req.url.includes('ListKernelSessionOutput')) send({ log: 'Traceback: FileNotFoundError: sd-server no encontrado\n' + '[NbConvertApp] Writing __results__.html\n'.repeat(40), files: [] });
     else send({});
   });
   const base = await listen(server);
