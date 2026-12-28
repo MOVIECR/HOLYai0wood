@@ -2,15 +2,21 @@
 // No inventa disponibilidad: solo considera "libre" si SaveKernel+Acepta sesión funciona.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 export class GpuWatchdog {
-  constructor({ kaggle, stateFile = null, existingRef = '', onGpu = null } = {}) {
+  constructor({ kaggle, stateFile = null, existingRef = '', onGpu = null, notebookPath = '' } = {}) {
     this.kaggle = kaggle;
     this.stateFile = stateFile;
     this.existingRef = existingRef;
     this.onGpu = onGpu;
+    // El Vigía lanza en Kaggle: por defecto el cuaderno Kaggle (rutas /kaggle/working),
+    // nunca el de Colab (/content/...).
+    this.notebookPath = notebookPath || path.join(ROOT, 'kaggle', 'holyai0wood_h3_t4.ipynb');
     this.state = {
       ultima_comprobacion: null, intentos: 0, gpu_disponible: false,
       estado: 'inactivo', fuente: 'kaggle_api', error: null,
@@ -45,6 +51,7 @@ export class GpuWatchdog {
       }
       const res = await this.kaggle.runAndCollect({
         existingRef: this.existingRef || undefined,
+        notebookPath: this.notebookPath,
         outDir: this.stateFile ? path.join(path.dirname(this.stateFile), 'kaggle_real') : undefined,
         pollIntervalMs: 30000, maxWaitMs: 90 * 60 * 1000, slotWaitMs: 0,
       });

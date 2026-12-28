@@ -33,10 +33,15 @@ async function main() {
   const cmd = String(opts._[0] || 'help').toLowerCase();
   const token = loadKaggleToken();
   const baseUrl = opts.base || process.env.KAGGLE_API_BASE || 'https://api.kaggle.com';
-  const notebook = path.resolve(opts.notebook || path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'));
+  // Kaggle: por defecto el cuaderno Kaggle (no el de Colab, con rutas /content).
+  const notebook = path.resolve(opts.notebook || path.join(ROOT, 'kaggle', 'holyai0wood_h3_t4.ipynb'));
   const suffix = new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 12);
   const slug = opts.slug || `holyai0wood-t4-${suffix}`;
   const title = opts.title || `HOLYai0wood Studio · T4x2 · ${suffix}`;
+  // `--update` sin valor (parseArgs lo deja en true) = kernel existente por defecto.
+  const DEFAULT_KAGGLE_REF = 'andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2';
+  const existingRef = opts.update === true ? DEFAULT_KAGGLE_REF
+    : (typeof opts.update === 'string' ? opts.update : '');
 
   if (cmd === 'help' || cmd === '--help') {
     console.log(`HOLYai0wood Studio · Kaggle API Tool
@@ -45,6 +50,7 @@ async function main() {
   push --user U [--slug S]     Sube y ejecuta el notebook en T4x2
   status <usuario/slug>        Consulta estado del kernel
   output <usuario/slug>        Descarga telemetria y log
+  run --update [usuario/slug]  Actualiza kernel existente (default: andreyrojas/…) + espera + descarga
   run --user U [--wait-min M]  Push + espera + descarga + calibracion
   --dry-run                    Imprime el payload exacto sin red
   --base URL                   Override de la API (tests locales)
@@ -53,10 +59,14 @@ Token: ${maskToken(token) || 'AUSENTE (~/.kaggle/access_token)'}`);
   }
 
   if (opts['dry-run']) {
-    const payload = pushPayload({ slug: opts.user ? `${opts.user}/${slug}` : slug, text: normalizeNotebook(notebook) });
+    const targetSlug = existingRef || (opts.user ? `${opts.user}/${slug}` : slug);
+    const payload = pushPayload({ slug: targetSlug, text: normalizeNotebook(notebook) });
     const textBytes = payload.text.length;
     out({ dry_run: true, endpoint: `${baseUrl}/v1/kernels.KernelsApiService/SaveKernel`,
       auth: `Bearer ${maskToken(token) || '<token>'}`,
+      modo: existingRef ? 'update_existing' : 'push_new',
+      kernel_ref: targetSlug,
+      notebook: path.relative(ROOT, notebook),
       payload: { ...payload, text: `<${textBytes} bytes de notebook>` } });
     return 0;
   }
@@ -116,7 +126,7 @@ Token: ${maskToken(token) || 'AUSENTE (~/.kaggle/access_token)'}`);
     const res = await client.runAndCollect({
       slug: opts.user ? `${opts.user}/${slug}` : '', title, notebookPath: notebook, outDir: dir,
       reuseRef: opts.ref || '',
-      existingRef: opts.update || '',
+      existingRef,
       slotWaitMs: Math.max(0, Number(opts['slot-wait-min']) || 0) * 60 * 1000,
       maxWaitMs: Math.max(1, Number(opts['wait-min']) || 90) * 60 * 1000,
       pollIntervalMs: Math.max(2, Number(opts['poll-sec']) || 30) * 1000,

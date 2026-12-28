@@ -44,3 +44,21 @@ El token `andreyrojas` funciona (`whoami` OK, `quotaRefreshTime: 2027-01-02`, `g
 - `npm test` → **49/49** (incluye `test/kaggle.test.js` y `test/watchdog_cpu.test.js`: mock Kaggle API verify Bearer, normalización de celdas, push→status→output→telemetría, retry 429, 401 sin fuga de token, CLI `--dry-run`, endpoints `/api/kaggle/*` con calibración aplicada, Cerebro Vigía y Orquesta CPU).
 - `node scripts/kaggle_api.mjs push --user demo --dry-run` → `POST https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel`, `machine_shape: NvidiaTeslaT4`, `enable_gpu: true`.
 - `bash scripts/kaggle-env.sh node scripts/kaggle_api.mjs whoami` desde este sandbox → `{"error":"Sin conectividad con Kaggle API (/v1/kernels.KernelsApiService/ListKernels): ECONNRESET","code":"EGRESS"}`: la herramienta está lista y el único bloqueo es el firewall de salida del contenedor, no la API.
+
+## Actualización: lanzar desde aquí con API + MCP (dic 2026)
+- Comando único (actualiza el kernel existente y ejecuta en T4×2):
+  `node scripts/kaggle_api.mjs run --update andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2 --wait-min 180 --slot-wait-min 120`
+  `--update` sin valor también vale (resuelve al kernel por defecto). Antes ese flag dejaba
+  `existingRef=true` y rompía el comando documentado; corregido y visible en `--dry-run`
+  (`modo: update_existing`, `notebook: kaggle/holyai0wood_h3_t4.ipynb`).
+- El Cerebro Vigía (`src/watchdog.js`) ahora lanza por defecto el cuaderno **Kaggle**
+  (`kaggle/holyai0wood_h3_t4.ipynb`), no el de Colab (rutas `/content/...`).
+- Cliente MCP propio: `scripts/kaggle_mcp.mjs` (JSON-RPC sobre `https://www.kaggle.com/mcp`,
+  mismo Bearer KGAT): `tools | status <usuario/slug> | info <usuario/slug> |
+  create <usuario/slug> | cancel <kernel_session_id> | call <tool> '<json>'`.
+  Ojo: `cancel_notebook_session` exige el `kernel_session_id` numérico y la API pública no
+  lo expone por slug; las 2 sesiones GPU ocupadas se cancelan en la UI de Kaggle.
+- Verificado contra un mock MCP local (initialize → sesión → tools/list → tools/call con
+  respuesta SSE). Desde el sandbox de Arena, `api.kaggle.com`/`www.kaggle.com` no son
+  alcanzables (`ECONNRESET`, firewall de salida); en una PC con salida a kaggle.com los
+  mismos comandos funcionan sin cambios.
