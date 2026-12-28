@@ -33,11 +33,11 @@ class TestModalH3(unittest.TestCase):
         self.assertIn("cuda12", mh.URL_BINARIO)
 
     def test_token_por_entorno(self):
+        fantasma = Path("/nonexistent-home-xyz")
         env = {"MODAL_TOKEN_ID": "ak-test", "MODAL_TOKEN_SECRET": "as-test"}
-        self.assertTrue(mh.token_presente(env=env, home=Path("/nonexistent-home-xyz")))
-        self.assertFalse(mh.token_presente(env={}, home=Path("/nonexistent-home-xyz")) if
-                         not (Path.home() / ".modal.toml").exists() else
-                         mh.token_presente(env={"MODAL_TOKEN_ID": "ak-test"}, home=Path("/nonexistent-home-xyz")) is False)
+        self.assertTrue(mh.token_presente(env=env, home=fantasma))
+        self.assertFalse(mh.token_presente(env={}, home=fantasma))
+        self.assertFalse(mh.token_presente(env={"MODAL_TOKEN_ID": "ak-test"}, home=fantasma))
 
     def test_dry_run_sin_token(self):
         buf = io.StringIO()
