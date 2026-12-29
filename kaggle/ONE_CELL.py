@@ -117,7 +117,7 @@ if srv_bin.is_file():
 elif weights:
     REL = "master-1339-75c49f8"
     URL = (f"https://github.com/leejet/stable-diffusion.cpp/releases/download/{REL}/"
-           f"sd-{REL}-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip")
+           f"sd-master-75c49f8-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip")
     z = WORK / "sdcpp_cuda12.zip"; out = WORK / "sdcpp_prebuilt"
     print("descargando sd-server CUDA12 precompilado (sin compilar)...", flush=True)
     r_dl = sh(["curl", "-fL", "--retry", "2", "-o", str(z), URL])
@@ -154,6 +154,8 @@ if weights and not srv_bin.is_file():
     cmake_flags = ("-DSD_CUDA=ON -DSD_BUILD_EXAMPLES=ON -DSD_SERVER_BUILD_FRONTEND=OFF "
                    "-DSD_CUDA_CUTLASS_PATH= -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_OPUS=OFF")
     cmake_cmd = f"cmake -S {build} -B {build}/build {cmake_flags}"
+    if Path("/usr/local/cuda/bin/nvcc").exists():
+        cmake_cmd += " -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc -DCUDAToolkit_ROOT=/usr/local/cuda"
     assert " -S " in cmake_cmd, "cmake requiere -S <fuente>"
     build_sh = (f"set -o pipefail; export PATH=/usr/local/cuda/bin:$PATH; "
                 f"{cmake_cmd} && cmake --build {build}/build -j{jobs} 2>&1 | tee {WORK}/build.log "
@@ -215,4 +217,6 @@ if tel.exists():
     print("=== CALIBRACION_JSONL_INICIO (copia todo hasta FIN) ===", flush=True)
     print(tel.read_text(encoding="utf-8").strip(), flush=True)
     print("=== CALIBRACION_JSONL_FIN ===", flush=True)
+if not engine_ok:
+    raise RuntimeError("SIN RENDER GPU REAL: sd-server no arranco; se marca ERROR a proposito para no fingir un exito vacio (revisar log de arriba)")
 print("LISTO · pega el bloque CALIBRACION_JSONL en el chat o en la caja de Importar telemetria del Studio.", flush=True)

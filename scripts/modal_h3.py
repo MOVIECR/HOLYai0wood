@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO_HF = "unsloth/MiniMax-H3-GGUF"
 REL_BINARIO = "master-1339-75c49f8"
 URL_BINARIO = (f"https://github.com/leejet/stable-diffusion.cpp/releases/download/{REL_BINARIO}/"
-               f"sd-{REL_BINARIO}-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip")
+               f"sd-master-75c49f8-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip")
 VOL_NOMBRE = "holyai0wood-h3"
 VOL_PATH = "/vol"
 COMPONENTES = [
