@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { KaggleApiClient, KaggleApiError, loadKaggleToken, maskToken, normalizeNotebook, pushPayload } from '../src/kaggle.js';
+import { KaggleApiClient, KaggleApiError, loadKaggleToken, maskToken, normalizeNotebook, pushPayload, extraerBloqueTelemetria } from '../src/kaggle.js';
 import { createServer } from '../src/server.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -134,6 +134,33 @@ test('runAndCollect en ERROR adjunta la cola del log del kernel al mensaje', asy
       () => client.runAndCollect({ reuseRef: '/code/teacher_user/demo', outDir: dir, pollIntervalMs: 10 }),
       err => /Kaggle kernel ERROR/.test(err.message) && /sd-server no encontrado/.test(err.message),
     );
+  } finally { await close(server); fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('rescate de telemetria desde el bloque CALIBRACION_JSONL del log', async () => {
+  const rec = { plano_id: 1, status: 'ok', inferencia_real: true, preview: false };
+  const log = 'salida previa\n=== CALIBRACION_JSONL_INICIO (copia todo hasta FIN) ===\n'
+    + JSON.stringify(rec) + '\n=== CALIBRACION_JSONL_FIN ===\nLISTO';
+  assert.equal(extraerBloqueTelemetria(log), JSON.stringify(rec));
+  assert.equal(extraerBloqueTelemetria('sin bloque'), '');
+
+  const server = http.createServer(async (req, res) => {
+    let body = '';
+    for await (const chunk of req) body += chunk;
+    const send = data => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(data)); };
+    if (req.url.includes('GetKernelSessionStatus')) send({ status: 'COMPLETE' });
+    else if (req.url.includes('ListKernelSessionOutput')) send({ log, files: [] });
+    else send({});
+  });
+  const base = await listen(server);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holy-rescue-'));
+  try {
+    const client = new KaggleApiClient({ baseUrl: base, token: TOKEN, timeoutMs: 5000 });
+    const res = await client.runAndCollect({ reuseRef: '/code/teacher_user/demo', outDir: dir, pollIntervalMs: 10 });
+    assert.equal(res.status, 'COMPLETE');
+    assert.equal(res.telemetryFound, true);
+    const contenido = fs.readFileSync(res.telemetryPath, 'utf8');
+    assert.equal(JSON.parse(contenido.trim()).plano_id, 1);
   } finally { await close(server); fs.rmSync(dir, { recursive: true, force: true }); }
 });
 

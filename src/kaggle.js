@@ -67,6 +67,22 @@ export function extraerColaLog(log, max = 1400) {
   return texto.slice(-max);
 }
 
+// Si la telemetria quedo en una subcarpeta que Kaggle no expone como output,
+// el bloque CALIBRACION_JSONL_INICIO/FIN del log stdout la rescata completa.
+export function extraerBloqueTelemetria(log) {
+  const texto = String(log || '');
+  const ini = texto.indexOf('CALIBRACION_JSONL_INICIO');
+  if (ini < 0) return '';
+  const resto = texto.slice(ini);
+  const salto = resto.indexOf('\n');
+  const fin = resto.indexOf('CALIBRACION_JSONL_FIN');
+  if (salto < 0 || fin < 0 || fin <= salto) return '';
+  return resto.slice(salto + 1, fin).split('\n')
+    .map(s => s.trim())
+    .filter(s => s.startsWith('{') && s.endsWith('}'))
+    .join('\n');
+}
+
 export function normalizeNotebook(notebookPath) {
   const raw = fs.readFileSync(notebookPath, 'utf8');
   const nb = JSON.parse(raw);
@@ -298,6 +314,13 @@ export class KaggleApiClient {
       saved.push(name);
     }
     const telemetryPath = path.join(dir, 'guion_produccion.telemetria.jsonl');
+    if (!fs.existsSync(telemetryPath) && out.log) {
+      const bloque = extraerBloqueTelemetria(out.log);
+      if (bloque) {
+        fs.writeFileSync(telemetryPath, bloque.endsWith('\n') ? bloque : bloque + '\n', 'utf8');
+        saved.push('guion_produccion.telemetria.jsonl (rescatada del log)');
+      }
+    }
     return { ref, url, status,
       files: saved, log: out.log || '', telemetryPath, telemetryFound: fs.existsSync(telemetryPath) };
   }

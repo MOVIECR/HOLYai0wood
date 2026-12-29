@@ -198,7 +198,8 @@ jobs:
           set -euo pipefail
           git config user.name "holyai0wood-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/kaggle_real data/calibracion.json data/calibracion_informe.json || true
+          git add data/kaggle_real || true
+          git add data/calibracion.json data/calibracion_informe.json || true
           if git diff --cached --quiet; then
             echo "sin cambios que commitear"
             exit 0

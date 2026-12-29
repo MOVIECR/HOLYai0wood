@@ -203,6 +203,14 @@ if tel.exists():
         if not rec.get("preview"):
             print(f"plano {rec['plano_id']}: {rec['status']} | estimado {rec['estimado']} | "
                   f"medido {rec['medido']} | delta {rec['delta']}", flush=True)
+    # Kaggle solo expone como outputs la raiz de /kaggle/working: copiar alli
+    # telemetria y MP4 para que la API los recoja sin quedarse en subcarpeta.
+    try:
+        shutil.copy(tel, WORK / "guion_produccion.telemetria.jsonl")
+        for mp4 in ROOT.glob("*.mp4"):
+            shutil.copy(mp4, WORK / mp4.name)
+    except Exception as exc:
+        print("copia a raiz de outputs fallo (no critica):", repr(exc), flush=True)
     sh([sys.executable, "scripts/receive_telemetry.py", "--inputs", str(tel)])
     print("=== CALIBRACION_JSONL_INICIO (copia todo hasta FIN) ===", flush=True)
     print(tel.read_text(encoding="utf-8").strip(), flush=True)
