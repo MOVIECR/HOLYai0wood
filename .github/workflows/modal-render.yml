@@ -1,5 +1,6 @@
 name: HOLYai0wood · Render Modal (GPU serverless)
 
+# RESERVA (política del usuario): disparar SOLO si Kaggle T4x2 no está disponible.
 # Relevo: el sandbox no puede salir a api.modal.com (allowlist), pero el
 # runner de GitHub sí. Ejecuta scripts/modal_h3.py --run en Modal:
 # preparar_pesos (CPU -> Volumen) + renderizar (GPU L4/T4) + telemetría.

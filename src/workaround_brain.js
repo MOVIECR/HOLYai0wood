@@ -18,6 +18,7 @@ export const CEREBRO_WORKAROUND = {
     + 'aplica el viable con las herramientas del repo y cierra cada conversación con informe.',
   autonomia: 'acotada',
   limites: [
+    'prioridad de cómputo: Kaggle T4×2 (gratis) primero; Modal/fal.ai SOLO como reserva si Kaggle no está disponible',
     'presupuesto_usado_usd = 0 (sin gasto sin orden explícita del usuario)',
     'jamás calibrado:true ni inferencia_real:true sin telemetría real medida',
     'credenciales solo en secretos del entorno (~/.kaggle, GitHub Secrets), nunca en logs ni en el repo',
