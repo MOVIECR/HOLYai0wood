@@ -111,6 +111,28 @@ def descargar_si_falta(destino: Path, url: str) -> bool:
     return True
 
 
+
+def _extraer_zip(origen: Path, destino: Path) -> None:
+    """Extrae preservando symlinks (libcudart.so -> .so.12): extractall los aplana."""
+    r = subprocess.run(["unzip", "-oq", str(origen), "-d", str(destino)], capture_output=True)
+    if r.returncode == 0:
+        return
+    import stat as _stat
+    import zipfile
+    destino.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(origen) as zf:
+        for info in zf.infolist():
+            ruta = destino / info.filename
+            if info.is_dir():
+                ruta.mkdir(parents=True, exist_ok=True)
+            elif info.external_attr >> 16 & _stat.S_IFLNK:
+                ruta.parent.mkdir(parents=True, exist_ok=True)
+                ruta.unlink(missing_ok=True)
+                ruta.symlink_to(zf.read(info.filename).decode("utf-8", "replace"))
+            else:
+                zf.extract(info, destino)
+
+
 def preparar_en_volumen(vol: Path) -> dict:
     """Descarga binario + pesos al Volumen si faltan. Devuelve inventario."""
     from huggingface_hub import hf_hub_download
@@ -129,8 +151,7 @@ def preparar_en_volumen(vol: Path) -> dict:
         import zipfile
         descargar_si_falta(zip_path, URL_BINARIO)
         bin_dir.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(zip_path) as zf:
-            zf.extractall(bin_dir)
+        _extraer_zip(zip_path, bin_dir)
         hallados = glob.glob(str(bin_dir / "**" / "sd-server"), recursive=True)
         if not hallados:
             raise RuntimeError("sd-server no encontrado en el zip oficial")
@@ -178,7 +199,7 @@ def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str) -> list[dict]
     srv = subprocess.Popen(cmd, stdout=open(log_path, "w"), stderr=subprocess.STDOUT, env=env)
     try:
         listo = False
-        for _ in range(120):
+        for _ in range(300):
             if srv.poll() is not None:
                 break
             try:
@@ -242,7 +263,7 @@ def build_app():
     import modal
 
     image = (modal.Image.debian_slim(python_version="3.11")
-             .apt_install("git", "curl", "ffmpeg")
+             .apt_install("git", "curl", "ffmpeg", "unzip")
              .pip_install("huggingface_hub", "pydantic", "httpx"))
     vol = modal.Volume.from_name(VOL_NOMBRE, create_if_missing=True)
     app = modal.App("holyai0wood-h3", image=image)

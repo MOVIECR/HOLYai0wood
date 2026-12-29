@@ -39,6 +39,25 @@ class TestModalH3(unittest.TestCase):
         self.assertFalse(mh.token_presente(env={}, home=fantasma))
         self.assertFalse(mh.token_presente(env={"MODAL_TOKEN_ID": "ak-test"}, home=fantasma))
 
+    def test_extraer_zip_preserva_symlinks(self):
+        import stat
+        import tempfile
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / "libcudart.so.12.8").write_bytes(b"\x7fELF-real")
+            zpath = base / "t.zip"
+            with zipfile.ZipFile(zpath, "w") as zf:
+                zf.write(base / "libcudart.so.12.8", "libcudart.so.12.8")
+                info = zipfile.ZipInfo("libcudart.so.12")
+                info.external_attr = (stat.S_IFLNK | 0o777) << 16
+                zf.writestr(info, "libcudart.so.12.8")
+            out = base / "out"
+            mh._extraer_zip(zpath, out)
+            enlace = out / "libcudart.so.12"
+            self.assertTrue(enlace.is_symlink())
+            self.assertEqual(enlace.read_bytes(), b"\x7fELF-real")
+
     def test_dry_run_sin_token(self):
         buf = io.StringIO()
         with redirect_stdout(buf):

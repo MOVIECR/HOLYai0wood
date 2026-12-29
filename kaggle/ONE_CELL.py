@@ -124,8 +124,22 @@ elif weights:
     print("descarga binario rc:", r_dl.returncode, flush=True)
     if r_dl.returncode == 0 and z.stat().st_size > 100_000_000:
         out.mkdir(exist_ok=True)
-        with zipfile.ZipFile(z) as zf:
-            zf.extractall(out)
+        # OJO symlinks: extractall() los aplana a texto ("libcudart.so.12: file too short").
+        if sh(["unzip", "-oq", str(z), "-d", str(out)]).returncode == 0:
+            print("zip extraido con unzip (symlinks OK)", flush=True)
+        else:
+            import stat as _stat
+            with zipfile.ZipFile(z) as zf:
+                for info in zf.infolist():
+                    destino = out / info.filename
+                    if info.is_dir():
+                        destino.mkdir(parents=True, exist_ok=True)
+                    elif info.external_attr >> 16 & _stat.S_IFLNK:
+                        destino.parent.mkdir(parents=True, exist_ok=True)
+                        destino.unlink(missing_ok=True)
+                        destino.symlink_to(zf.read(info.filename).decode("utf-8", "replace"))
+                    else:
+                        zf.extract(info, out)
         found_bin = glob.glob(str(out / "**" / "sd-server"), recursive=True)
         if found_bin:
             srv_bin = Path(found_bin[0]); os.chmod(srv_bin, 0o755)
@@ -173,7 +187,7 @@ if weights and srv_bin.is_file():
            "--sampling-method", "euler", "--cfg-scale", "1"]
     srv = subprocess.Popen(cmd, stdout=(WORK / "sd_server.log").open("w"),
                            stderr=subprocess.STDOUT)
-    for _ in range(90):
+    for _ in range(600):
         if srv.poll() is not None: break
         if sh(["curl", "-s", "-m", "1", "http://127.0.0.1:8368/sdcpp/v1/capabilities"]).stdout:
             engine_ok = True
