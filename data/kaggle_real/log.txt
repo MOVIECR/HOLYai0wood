@@ -1,59 +1,298 @@
-[{"stream_name":"stderr","time":8.66809501,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":8.66813935,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":8.668143761,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":8.66814656,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stderr","time":9.270661632,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":9.270692235,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":9.270703494,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":9.270706588,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stdout","time":10.459932351,"data":"Tesla T4, 15360 MiB, 580.178.04\r\n"}
-,{"stream_name":"stdout","time":10.45995858,"data":"Tesla T4, 15360 MiB, 580.178.04\r\n"}
-,{"stream_name":"stdout","time":10.588306064,"data":"               total        used        free      shared  buff/cache   available\r\n"}
-,{"stream_name":"stdout","time":10.58833189,"data":"Mem:            31Gi       1.3Gi        25Gi       1.8Mi       5.1Gi        30Gi\r\n"}
-,{"stream_name":"stdout","time":10.588336878,"data":"Swap:             0B          0B          0B\r\n"}
-,{"stream_name":"stdout","time":10.701835471,"data":"Filesystem      Size  Used Avail Use% Mounted on\r\n"}
-,{"stream_name":"stdout","time":10.701858079,"data":"/dev/loop2       20G  116K   20G   1% /kaggle/working\r\n"}
-,{"stream_name":"stdout","time":11.670063495,"data":"\u001b[31mERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'\u001b[0m\u001b[31m\r\n"}
-,{"stream_name":"stdout","time":11.829497517,"data":"\u001b[0mVRAM total MB: 15360 | perfil: kaggle_t4\n"}
-,{"stream_name":"stdout","time":11.896692439,"data":"Cloning into 'HOLYai0wood'...\r\n"}
-,{"stream_name":"stdout","time":12.504484813,"data":"remote: Enumerating objects: 835, done.\u001b[K\r\n"}
-,{"stream_name":"stdout","time":12.504518422,"data":"remote: Counting objects:   0% (1/326)\u001b[K\rremote: Counting objects:   1% (4/326)\u001b[K\rremote: Counting objects:   2% (7/326)\u001b[K\rremote: Counting objects:   3% (10/326)\u001b[K\rremote: Counting objects:   4% (14/326)\u001b[K\rremote: Counting objects:   5% (17/326)\u001b[K\rremote: Counting objects:   6% (20/326)\u001b[K\rremote: Counting objects:   7% (23/326)\u001b[K\rremote: Counting objects:   8% (27/326)\u001b[K\rremote: Counting objects:   9% (30/326)\u001b[K\rremote: Counting objects:  10% (33/326)\u001b[K\rremote: Counting objects:  11% (36/326)\u001b[K\rremote: Counting objects:  12% (40/326)\u001b[K\rremote: Counting objects:  13% (43/326)\u001b[K\rremote: Counting objects:  14% (46/326)\u001b[K\rremote: Counting objects:  15% (49/326)\u001b[K\rremote: Counting objects:  16% (53/326)\u001b[K\rremote: Counting objects:  17% (56/326)\u001b[K\rremote: Counting objects:  18% (59/326)\u001b[K\rremote: Counting objects:  19% (62/326)\u001b[K\rremote: Counting objects:  20% (66/326)\u001b[K\rremote: Counting objects:  21% (69/326)\u001b[K\rremote: Counting objects:  22% (72/326)\u001b[K\rremote: Counting objects:  23% (75/326)\u001b[K\rremote: Counting objects:  24% (79/326)\u001b[K\rremote: Counting objects:  25% (82/326)\u001b[K\rremote: Counting objects:  26% (85/326)\u001b[K\rremote: Counting objects:  27% (89/326)\u001b[K\rremote: Counting objects:  28% (92/326)\u001b[K\rremote: Counting objects:  29% (95/326)\u001b[K\rremote: Counting objects:  30% (98/326)\u001b[K\rremote: Counting objects:  31% (102/326)\u001b[K\rremote: Counting objects:  32% (105/326)\u001b[K\rremote: Counting objects:  33% (108/326)\u001b[K\rremote: Counting objects:  34% (111/326)\u001b[K\rremote: Counting objects:  35% (115/326)\u001b[K\rremote: Counting objects:  36% (118/326)\u001b[K\rremote: Counting objects:  37% (121/326)\u001b[K\rremote: Counting objects:  38% (124/326)\u001b[K\rremote: Counting objects:  39% (128/326)\u001b[K\rremote: Counting objects:  40% (131/326)\u001b[K\rremote: Counting objects:  41% (134/326)\u001b[K\rremote: Counting objects:  42% (137/326)\u001b[K\rremote: Counting objects:  43% (141/326)\u001b[K\rremote: Counting objects:  44% (144/326)\u001b[K\rremote: Counting objects:  45% (147/326)\u001b[K\rremote: Counting objects:  46% (150/326)\u001b[K\rremote: Counting objects:  47% (154/326)\u001b[K\rremote: Counting objects:  48% (157/326)\u001b[K\rremote: Counting objects:  49% (160/326)\u001b[K\rremote: Counting objects:  50% (163/326)\u001b[K\rremote: Counting objects:  51% (167/326)\u001b[K\rremote: Counting objects:  52% (170/326)\u001b[K\rremote: Counting objects:  53% (173/326)\u001b[K\rremote: Counting objects:  54% (177/326)\u001b[K\rremote: Counting objects:  55% (180/326)\u001b[K\rremote: Counting objects:  56% (183/326)\u001b[K\rremote: Counting objects:  57% (186/326)\u001b[K\rremote: Counting objects:  58% (190/326)\u001b[K\rremote: Counting objects:  59% (193/326)\u001b[K\rremote: Counting objects:  60% (196/326)\u001b[K\rremote: Counting objects:  61% (199/326)\u001b[K\rremote: Counting objects:  62% (203/326)\u001b[K\rremote: Counting objects:  63% (206/326)\u001b[K\rremote: Counting objects:  64% (209/326)\u001b[K\rremote: Counting objects:  65% (212/326)\u001b[K\rremote: Counting objects:  66% (216/326)\u001b[K\rremote: Counting objects:  67% (219/326)\u001b[K\rremote: Counting objects:  68% (222/326)\u001b[K\rremote: Counting objects:  69% (225/326)\u001b[K\rremote: Counting objects:  70% (229/326)\u001b[K\rremote: Counting objects:  71% (232/326)\u001b[K\rremote: Counting objects:  72% (235/326)\u001b[K\rremote: Counting objects:  73% (238/326)\u001b[K\rremote: Counting objects:  74% (242/326)\u001b[K\rremote: Counting objects:  75% (245/326)\u001b[K\rremote: Counting objects:  76% (248/326)\u001b[K\rremote: Counting objects:  77% (252/326)\u001b[K\rremote: Counting objects:  78% (255/326)\u001b[K\rremote: Counting objects:  79% (258/326)\u001b[K\rremote: Counting objects:  80% (261/326)\u001b[K\rremote: Counting objects:  81% (265/326)\u001b[K\rremote: Counting objects:  82% (268/326)\u001b[K\rremote: Counting objects:  83% (271/326)\u001b[K\rremote: Counting objects:  84% (274/326)\u001b[K\rremote: Counting objects:  85% (278/326)\u001b[K\rremote: Counting objects:  86% (281/326)\u001b[K\rremote: Counting objects:  87% (284/326)\u001b[K\rremote: Counting objects:  88% (287/326)\u001b[K\rremote: Counting objects:  89% (291/326)\u001b[K\rremote: Counting objects:  90% (294/326)\u001b[K\rremote: Counting objects:  91% (297/326)\u001b[K\rremote: Counting objects:  92% (300/326)\u001b[K\rremote: Counting objects:  93% (304/326)\u001b[K\rremote: Counting objects:  94% (307/326)\u001b[K\rremote: Counting objects:  95% (310/326)\u001b[K\rremote: Counting objects:  96% (313/326)\u001b[K\rremote: Counting objects:  97% (317/326)\u001b[K\rremote: Counting objects:  98% (320/326)\u001b[K\rremote: Counting objects:  99% (323/326)\u001b[K\rremote: Counting objects: 100% (326/326)\u001b[K\rremote: Counting objects: 100% (326/326), done.\u001b[K\r\n"}
-,{"stream_name":"stdout","time":12.554641422,"data":"remote: Compressing objects:   0% (1/213)\u001b[K\rremote: Compressing objects:   1% (3/213)\u001b[K\rremote: Compressing objects:   2% (5/213)\u001b[K\rremote: Compressing objects:   3% (7/213)\u001b[K\rremote: Compressing objects:   4% (9/213)\u001b[K\rremote: Compressing objects:   5% (11/213)\u001b[K\rremote: Compressing objects:   6% (13/213)\u001b[K\rremote: Compressing objects:   7% (15/213)\u001b[K\rremote: Compressing objects:   8% (18/213)\u001b[K\rremote: Compressing objects:   9% (20/213)\u001b[K\rremote: Compressing objects:  10% (22/213)\u001b[K\rremote: Compressing objects:  11% (24/213)\u001b[K\rremote: Compressing objects:  12% (26/213)\u001b[K\rremote: Compressing objects:  13% (28/213)\u001b[K\rremote: Compressing objects:  14% (30/213)\u001b[K\rremote: Compressing objects:  15% (32/213)\u001b[K\rremote: Compressing objects:  16% (35/213)\u001b[K\rremote: Compressing objects:  17% (37/213)\u001b[K\rremote: Compressing objects:  18% (39/213)\u001b[K\rremote: Compressing objects:  19% (41/213)\u001b[K\rremote: Compressing objects:  20% (43/213)\u001b[K\rremote: Compressing objects:  21% (45/213)\u001b[K\rremote: Compressing objects:  22% (47/213)\u001b[K\rremote: Compressing objects:  23% (49/213)\u001b[K\rremote: Compressing objects:  24% (52/213)\u001b[K\rremote: Compressing objects:  25% (54/213)\u001b[K\rremote: Compressing objects:  26% (56/213)\u001b[K\rremote: Compressing objects:  27% (58/213)\u001b[K\rremote: Compressing objects:  28% (60/213)\u001b[K\rremote: Compressing objects:  29% (62/213)\u001b[K\rremote: Compressing objects:  30% (64/213)\u001b[K\rremote: Compressing objects:  31% (67/213)\u001b[K\rremote: Compressing objects:  32% (69/213)\u001b[K\rremote: Compressing objects:  33% (71/213)\u001b[K\rremote: Compressing objects:  34% (73/213)\u001b[K\rremote: Compressing objects:  35% (75/213)\u001b[K\rremote: Compressing objects:  36% (77/213)\u001b[K\rremote: Compressing objects:  37% (79/213)\u001b[K\rremote: Compressing objects:  38% (81/213)\u001b[K\rremote: Compressing objects:  39% (84/213)\u001b[K\rremote: Compressing objects:  40% (86/213)\u001b[K\rremote: Compressing objects:  41% (88/213)\u001b[K\rremote: Compressing objects:  42% (90/213)\u001b[K\rremote: Compressing objects:  43% (92/213)\u001b[K\rremote: Compressing objects:  44% (94/213)\u001b[K\rremote: Compressing objects:  45% (96/213)\u001b[K\rremote: Compressing objects:  46% (98/213)\u001b[K\rremote: Compressing objects:  47% (101/213)\u001b[K\rremote: Compressing objects:  48% (103/213)\u001b[K\rremote: Compressing objects:  49% (105/213)\u001b[K\rremote: Compressing objects:  50% (107/213)\u001b[K\rremote: Compressing objects:  51% (109/213)\u001b[K\rremote: Compressing objects:  52% (111/213)\u001b[K\rremote: Compressing objects:  53% (113/213)\u001b[K\rremote: Compressing objects:  54% (116/213)\u001b[K\rremote: Compressing objects:  55% (118/213)\u001b[K\rremote: Compressing objects:  56% (120/213)\u001b[K\rremote: Compressing objects:  57% (122/213)\u001b[K\rremote: Compressing objects:  58% (124/213)\u001b[K\rremote: Compressing objects:  59% (126/213)\u001b[K\rremote: Compressing objects:  60% (128/213)\u001b[K\rremote: Compressing objects:  61% (130/213)\u001b[K\rremote: Compressing objects:  62% (133/213)\u001b[K\rremote: Compressing objects:  63% (135/213)\u001b[K\rremote: Compressing objects:  64% (137/213)\u001b[K\rremote: Compressing objects:  65% (139/213)\u001b[K\rremote: Compressing objects:  66% (141/213)\u001b[K\rremote: Compressing objects:  67% (143/213)\u001b[K\rremote: Compressing objects:  68% (145/213)\u001b[K\rremote: Compressing objects:  69% (147/213)\u001b[K\rremote: Compressing objects:  70% (150/213)\u001b[K\rremote: Compressing objects:  71% (152/213)\u001b[K\rremote: Compressing objects:  72% (154/213)\u001b[K\rremote: Compressing objects:  73% (156/213)\u001b[K\rremote: Compressing objects:  74% (158/213)\u001b[K\rremote: Compressing objects:  75% (160/213)\u001b[K\rremote: Compressing objects:  76% (162/213)\u001b[K\rremote: Compressing objects:  77% (165/213)\u001b[K\rremote: Compressing objects:  78% (167/213)\u001b[K\rremote: Compressing objects:  79% (169/213)\u001b[K\rremote: Compressing objects:  80% (171/213)\u001b[K\rremote: Compressing objects:  81% (173/213)\u001b[K\rremote: Compressing objects:  82% (175/213)\u001b[K\rremote: Compressing objects:  83% (177/213)\u001b[K\rremote: Compressing objects:  84% (179/213)\u001b[K\rremote: Compressing objects:  85% (182/213)\u001b[K\rremote: Compressing objects:  86% (184/213)\u001b[K\rremote: Compressing objects:  87% (186/213)\u001b[K\rremote: Compressing objects:  88% (188/213)\u001b[K\rremote: Compressing objects:  89% (190/213)\u001b[K\rremote: Compressing objects:  90% (192/213)\u001b[K\rremote: Compressing objects:  91% (194/213)\u001b[K\rremote: Compressing objects:  92% (196/213)\u001b[K\rremote: Compressing objects:  93% (199/213)\u001b[K\rremote: Compressing objects:  94% (201/213)\u001b[K\rremote: Compressing objects:  95% (203/213)\u001b[K\rremote: Compressing objects:  96% (205/213)\u001b[K\rremote: Compressing objects:  97% (207/213)\u001b[K\rremote: Compressing objects:  98% (209/213)\u001b[K\rremote: Compressing objects:  99% (211/213)\u001b[K\rremote: Compressing objects: 100% (213/213)\u001b[K\rremote: Compressing objects: 100% (213/213), done.\u001b[K\r\n"}
-,{"stream_name":"stdout","time":12.859514702,"data":"Receiving objects:   0% (1/835)\rReceiving objects:   1% (9/835)\rReceiving objects:   2% (17/835)\rReceiving objects:   3% (26/835)\rReceiving objects:   4% (34/835)\rReceiving objects:   5% (42/835)\rReceiving objects:   6% (51/835)\rReceiving objects:   7% (59/835)\rReceiving objects:   8% (67/835)\rReceiving objects:   9% (76/835)\rReceiving objects:  10% (84/835)\rReceiving objects:  11% (92/835)\rReceiving objects:  12% (101/835)\rReceiving objects:  13% (109/835)\rReceiving objects:  14% (117/835)\rReceiving objects:  15% (126/835)\rReceiving objects:  16% (134/835)\rReceiving objects:  17% (142/835)\rReceiving objects:  18% (151/835)\rReceiving objects:  19% (159/835)\rReceiving objects:  20% (167/835)\rReceiving objects:  21% (176/835)\rReceiving objects:  22% (184/835)\rReceiving objects:  23% (193/835)\rReceiving objects:  24% (201/835)\rReceiving objects:  25% (209/835)\rReceiving objects:  26% (218/835)\rReceiving objects:  27% (226/835)\rReceiving objects:  28% (234/835)\rReceiving objects:  29% (243/835)\rReceiving objects:  30% (251/835)\rReceiving objects:  31% (259/835)\rReceiving objects:  32% (268/835)\rReceiving objects:  33% (276/835)\rReceiving objects:  34% (284/835)\rReceiving objects:  35% (293/835)\rReceiving objects:  36% (301/835)\rReceiving objects:  37% (309/835)\rReceiving objects:  38% (318/835)\rReceiving objects:  39% (326/835)\rReceiving objects:  40% (334/835)\rReceiving objects:  41% (343/835)\rReceiving objects:  42% (351/835)\rReceiving objects:  43% (360/835)\rReceiving objects:  44% (368/835)\rReceiving objects:  45% (376/835)\rReceiving objects:  46% (385/835)\rReceiving objects:  47% (393/835)\rReceiving objects:  48% (401/835)\rReceiving objects:  49% (410/835)\rReceiving objects:  50% (418/835)\rReceiving objects:  51% (426/835)\rReceiving objects:  52% (435/835)\rReceiving objects:  53% (443/835)\rReceiving objects:  54% (451/835)\rReceiving objects:  55% (460/835)\rReceiving objects:  56% (468/835)\rReceiving objects:  57% (476/835)\rReceiving objects:  58% (485/835)\rReceiving objects:  59% (493/835)\rReceiving objects:  60% (501/835)\rReceiving objects:  61% (510/835)\rReceiving objects:  62% (518/835)\rReceiving objects:  63% (527/835)\rReceiving objects:  64% (535/835)\rReceiving objects:  65% (543/835)\rReceiving objects:  66% (552/835)\rReceiving objects:  67% (560/835)\rReceiving objects:  68% (568/835)\rReceiving objects:  69% (577/835)\rReceiving objects:  70% (585/835)\rReceiving objects:  71% (593/835)\rReceiving objects:  72% (602/835)\rReceiving objects:  73% (610/835)\rReceiving objects:  74% (618/835)\rremote: Total 835 (delta 220), reused 202 (delta 110), pack-reused 509 (from 1)\u001b[K\r\n"}
-,{"stream_name":"stdout","time":12.859579522,"data":"Receiving objects:  75% (627/835)\rReceiving objects:  76% (635/835)\rReceiving objects:  77% (643/835)\rReceiving objects:  78% (652/835)\rReceiving objects:  79% (660/835)\rReceiving objects:  80% (668/835)\rReceiving objects:  81% (677/835)\rReceiving objects:  82% (685/835)\rReceiving objects:  83% (694/835)\rReceiving objects:  84% (702/835)\rReceiving objects:  85% (710/835)\rReceiving objects:  86% (719/835)\rReceiving objects:  87% (727/835)\rReceiving objects:  88% (735/835)\rReceiving objects:  89% (744/835)\rReceiving objects:  90% (752/835)\rReceiving objects:  91% (760/835)\rReceiving objects:  92% (769/835)\rReceiving objects:  93% (777/835)\rReceiving objects:  94% (785/835)\rReceiving objects:  95% (794/835)\rReceiving objects:  96% (802/835)\rReceiving objects:  97% (810/835)\rReceiving objects:  98% (819/835)\rReceiving objects:  99% (827/835)\rReceiving objects: 100% (835/835)\rReceiving objects: 100% (835/835), 8.80 MiB | 29.55 MiB/s, done.\r\n"}
-,{"stream_name":"stdout","time":12.859600177,"data":"Resolving deltas:   0% (0/527)\rResolving deltas:   1% (7/527)\rResolving deltas:   2% (11/527)\rResolving deltas:   3% (16/527)\rResolving deltas:   4% (22/527)\rResolving deltas:   5% (27/527)\rResolving deltas:   6% (32/527)\rResolving deltas:   7% (37/527)\rResolving deltas:   8% (43/527)\rResolving deltas:   9% (48/527)\rResolving deltas:  10% (53/527)\rResolving deltas:  11% (58/527)\rResolving deltas:  12% (64/527)\rResolving deltas:  13% (69/527)\rResolving deltas:  14% (74/527)\rResolving deltas:  15% (80/527)\rResolving deltas:  16% (86/527)\rResolving deltas:  17% (90/527)\rResolving deltas:  18% (95/527)\rResolving deltas:  19% (101/527)\rResolving deltas:  20% (106/527)\rResolving deltas:  21% (111/527)\rResolving deltas:  22% (116/527)\rResolving deltas:  23% (122/527)\rResolving deltas:  24% (127/527)\rResolving deltas:  25% (132/527)\rResolving deltas:  26% (138/527)\rResolving deltas:  27% (143/527)\rResolving deltas:  28% (148/527)\rResolving deltas:  29% (153/527)\rResolving deltas:  30% (159/527)\rResolving deltas:  31% (164/527)\rResolving deltas:  32% (169/527)\rResolving deltas:  33% (174/527)\rResolving deltas:  34% (180/527)\rResolving deltas:  35% (185/527)\rResolving deltas:  36% (190/527)\rResolving deltas:  37% (195/527)\rResolving deltas:  38% (201/527)\rResolving deltas:  39% (206/527)\rResolving deltas:  40% (211/527)\rResolving deltas:  41% (217/527)\rResolving deltas:  42% (222/527)\rResolving deltas:  43% (228/527)\rResolving deltas:  44% (232/527)\rResolving deltas:  45% (238/527)\rResolving deltas:  46% (243/527)\rResolving deltas:  47% (248/527)\rResolving deltas:  48% (253/527)\rResolving deltas:  49% (259/527)\rResolving deltas:  50% (264/527)\rResolving deltas:  51% (269/527)\rResolving deltas:  52% (275/527)\rResolving deltas:  53% (280/527)\rResolving deltas:  54% (285/527)\rResolving deltas:  55% (290/527)\rResolving deltas:  56% (296/527)\rResolving deltas:  57% (301/527)\rResolving deltas:  58% (306/527)\rResolving deltas:  59% (311/527)\rResolving deltas:  60% (317/527)\rResolving deltas:  61% (322/527)\rResolving deltas:  62% (327/527)\rResolving deltas:  63% (333/527)\rResolving deltas:  64% (338/527)\rResolving deltas:  65% (343/527)\rResolving deltas:  66% (349/527)\rResolving deltas:  67% (354/527)\rResolving deltas:  68% (359/527)\rResolving deltas:  69% (364/527)\rResolving deltas:  70% (370/527)\rResolving deltas:  71% (375/527)\rResolving deltas:  72% (380/527)\rResolving deltas:  73% (385/527)\rResolving deltas:  74% (390/527)\rResolving deltas:  75% (396/527)\rResolving deltas:  76% (401/527)\rResolving deltas:  77% (406/527)\rResolving deltas:  78% (412/527)\rResolving deltas:  79% (418/527)\rResolving deltas:  80% (422/527)\rResolving deltas:  81% (427/527)\rResolving deltas:  82% (433/527)\rResolving deltas:  83% (438/527)\rResolving deltas:  84% (443/527)\rResolving deltas:  85% (449/527)\rResolving deltas:  86% (454/527)\rResolving deltas:  87% (459/527)\rResolving deltas:  88% (464/527)\rResolving deltas:  89% (470/527)\rResolving deltas:  90% (475/527)\rResolving deltas:  91% (480/527)\rResolving deltas:  92% (485/527)\rResolving deltas:  93% (491/527)\rResolving deltas:  94% (496/527)\rResolving deltas:  95% (501/527)\rResolving deltas:  96% (506/527)\rResolving deltas:  97% (512/527)\rResolving deltas:  98% (517/527)\rResolving deltas:  99% (522/527)\rResolving deltas: 100% (527/527)\rResolving deltas: 100% (527/527), done.\r\n"}
-,{"stream_name":"stdout","time":13.010279263,"data":"/kaggle/working/HOLYai0wood\n"}
-,{"stream_name":"stdout","time":13.028391925,"data":"branch 'arena/d26a3883-holyai0wood' set up to track 'origin/arena/d26a3883-holyai0wood'.\r\n"}
-,{"stream_name":"stdout","time":13.028415856,"data":"Switched to a new branch 'arena/d26a3883-holyai0wood'\r\n"}
-,{"stream_name":"stderr","time":13.479768285,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":13.480378729,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":13.480398885,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=7200)\n"}
-,{"stream_name":"stderr","time":13.480403789,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":13.480407861,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
-,{"stream_name":"stderr","time":13.480412063,"data":"    raise_for_execution_errors(nb, output_path)\n"}
-,{"stream_name":"stderr","time":13.480415409,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":13.480418749,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
-,{"stream_name":"stderr","time":13.480422236,"data":"    raise error\n"}
-,{"stream_name":"stderr","time":13.480425242,"data":"papermill.exceptions.PapermillExecutionError: \n"}
-,{"stream_name":"stderr","time":13.480428798,"data":"---------------------------------------------------------------------------\n"}
-,{"stream_name":"stderr","time":13.480432495,"data":"Exception encountered at \"In [3]\":\n"}
-,{"stream_name":"stderr","time":13.480436328,"data":"---------------------------------------------------------------------------\n"}
-,{"stream_name":"stderr","time":13.480440194,"data":"NameError                                 Traceback (most recent call last)\n"}
-,{"stream_name":"stderr","time":13.480444071,"data":"/tmp/ipykernel_22/4149978488.py in \u003ccell line: 0\u003e()\n"}
-,{"stream_name":"stderr","time":13.480447783,"data":"     14     \"modelo_seleccionado\": \"unsloth/MiniMax-H3-GGUF:Q4_K_M\",\n"}
-,{"stream_name":"stderr","time":13.480451307,"data":"     15     \"pasos_inferencia\": 8,\n"}
-,{"stream_name":"stderr","time":13.480454556,"data":"---\u003e 16     \"usar_light_vae\": true\n"}
-,{"stream_name":"stderr","time":13.480458324,"data":"     17   },\n"}
-,{"stream_name":"stderr","time":13.480462281,"data":"     18   \"escenas\": [\n"}
-,{"stream_name":"stderr","time":13.480465828,"data":"\n"}
-,{"stream_name":"stderr","time":13.480468982,"data":"NameError: name 'true' is not defined\n"}
-,{"stream_name":"stderr","time":13.480472339,"data":"\n"}
-,{"stream_name":"stderr","time":15.733783889,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":15.733824651,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":15.899413249,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":15.899436082,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":16.683702444,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
-,{"stream_name":"stderr","time":16.760581188,"data":"[NbConvertApp] Writing 14060 bytes to __notebook__.ipynb\n"}
-,{"stream_name":"stderr","time":19.296319132,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
-,{"stream_name":"stderr","time":19.824797181,"data":"[NbConvertApp] Writing 295295 bytes to __results__.html\n"}
+[{"stream_name":"stderr","time":8.129738188,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.129794769,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.129802135,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.129806292,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.727178204,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.727206034,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.727210407,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.727214349,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.844243298,"data":"HOLYai0wood CELDA v4.0 · binario CUDA12 precompilado · ultra gore a todo color\n"}
+,{"stream_name":"stdout","time":9.84509032,"data":"== A · AUDITORIA REAL DE HARDWARE (antes de asignar cualquier bloque) ==\n"}
+,{"stream_name":"stdout","time":9.845111791,"data":"$ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader\n"}
+,{"stream_name":"stdout","time":9.882408077000001,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":9.882433845,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":9.883233225,"data":"$ free -h\n"}
+,{"stream_name":"stdout","time":9.898321886,"data":"total        used        free      shared  buff/cache   available\n"}
+,{"stream_name":"stdout","time":9.89833926,"data":"Mem:            31Gi       1.3Gi        25Gi       1.8Mi       5.1Gi        30Gi\n"}
+,{"stream_name":"stdout","time":9.898343924,"data":"Swap:             0B          0B          0B\n"}
+,{"stream_name":"stdout","time":9.899148968,"data":"$ df -h .\n"}
+,{"stream_name":"stdout","time":9.902882119000001,"data":"Filesystem      Size  Used Avail Use% Mounted on\n"}
+,{"stream_name":"stdout","time":9.902912539999999,"data":"/dev/loop2       20G  128K   20G   1% /kaggle/working\n"}
+,{"stream_name":"stdout","time":9.903758323,"data":"$ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":9.94096959,"data":"GPU=Tesla T4, 15360 | VRAM=15360 MB | RAM=32098 MB | DISCO_LIBRE=19970 MB\n"}
+,{"stream_name":"stdout","time":9.942379998,"data":"PERFIL AUTODETECTADO: local_high_vram\n"}
+,{"stream_name":"stdout","time":9.943343496,"data":"== 1 · REPO Y DEPENDENCIAS ==\n"}
+,{"stream_name":"stdout","time":9.943354549,"data":"$ git clone --branch arena/d26a3883-holyai0wood --single-branch https://github.com/MOVIECR/HOLYai0wood.git /kaggle/working/HOLYai0wood\n"}
+,{"stream_name":"stdout","time":10.817796749,"data":"$ /usr/bin/python3 -m pip install -q -r requirements.txt\n"}
+,{"stream_name":"stdout","time":13.758033190999999,"data":"== 2 · CONTRATO + AUDITORIA DE HUELLA ANTES DE DESCARGAR PESOS ==\n"}
+,{"stream_name":"stdout","time":13.758090825,"data":"modelo automatico: unsloth/MiniMax-H3-GGUF:Q2_K\n"}
+,{"stream_name":"stdout","time":13.759017566,"data":"estimado: VRAM 3650/24000 MB | RAM 7786/16000 MB | 202 ms/frame | estado=optimo\n"}
+,{"stream_name":"stdout","time":13.759968366,"data":"PLANOS=6 FRAMES=1356 | estimado VRAM/RAM=3650/7786 MB | 202 ms/frame | ~4.57 min | estado=optimo | costo=$0.00\n"}
+,{"stream_name":"stdout","time":13.958700264,"data":"== 3 · DESCARGAR PESOS EXACTOS DEL CHECKPOINT AUDITADO ==\n"}
+,{"stream_name":"stdout","time":14.711782267,"data":"repo: unsloth/MiniMax-H3-GGUF | quant: Q2_K | archivos: ['minimax_h3_fl2va_pruned-Q2_K.gguf', 'minimax_h3_fl2va_pruned-UD-Q2_K_XL.gguf', 'minimax_h3_ref2va_pruned-Q2_K.gguf', 'qwen3vl_32b_minimax_h3-Q2_K_M.gguf']\n"}
+,{"stream_name":"stderr","time":50.732676719,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":50.732708751,"data":"\n"}
+,{"stream_name":"stderr","time":50.732715322,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":151.513341065,"data":"pesos locales: /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/minimax_h3_fl2va_pruned-Q2_K.gguf /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/qwen3vl_32b_minimax_h3-Q2_K_M.gguf /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/vae/minimax_h3_video_vae_fp16.safetensors /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/vae/minimax_h3_audio_vae_fp32.safetensors\n"}
+,{"stream_name":"stdout","time":151.514724014,"data":"== 4 · sd-server CUDA12 (binario oficial precompilado, sin compilar) ==\n"}
+,{"stream_name":"stdout","time":151.51474455,"data":"descargando sd-server CUDA12 precompilado (sin compilar)...\n"}
+,{"stream_name":"stdout","time":151.51573358,"data":"$ curl -fL --retry 2 -o /kaggle/working/sdcpp_cuda12.zip https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1339-75c49f8/sd-master-1339-75c49f8-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip\n"}
+,{"stream_name":"stdout","time":151.73760575,"data":"descarga binario rc: 22\n"}
+,{"stream_name":"stdout","time":151.739094005,"data":"$ bash -lc export PATH=/usr/local/cuda/bin:$PATH; command -v cmake \u0026\u0026 command -v nvcc\n"}
+,{"stream_name":"stdout","time":151.756788115,"data":"sdcpp incompleto o inexistente: limpiando y clonando de nuevo\n"}
+,{"stream_name":"stdout","time":151.757687628,"data":"$ git clone --depth 1 https://github.com/leejet/stable-diffusion.cpp.git /kaggle/working/sdcpp\n"}
+,{"stream_name":"stdout","time":158.927892066,"data":"inicializando submodule ggml...\n"}
+,{"stream_name":"stdout","time":158.928802126,"data":"$ git -C /kaggle/working/sdcpp submodule update --init --recursive --depth 1 ggml\n"}
+,{"stream_name":"stdout","time":163.984059521,"data":"-- The C compiler identification is GNU 13.3.0\n"}
+,{"stream_name":"stdout","time":164.186606701,"data":"-- The C compiler identification is GNU 13.3.0\n"}
+,{"stream_name":"stdout","time":164.255471037,"data":"-- The CXX compiler identification is GNU 13.3.0\n"}
+,{"stream_name":"stdout","time":164.279873351,"data":"-- Detecting C compiler ABI info\n"}
+,{"stream_name":"stdout","time":164.405329302,"data":"-- Detecting C compiler ABI info - done\n"}
+,{"stream_name":"stdout","time":164.426776209,"data":"-- Check for working C compiler: /usr/bin/cc - skipped\n"}
+,{"stream_name":"stdout","time":164.427936247,"data":"-- Detecting C compile features\n"}
+,{"stream_name":"stdout","time":164.429180436,"data":"-- Detecting C compile features - done\n"}
+,{"stream_name":"stdout","time":164.450790103,"data":"-- Detecting CXX compiler ABI info\n"}
+,{"stream_name":"stdout","time":164.458307809,"data":"-- The CXX compiler identification is GNU 13.3.0\n"}
+,{"stream_name":"stdout","time":164.458326291,"data":"-- Detecting C compiler ABI info\n"}
+,{"stream_name":"stdout","time":164.458341077,"data":"-- Detecting C compiler ABI info - done\n"}
+,{"stream_name":"stdout","time":164.458345313,"data":"-- Check for working C compiler: /usr/bin/cc - skipped\n"}
+,{"stream_name":"stdout","time":164.458348965,"data":"-- Detecting C compile features\n"}
+,{"stream_name":"stdout","time":164.458352457,"data":"-- Detecting C compile features - done\n"}
+,{"stream_name":"stdout","time":164.458384479,"data":"-- Detecting CXX compiler ABI info\n"}
+,{"stream_name":"stdout","time":164.54437047,"data":"-- Detecting CXX compiler ABI info - done\n"}
+,{"stream_name":"stdout","time":164.568235478,"data":"-- Check for working CXX compiler: /usr/bin/c++ - skipped\n"}
+,{"stream_name":"stdout","time":164.568900457,"data":"-- Detecting CXX compile features\n"}
+,{"stream_name":"stdout","time":164.569971686,"data":"-- Detecting CXX compile features - done\n"}
+,{"stream_name":"stderr","time":164.582734197,"data":"-- Use CUDA as backend stable-diffusion\n"}
+,{"stream_name":"stdout","time":164.747114443,"data":"-- Detecting CXX compiler ABI info - done\n"}
+,{"stream_name":"stdout","time":164.747138601,"data":"-- Check for working CXX compiler: /usr/bin/c++ - skipped\n"}
+,{"stream_name":"stdout","time":164.747143646,"data":"-- Detecting CXX compile features\n"}
+,{"stream_name":"stdout","time":164.747148851,"data":"-- Detecting CXX compile features - done\n"}
+,{"stream_name":"stderr","time":164.785566288,"data":"-- Use CUDA as backend stable-diffusion\n"}
+,{"stream_name":"stderr","time":164.785593416,"data":"\n"}
+,{"stream_name":"stderr","time":164.785598386,"data":"-- Use CUDA as backend stable-diffusion\n"}
+,{"stream_name":"stderr","time":165.236265549,"data":"-- Build static library\n"}
+,{"stream_name":"stdout","time":165.236736859,"data":"-- stable-diffusion.cpp version master-1352-400a530\n"}
+,{"stream_name":"stdout","time":165.236759141,"data":"-- stable-diffusion.cpp commit 400a530\n"}
+,{"stream_name":"stdout","time":165.249868136,"data":"-- The ASM compiler identification is GNU\n"}
+,{"stream_name":"stdout","time":165.254090441,"data":"-- Found assembler: /usr/bin/cc\n"}
+,{"stream_name":"stdout","time":165.275828461,"data":"-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n"}
+,{"stream_name":"stdout","time":165.393389917,"data":"-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n"}
+,{"stream_name":"stdout","time":165.395990889,"data":"-- Found Threads: TRUE\n"}
+,{"stream_name":"stdout","time":165.405793115,"data":"-- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF\n"}
+,{"stream_name":"stdout","time":165.432892331,"data":"-- CMAKE_SYSTEM_PROCESSOR: x86_64\n"}
+,{"stream_name":"stdout","time":165.433056094,"data":"-- GGML_SYSTEM_ARCH: x86\n"}
+,{"stream_name":"stdout","time":165.439245427,"data":"-- stable-diffusion.cpp version master-1352-400a530\n"}
+,{"stream_name":"stdout","time":165.439285866,"data":"-- stable-diffusion.cpp commit 400a530\n"}
+,{"stream_name":"stdout","time":165.439291111,"data":"-- The ASM compiler identification is GNU\n"}
+,{"stream_name":"stdout","time":165.439295157,"data":"-- Found assembler: /usr/bin/cc\n"}
+,{"stream_name":"stdout","time":165.439298891,"data":"-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n"}
+,{"stream_name":"stdout","time":165.439302471,"data":"-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n"}
+,{"stream_name":"stdout","time":165.439306127,"data":"-- Found Threads: TRUE\n"}
+,{"stream_name":"stdout","time":165.4393099,"data":"-- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF\n"}
+,{"stream_name":"stdout","time":165.439323897,"data":"-- CMAKE_SYSTEM_PROCESSOR: x86_64\n"}
+,{"stream_name":"stdout","time":165.439327959,"data":"-- GGML_SYSTEM_ARCH: x86\n"}
+,{"stream_name":"stderr","time":165.44044287,"data":"-- Build static library\n"}
+,{"stream_name":"stderr","time":165.440456598,"data":"\n"}
+,{"stream_name":"stderr","time":165.440461363,"data":"-- Build static library\n"}
+,{"stream_name":"stdout","time":165.733947047,"data":"-- Found OpenMP_C: -fopenmp (found version \"4.5\")\n"}
+,{"stream_name":"stdout","time":165.833043177,"data":"-- Found OpenMP_CXX: -fopenmp (found version \"4.5\")\n"}
+,{"stream_name":"stdout","time":165.833780195,"data":"-- Found OpenMP: TRUE (found version \"4.5\")\n"}
+,{"stream_name":"stdout","time":165.838478667,"data":"-- Including CPU backend\n"}
+,{"stream_name":"stdout","time":165.839122393,"data":"-- x86 detected\n"}
+,{"stream_name":"stdout","time":165.839195278,"data":"-- Adding CPU backend variant ggml-cpu: -march=native \n"}
+,{"stream_name":"stdout","time":165.88117006,"data":"-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include;/usr/local/cuda/targets/x86_64-linux/include/cccl (found version \"13.0.88\")\n"}
+,{"stream_name":"stdout","time":165.936757003,"data":"-- Found OpenMP_C: -fopenmp (found version \"4.5\")\n"}
+,{"stream_name":"stdout","time":165.936779345,"data":"-- Found OpenMP_CXX: -fopenmp (found version \"4.5\")\n"}
+,{"stream_name":"stdout","time":165.936785346,"data":"-- Found OpenMP: TRUE (found version \"4.5\")\n"}
+,{"stream_name":"stdout","time":165.936789521,"data":"-- Including CPU backend\n"}
+,{"stream_name":"stdout","time":165.936793374,"data":"-- x86 detected\n"}
+,{"stream_name":"stdout","time":165.936797044,"data":"-- Adding CPU backend variant ggml-cpu: -march=native \n"}
+,{"stream_name":"stdout","time":165.936800914,"data":"-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include;/usr/local/cuda/targets/x86_64-linux/include/cccl (found version \"13.0.88\")\n"}
+,{"stream_name":"stdout","time":165.973294513,"data":"-- CUDA Toolkit found\n"}
+,{"stream_name":"stdout","time":166.175875058,"data":"-- CUDA Toolkit found\n"}
+,{"stream_name":"stdout","time":168.125862079,"data":"-- The CUDA compiler identification is NVIDIA 13.0.88 with host compiler GNU 13.3.0\n"}
+,{"stream_name":"stdout","time":168.144352367,"data":"-- Detecting CUDA compiler ABI info\n"}
+,{"stream_name":"stdout","time":168.328221435,"data":"-- The CUDA compiler identification is NVIDIA 13.0.88 with host compiler GNU 13.3.0\n"}
+,{"stream_name":"stdout","time":168.328247714,"data":"-- Detecting CUDA compiler ABI info\n"}
+,{"stream_name":"stdout","time":174.124499576,"data":"-- Detecting CUDA compiler ABI info - done\n"}
+,{"stream_name":"stdout","time":174.251698338,"data":"-- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - skipped\n"}
+,{"stream_name":"stdout","time":174.326987369,"data":"-- Detecting CUDA compiler ABI info - done\n"}
+,{"stream_name":"stdout","time":174.327011157,"data":"-- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - skipped\n"}
+,{"stream_name":"stdout","time":174.619629511,"data":"-- Detecting CUDA compile features\n"}
+,{"stream_name":"stdout","time":174.620317105,"data":"-- Detecting CUDA compile features - done\n"}
+,{"stream_name":"stdout","time":174.632886139,"data":"-- Using CMAKE_CUDA_ARCHITECTURES=75-real CMAKE_CUDA_ARCHITECTURES_NATIVE=75-real\n"}
+,{"stream_name":"stdout","time":174.634947804,"data":"-- FlashAttention K-V type combinations: f16-f16\n"}
+,{"stream_name":"stdout","time":174.642509641,"data":"-- Found NCCL: /usr/lib/x86_64-linux-gnu/libnccl.so\n"}
+,{"stream_name":"stdout","time":174.681083977,"data":"-- CUDA host compiler is GNU 13.3.0\n"}
+,{"stream_name":"stdout","time":174.681436199,"data":"-- Including CUDA backend\n"}
+,{"stream_name":"stdout","time":174.691695572,"data":"-- ggml version: 1.3.0\n"}
+,{"stream_name":"stdout","time":174.691709887,"data":"-- ggml commit:  1b15aef\n"}
+,{"stream_name":"stdout","time":174.698435746,"data":"-- Looking for include file alloca.h\n"}
+,{"stream_name":"stdout","time":174.776531577,"data":"-- Looking for include file alloca.h - found\n"}
+,{"stream_name":"stdout","time":174.77685758,"data":"-- Looking for include file stdint.h\n"}
+,{"stream_name":"stdout","time":174.821783213,"data":"-- Detecting CUDA compile features\n"}
+,{"stream_name":"stdout","time":174.821803462,"data":"-- Detecting CUDA compile features - done\n"}
+,{"stream_name":"stdout","time":174.821808716,"data":"-- Using CMAKE_CUDA_ARCHITECTURES=75-real CMAKE_CUDA_ARCHITECTURES_NATIVE=75-real\n"}
+,{"stream_name":"stdout","time":174.82181322,"data":"-- FlashAttention K-V type combinations: f16-f16\n"}
+,{"stream_name":"stdout","time":174.821817198,"data":"-- Found NCCL: /usr/lib/x86_64-linux-gnu/libnccl.so\n"}
+,{"stream_name":"stdout","time":174.821820594,"data":"-- CUDA host compiler is GNU 13.3.0\n"}
+,{"stream_name":"stdout","time":174.821824058,"data":"-- Including CUDA backend\n"}
+,{"stream_name":"stdout","time":174.82182773,"data":"-- ggml version: 1.3.0\n"}
+,{"stream_name":"stdout","time":174.821831579,"data":"-- ggml commit:  1b15aef\n"}
+,{"stream_name":"stdout","time":174.821834872,"data":"-- Looking for include file alloca.h\n"}
+,{"stream_name":"stdout","time":174.821838585,"data":"-- Looking for include file alloca.h - found\n"}
+,{"stream_name":"stdout","time":174.821842114,"data":"-- Looking for include file stdint.h\n"}
+,{"stream_name":"stdout","time":174.852002606,"data":"-- Looking for include file stdint.h - found\n"}
+,{"stream_name":"stdout","time":174.852329989,"data":"-- Looking for include file sys/times.h\n"}
+,{"stream_name":"stdout","time":174.925044645,"data":"-- Looking for include file sys/times.h - found\n"}
+,{"stream_name":"stdout","time":174.925398219,"data":"-- Looking for include file sys/time.h\n"}
+,{"stream_name":"stdout","time":174.998828302,"data":"-- Looking for include file sys/time.h - found\n"}
+,{"stream_name":"stdout","time":174.999147566,"data":"-- Looking for include file sys/types.h\n"}
+,{"stream_name":"stdout","time":175.054326432,"data":"-- Looking for include file stdint.h - found\n"}
+,{"stream_name":"stdout","time":175.054348809,"data":"-- Looking for include file sys/times.h\n"}
+,{"stream_name":"stdout","time":175.05435372,"data":"-- Looking for include file sys/times.h - found\n"}
+,{"stream_name":"stdout","time":175.054374273,"data":"-- Looking for include file sys/time.h\n"}
+,{"stream_name":"stdout","time":175.054378917,"data":"-- Looking for include file sys/time.h - found\n"}
+,{"stream_name":"stdout","time":175.054383266,"data":"-- Looking for include file sys/types.h\n"}
+,{"stream_name":"stdout","time":175.07497656,"data":"-- Looking for include file sys/types.h - found\n"}
+,{"stream_name":"stdout","time":175.075353691,"data":"-- Looking for include file unistd.h\n"}
+,{"stream_name":"stdout","time":175.159889503,"data":"-- Looking for include file unistd.h - found\n"}
+,{"stream_name":"stdout","time":175.160310055,"data":"-- Looking for include file inttypes.h\n"}
+,{"stream_name":"stdout","time":175.237003126,"data":"-- Looking for include file inttypes.h - found\n"}
+,{"stream_name":"stdout","time":175.23833661,"data":"-- Looking for stddef.h\n"}
+,{"stream_name":"stdout","time":175.277464984,"data":"-- Looking for include file sys/types.h - found\n"}
+,{"stream_name":"stdout","time":175.277499281,"data":"-- Looking for include file unistd.h\n"}
+,{"stream_name":"stdout","time":175.277504506,"data":"-- Looking for include file unistd.h - found\n"}
+,{"stream_name":"stdout","time":175.277509274,"data":"-- Looking for include file inttypes.h\n"}
+,{"stream_name":"stdout","time":175.277513896,"data":"-- Looking for include file inttypes.h - found\n"}
+,{"stream_name":"stdout","time":175.27751859400001,"data":"-- Looking for stddef.h\n"}
+,{"stream_name":"stdout","time":175.314132277,"data":"-- Looking for stddef.h - found\n"}
+,{"stream_name":"stdout","time":175.314464654,"data":"-- Check size of int\n"}
+,{"stream_name":"stdout","time":175.39207924,"data":"-- Check size of int - done\n"}
+,{"stream_name":"stdout","time":175.392701511,"data":"-- Check size of long\n"}
+,{"stream_name":"stdout","time":175.474297898,"data":"-- Check size of long - done\n"}
+,{"stream_name":"stdout","time":175.474847814,"data":"-- Check size of long long\n"}
+,{"stream_name":"stdout","time":175.517018333,"data":"-- Looking for stddef.h - found\n"}
+,{"stream_name":"stdout","time":175.517039092,"data":"-- Check size of int\n"}
+,{"stream_name":"stdout","time":175.517045357,"data":"-- Check size of int - done\n"}
+,{"stream_name":"stdout","time":175.517052539,"data":"-- Check size of long\n"}
+,{"stream_name":"stdout","time":175.517054977,"data":"-- Check size of long - done\n"}
+,{"stream_name":"stdout","time":175.517057469,"data":"-- Check size of long long\n"}
+,{"stream_name":"stdout","time":175.553733929,"data":"-- Check size of long long - done\n"}
+,{"stream_name":"stdout","time":175.554247293,"data":"-- Check size of void*\n"}
+,{"stream_name":"stdout","time":175.629960557,"data":"-- Check size of void* - done\n"}
+,{"stream_name":"stdout","time":175.63048521,"data":"-- Looking for alloca\n"}
+,{"stream_name":"stdout","time":175.706602269,"data":"-- Looking for alloca - found\n"}
+,{"stream_name":"stdout","time":175.756473067,"data":"-- Check size of long long - done\n"}
+,{"stream_name":"stdout","time":175.756495865,"data":"-- Check size of void*\n"}
+,{"stream_name":"stdout","time":175.756501159,"data":"-- Check size of void* - done\n"}
+,{"stream_name":"stdout","time":175.756504678,"data":"-- Looking for alloca\n"}
+,{"stream_name":"stdout","time":175.756507933,"data":"-- Looking for alloca - found\n"}
+,{"stream_name":"stdout","time":175.848251514,"data":"-- Using OpenSSL 3.0.13: /usr/lib/x86_64-linux-gnu/libssl.so (SSL), /usr/lib/x86_64-linux-gnu/libcrypto.so (Crypto)\n"}
+,{"stream_name":"stdout","time":175.850321025,"data":"-- Frontend disabled or directory not found: /kaggle/working/sdcpp/examples/server/frontend\n"}
+,{"stream_name":"stdout","time":175.850536583,"data":"-- HAVE_INDEX_HTML disabled\n"}
+,{"stream_name":"stdout","time":175.910862365,"data":"-- Configuring done (12.2s)\n"}
+,{"stream_name":"stdout","time":176.0509772,"data":"-- Using OpenSSL 3.0.13: /usr/lib/x86_64-linux-gnu/libssl.so (SSL), /usr/lib/x86_64-linux-gnu/libcrypto.so (Crypto)\n"}
+,{"stream_name":"stdout","time":176.051001397,"data":"-- Frontend disabled or directory not found: /kaggle/working/sdcpp/examples/server/frontend\n"}
+,{"stream_name":"stdout","time":176.051012609,"data":"-- HAVE_INDEX_HTML disabled\n"}
+,{"stream_name":"stdout","time":176.051015524,"data":"-- Configuring done (12.2s)\n"}
+,{"stream_name":"stderr","time":176.079412711,"data":"CMake Error at CMakeLists.txt:451 (target_link_libraries):\n"}
+,{"stream_name":"stderr","time":176.079434915,"data":"  Target \"stable-diffusion\" links to:\n"}
+,{"stream_name":"stderr","time":176.079440509,"data":"\n"}
+,{"stream_name":"stderr","time":176.079455,"data":"    CUDA::cuda_driver\n"}
+,{"stream_name":"stderr","time":176.079460018,"data":"\n"}
+,{"stream_name":"stderr","time":176.07946431,"data":"  but the target was not found.  Possible reasons include:\n"}
+,{"stream_name":"stderr","time":176.079469012,"data":"\n"}
+,{"stream_name":"stderr","time":176.07947319,"data":"    * There is a typo in the target name.\n"}
+,{"stream_name":"stderr","time":176.079477083,"data":"    * A find_package call is missing for an IMPORTED target.\n"}
+,{"stream_name":"stderr","time":176.079481822,"data":"    * An ALIAS target is missing.\n"}
+,{"stream_name":"stderr","time":176.079487138,"data":"\n"}
+,{"stream_name":"stderr","time":176.079491615,"data":"\n"}
+,{"stream_name":"stderr","time":176.079496006,"data":"\n"}
+,{"stream_name":"stderr","time":176.079631422,"data":"CMake Error at ggml/src/ggml-cuda/CMakeLists.txt:187 (target_link_libraries):\n"}
+,{"stream_name":"stderr","time":176.07964527,"data":"  Target \"ggml-cuda\" links to:\n"}
+,{"stream_name":"stderr","time":176.079663201,"data":"\n"}
+,{"stream_name":"stderr","time":176.07966717,"data":"    CUDA::cuda_driver\n"}
+,{"stream_name":"stderr","time":176.079670666,"data":"\n"}
+,{"stream_name":"stderr","time":176.079673972,"data":"  but the target was not found.  Possible reasons include:\n"}
+,{"stream_name":"stderr","time":176.079677807,"data":"\n"}
+,{"stream_name":"stderr","time":176.079681154,"data":"    * There is a typo in the target name.\n"}
+,{"stream_name":"stderr","time":176.079684632,"data":"    * A find_package call is missing for an IMPORTED target.\n"}
+,{"stream_name":"stderr","time":176.079693243,"data":"    * An ALIAS target is missing.\n"}
+,{"stream_name":"stderr","time":176.07970098,"data":"\n"}
+,{"stream_name":"stderr","time":176.079703186,"data":"\n"}
+,{"stream_name":"stderr","time":176.079705456,"data":"\n"}
+,{"stream_name":"stderr","time":176.083500669,"data":"CMake Generate step failed.  Build files cannot be regenerated correctly.\n"}
+,{"stream_name":"stdout","time":176.083530631,"data":"-- Generating done (0.2s)\n"}
+,{"stream_name":"stdout","time":176.102711581,"data":"-- Generating done (0.2s)\n"}
+,{"stream_name":"stdout","time":176.102733497,"data":"build sd.cpp rc: 1\n"}
+,{"stream_name":"stdout","time":176.103887297,"data":"sin pesos o sin binario: no se inicia motor GPU\n"}
+,{"stream_name":"stdout","time":176.104828806,"data":"== 5 · RENDER MEDIDO (estimado vs medido por plano) ==\n"}
+,{"stream_name":"stdout","time":176.104847615,"data":"SIN RENDER GPU REAL: no se fabrican metricas medidas.\n"}
+,{"stream_name":"stdout","time":176.105877124,"data":"== 6 · TELEMETRIA Y CALIBRACION ==\n"}
+,{"stream_name":"stdout","time":176.105893179,"data":"LISTO · pega el bloque CALIBRACION_JSONL en el chat o en la caja de Importar telemetria del Studio.\n"}
+,{"stream_name":"stderr","time":176.107199864,"data":"CMake Error at CMakeLists.txt:451 (target_link_libraries):\n"}
+,{"stream_name":"stderr","time":176.107216654,"data":"  Target \"stable-diffusion\" links to:\n"}
+,{"stream_name":"stderr","time":176.107221406,"data":"\n"}
+,{"stream_name":"stderr","time":176.107225846,"data":"    CUDA::cuda_driver\n"}
+,{"stream_name":"stderr","time":176.107229877,"data":"\n"}
+,{"stream_name":"stderr","time":176.107234029,"data":"  but the target was not found.  Possible reasons include:\n"}
+,{"stream_name":"stderr","time":176.107238234,"data":"\n"}
+,{"stream_name":"stderr","time":176.107242466,"data":"    * There is a typo in the target name.\n"}
+,{"stream_name":"stderr","time":176.107246573,"data":"    * A find_package call is missing for an IMPORTED target.\n"}
+,{"stream_name":"stderr","time":176.107263387,"data":"    * An ALIAS target is missing.\n"}
+,{"stream_name":"stderr","time":176.107267691,"data":"\n"}
+,{"stream_name":"stderr","time":176.107271255,"data":"\n"}
+,{"stream_name":"stderr","time":176.107275042,"data":"\n"}
+,{"stream_name":"stderr","time":176.107279111,"data":"CMake Error at ggml/src/ggml-cuda/CMakeLists.txt:187 (target_link_libraries):\n"}
+,{"stream_name":"stderr","time":176.107283699,"data":"  Target \"ggml-cuda\" links to:\n"}
+,{"stream_name":"stderr","time":176.107287419,"data":"\n"}
+,{"stream_name":"stderr","time":176.107290952,"data":"    CUDA::cuda_driver\n"}
+,{"stream_name":"stderr","time":176.107296309,"data":"\n"}
+,{"stream_name":"stderr","time":176.107304331,"data":"  but the target was not found.  Possible reasons include:\n"}
+,{"stream_name":"stderr","time":176.107307245,"data":"\n"}
+,{"stream_name":"stderr","time":176.107309634,"data":"    * There is a typo in the target name.\n"}
+,{"stream_name":"stderr","time":176.107312138,"data":"    * A find_package call is missing for an IMPORTED target.\n"}
+,{"stream_name":"stderr","time":176.107314765,"data":"    * An ALIAS target is missing.\n"}
+,{"stream_name":"stderr","time":176.107317248,"data":"\n"}
+,{"stream_name":"stderr","time":176.107319699,"data":"\n"}
+,{"stream_name":"stderr","time":176.107322041,"data":"\n"}
+,{"stream_name":"stderr","time":176.107324535,"data":"CMake Generate step failed.  Build files cannot be regenerated correctly.\n"}
+,{"stream_name":"stderr","time":176.107327099,"data":"\n"}
+,{"stream_name":"stderr","time":176.107329499,"data":"CMake Error at CMakeLists.txt:451 (target_link_libraries):\n"}
+,{"stream_name":"stderr","time":176.107332024,"data":"  Target \"stable-diffusion\" links to:\n"}
+,{"stream_name":"stderr","time":176.10733466,"data":"\n"}
+,{"stream_name":"stderr","time":176.107337033,"data":"    CUDA::cuda_driver\n"}
+,{"stream_name":"stderr","time":176.107342928,"data":"\n"}
+,{"stream_name":"stderr","time":176.107345337,"data":"  but the target was not found.  Possible reasons include:\n"}
+,{"stream_name":"stderr","time":176.107347951,"data":"\n"}
+,{"stream_name":"stderr","time":176.107350345,"data":"    * There is a typo in the target name.\n"}
+,{"stream_name":"stderr","time":176.107352876,"data":"    * A find_package call is missing for an IMPORTED target.\n"}
+,{"stream_name":"stderr","time":176.107355491,"data":"    * An ALIAS target is missing.\n"}
+,{"stream_name":"stderr","time":176.107390776,"data":"\n"}
+,{"stream_name":"stderr","time":176.107398696,"data":"\n"}
+,{"stream_name":"stderr","time":176.107403211,"data":"\n"}
+,{"stream_name":"stderr","time":176.107407329,"data":"CMake Error at ggml/src/ggml-cuda/CMakeLists.txt:187 (target_link_libraries):\n"}
+,{"stream_name":"stderr","time":176.107411746,"data":"  Target \"ggml-cuda\" links to:\n"}
+,{"stream_name":"stderr","time":176.107415529,"data":"\n"}
+,{"stream_name":"stderr","time":176.107418994,"data":"    CUDA::cuda_driver\n"}
+,{"stream_name":"stderr","time":176.107423085,"data":"\n"}
+,{"stream_name":"stderr","time":176.107427025,"data":"  but the target was not found.  Possible reasons include:\n"}
+,{"stream_name":"stderr","time":176.107431176,"data":"\n"}
+,{"stream_name":"stderr","time":176.107434899,"data":"    * There is a typo in the target name.\n"}
+,{"stream_name":"stderr","time":176.107439354,"data":"    * A find_package call is missing for an IMPORTED target.\n"}
+,{"stream_name":"stderr","time":176.107443189,"data":"    * An ALIAS target is missing.\n"}
+,{"stream_name":"stderr","time":176.107446848,"data":"\n"}
+,{"stream_name":"stderr","time":176.107462691,"data":"\n"}
+,{"stream_name":"stderr","time":176.107466015,"data":"\n"}
+,{"stream_name":"stderr","time":176.107468463,"data":"CMake Generate step failed.  Build files cannot be regenerated correctly.\n"}
+,{"stream_name":"stderr","time":178.929741524,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":178.929770858,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":179.095922535,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":179.09594911,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":179.864801188,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":179.958698935,"data":"[NbConvertApp] Writing 119643 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":182.656564555,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":183.216557463,"data":"[NbConvertApp] Writing 414880 bytes to __results__.html\n"}
 ]
