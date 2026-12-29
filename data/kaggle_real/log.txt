@@ -1,80 +1,202 @@
-[{"stream_name":"stderr","time":8.315583092,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":8.315655305,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":8.315662285,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":8.315666028,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stderr","time":8.914074529,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":8.914113161,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":8.914117048,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":8.914119839,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stdout","time":10.076657138,"data":"HOLYai0wood CELDA v4.0 · binario CUDA12 precompilado · ultra gore a todo color\n"}
-,{"stream_name":"stdout","time":10.077486754,"data":"== A · AUDITORIA REAL DE HARDWARE (antes de asignar cualquier bloque) ==\n"}
-,{"stream_name":"stdout","time":10.077509399,"data":"$ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader\n"}
-,{"stream_name":"stdout","time":10.11364958,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
-,{"stream_name":"stdout","time":10.11367966,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
-,{"stream_name":"stdout","time":10.114511387,"data":"$ free -h\n"}
-,{"stream_name":"stdout","time":10.134981423,"data":"total        used        free      shared  buff/cache   available\n"}
-,{"stream_name":"stdout","time":10.135000651,"data":"Mem:            31Gi       1.2Gi        25Gi       1.8Mi       5.1Gi        30Gi\n"}
-,{"stream_name":"stdout","time":10.135005967,"data":"Swap:             0B          0B          0B\n"}
-,{"stream_name":"stdout","time":10.135784948,"data":"$ df -h .\n"}
-,{"stream_name":"stdout","time":10.139897466,"data":"Filesystem      Size  Used Avail Use% Mounted on\n"}
-,{"stream_name":"stdout","time":10.139914374,"data":"/dev/loop2       20G  132K   20G   1% /kaggle/working\n"}
-,{"stream_name":"stdout","time":10.140881465,"data":"$ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader,nounits\n"}
-,{"stream_name":"stdout","time":10.176613779,"data":"GPU=Tesla T4, 15360 | VRAM=15360 MB | RAM=32098 MB | DISCO_LIBRE=19970 MB\n"}
-,{"stream_name":"stdout","time":10.17875865,"data":"PERFIL AUTODETECTADO: local_high_vram\n"}
-,{"stream_name":"stdout","time":10.179621046,"data":"== 1 · REPO Y DEPENDENCIAS ==\n"}
-,{"stream_name":"stdout","time":10.179636185,"data":"$ git clone --branch arena/d26a3883-holyai0wood --single-branch https://github.com/MOVIECR/HOLYai0wood.git /kaggle/working/HOLYai0wood\n"}
-,{"stream_name":"stdout","time":11.316265953,"data":"$ /usr/bin/python3 -m pip install -q -r requirements.txt\n"}
-,{"stream_name":"stdout","time":14.495747308,"data":"== 2 · CONTRATO + AUDITORIA DE HUELLA ANTES DE DESCARGAR PESOS ==\n"}
-,{"stream_name":"stdout","time":14.495782666,"data":"modelo automatico: unsloth/MiniMax-H3-GGUF:Q2_K\n"}
-,{"stream_name":"stdout","time":14.496541552,"data":"estimado: VRAM 3650/24000 MB | RAM 7786/16000 MB | 202 ms/frame | estado=optimo\n"}
-,{"stream_name":"stdout","time":14.498253843,"data":"PLANOS=6 FRAMES=1356 | estimado VRAM/RAM=3650/7786 MB | 202 ms/frame | ~4.57 min | estado=optimo | costo=$0.00\n"}
-,{"stream_name":"stdout","time":14.69697502,"data":"== 3 · DESCARGAR PESOS EXACTOS DEL CHECKPOINT AUDITADO ==\n"}
-,{"stream_name":"stdout","time":15.437245286,"data":"repo: unsloth/MiniMax-H3-GGUF | quant: Q2_K | archivos: ['minimax_h3_fl2va_pruned-Q2_K.gguf', 'minimax_h3_fl2va_pruned-UD-Q2_K_XL.gguf', 'minimax_h3_ref2va_pruned-Q2_K.gguf', 'qwen3vl_32b_minimax_h3-Q2_K_M.gguf']\n"}
-,{"stream_name":"stderr","time":15.501842178,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
-,{"stream_name":"stderr","time":15.501883188,"data":"\n"}
-,{"stream_name":"stderr","time":15.501887958,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
-,{"stream_name":"stdout","time":149.703841853,"data":"pesos locales: /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/minimax_h3_fl2va_pruned-Q2_K.gguf /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/qwen3vl_32b_minimax_h3-Q2_K_M.gguf /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/vae/minimax_h3_video_vae_fp16.safetensors /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/vae/minimax_h3_audio_vae_fp32.safetensors\n"}
-,{"stream_name":"stdout","time":149.704800773,"data":"== 4 · sd-server CUDA12 (binario oficial precompilado, sin compilar) ==\n"}
-,{"stream_name":"stdout","time":149.704821197,"data":"descargando sd-server CUDA12 precompilado (sin compilar)...\n"}
-,{"stream_name":"stdout","time":149.705511413,"data":"$ curl -fL --retry 2 -o /kaggle/working/sdcpp_cuda12.zip https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1339-75c49f8/sd-master-75c49f8-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip\n"}
-,{"stream_name":"stdout","time":190.901966937,"data":"descarga binario rc: 0\n"}
-,{"stream_name":"stdout","time":198.577981747,"data":"sd-server precompilado: /kaggle/working/sdcpp_prebuilt/sd-server | libcudart: True\n"}
-,{"stream_name":"stdout","time":198.580347561,"data":"$ curl -s -m 1 http://127.0.0.1:8368/sdcpp/v1/capabilities\n"}
-,{"stream_name":"stdout","time":199.591340801,"data":"sd-server listo: False | pid: 260 | rc: 127 | log: /kaggle/working/sd_server.log\n"}
-,{"stream_name":"stdout","time":199.592365197,"data":"== sd_server.log (tail) ==\n"}
-,{"stream_name":"stdout","time":199.593256128,"data":"/kaggle/working/sdcpp_prebuilt/sd-server: error while loading shared libraries: /kaggle/working/sdcpp_prebuilt/libcudart.so.12: file too short\n"}
-,{"stream_name":"stdout","time":199.593282068,"data":"\n"}
-,{"stream_name":"stdout","time":199.594512385,"data":"== 5 · RENDER MEDIDO (estimado vs medido por plano) ==\n"}
-,{"stream_name":"stdout","time":199.59452857,"data":"SIN RENDER GPU REAL: no se fabrican metricas medidas.\n"}
-,{"stream_name":"stdout","time":199.601894255,"data":"== 6 · TELEMETRIA Y CALIBRACION ==\n"}
-,{"stream_name":"stderr","time":200.043639581,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":200.044304429,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":200.044320375,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=7200)\n"}
-,{"stream_name":"stderr","time":200.044326124,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":200.044343429,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
-,{"stream_name":"stderr","time":200.044346599,"data":"    raise_for_execution_errors(nb, output_path)\n"}
-,{"stream_name":"stderr","time":200.044348999,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":200.044351271,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
-,{"stream_name":"stderr","time":200.044353701,"data":"    raise error\n"}
-,{"stream_name":"stderr","time":200.044356065,"data":"papermill.exceptions.PapermillExecutionError: \n"}
-,{"stream_name":"stderr","time":200.044358358,"data":"---------------------------------------------------------------------------\n"}
-,{"stream_name":"stderr","time":200.04436071,"data":"Exception encountered at \"In [1]\":\n"}
-,{"stream_name":"stderr","time":200.044363048,"data":"---------------------------------------------------------------------------\n"}
-,{"stream_name":"stderr","time":200.044365431,"data":"RuntimeError                              Traceback (most recent call last)\n"}
-,{"stream_name":"stderr","time":200.044367715,"data":"/tmp/ipykernel_23/2804574271.py in \u003ccell line: 0\u003e()\n"}
-,{"stream_name":"stderr","time":200.044370117,"data":"    219     print(\"=== CALIBRACION_JSONL_FIN ===\", flush=True)\n"}
-,{"stream_name":"stderr","time":200.044372501,"data":"    220 if not engine_ok:\n"}
-,{"stream_name":"stderr","time":200.044375769,"data":"--\u003e 221     raise RuntimeError(\"SIN RENDER GPU REAL: sd-server no arranco; se marca ERROR a proposito para no fingir un exito vacio (revisar log de arriba)\")\n"}
-,{"stream_name":"stderr","time":200.044391421,"data":"    222 print(\"LISTO · pega el bloque CALIBRACION_JSONL en el chat o en la caja de Importar telemetria del Studio.\", flush=True)\n"}
-,{"stream_name":"stderr","time":200.04439689,"data":"\n"}
-,{"stream_name":"stderr","time":200.044400718,"data":"RuntimeError: SIN RENDER GPU REAL: sd-server no arranco; se marca ERROR a proposito para no fingir un exito vacio (revisar log de arriba)\n"}
-,{"stream_name":"stderr","time":200.044405156,"data":"\n"}
-,{"stream_name":"stderr","time":202.623766434,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":202.62379542,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":202.798327805,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":202.798352648,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":203.56599948,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
-,{"stream_name":"stderr","time":203.653037992,"data":"[NbConvertApp] Writing 116737 bytes to __notebook__.ipynb\n"}
-,{"stream_name":"stderr","time":206.423336263,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
-,{"stream_name":"stderr","time":207.191415494,"data":"[NbConvertApp] Writing 414243 bytes to __results__.html\n"}
+[{"stream_name":"stderr","time":8.314864995,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.314903963999999,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.314910157,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.314914453,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.939556715,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.939587453,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.939593863,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.939598206,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.122810046,"data":"HOLYai0wood CELDA v4.0 · binario CUDA12 precompilado · ultra gore a todo color\n"}
+,{"stream_name":"stdout","time":10.12365894,"data":"== A · AUDITORIA REAL DE HARDWARE (antes de asignar cualquier bloque) ==\n"}
+,{"stream_name":"stdout","time":10.123676913,"data":"$ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader\n"}
+,{"stream_name":"stdout","time":10.164239402,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":10.164259311,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":10.165106728,"data":"$ free -h\n"}
+,{"stream_name":"stdout","time":10.185377436,"data":"total        used        free      shared  buff/cache   available\n"}
+,{"stream_name":"stdout","time":10.185395683,"data":"Mem:            31Gi       1.3Gi        25Gi       1.8Mi       5.1Gi        30Gi\n"}
+,{"stream_name":"stdout","time":10.185400135,"data":"Swap:             0B          0B          0B\n"}
+,{"stream_name":"stdout","time":10.186185128,"data":"$ df -h .\n"}
+,{"stream_name":"stdout","time":10.19073415,"data":"Filesystem      Size  Used Avail Use% Mounted on\n"}
+,{"stream_name":"stdout","time":10.190749836,"data":"/dev/loop2       20G  132K   20G   1% /kaggle/working\n"}
+,{"stream_name":"stdout","time":10.19148935,"data":"$ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":10.224733327,"data":"GPU=Tesla T4, 15360 | VRAM=15360 MB | RAM=32098 MB | DISCO_LIBRE=19970 MB\n"}
+,{"stream_name":"stdout","time":10.225682688,"data":"PERFIL AUTODETECTADO: local_high_vram\n"}
+,{"stream_name":"stdout","time":10.226493664,"data":"== 1 · REPO Y DEPENDENCIAS ==\n"}
+,{"stream_name":"stdout","time":10.226509381,"data":"$ git clone --branch arena/d26a3883-holyai0wood --single-branch https://github.com/MOVIECR/HOLYai0wood.git /kaggle/working/HOLYai0wood\n"}
+,{"stream_name":"stdout","time":11.299071954,"data":"$ /usr/bin/python3 -m pip install -q -r requirements.txt\n"}
+,{"stream_name":"stdout","time":14.499382072,"data":"== 2 · CONTRATO + AUDITORIA DE HUELLA ANTES DE DESCARGAR PESOS ==\n"}
+,{"stream_name":"stdout","time":14.49941473,"data":"modelo automatico: unsloth/MiniMax-H3-GGUF:Q2_K\n"}
+,{"stream_name":"stdout","time":14.501360959,"data":"estimado: VRAM 3650/24000 MB | RAM 7786/16000 MB | 202 ms/frame | estado=optimo\n"}
+,{"stream_name":"stdout","time":14.502368724,"data":"PLANOS=6 FRAMES=1356 | estimado VRAM/RAM=3650/7786 MB | 202 ms/frame | ~4.57 min | estado=optimo | costo=$0.00\n"}
+,{"stream_name":"stdout","time":14.700447576,"data":"== 3 · DESCARGAR PESOS EXACTOS DEL CHECKPOINT AUDITADO ==\n"}
+,{"stream_name":"stdout","time":15.470770545,"data":"repo: unsloth/MiniMax-H3-GGUF | quant: Q2_K | archivos: ['minimax_h3_fl2va_pruned-Q2_K.gguf', 'minimax_h3_fl2va_pruned-UD-Q2_K_XL.gguf', 'minimax_h3_ref2va_pruned-Q2_K.gguf', 'qwen3vl_32b_minimax_h3-Q2_K_M.gguf']\n"}
+,{"stream_name":"stderr","time":15.560601563,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":15.560622106,"data":"\n"}
+,{"stream_name":"stderr","time":15.560627124,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":150.504582734,"data":"pesos locales: /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/minimax_h3_fl2va_pruned-Q2_K.gguf /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/qwen3vl_32b_minimax_h3-Q2_K_M.gguf /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/vae/minimax_h3_video_vae_fp16.safetensors /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/vae/minimax_h3_audio_vae_fp32.safetensors\n"}
+,{"stream_name":"stdout","time":150.505481915,"data":"== 4 · sd-server CUDA12 (binario oficial precompilado, sin compilar) ==\n"}
+,{"stream_name":"stdout","time":150.505501649,"data":"descargando sd-server CUDA12 precompilado (sin compilar)...\n"}
+,{"stream_name":"stdout","time":150.506251979,"data":"$ curl -fL --retry 2 -o /kaggle/working/sdcpp_cuda12.zip https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1339-75c49f8/sd-master-75c49f8-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip\n"}
+,{"stream_name":"stdout","time":179.829607042,"data":"descarga binario rc: 0\n"}
+,{"stream_name":"stdout","time":179.830680532,"data":"$ unzip -oq /kaggle/working/sdcpp_cuda12.zip -d /kaggle/working/sdcpp_prebuilt\n"}
+,{"stream_name":"stdout","time":194.200767646,"data":"zip extraido con unzip (symlinks OK)\n"}
+,{"stream_name":"stdout","time":194.203043079,"data":"sd-server precompilado: /kaggle/working/sdcpp_prebuilt/sd-server | libcudart: True\n"}
+,{"stream_name":"stdout","time":194.204025645,"data":"$ curl -s -m 1 http://127.0.0.1:8368/sdcpp/v1/capabilities\n"}
+,{"stream_name":"stdout","time":195.217749376,"data":"$ curl -s -m 1 http://127.0.0.1:8368/sdcpp/v1/capabilities\n"}
+,{"stream_name":"stdout","time":195.229369508,"data":"sd-server listo: True | pid: 248 | rc: None | log: /kaggle/working/sd_server.log\n"}
+,{"stream_name":"stdout","time":195.230106503,"data":"== 5 · RENDER MEDIDO (estimado vs medido por plano) ==\n"}
+,{"stream_name":"stdout","time":195.230124648,"data":"$ /usr/bin/python3 python/pipeline.py --contract guion_produccion.json --out guion_produccion.json --render --engine-url http://127.0.0.1:8368 --width 768 --height 448 --measure\n"}
+,{"stream_name":"stdout","time":3812.193925374,"data":",\n"}
+,{"stream_name":"stdout","time":3812.194643695,"data":"      \"elapsed_ms\": 602748,\n"}
+,{"stream_name":"stdout","time":3812.194660438,"data":"      \"preview\": false,\n"}
+,{"stream_name":"stdout","time":3812.194665575,"data":"      \"presupuesto_usado_usd\": 0.0,\n"}
+,{"stream_name":"stdout","time":3812.194670041,"data":"      \"cache_purged\": true,\n"}
+,{"stream_name":"stdout","time":3812.19467438,"data":"      \"purged_paths\": 1,\n"}
+,{"stream_name":"stdout","time":3812.194678661,"data":"      \"output\": \"sdcpp job timeout\"\n"}
+,{"stream_name":"stdout","time":3812.19468296,"data":"    },\n"}
+,{"stream_name":"stdout","time":3812.194694697,"data":"    {\n"}
+,{"stream_name":"stdout","time":3812.194698221,"data":"      \"proyecto_id\": \"romero_en_ruinas\",\n"}
+,{"stream_name":"stdout","time":3812.194701735,"data":"      \"plano_id\": 3,\n"}
+,{"stream_name":"stdout","time":3812.194704954,"data":"      \"frames\": 226,\n"}
+,{"stream_name":"stdout","time":3812.194708275,"data":"      \"status\": \"error\",\n"}
+,{"stream_name":"stdout","time":3812.194711734,"data":"      \"estimado\": {\n"}
+,{"stream_name":"stdout","time":3812.194715175,"data":"        \"vram_peak_mb\": 3650,\n"}
+,{"stream_name":"stdout","time":3812.194718639,"data":"        \"ram_peak_mb\": 7786,\n"}
+,{"stream_name":"stdout","time":3812.194721973,"data":"        \"ms_per_frame\": 202\n"}
+,{"stream_name":"stdout","time":3812.194725315,"data":"      },\n"}
+,{"stream_name":"stdout","time":3812.194728617,"data":"      \"medido\": {\n"}
+,{"stream_name":"stdout","time":3812.194732054,"data":"        \"vram_peak_mb\": 12615,\n"}
+,{"stream_name":"stdout","time":3812.194735534,"data":"        \"ram_peak_mb\": 0,\n"}
+,{"stream_name":"stdout","time":3812.194738929,"data":"        \"ms_per_frame\": null\n"}
+,{"stream_name":"stdout","time":3812.194742709,"data":"      },\n"}
+,{"stream_name":"stdout","time":3812.194746033,"data":"      \"delta\": {\n"}
+,{"stream_name":"stdout","time":3812.194749564,"data":"        \"vram_mb\": 8965,\n"}
+,{"stream_name":"stdout","time":3812.194752854,"data":"        \"ms_per_frame\": null\n"}
+,{"stream_name":"stdout","time":3812.194756354,"data":"      },\n"}
+,{"stream_name":"stdout","time":3812.19475969,"data":"      \"vram_peak_mb\": 3650,\n"}
+,{"stream_name":"stdout","time":3812.194763162,"data":"      \"ram_peak_mb\": 7786,\n"}
+,{"stream_name":"stdout","time":3812.194766549,"data":"      \"ms_per_frame\": 202,\n"}
+,{"stream_name":"stdout","time":3812.194769962,"data":"      \"elapsed_ms\": 602696,\n"}
+,{"stream_name":"stdout","time":3812.194773512,"data":"      \"preview\": false,\n"}
+,{"stream_name":"stdout","time":3812.194777004,"data":"      \"presupuesto_usado_usd\": 0.0,\n"}
+,{"stream_name":"stdout","time":3812.194780439,"data":"      \"cache_purged\": true,\n"}
+,{"stream_name":"stdout","time":3812.19478394,"data":"      \"purged_paths\": 1,\n"}
+,{"stream_name":"stdout","time":3812.194787362,"data":"      \"output\": \"sdcpp job timeout\"\n"}
+,{"stream_name":"stdout","time":3812.194791289,"data":"    },\n"}
+,{"stream_name":"stdout","time":3812.194794566,"data":"    {\n"}
+,{"stream_name":"stdout","time":3812.194798374,"data":"      \"proyecto_id\": \"romero_en_ruinas\",\n"}
+,{"stream_name":"stdout","time":3812.194801955,"data":"      \"plano_id\": 4,\n"}
+,{"stream_name":"stdout","time":3812.194805542,"data":"      \"frames\": 226,\n"}
+,{"stream_name":"stdout","time":3812.194809057,"data":"      \"status\": \"error\",\n"}
+,{"stream_name":"stdout","time":3812.194812575,"data":"      \"estimado\": {\n"}
+,{"stream_name":"stdout","time":3812.194816012,"data":"        \"vram_peak_mb\": 3650,\n"}
+,{"stream_name":"stdout","time":3812.194819556,"data":"        \"ram_peak_mb\": 7786,\n"}
+,{"stream_name":"stdout","time":3812.19482298,"data":"        \"ms_per_frame\": 202\n"}
+,{"stream_name":"stdout","time":3812.194826274,"data":"      },\n"}
+,{"stream_name":"stdout","time":3812.194829595,"data":"      \"medido\": {\n"}
+,{"stream_name":"stdout","time":3812.194833009,"data":"        \"vram_peak_mb\": 12615,\n"}
+,{"stream_name":"stdout","time":3812.194836233,"data":"        \"ram_peak_mb\": 0,\n"}
+,{"stream_name":"stdout","time":3812.194839557,"data":"        \"ms_per_frame\": null\n"}
+,{"stream_name":"stdout","time":3812.194846687,"data":"      },\n"}
+,{"stream_name":"stdout","time":3812.194850006,"data":"      \"delta\": {\n"}
+,{"stream_name":"stdout","time":3812.19485327,"data":"        \"vram_mb\": 8965,\n"}
+,{"stream_name":"stdout","time":3812.194856704,"data":"        \"ms_per_frame\": null\n"}
+,{"stream_name":"stdout","time":3812.19486008,"data":"      },\n"}
+,{"stream_name":"stdout","time":3812.194863332,"data":"      \"vram_peak_mb\": 3650,\n"}
+,{"stream_name":"stdout","time":3812.19486686,"data":"      \"ram_peak_mb\": 7786,\n"}
+,{"stream_name":"stdout","time":3812.194870397,"data":"      \"ms_per_frame\": 202,\n"}
+,{"stream_name":"stdout","time":3812.194873665,"data":"      \"elapsed_ms\": 602571,\n"}
+,{"stream_name":"stdout","time":3812.194876847,"data":"      \"preview\": false,\n"}
+,{"stream_name":"stdout","time":3812.194880109,"data":"      \"presupuesto_usado_usd\": 0.0,\n"}
+,{"stream_name":"stdout","time":3812.194883414,"data":"      \"cache_purged\": true,\n"}
+,{"stream_name":"stdout","time":3812.194886552,"data":"      \"purged_paths\": 1,\n"}
+,{"stream_name":"stdout","time":3812.194890135,"data":"      \"output\": \"sdcpp job timeout\"\n"}
+,{"stream_name":"stdout","time":3812.194893572,"data":"    },\n"}
+,{"stream_name":"stdout","time":3812.194896884,"data":"    {\n"}
+,{"stream_name":"stdout","time":3812.194900139,"data":"      \"proyecto_id\": \"romero_en_ruinas\",\n"}
+,{"stream_name":"stdout","time":3812.194903575,"data":"      \"plano_id\": 5,\n"}
+,{"stream_name":"stdout","time":3812.194907004,"data":"      \"frames\": 226,\n"}
+,{"stream_name":"stdout","time":3812.194910725,"data":"      \"status\": \"error\",\n"}
+,{"stream_name":"stdout","time":3812.194914398,"data":"      \"estimado\": {\n"}
+,{"stream_name":"stdout","time":3812.194918214,"data":"        \"vram_peak_mb\": 3650,\n"}
+,{"stream_name":"stdout","time":3812.194921822,"data":"        \"ram_peak_mb\": 7786,\n"}
+,{"stream_name":"stdout","time":3812.194925452,"data":"        \"ms_per_frame\": 202\n"}
+,{"stream_name":"stdout","time":3812.194928714,"data":"      },\n"}
+,{"stream_name":"stdout","time":3812.19493182,"data":"      \"medido\": {\n"}
+,{"stream_name":"stdout","time":3812.194935212,"data":"        \"vram_peak_mb\": 12615,\n"}
+,{"stream_name":"stdout","time":3812.194939442,"data":"        \"ram_peak_mb\": 0,\n"}
+,{"stream_name":"stdout","time":3812.194943131,"data":"        \"ms_per_frame\": null\n"}
+,{"stream_name":"stdout","time":3812.194946788,"data":"      },\n"}
+,{"stream_name":"stdout","time":3812.194950464,"data":"      \"delta\": {\n"}
+,{"stream_name":"stdout","time":3812.19495448,"data":"        \"vram_mb\": 8965,\n"}
+,{"stream_name":"stdout","time":3812.194958491,"data":"        \"ms_per_frame\": null\n"}
+,{"stream_name":"stdout","time":3812.194962244,"data":"      },\n"}
+,{"stream_name":"stdout","time":3812.194965727,"data":"      \"vram_peak_mb\": 3650,\n"}
+,{"stream_name":"stdout","time":3812.194969486,"data":"      \"ram_peak_mb\": 7786,\n"}
+,{"stream_name":"stdout","time":3812.194983902,"data":"      \"ms_per_frame\": 202,\n"}
+,{"stream_name":"stdout","time":3812.194987699,"data":"      \"elapsed_ms\": 602726,\n"}
+,{"stream_name":"stdout","time":3812.194990837,"data":"      \"preview\": false,\n"}
+,{"stream_name":"stdout","time":3812.19499404,"data":"      \"presupuesto_usado_usd\": 0.0,\n"}
+,{"stream_name":"stdout","time":3812.194997224,"data":"      \"cache_purged\": true,\n"}
+,{"stream_name":"stdout","time":3812.195000555,"data":"      \"purged_paths\": 1,\n"}
+,{"stream_name":"stdout","time":3812.195003788,"data":"      \"output\": \"sdcpp job timeout\"\n"}
+,{"stream_name":"stdout","time":3812.19501224,"data":"    },\n"}
+,{"stream_name":"stdout","time":3812.195015772,"data":"    {\n"}
+,{"stream_name":"stdout","time":3812.19501906,"data":"      \"proyecto_id\": \"romero_en_ruinas\",\n"}
+,{"stream_name":"stdout","time":3812.195022311,"data":"      \"plano_id\": 6,\n"}
+,{"stream_name":"stdout","time":3812.195025553,"data":"      \"frames\": 226,\n"}
+,{"stream_name":"stdout","time":3812.195028855,"data":"      \"status\": \"error\",\n"}
+,{"stream_name":"stdout","time":3812.195032708,"data":"      \"estimado\": {\n"}
+,{"stream_name":"stdout","time":3812.195036165,"data":"        \"vram_peak_mb\": 3650,\n"}
+,{"stream_name":"stdout","time":3812.195039449,"data":"        \"ram_peak_mb\": 7786,\n"}
+,{"stream_name":"stdout","time":3812.195074579,"data":"        \"ms_per_frame\": 202\n"}
+,{"stream_name":"stdout","time":3812.195078262,"data":"      },\n"}
+,{"stream_name":"stdout","time":3812.19508171,"data":"      \"medido\": {\n"}
+,{"stream_name":"stdout","time":3812.195084875,"data":"        \"vram_peak_mb\": 12615,\n"}
+,{"stream_name":"stdout","time":3812.195088136,"data":"        \"ram_peak_mb\": 0,\n"}
+,{"stream_name":"stdout","time":3812.195091555,"data":"        \"ms_per_frame\": null\n"}
+,{"stream_name":"stdout","time":3812.195094627,"data":"      },\n"}
+,{"stream_name":"stdout","time":3812.195098039,"data":"      \"delta\": {\n"}
+,{"stream_name":"stdout","time":3812.195102011,"data":"        \"vram_mb\": 8965,\n"}
+,{"stream_name":"stdout","time":3812.195105196,"data":"        \"ms_per_frame\": null\n"}
+,{"stream_name":"stdout","time":3812.195108683,"data":"      },\n"}
+,{"stream_name":"stdout","time":3812.195112217,"data":"      \"vram_peak_mb\": 3650,\n"}
+,{"stream_name":"stdout","time":3812.195115657,"data":"      \"ram_peak_mb\": 7786,\n"}
+,{"stream_name":"stdout","time":3812.195119057,"data":"      \"ms_per_frame\": 202,\n"}
+,{"stream_name":"stdout","time":3812.195122585,"data":"      \"elapsed_ms\": 602667,\n"}
+,{"stream_name":"stdout","time":3812.195126305,"data":"      \"preview\": false,\n"}
+,{"stream_name":"stdout","time":3812.19512979,"data":"      \"presupuesto_usado_usd\": 0.0,\n"}
+,{"stream_name":"stdout","time":3812.195133062,"data":"      \"cache_purged\": true,\n"}
+,{"stream_name":"stdout","time":3812.195136437,"data":"      \"purged_paths\": 1,\n"}
+,{"stream_name":"stdout","time":3812.195139715,"data":"      \"output\": \"sdcpp job timeout\"\n"}
+,{"stream_name":"stdout","time":3812.195143219,"data":"    }\n"}
+,{"stream_name":"stdout","time":3812.195146367,"data":"  ],\n"}
+,{"stream_name":"stdout","time":3812.195149651,"data":"  \"telemetria\": \"guion_produccion.telemetria.jsonl\"\n"}
+,{"stream_name":"stdout","time":3812.195153156,"data":"}\n"}
+,{"stream_name":"stdout","time":3812.195156325,"data":"\n"}
+,{"stream_name":"stdout","time":3812.195160274,"data":"== 6 · TELEMETRIA Y CALIBRACION ==\n"}
+,{"stream_name":"stdout","time":3812.195164415,"data":"plano 1: error | estimado {'vram_peak_mb': 3650, 'ram_peak_mb': 7786, 'ms_per_frame': 202} | medido {'vram_peak_mb': 12605, 'ram_peak_mb': 45, 'ms_per_frame': None} | delta {'vram_mb': 8955, 'ms_per_frame': None}\n"}
+,{"stream_name":"stdout","time":3812.195810792,"data":"plano 2: error | estimado {'vram_peak_mb': 3650, 'ram_peak_mb': 7786, 'ms_per_frame': 202} | medido {'vram_peak_mb': 12605, 'ram_peak_mb': 12, 'ms_per_frame': None} | delta {'vram_mb': 8955, 'ms_per_frame': None}\n"}
+,{"stream_name":"stdout","time":3812.196526541,"data":"plano 3: error | estimado {'vram_peak_mb': 3650, 'ram_peak_mb': 7786, 'ms_per_frame': 202} | medido {'vram_peak_mb': 12615, 'ram_peak_mb': 0, 'ms_per_frame': None} | delta {'vram_mb': 8965, 'ms_per_frame': None}\n"}
+,{"stream_name":"stdout","time":3812.197354686,"data":"plano 4: error | estimado {'vram_peak_mb': 3650, 'ram_peak_mb': 7786, 'ms_per_frame': 202} | medido {'vram_peak_mb': 12615, 'ram_peak_mb': 0, 'ms_per_frame': None} | delta {'vram_mb': 8965, 'ms_per_frame': None}\n"}
+,{"stream_name":"stdout","time":3812.198262076,"data":"plano 5: error | estimado {'vram_peak_mb': 3650, 'ram_peak_mb': 7786, 'ms_per_frame': 202} | medido {'vram_peak_mb': 12615, 'ram_peak_mb': 0, 'ms_per_frame': None} | delta {'vram_mb': 8965, 'ms_per_frame': None}\n"}
+,{"stream_name":"stdout","time":3812.199094314,"data":"plano 6: error | estimado {'vram_peak_mb': 3650, 'ram_peak_mb': 7786, 'ms_per_frame': 202} | medido {'vram_peak_mb': 12615, 'ram_peak_mb': 0, 'ms_per_frame': None} | delta {'vram_mb': 8965, 'ms_per_frame': None}\n"}
+,{"stream_name":"stdout","time":3812.199926668,"data":"$ /usr/bin/python3 scripts/receive_telemetry.py --inputs guion_produccion.telemetria.jsonl\n"}
+,{"stream_name":"stdout","time":3812.492291379,"data":"=== CALIBRACION_JSONL_INICIO (copia todo hasta FIN) ===\n"}
+,{"stream_name":"stdout","time":3812.493221735,"data":"{\"proyecto_id\": \"romero_en_ruinas\", \"plano_id\": 1, \"frames\": 226, \"status\": \"error\", \"estimado\": {\"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202}, \"medido\": {\"vram_peak_mb\": 12605, \"ram_peak_mb\": 45, \"ms_per_frame\": null}, \"delta\": {\"vram_mb\": 8955, \"ms_per_frame\": null}, \"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202, \"elapsed_ms\": 602956, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1}\n"}
+,{"stream_name":"stdout","time":3812.493245105,"data":"{\"proyecto_id\": \"romero_en_ruinas\", \"plano_id\": 2, \"frames\": 226, \"status\": \"error\", \"estimado\": {\"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202}, \"medido\": {\"vram_peak_mb\": 12605, \"ram_peak_mb\": 12, \"ms_per_frame\": null}, \"delta\": {\"vram_mb\": 8955, \"ms_per_frame\": null}, \"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202, \"elapsed_ms\": 602748, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1}\n"}
+,{"stream_name":"stdout","time":3812.493252494,"data":"{\"proyecto_id\": \"romero_en_ruinas\", \"plano_id\": 3, \"frames\": 226, \"status\": \"error\", \"estimado\": {\"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202}, \"medido\": {\"vram_peak_mb\": 12615, \"ram_peak_mb\": 0, \"ms_per_frame\": null}, \"delta\": {\"vram_mb\": 8965, \"ms_per_frame\": null}, \"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202, \"elapsed_ms\": 602696, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1}\n"}
+,{"stream_name":"stdout","time":3812.493259269,"data":"{\"proyecto_id\": \"romero_en_ruinas\", \"plano_id\": 4, \"frames\": 226, \"status\": \"error\", \"estimado\": {\"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202}, \"medido\": {\"vram_peak_mb\": 12615, \"ram_peak_mb\": 0, \"ms_per_frame\": null}, \"delta\": {\"vram_mb\": 8965, \"ms_per_frame\": null}, \"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202, \"elapsed_ms\": 602571, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1}\n"}
+,{"stream_name":"stdout","time":3812.493266465,"data":"{\"proyecto_id\": \"romero_en_ruinas\", \"plano_id\": 5, \"frames\": 226, \"status\": \"error\", \"estimado\": {\"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202}, \"medido\": {\"vram_peak_mb\": 12615, \"ram_peak_mb\": 0, \"ms_per_frame\": null}, \"delta\": {\"vram_mb\": 8965, \"ms_per_frame\": null}, \"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202, \"elapsed_ms\": 602726, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1}\n"}
+,{"stream_name":"stdout","time":3812.493282322,"data":"{\"proyecto_id\": \"romero_en_ruinas\", \"plano_id\": 6, \"frames\": 226, \"status\": \"error\", \"estimado\": {\"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202}, \"medido\": {\"vram_peak_mb\": 12615, \"ram_peak_mb\": 0, \"ms_per_frame\": null}, \"delta\": {\"vram_mb\": 8965, \"ms_per_frame\": null}, \"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202, \"elapsed_ms\": 602667, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1}\n"}
+,{"stream_name":"stdout","time":3812.494415524,"data":"=== CALIBRACION_JSONL_FIN ===\n"}
+,{"stream_name":"stdout","time":3812.495002476,"data":"LISTO · pega el bloque CALIBRACION_JSONL en el chat o en la caja de Importar telemetria del Studio.\n"}
+,{"stream_name":"stderr","time":3817.750968891,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3817.75100111,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3818.008174807,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3818.008204774,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3819.142247624,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3819.230381094,"data":"[NbConvertApp] Writing 125348 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3821.807702794,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3822.608853205,"data":"[NbConvertApp] Writing 426021 bytes to __results__.html\n"}
 ]
