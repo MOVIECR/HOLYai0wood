@@ -12,6 +12,11 @@ on:
         required: true
         default: 'andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2'
         type: string
+      guardar_en_rama:
+        description: 'Meter el cortometraje ensamblado en la rama (false = solo artefacto, para pruebas)'
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -89,6 +94,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Guardar el cortometraje en la rama
+        if: ${{ inputs.guardar_en_rama }}
         run: |
           set -euo pipefail
           git config user.name "holyai0wood-bot"
