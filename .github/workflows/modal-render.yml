@@ -84,9 +84,19 @@ jobs:
           echo "TOKEN_CONFIGURADO=true"
 
       - name: Render MiniMax-H3 en Modal (GPU ${{ inputs.gpu }})
+        id: render
         env:
           MODAL_PROFILE: tramitepara-lang
-        run: python3 scripts/modal_h3.py --run --gpu "${{ inputs.gpu }}" --max-planos "${{ inputs.max_planos }}" --guion "${{ inputs.guion }}" --max-usd "${{ inputs.max_usd }}"
+        run: |
+          set +e
+          python3 scripts/modal_h3.py --run --gpu "${{ inputs.gpu }}" --max-planos "${{ inputs.max_planos }}" --guion "${{ inputs.guion }}" --max-usd "${{ inputs.max_usd }}" 2>&1 | tee /tmp/render.log
+          rc=${PIPESTATUS[0]}
+          echo "result=rc=$rc $(sed -E 's/(ak-|as-)[A-Za-z0-9_-]+/***/g' /tmp/render.log | tail -c 700 | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          exit $rc
+
+      - name: "DIAG_RENDER => ${{ steps.render.outputs.result }}"
+        if: always()
+        run: echo diag
 
       - name: Subir artefacto (MP4 + telemetría + calibración)
         if: always()
