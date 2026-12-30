@@ -69,7 +69,7 @@ def plan(guion: dict, gpu: str = "L4", max_planos: int = 0) -> dict:
     if gpu not in GPU_PRECIO_S:
         raise ValueError(f"GPU no soportada: {gpu} (usa {sorted(GPU_PRECIO_S)})")
     escenas = (guion.get("escenas") or [])[:max_planos] if max_planos and max_planos > 0 else (guion.get("escenas") or [])
-    frames = [round(float(e.get("duracion_segundos", 10)) * FPS) for e in escenas]
+    frames = [17 * max(0, (round(float(e.get("duracion_segundos", 10)) * FPS) - 5) // 17) + 5 for e in escenas]
     total_frames = sum(frames)
     horas_gpu = total_frames * MS_FRAME_ESTIMADO / 3_600_000
     costo_gpu = horas_gpu * 3600 * GPU_PRECIO_S[gpu]
@@ -252,7 +252,8 @@ def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str, max_usd: floa
         registros = []
         segundos_gpu_acum = 0.0
         for escena in guion.get("escenas") or []:
-            frames = round(float(escena.get("duracion_segundos", 10)) * FPS)
+            _n = round(float(escena.get("duracion_segundos", 10)) * FPS)
+            frames = 17 * max(0, (_n - 5) // 17) + 5  # reticula H3 17k+5 (como pipeline.py)
             if max_usd and max_usd > 0:
                 _ok = sum(1 for r in registros if r.get("status") == "ok")
                 _est_s = (segundos_gpu_acum / _ok) if _ok else frames * MS_FRAME_ESTIMADO / 1000
