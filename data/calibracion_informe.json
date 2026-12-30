@@ -1,19 +1,19 @@
 {
-  "recibido_utc": "2026-12-30T13:50:47.304035+00:00",
+  "recibido_utc": "2026-12-30T16:31:04.928921+00:00",
   "fuentes": [
-    "data/kaggle_real/guion_produccion.telemetria.jsonl"
+    "/home/runner/work/HOLYai0wood/HOLYai0wood/data/modal_real/telemetria.jsonl"
   ],
-  "registros_leidos": 10,
-  "registros_reales": 10,
+  "registros_leidos": 1,
+  "registros_reales": 1,
   "calibracion": {
     "calibrado": true,
-    "muestras": 10,
-    "muestras_vram": 10,
-    "muestras_ms": 10,
-    "vram_scale": 2.2303,
-    "ms_scale": 24.0408,
-    "delta_medio_vram_mb": 7179.8,
-    "delta_medio_ms_per_frame": 6818.9,
+    "muestras": 1,
+    "muestras_vram": 0,
+    "muestras_ms": 1,
+    "vram_scale": null,
+    "ms_scale": 110.0446,
+    "delta_medio_vram_mb": null,
+    "delta_medio_ms_per_frame": 22027,
     "presupuesto_usado_usd": 0.0
   },
   "por_plano": [
@@ -21,158 +21,14 @@
       "plano_id": 1,
       "status": "ok",
       "estimado": {
-        "vram_peak_mb": 5674,
-        "ram_peak_mb": 11790,
-        "ms_per_frame": 294
-      },
-      "medido": {
-        "vram_peak_mb": 12675,
-        "ram_peak_mb": 45,
-        "ms_per_frame": 7158
-      },
-      "sintetico": false,
-      "concept_cpu": false
-    },
-    {
-      "plano_id": 2,
-      "status": "ok",
-      "estimado": {
-        "vram_peak_mb": 5674,
-        "ram_peak_mb": 11790,
-        "ms_per_frame": 294
-      },
-      "medido": {
-        "vram_peak_mb": 12647,
-        "ram_peak_mb": 276,
-        "ms_per_frame": 7076
-      },
-      "sintetico": false,
-      "concept_cpu": false
-    },
-    {
-      "plano_id": 3,
-      "status": "ok",
-      "estimado": {
-        "vram_peak_mb": 5674,
-        "ram_peak_mb": 11790,
-        "ms_per_frame": 294
-      },
-      "medido": {
-        "vram_peak_mb": 12645,
-        "ram_peak_mb": 0,
-        "ms_per_frame": 7066
-      },
-      "sintetico": false,
-      "concept_cpu": false
-    },
-    {
-      "plano_id": 4,
-      "status": "ok",
-      "estimado": {
-        "vram_peak_mb": 5674,
-        "ram_peak_mb": 11790,
-        "ms_per_frame": 294
-      },
-      "medido": {
-        "vram_peak_mb": 12655,
-        "ram_peak_mb": 0,
-        "ms_per_frame": 7103
-      },
-      "sintetico": false,
-      "concept_cpu": false
-    },
-    {
-      "plano_id": 5,
-      "status": "ok",
-      "estimado": {
-        "vram_peak_mb": 5674,
-        "ram_peak_mb": 11790,
-        "ms_per_frame": 294
-      },
-      "medido": {
-        "vram_peak_mb": 12667,
-        "ram_peak_mb": 0,
-        "ms_per_frame": 7058
-      },
-      "sintetico": false,
-      "concept_cpu": false
-    },
-    {
-      "plano_id": 6,
-      "status": "ok",
-      "estimado": {
-        "vram_peak_mb": 5674,
-        "ram_peak_mb": 11790,
-        "ms_per_frame": 294
-      },
-      "medido": {
-        "vram_peak_mb": 12655,
-        "ram_peak_mb": 0,
-        "ms_per_frame": 7070
-      },
-      "sintetico": false,
-      "concept_cpu": false
-    },
-    {
-      "plano_id": 7,
-      "status": "ok",
-      "estimado": {
-        "vram_peak_mb": 5674,
-        "ram_peak_mb": 11790,
-        "ms_per_frame": 294
-      },
-      "medido": {
-        "vram_peak_mb": 12651,
-        "ram_peak_mb": 53,
-        "ms_per_frame": 7052
-      },
-      "sintetico": false,
-      "concept_cpu": false
-    },
-    {
-      "plano_id": 8,
-      "status": "ok",
-      "estimado": {
-        "vram_peak_mb": 5674,
-        "ram_peak_mb": 11790,
-        "ms_per_frame": 294
-      },
-      "medido": {
-        "vram_peak_mb": 12649,
-        "ram_peak_mb": 7,
-        "ms_per_frame": 7042
-      },
-      "sintetico": false,
-      "concept_cpu": false
-    },
-    {
-      "plano_id": 9,
-      "status": "ok",
-      "estimado": {
-        "vram_peak_mb": 5674,
-        "ram_peak_mb": 11790,
-        "ms_per_frame": 294
-      },
-      "medido": {
-        "vram_peak_mb": 12665,
-        "ram_peak_mb": 0,
-        "ms_per_frame": 7053
-      },
-      "sintetico": false,
-      "concept_cpu": false
-    },
-    {
-      "plano_id": 1,
-      "status": "ok",
-      "estimado": {
-        "vram_peak_mb": 3650,
-        "ram_peak_mb": 7786,
+        "vram_peak_mb": null,
+        "ram_peak_mb": null,
         "ms_per_frame": 202
       },
       "medido": {
-        "vram_peak_mb": 12605,
-        "ram_peak_mb": 45,
-        "ms_per_frame": 7359
+        "vram_peak_mb": null,
+        "ram_peak_mb": null,
+        "ms_per_frame": 22229
       },
       "sintetico": false,
       "concept_cpu": false
