@@ -38,6 +38,16 @@ on:
         required: true
         default: '3'
         type: string
+      modal_token_id:
+        description: 'Token ID Modal (respaldo si no hay Secrets; visible en la pagina del run)'
+        required: false
+        default: ''
+        type: string
+      modal_token_secret:
+        description: 'Token Secret Modal (respaldo si no hay Secrets; visible en la pagina del run)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -59,8 +69,8 @@ jobs:
 
       - name: Configurar token Modal (desde Secrets, nunca en logs)
         env:
-          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
-          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          MODAL_TOKEN_ID: ${{ inputs.modal_token_id || secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ inputs.modal_token_secret || secrets.MODAL_TOKEN_SECRET }}
         run: |
           set -euo pipefail
           if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then

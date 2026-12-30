@@ -239,7 +239,7 @@ def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str, max_usd: floa
                 "prompt": escena.get("prompt_visual", ""),
                 "width": ANCHO, "height": ALTO, "seed": -1,
                 "video_frames": frames, "fps": FPS,
-                "sample_params": {"sample_method": "euler", "sample_steps": PASOS,
+                "sample_params": {"sample_method": "euler", "sample_steps": int((guion.get("configuracion_hardware") or {}).get("pasos_inferencia", PASOS)),
                                   "guidance": {"txt_cfg": 1.0}},
             }
             t0 = time.perf_counter()
