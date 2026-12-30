@@ -324,25 +324,25 @@ def build_app():
     vol = modal.Volume.from_name(VOL_NOMBRE, create_if_missing=True)
     app = modal.App("holyai0wood-h3", image=image)
 
-    @app.function(volumes={VOL_PATH: vol}, timeout=3600)
+    @app.function(volumes={VOL_PATH: vol}, timeout=3600, serialized=True)
     def preparar_pesos() -> dict:
         inv = preparar_en_volumen(Path(VOL_PATH))
         vol.commit()
         return inv
 
-    @app.function(volumes={VOL_PATH: vol}, timeout=21600, memory=16384, gpu="L4")
+    @app.function(volumes={VOL_PATH: vol}, timeout=21600, memory=16384, gpu="L4", serialized=True)
     def renderizar_l4(guion: dict, max_usd: float = 0.0) -> list:
         regs = renderizar_en_volumen(Path(VOL_PATH), guion, "L4", max_usd)
         vol.commit()
         return regs
 
-    @app.function(volumes={VOL_PATH: vol}, timeout=21600, memory=16384, gpu="T4")
+    @app.function(volumes={VOL_PATH: vol}, timeout=21600, memory=16384, gpu="T4", serialized=True)
     def renderizar_t4(guion: dict, max_usd: float = 0.0) -> list:
         regs = renderizar_en_volumen(Path(VOL_PATH), guion, "T4", max_usd)
         vol.commit()
         return regs
 
-    @app.function(volumes={VOL_PATH: vol}, timeout=300)
+    @app.function(volumes={VOL_PATH: vol}, timeout=300, serialized=True)
     def leer_salida(nombre: str) -> str:
         return base64.b64encode((Path(VOL_PATH) / "out" / nombre).read_bytes()).decode("ascii")
 
