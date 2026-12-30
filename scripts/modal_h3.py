@@ -242,6 +242,9 @@ def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str, max_usd: floa
                 "sample_params": {"sample_method": "euler", "sample_steps": int((guion.get("configuracion_hardware") or {}).get("pasos_inferencia", PASOS)),
                                   "guidance": {"txt_cfg": 1.0}},
             }
+            _fs = (guion.get("configuracion_hardware") or {}).get("flow_shift")
+            if _fs is not None:
+                payload["sample_params"]["flow_shift"] = float(_fs)
             t0 = time.perf_counter()
             try:
                 resp = _post_json("http://127.0.0.1:8368/sdcpp/v1/vid_gen", payload)
