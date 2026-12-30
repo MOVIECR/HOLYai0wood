@@ -383,15 +383,16 @@ def main(argv=None) -> int:
         return 2
 
     _app, preparar_pesos, renderizar, leer_salida = build_app()
-    _log("== Modal: preparar pesos (CPU -> Volumen) ==")
-    print(json.dumps(preparar_pesos.remote(), ensure_ascii=False)[:800])
-    _log(f"== Modal: render GPU {args.gpu} ==")
-    registros = renderizar[args.gpu].remote(guion, args.max_usd)
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
-    for reg in registros:
-        nombre = f"shot_{int(reg['plano_id']):02d}.mp4"
-        (out / nombre).write_bytes(base64.b64decode(leer_salida.remote(nombre)))
+    with _app.run():
+        _log("== Modal: preparar pesos (CPU -> Volumen) ==")
+        print(json.dumps(preparar_pesos.remote(), ensure_ascii=False)[:800])
+        _log(f"== Modal: render GPU {args.gpu} ==")
+        registros = renderizar[args.gpu].remote(guion, args.max_usd)
+        out = Path(args.out)
+        out.mkdir(parents=True, exist_ok=True)
+        for reg in registros:
+            nombre = f"shot_{int(reg['plano_id']):02d}.mp4"
+            (out / nombre).write_bytes(base64.b64decode(leer_salida.remote(nombre)))
     tel = out / "telemetria.jsonl"
     tel.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in registros), encoding="utf-8")
     r = subprocess.run([sys.executable, "scripts/receive_telemetry.py", "--inputs", str(tel)],
