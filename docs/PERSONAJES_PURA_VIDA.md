@@ -84,6 +84,16 @@ Decenas suben por la cuesta entre cafetales y neblina (**cientos al amanecer**).
 
 ## Estilo: Kubrick + Coppola × Romero
 
+> **REGLA DE PRODUCCIÓN — HIPERREALISTA Y MUY COSTARRICENSE.** Todo plano y todo prompt
+> (en `data/personajes_pura_vida.json` y `guion_pura_vida.json`) lleva fotorrealismo
+> fotográfico 35mm: poros, gotas de lluvia reales, ropa empapada pesada — **cero caricatura,
+> cero anime, cero piel de plástico**. Y la locación es la soda típica tica de verdad:
+> mostrador de fórmica, cocina abierta con vapor, café chorreado en bolsita y jarro de aluminio,
+> botella de Lizano en la mesa, olla de presión, rótulo pintado a mano «SODA EL MIRADOR
+> DEL ZURQUÍ», techo de lata bajo la lluvia, cafetales y neblina del Zurquí, carretera mojada
+> hacia San José. El guiso es tico (gallo pinto, casado, plátano maduro) y el habla también
+> (presa, pinto, chorreado, pura vida).
+
 - **Kubrick:** plano secuencia Steadicam cocina→ventanal sin corte; simetría de un punto de fuga en el salón; contrapicado 360° en el asedio; plano final matemático al amanecer.
 - **Coppola:** el **guiso** como banquete coral — casado completo, gallo pinto, plátanos maduros, salsa Lizano «elixir de los dioses ticos», café chorreado — última cena alrededor de la mesa de madera, vapor contra neón rojo.
 - **Romero:** asedio y barricada, sátira social tica: los muertos caminan en círculos **como en la presa del viernes**, sin saber para dónde van. Juicio final, versión tropical.

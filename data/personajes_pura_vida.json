@@ -3,7 +3,7 @@
   "escrito_dirigido_por": "George A. Romero & Quentin Tarantino (boceto del usuario, dic 2026)",
   "ubicacion": "Una soda de carretera en las montañas del Zurquí, Heredia, Costa Rica",
   "genero": "Terror gore / crimen / sátira tropical",
-  "casting_global": "Todos los humanos son modelos y modelos costarricenses adultos, de presencia cinematográfica: fenotipos diversos del país (mestizo del Valle Central, afrocaribeño de Limón, rasgos indígenas borucas, rubio de Escazú), piel mojada por la lluvia de montaña, glamour de editorial mezclado con barro, pólvora y sangre. Nada de maniquíes de catálogo: personas hermosas en el fin del mundo. Todas las femeninas —humanas y zombis, hasta la señora— son hermosas y sexys, sin excepción.",
+  "casting_global": "Todos los humanos son modelos y modelos costarricenses adultos, de presencia cinematográfica: fenotipos diversos del país (mestizo del Valle Central, afrocaribeño de Limón, rasgos indígenas borucas, rubio de Escazú), piel mojada por la lluvia de montaña, glamour de editorial mezclado con barro, pólvora y sangre. Nada de maniquíes de catálogo: personas hermosas en el fin del mundo. Todas las femeninas —humanas y zombis, hasta la señora— son hermosas y sexys, sin excepción. Producción HIPERREALISTA y MUY COSTARRICENSE: soda típica del Zurqui (mostrador de formica, cocina abierta, chorreador de café, botella de Lizano, olla de presión, rótulo pintado a mano, techo de lata), cafetales y neblina de Heredia, habla y comida ticas; detalle fotografico real, cero caricatura, cero anime, cero piel de plastico.",
   "prohibido": "SIN blanco y negro. Ultra gore a todo color siempre.",
   "estilo": {
     "camara_kubrick_coppola": [
@@ -25,7 +25,18 @@
       "La plaga no es una huelga ni un bloqueo: es la fila eterna en la que siempre estuvimos",
       "Pura vida, maldita muerte: el saludo tico como epitafio"
     ],
-    "paleta": "rojo neón de cerveza, ámbar de cocina, verde café de la montaña, sangre arterial a todo color, dorado del maletín"
+    "paleta": "rojo neón de cerveza, ámbar de cocina, verde café de la montaña, sangre arterial a todo color, dorado del maletín",
+    "hiperrealismo": [
+      "Fotografia hiperrealista: grano de película 35mm, poros y gotas de lluvia reales en la piel, ropa empapada pesada",
+      "Cero dibujos animados, cero anime, cero CGI de plástico, cero piel perfecta de IA",
+      "Luz natural de soda de madrugada y neon rojo: nada de estudio bonito"
+    ],
+    "costa_rica_autentica": [
+      "Soda tipica tica: mostrador de formica, cocina abierta con vapor, chorreador de café en bolsita, jarro de aluminio",
+      "Gallo pinto, casado completo, plátano maduro frito, salsa Lizano en la mesa, tortillas y olla de presión",
+      "Zurqui de verdad: cafetales, neblina, carretera mojada a San José, techo de lata, rótulo pintado a mano SODA EL MIRADOR DEL ZURQUI",
+      "Habla tica en los diálogos: presa, pinto, chorreado, pura vida"
+    ]
   },
   "humanos": [
     {
@@ -47,7 +58,7 @@
         "¿Que vine hasta Centroamérica para arruinar un traje italiano?"
       ],
       "prompt_tag": "Vince_sicario_traje_negro_empapado",
-      "prompt_h3": "Handsome Costa Rican male model in his late 30s, tall, chiseled jaw, three-day salt-and-pepper stubble, wet slicked-back black hair dripping mountain rain, soaked black Italian suit over an open white shirt, muddy leather shoes, holding a chrome pistol, deadpan expression, ultra gore color palette, cinematic 35mm"
+      "prompt_h3": "Handsome Costa Rican male model in his late 30s, tall, chiseled jaw, three-day salt-and-pepper stubble, wet slicked-back black hair dripping mountain rain, soaked black Italian suit over an open white shirt, muddy leather shoes, holding a chrome pistol, deadpan expression, ultra gore color palette, cinematic 35mm, hand-painted SODA EL MIRADOR DEL ZURQUI sign and wet mountain road behind him, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     },
     {
       "id": "jules",
@@ -69,7 +80,7 @@
         "Ellos allá afuera caminan en círculos, devorándose unos a otros sin detenerse a pensar... igual que todos nosotros antes de que empezara esta pesadilla."
       ],
       "prompt_tag": "Jules_filosofo_calvo_cafe_chorreado",
-      "prompt_h3": "Handsome Afro-Caribbean Costa Rican male model from Limon, early 40s, bald gleaming head wet with rain, precisely trimmed beard, intense preacher gaze, soaked open black linen shirt, gold chain, steaming black coffee in a mug, waterlogged philosophy paperback under one arm, cinematic ultra gore color"
+      "prompt_h3": "Handsome Afro-Caribbean Costa Rican male model from Limon, early 40s, bald gleaming head wet with rain, precisely trimmed beard, intense preacher gaze, soaked open black linen shirt, gold chain, steaming black coffee in a mug, waterlogged philosophy paperback under one arm, cinematic ultra gore color, Costa Rican chorreador coffee bag dripping into an aluminum jug on a formica counter, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     },
     {
       "id": "dona_maria",
@@ -90,7 +101,7 @@
         "Muy bonito el sermón, muchacho. Pero aquí nadie sale vivo sin dejarme cinco mil colones por los casados."
       ],
       "prompt_tag": "DonaMaria_machete_delantal_floreado",
-      "prompt_h3": "Stunningly beautiful sexy mature Costa Rican woman model in her early 50s, former beauty queen of Heredia, elegant voluptuous beauty, wavy black hair with a silver streak, full red lips, low elegant neckline red blouse under a floral apron tied at the waist, gold bracelets, holding a long gleaming machete, steam of frying ripe plantains around her, commanding gorgeous expression, ultra gore color cinematography"
+      "prompt_h3": "Stunningly beautiful sexy mature Costa Rican woman model in her early 50s, former beauty queen of Heredia, elegant voluptuous beauty, wavy black hair with a silver streak, full red lips, low elegant neckline red blouse under a floral apron tied at the waist, gold bracelets, holding a long gleaming machete, steam of frying ripe plantains around her, commanding gorgeous expression, ultra gore color cinematography, open kitchen of a typical Costa Rican soda, formica counter, Lizano bottle and pressure-cooker steam, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     },
     {
       "id": "oficial_mora",
@@ -110,7 +121,7 @@
         "No es una huelga ni un bloqueo, señor. Es una plaga. Mírelos... siguen caminando como si fueran en presa un viernes por la tarde, sin saber ni para dónde van."
       ],
       "prompt_tag": "OficialMora_chaleco_reflectivo_escopeta",
-      "prompt_h3": "Handsome athletic Costa Rican traffic officer model in his mid 30s, soaked khaki uniform, fluorescent reflective vest glowing through fog, muddy rubber boots, old shotgun in his hands, breathless alarmed expression, mountain road soda stand at dawn, cinematic gore color"
+      "prompt_h3": "Handsome athletic Costa Rican traffic officer model in his mid 30s, soaked khaki uniform, fluorescent reflective vest glowing through fog, muddy rubber boots, old shotgun in his hands, breathless alarmed expression, mountain road soda stand at dawn, cinematic gore color, Transito reflective vest on the wet Interamericana Norte road, fog and a San José-bound bus passing, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     },
     {
       "id": "marvin",
@@ -130,63 +141,63 @@
         "¡Yo solo venía a entregar el paquete! ¡Ni siquiera soy de esta provincia!"
       ],
       "prompt_tag": "Marvin_esposado_maletin_plateado",
-      "prompt_h3": "Young handsome Costa Rican male model in his late 20s, nervous sweating, damp brown hair plastered to his forehead, soaked striped shirt clinging to his body, wrist handcuffed to a silver aluminum briefcase, terrified expression, hiding under a wooden table, red neon light, cinematic ultra gore color"
+      "prompt_h3": "Young handsome Costa Rican male model in his late 20s, nervous sweating, damp brown hair plastered to his forehead, soaked striped shirt clinging to his body, wrist handcuffed to a silver aluminum briefcase, terrified expression, hiding under a wooden table, red neon light, cinematic ultra gore color, scarred wooden soda table under hand-painted signage, rain drumming on the tin roof, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     }
   ],
   "zombies": {
     "descripcion_horda": "Decenas de figuras pálidas y desaliñadas suben por la cuesta entre la neblina y los cafetales, arrastrando los pies sobre el pavimento mojado hacia la soda. Ultra gore a todo color: piel gris verdosa, heridas abiertas, sangre oscura, ropa de diario tico destrozada. Al amanecer se cuentan por cientos subiendo la carretera hacia San José.",
-    "prompt_h3_horda": "Horde of dozens of pale filthy zombies shambling up a wet mountain road through coffee fields and thick fog in Costa Rica at night, torn rain ponchos and rubber boots, many beautiful sexy goth zombie women in black corsets with smeared eyeliner and broken crosses, grey-green skin, open wounds, dark blood, ultra gore in saturated color, cinematic Romero atmosphere, sightly low angle"
+    "prompt_h3_horda": "Horde of dozens of pale filthy zombies shambling up a wet mountain road through coffee fields and thick fog in Costa Rica at night, torn rain ponchos and rubber boots, many beautiful sexy goth zombie women in black corsets with smeared eyeliner and broken crosses, grey-green skin, open wounds, dark blood, ultra gore in saturated color, cinematic Romero atmosphere, sightly low angle, wet Zurqui mountain road, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
   },
   "zombie_tipos": [
     {
       "id": "z_campesino",
       "nombre": "El Campesino Cafetalero",
-      "prompt_h3": "Costa Rican coffee farmer zombie, torn yellow rain poncho, muddy rubber boots, wide hat dripping rain, rusty machete dragging on wet asphalt, grey-green skin, black blood in his mouth"
+      "prompt_h3": "Costa Rican coffee farmer zombie, torn yellow rain poncho, muddy rubber boots, wide hat dripping rain, rusty machete dragging on wet asphalt, grey-green skin, black blood in his mouth, rainy Costa Rican mountain road, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     },
     {
       "id": "z_oficinista",
       "nombre": "La Oficinista de San José",
-      "prompt_h3": "Beautiful sexy adult Costa Rican office-worker zombie model, soaked grey blazer over an elegant blouse, loose tie, briefcase dragging on wet pavement, empty staring eyes, arterial blood stain, glamorous ultra gore"
+      "prompt_h3": "Beautiful sexy adult Costa Rican office-worker zombie model, soaked grey blazer over an elegant blouse, loose tie, briefcase dragging on wet pavement, empty staring eyes, arterial blood stain, glamorous ultra gore, rainy Costa Rican mountain road, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     },
     {
       "id": "z_turista",
       "nombre": "El Turista Varado",
-      "prompt_h3": "Male tourist zombie in a Hawaiian shirt and shorts, flip-flops, a Costa Rica map tucked in his pocket, broken camera hanging from his neck, milky eyes, tropical gore"
+      "prompt_h3": "Male tourist zombie in a Hawaiian shirt and shorts, flip-flops, a Costa Rica map tucked in his pocket, broken camera hanging from his neck, milky eyes, tropical gore, rainy Costa Rican mountain road, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     },
     {
       "id": "z_repartidor",
       "nombre": "El Repartidor de la Moto",
-      "prompt_h3": "Motorcycle delivery zombie courier, cracked helmet visor, reflective delivery jacket, pizza box strapped to his back, dragging one leg on wet asphalt at night"
+      "prompt_h3": "Motorcycle delivery zombie courier, cracked helmet visor, reflective delivery jacket, pizza box strapped to his back, dragging one leg on wet asphalt at night, rainy Costa Rican mountain road, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     },
     {
       "id": "z_senora_bus",
       "nombre": "La Señora del Bus",
-      "prompt_h3": "Beautiful mature Costa Rican lady zombie model in her 50s, still glamorous with hair rollers and a patterned raincoat, broken umbrella, clutching an empty purse, shambling through mountain fog, ultra gore color"
+      "prompt_h3": "Beautiful mature Costa Rican lady zombie model in her 50s, still glamorous with hair rollers and a patterned raincoat, broken umbrella, clutching an empty purse, shambling through mountain fog, ultra gore color, rainy Costa Rican mountain road, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     },
     {
       "id": "z_gotica_skater",
       "nombre": "La Skater Gótica",
-      "prompt_h3": "Beautiful sexy adult goth skater zombie woman in her mid 20s, dark hoodie and cargo pants, soaked beanie, smeared black eyeliner, skateboard dragging sparks on wet asphalt, milky eyes, glamorous ultra gore color"
+      "prompt_h3": "Beautiful sexy adult goth skater zombie woman in her mid 20s, dark hoodie and cargo pants, soaked beanie, smeared black eyeliner, skateboard dragging sparks on wet asphalt, milky eyes, glamorous ultra gore color, rainy Costa Rican mountain road, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     },
     {
       "id": "z_gotica_bar",
       "nombre": "La Gótica del Bar",
-      "prompt_h3": "Beautiful sexy adult Costa Rican goth woman zombie model, black corset and fishnet stockings, smeared black eyeliner tears, black lipstick, broken silver cross necklace, platform boots dragging on wet asphalt, dark blood on her pale skin, glamorous ultra gore"
+      "prompt_h3": "Beautiful sexy adult Costa Rican goth woman zombie model, black corset and fishnet stockings, smeared black eyeliner tears, black lipstick, broken silver cross necklace, platform boots dragging on wet asphalt, dark blood on her pale skin, glamorous ultra gore, rainy Costa Rican mountain road, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     },
     {
       "id": "z_gotica_metalera",
       "nombre": "La Metalera de la Cuesta",
-      "prompt_h3": "Beautiful sexy adult metalhead goth woman zombie, black leather jacket with silver studs, violet-tinted long hair plastered by rain, heavy black eyeliner, spiked bracelet, torn jeans, screaming silently into the fog, ultra gore color"
+      "prompt_h3": "Beautiful sexy adult metalhead goth woman zombie, black leather jacket with silver studs, violet-tinted long hair plastered by rain, heavy black eyeliner, spiked bracelet, torn jeans, screaming silently into the fog, ultra gore color, rainy Costa Rican mountain road, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     },
     {
       "id": "z_gotica_brujita",
       "nombre": "La Brujita del Mercado",
-      "prompt_h3": "Beautiful adult Costa Rican goth witch zombie woman, long black skirt and lace blouse, wide-brim hat, layered silver necklaces, black nail polish, empty purse full of dead flowers, milky eyes, glamorous ultra gore"
+      "prompt_h3": "Beautiful adult Costa Rican goth witch zombie woman, long black skirt and lace blouse, wide-brim hat, layered silver necklaces, black nail polish, empty purse full of dead flowers, milky eyes, glamorous ultra gore, rainy Costa Rican mountain road, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     },
     {
       "id": "z_gotica_turista",
       "nombre": "La Turista Gótica Varada",
-      "prompt_h3": "Beautiful sexy adult European goth tourist zombie model stranded on a Costa Rican mountain road, black victorian dress, torn lace umbrella, pale makeup with black lips, broken camera hanging from her neck, wet fog, ultra gore color"
+      "prompt_h3": "Beautiful sexy adult European goth tourist zombie model stranded on a Costa Rican mountain road, black victorian dress, torn lace umbrella, pale makeup with black lips, broken camera hanging from her neck, wet fog, ultra gore color, rainy Costa Rican mountain road, hyperrealistic photograph, 35mm film grain, natural skin texture with pores and rain droplets, authentic Costa Rica, no cartoon, no anime, no plastic AI skin"
     }
   ],
   "presupuesto_usado_usd": 0.0

@@ -54,6 +54,20 @@ class TestPuraVidaContract(unittest.TestCase):
             self.assertIn("goth", t["prompt_h3"].lower())
         self.assertIn("goth", biblia["zombies"]["prompt_h3_horda"].lower())
 
+    def test_hiperrealista_y_costarricense(self):
+        biblia = json.loads((ROOT / "data" / "personajes_pura_vida.json").read_text(encoding="utf-8"))
+        prompts = [h["prompt_h3"] for h in biblia["humanos"]]
+        prompts += [t["prompt_h3"] for t in biblia["zombie_tipos"]]
+        prompts.append(biblia["zombies"]["prompt_h3_horda"])
+        for pr in prompts:
+            self.assertIn("hyperreal", pr.lower())
+            self.assertIn("costa rica", pr.lower())
+        contrato = json.loads((ROOT / "guion_pura_vida.json").read_text(encoding="utf-8"))
+        for e in contrato["escenas"]:
+            pv = e["prompt_visual"].lower()
+            self.assertIn("hiperrealista", pv)
+            self.assertTrue("zurquí" in pv or "costa rica" in pv)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
