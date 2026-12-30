@@ -1,0 +1,84 @@
+name: Recoger film Kaggle (MP4 a cortometraje)
+# Trae los MP4 de la ultima sesion del kernel con la CLI oficial de Kaggle,
+# ensambla el cortometraje completo con ffmpeg y lo deja en la rama.
+on:
+  push:
+    branches: [arena/d26a3883-holyai0wood]
+    paths: [.github/workflows/recoger-film.yml]
+  workflow_dispatch:
+    inputs:
+      kernel_ref:
+        description: 'Kernel de Kaggle'
+        required: true
+        default: 'andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  recoger:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout de la rama
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Descargar outputs del kernel (CLI oficial Kaggle)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.kaggle"
+          printf '%s' "$KAGGLE_API_TOKEN" > "$HOME/.kaggle/access_token"
+          chmod 600 "$HOME/.kaggle/access_token"
+          python3 -m pip install -q kaggle
+          kaggle kernels output "${{ inputs.kernel_ref }}" -p film_raw || true
+          echo "== archivos descargados =="
+          find film_raw -type f | sort | head -40
+          echo "== mp4 =="
+          find film_raw -name '*.mp4' | sort
+
+      - name: Ensamblar el cortometraje (ffmpeg)
+        run: |
+          set -euo pipefail
+          mkdir -p data/demo
+          find "$PWD/film_raw" -name '*.mp4' | sort > /tmp/planos.txt
+          test -s /tmp/planos.txt
+          sed "s/.*/file '&'/" /tmp/planos.txt > /tmp/concat.txt
+          cat /tmp/concat.txt
+          ffmpeg -y -f concat -safe 0 -i /tmp/concat.txt -c:v libx264 -crf 26 -preset medium -pix_fmt yuv420p -c:a aac -movflags +faststart data/demo/pura_vida_corto.mp4
+          SZ=$(stat -c%s data/demo/pura_vida_corto.mp4)
+          echo "CORTO_BYTES=$SZ"
+          if [ "$SZ" -gt 90000000 ]; then
+            ffmpeg -y -i data/demo/pura_vida_corto.mp4 -vf scale=640:-2 -c:v libx264 -crf 32 -preset fast -pix_fmt yuv420p -c:a aac -movflags +faststart data/demo/pura_vida_corto.mp4.tmp
+            mv data/demo/pura_vida_corto.mp4.tmp data/demo/pura_vida_corto.mp4
+          fi
+          ls -la data/demo/
+
+      - name: Subir artefacto (planos crudos + corto)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pura-vida-film
+          path: |
+            film_raw/
+            data/demo/pura_vida_corto.mp4
+          if-no-files-found: ignore
+
+      - name: Guardar el cortometraje en la rama
+        run: |
+          set -euo pipefail
+          git config user.name "holyai0wood-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/demo/pura_vida_corto.mp4 || true
+          if git diff --cached --quiet; then
+            echo "sin cambios que commitear"
+            exit 0
+          fi
+          git commit -m "Cortometraje PURA VIDA ensamblado desde Kaggle [skip-kaggle] [skip-calibracion]"
+          git pull --rebase origin "${{ github.ref_name }}" || true
+          git push origin "HEAD:${{ github.ref_name }}"
