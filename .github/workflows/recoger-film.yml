@@ -51,12 +51,16 @@ jobs:
       - name: "DIAG_MP4 => ${{ steps.diagmp4.outputs.result }}"
         run: echo diag
 
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
       - name: Ensamblar el cortometraje (ffmpeg)
         id: ensamblar
         run: |
           set -euo pipefail
           mkdir -p data/demo
-          find "$PWD/film_raw" -name '*.mp4' | sort > /tmp/planos.txt
+          find "$PWD/film_raw" -maxdepth 1 -name '*.mp4' | sort > /tmp/planos.txt
+          if [ ! -s /tmp/planos.txt ]; then find "$PWD/film_raw" -path '*python_shots*' -name '*.mp4' | sort > /tmp/planos.txt; fi
           test -s /tmp/planos.txt
           sed "s/.*/file '&'/" /tmp/planos.txt > /tmp/concat.txt
           cat /tmp/concat.txt
