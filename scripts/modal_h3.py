@@ -34,7 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO_HF = "unsloth/MiniMax-H3-GGUF"
-REL_BINARIO = "master-1339-75c49f8"
+REL_BINARIO = "master-1352-400a530"
 URL_BINARIO = (f"https://github.com/leejet/stable-diffusion.cpp/releases/download/{REL_BINARIO}/"
                f"sd-master-75c49f8-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip")
 VOL_NOMBRE = "holyai0wood-h3"
@@ -146,7 +146,7 @@ def preparar_en_volumen(vol: Path) -> dict:
     from huggingface_hub import hf_hub_download
 
     pesos_dir = vol / "weights"
-    bin_dir = vol / "sdcpp_prebuilt"
+    bin_dir = vol / "sdcpp_prebuilt_1352"
     pesos_dir.mkdir(parents=True, exist_ok=True)
     for nombre in COMPONENTES:
         destino = pesos_dir / Path(nombre).name
@@ -172,7 +172,7 @@ def preparar_en_volumen(vol: Path) -> dict:
             (pesos_dir / "_modelo_elegido.txt").write_text(elegido, encoding="utf-8")
     except Exception as _e:
         elegido = f"fallback: {_e}"
-    zip_path = vol / "sdcpp_cuda12.zip"
+    zip_path = vol / "sdcpp_cuda12_1352.zip"
     binario = bin_dir / "sd-server"
     if not binario.is_file():
         import glob
@@ -213,11 +213,11 @@ def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str, max_usd: floa
     salida = vol / "out"
     salida.mkdir(parents=True, exist_ok=True)
     import glob as _glob
-    hallados = _glob.glob(str(vol / "sdcpp_prebuilt" / "**" / "sd-server"), recursive=True)
+    hallados = _glob.glob(str(vol / "sdcpp_prebuilt_1352" / "**" / "sd-server"), recursive=True)
     if not hallados:
         raise RuntimeError("binario sd-server ausente: ejecuta primero preparar_pesos")
     srv_bin = Path(hallados[0])
-    libs = sorted({str(p.parent) for p in (vol / "sdcpp_prebuilt").rglob("libcudart.so*")})
+    libs = sorted({str(p.parent) for p in (vol / "sdcpp_prebuilt_1352").rglob("libcudart.so*")})
     env = dict(os.environ)
     if libs:
         env["LD_LIBRARY_PATH"] = ":".join(libs + [env.get("LD_LIBRARY_PATH", "")])
