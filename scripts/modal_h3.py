@@ -152,6 +152,26 @@ def preparar_en_volumen(vol: Path) -> dict:
         destino = pesos_dir / Path(nombre).name
         if not destino.is_file():
             hf_hub_download(REPO_HF, nombre, local_dir=str(pesos_dir))
+    elegido = None
+    try:
+        from huggingface_hub import HfApi
+        _archivos = HfApi().list_repo_files(REPO_HF)
+        def _pick(*flags, evitar=()):
+            for _f in _archivos:
+                _lf = _f.lower()
+                if _lf.endswith(".gguf") and all(x in _lf for x in flags) and not any(x in _lf for x in evitar):
+                    return _f
+            return None
+        elegido = (_pick("t2va", "q4_k_m")
+                   or _pick("fl2va", "q4_k_m", evitar=("pruned",))
+                   or _pick("fl2va", "q4_k_m")
+                   or _pick("t2va"))
+        if elegido and not (pesos_dir / Path(elegido).name).is_file():
+            hf_hub_download(REPO_HF, elegido, local_dir=str(pesos_dir))
+        if elegido:
+            (pesos_dir / "_modelo_elegido.txt").write_text(elegido, encoding="utf-8")
+    except Exception as _e:
+        elegido = f"fallback: {_e}"
     zip_path = vol / "sdcpp_cuda12.zip"
     binario = bin_dir / "sd-server"
     if not binario.is_file():
@@ -168,6 +188,7 @@ def preparar_en_volumen(vol: Path) -> dict:
     libs = sorted({str(p.parent) for p in bin_dir.rglob("libcudart.so*")})
     inventario = {
         "pesos": [str(p) for p in sorted(pesos_dir.rglob("*")) if p.is_file()],
+        "modelo_difusion": elegido,
         "binario": str(binario),
         "libs": libs,
     }
@@ -200,8 +221,11 @@ def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str, max_usd: floa
     env = dict(os.environ)
     if libs:
         env["LD_LIBRARY_PATH"] = ":".join(libs + [env.get("LD_LIBRARY_PATH", "")])
+    _marca = pesos / "_modelo_elegido.txt"
+    _modelo = _marca.read_text(encoding="utf-8").strip() if _marca.is_file() else "minimax_h3_fl2va_pruned-Q2_K.gguf"
+    _log(f"[modelo] difusion={_modelo}")
     cmd = [str(srv_bin),
-           "--diffusion-model", str(pesos / "minimax_h3_fl2va_pruned-Q2_K.gguf"),
+           "--diffusion-model", str(pesos / _modelo),
            "--llm", str(pesos / "qwen3vl_32b_minimax_h3-Q2_K_M.gguf"),
            "--vae", str(pesos / "vae" / "minimax_h3_video_vae_fp16.safetensors"),
            "--audio-vae", str(pesos / "vae" / "minimax_h3_audio_vae_fp32.safetensors"),

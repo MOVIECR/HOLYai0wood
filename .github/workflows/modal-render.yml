@@ -96,7 +96,7 @@ jobs:
           set +e
           python3 scripts/modal_h3.py --run --gpu "${{ inputs.gpu }}" --max-planos "${{ inputs.max_planos }}" --guion "${{ inputs.guion }}" --max-usd "${{ inputs.max_usd }}" 2>&1 | tee /tmp/render.log
           rc=${PIPESTATUS[0]}
-          echo "result=rc=$rc $(sed -E 's/(ak-|as-)[A-Za-z0-9_-]+/***/g' /tmp/render.log | tail -c 700 | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          echo "result=rc=$rc MOD=$(grep -m1 '\[modelo\]' /tmp/render.log) $(sed -E 's/(ak-|as-)[A-Za-z0-9_-]+/***/g' /tmp/render.log | tail -c 600 | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
           exit $rc
 
       - name: "DIAG_RENDER => ${{ steps.render.outputs.result }}"
