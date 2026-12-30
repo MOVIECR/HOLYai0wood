@@ -1,119 +1,201 @@
-[{"stream_name":"stderr","time":8.303350283,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":8.303417892,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":8.303421915,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":8.303424467,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stderr","time":8.916993722,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":8.917024315,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":8.917043922,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":8.917049234,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stdout","time":10.078078054,"data":"HOLYai0wood CELDA v4.0 · binario CUDA12 precompilado · ultra gore a todo color\n"}
-,{"stream_name":"stdout","time":10.078797471,"data":"== A · AUDITORIA REAL DE HARDWARE (antes de asignar cualquier bloque) ==\n"}
-,{"stream_name":"stdout","time":10.0788165,"data":"$ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader\n"}
-,{"stream_name":"stdout","time":10.115068501,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
-,{"stream_name":"stdout","time":10.115091826,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
-,{"stream_name":"stdout","time":10.115842628,"data":"$ free -h\n"}
-,{"stream_name":"stdout","time":10.134757067,"data":"total        used        free      shared  buff/cache   available\n"}
-,{"stream_name":"stdout","time":10.134774004,"data":"Mem:            31Gi       1.3Gi        25Gi       1.8Mi       5.1Gi        30Gi\n"}
-,{"stream_name":"stdout","time":10.134778619,"data":"Swap:             0B          0B          0B\n"}
-,{"stream_name":"stdout","time":10.135531141,"data":"$ df -h .\n"}
-,{"stream_name":"stdout","time":10.140242335,"data":"Filesystem      Size  Used Avail Use% Mounted on\n"}
-,{"stream_name":"stdout","time":10.140257123,"data":"/dev/loop2       20G  132K   20G   1% /kaggle/working\n"}
-,{"stream_name":"stdout","time":10.141008896,"data":"$ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader,nounits\n"}
-,{"stream_name":"stdout","time":10.177893078,"data":"GPU=Tesla T4, 15360 | VRAM=15360 MB | RAM=32098 MB | DISCO_LIBRE=19970 MB\n"}
-,{"stream_name":"stdout","time":10.179346888,"data":"PERFIL AUTODETECTADO: local_high_vram\n"}
-,{"stream_name":"stdout","time":10.180195576,"data":"== 1 · REPO Y DEPENDENCIAS ==\n"}
-,{"stream_name":"stdout","time":10.180214762,"data":"$ git clone --branch arena/d26a3883-holyai0wood --single-branch https://github.com/MOVIECR/HOLYai0wood.git /kaggle/working/HOLYai0wood\n"}
-,{"stream_name":"stdout","time":11.230209122,"data":"$ /usr/bin/python3 -m pip install -q -r requirements.txt\n"}
-,{"stream_name":"stdout","time":14.511654821,"data":"== 2 · CONTRATO + AUDITORIA DE HUELLA ANTES DE DESCARGAR PESOS ==\n"}
-,{"stream_name":"stdout","time":14.511685568,"data":"modelo automatico: unsloth/MiniMax-H3-GGUF:Q2_K\n"}
-,{"stream_name":"stdout","time":14.514354111,"data":"estimado: VRAM 3650/24000 MB | RAM 7786/16000 MB | 202 ms/frame | estado=optimo\n"}
-,{"stream_name":"stdout","time":14.515247236,"data":"PLANOS=6 FRAMES=1356 | estimado VRAM/RAM=3650/7786 MB | 202 ms/frame | ~4.57 min | estado=optimo | costo=$0.00\n"}
-,{"stream_name":"stdout","time":14.713429979,"data":"== 3 · DESCARGAR PESOS EXACTOS DEL CHECKPOINT AUDITADO ==\n"}
-,{"stream_name":"stdout","time":15.479900709,"data":"repo: unsloth/MiniMax-H3-GGUF | quant: Q2_K | archivos: ['minimax_h3_fl2va_pruned-Q2_K.gguf', 'minimax_h3_fl2va_pruned-UD-Q2_K_XL.gguf', 'minimax_h3_ref2va_pruned-Q2_K.gguf', 'qwen3vl_32b_minimax_h3-Q2_K_M.gguf']\n"}
-,{"stream_name":"stderr","time":15.566382704,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
-,{"stream_name":"stderr","time":15.56640288,"data":"\n"}
-,{"stream_name":"stderr","time":15.566407726,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
-,{"stream_name":"stdout","time":146.475413554,"data":"pesos locales: /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/minimax_h3_fl2va_pruned-Q2_K.gguf /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/qwen3vl_32b_minimax_h3-Q2_K_M.gguf /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/vae/minimax_h3_video_vae_fp16.safetensors /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/vae/minimax_h3_audio_vae_fp32.safetensors\n"}
-,{"stream_name":"stdout","time":146.476371549,"data":"== 4 · sd-server CUDA12 (binario oficial precompilado, sin compilar) ==\n"}
-,{"stream_name":"stdout","time":146.476391396,"data":"descargando sd-server CUDA12 precompilado (sin compilar)...\n"}
-,{"stream_name":"stdout","time":146.477210045,"data":"$ curl -fL --retry 2 -o /kaggle/working/sdcpp_cuda12.zip https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1339-75c49f8/sd-master-75c49f8-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip\n"}
-,{"stream_name":"stdout","time":168.337865015,"data":"descarga binario rc: 0\n"}
-,{"stream_name":"stdout","time":168.338944114,"data":"$ unzip -oq /kaggle/working/sdcpp_cuda12.zip -d /kaggle/working/sdcpp_prebuilt\n"}
-,{"stream_name":"stdout","time":182.418174304,"data":"zip extraido con unzip (symlinks OK)\n"}
-,{"stream_name":"stdout","time":182.419202415,"data":"sd-server precompilado: /kaggle/working/sdcpp_prebuilt/sd-server | libcudart: True\n"}
-,{"stream_name":"stdout","time":182.420022711,"data":"$ curl -s -m 1 http://127.0.0.1:8368/sdcpp/v1/capabilities\n"}
-,{"stream_name":"stdout","time":183.432031052,"data":"$ curl -s -m 1 http://127.0.0.1:8368/sdcpp/v1/capabilities\n"}
-,{"stream_name":"stdout","time":183.443888032,"data":"sd-server listo: True | pid: 261 | rc: None | log: /kaggle/working/sd_server.log\n"}
-,{"stream_name":"stdout","time":183.444502823,"data":"== 5 · RENDER MEDIDO (estimado vs medido por plano) ==\n"}
-,{"stream_name":"stdout","time":183.444521739,"data":"$ /usr/bin/python3 python/pipeline.py --contract guion_produccion.json --out guion_produccion.json --render --engine-url http://127.0.0.1:8368 --width 768 --height 448 --measure --max-planos 1\n"}
-,{"stream_name":"stdout","time":1847.172788224,"data":"3s\n"}
-,{"stream_name":"stdout","time":1847.17283686,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=5/8 cola=0 elapsed=1143s\n"}
-,{"stream_name":"stdout","time":1847.17284268,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=5/8 cola=0 elapsed=1173s\n"}
-,{"stream_name":"stdout","time":1847.172847214,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=6/8 cola=0 elapsed=1203s\n"}
-,{"stream_name":"stdout","time":1847.172851564,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=6/8 cola=0 elapsed=1233s\n"}
-,{"stream_name":"stdout","time":1847.17286457,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=6/8 cola=0 elapsed=1263s\n"}
-,{"stream_name":"stdout","time":1847.17286829,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=6/8 cola=0 elapsed=1293s\n"}
-,{"stream_name":"stdout","time":1847.172871769,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=6/8 cola=0 elapsed=1323s\n"}
-,{"stream_name":"stdout","time":1847.172875185,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=6/8 cola=0 elapsed=1353s\n"}
-,{"stream_name":"stdout","time":1847.172878551,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=7/8 cola=0 elapsed=1383s\n"}
-,{"stream_name":"stdout","time":1847.172881937,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=7/8 cola=0 elapsed=1413s\n"}
-,{"stream_name":"stdout","time":1847.17288549,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=7/8 cola=0 elapsed=1443s\n"}
-,{"stream_name":"stdout","time":1847.172888963,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=7/8 cola=0 elapsed=1473s\n"}
-,{"stream_name":"stdout","time":1847.172893064,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=7/8 cola=0 elapsed=1503s\n"}
-,{"stream_name":"stdout","time":1847.172896415,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=7/8 cola=0 elapsed=1533s\n"}
-,{"stream_name":"stdout","time":1847.172899786,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=sampling detalle= pass=1 progreso=7/8 cola=0 elapsed=1563s\n"}
-,{"stream_name":"stdout","time":1847.172903122,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=tiling detalle= pass=1 progreso=1/8 cola=0 elapsed=1593s\n"}
-,{"stream_name":"stdout","time":1847.17290647,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=tiling detalle= pass=1 progreso=1/8 cola=0 elapsed=1623s\n"}
-,{"stream_name":"stdout","time":1847.172916422,"data":"[sdcpp] job job_1a2c51c0573_00000000 status=generating stage=encoding detalle=video pass=1 progreso=None/None cola=0 elapsed=1653s\n"}
-,{"stream_name":"stdout","time":1847.172920438,"data":"{\n"}
-,{"stream_name":"stdout","time":1847.172923735,"data":"  \"render\": [\n"}
-,{"stream_name":"stdout","time":1847.172926891,"data":"    {\n"}
-,{"stream_name":"stdout","time":1847.172930045,"data":"      \"proyecto_id\": \"romero_en_ruinas\",\n"}
-,{"stream_name":"stdout","time":1847.172933613,"data":"      \"plano_id\": 1,\n"}
-,{"stream_name":"stdout","time":1847.172936803,"data":"      \"frames\": 226,\n"}
-,{"stream_name":"stdout","time":1847.172939945,"data":"      \"status\": \"ok\",\n"}
-,{"stream_name":"stdout","time":1847.172943079,"data":"      \"estimado\": {\n"}
-,{"stream_name":"stdout","time":1847.17294628,"data":"        \"vram_peak_mb\": 3650,\n"}
-,{"stream_name":"stdout","time":1847.172949588,"data":"        \"ram_peak_mb\": 7786,\n"}
-,{"stream_name":"stdout","time":1847.1729529,"data":"        \"ms_per_frame\": 202\n"}
-,{"stream_name":"stdout","time":1847.172956007,"data":"      },\n"}
-,{"stream_name":"stdout","time":1847.172959123,"data":"      \"medido\": {\n"}
-,{"stream_name":"stdout","time":1847.172962422,"data":"        \"vram_peak_mb\": 12605,\n"}
-,{"stream_name":"stdout","time":1847.17296625,"data":"        \"ram_peak_mb\": 45,\n"}
-,{"stream_name":"stdout","time":1847.172974568,"data":"        \"ms_per_frame\": 7359\n"}
-,{"stream_name":"stdout","time":1847.172986617,"data":"      },\n"}
-,{"stream_name":"stdout","time":1847.172989997,"data":"      \"delta\": {\n"}
-,{"stream_name":"stdout","time":1847.172993453,"data":"        \"vram_mb\": 8955,\n"}
-,{"stream_name":"stdout","time":1847.172996568,"data":"        \"ms_per_frame\": 7157\n"}
-,{"stream_name":"stdout","time":1847.172999585,"data":"      },\n"}
-,{"stream_name":"stdout","time":1847.173002615,"data":"      \"vram_peak_mb\": 3650,\n"}
-,{"stream_name":"stdout","time":1847.173005947,"data":"      \"ram_peak_mb\": 7786,\n"}
-,{"stream_name":"stdout","time":1847.173009054,"data":"      \"ms_per_frame\": 202,\n"}
-,{"stream_name":"stdout","time":1847.173012498,"data":"      \"elapsed_ms\": 1663178,\n"}
-,{"stream_name":"stdout","time":1847.173015953,"data":"      \"preview\": false,\n"}
-,{"stream_name":"stdout","time":1847.173019438,"data":"      \"presupuesto_usado_usd\": 0.0,\n"}
-,{"stream_name":"stdout","time":1847.17302298,"data":"      \"cache_purged\": true,\n"}
-,{"stream_name":"stdout","time":1847.173026357,"data":"      \"purged_paths\": 1,\n"}
-,{"stream_name":"stdout","time":1847.173029907,"data":"      \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_01.mp4\"\n"}
-,{"stream_name":"stdout","time":1847.17303349,"data":"    }\n"}
-,{"stream_name":"stdout","time":1847.173036417,"data":"  ],\n"}
-,{"stream_name":"stdout","time":1847.173039474,"data":"  \"planos_renderizados\": 1,\n"}
-,{"stream_name":"stdout","time":1847.173042953,"data":"  \"telemetria\": \"guion_produccion.telemetria.jsonl\"\n"}
-,{"stream_name":"stdout","time":1847.173046187,"data":"}\n"}
-,{"stream_name":"stdout","time":1847.173049111,"data":"\n"}
-,{"stream_name":"stdout","time":1847.173806322,"data":"== 6 · TELEMETRIA Y CALIBRACION ==\n"}
-,{"stream_name":"stdout","time":1847.173826179,"data":"plano 1: ok | estimado {'vram_peak_mb': 3650, 'ram_peak_mb': 7786, 'ms_per_frame': 202} | medido {'vram_peak_mb': 12605, 'ram_peak_mb': 45, 'ms_per_frame': 7359} | delta {'vram_mb': 8955, 'ms_per_frame': 7157}\n"}
-,{"stream_name":"stdout","time":1847.181733039,"data":"$ /usr/bin/python3 scripts/receive_telemetry.py --inputs guion_produccion.telemetria.jsonl\n"}
-,{"stream_name":"stdout","time":1847.338960692,"data":"=== CALIBRACION_JSONL_INICIO (copia todo hasta FIN) ===\n"}
-,{"stream_name":"stdout","time":1847.33990694,"data":"{\"proyecto_id\": \"romero_en_ruinas\", \"plano_id\": 1, \"frames\": 226, \"status\": \"ok\", \"estimado\": {\"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202}, \"medido\": {\"vram_peak_mb\": 12605, \"ram_peak_mb\": 45, \"ms_per_frame\": 7359}, \"delta\": {\"vram_mb\": 8955, \"ms_per_frame\": 7157}, \"vram_peak_mb\": 3650, \"ram_peak_mb\": 7786, \"ms_per_frame\": 202, \"elapsed_ms\": 1663178, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1, \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_01.mp4\"}\n"}
-,{"stream_name":"stdout","time":1847.34078114,"data":"=== CALIBRACION_JSONL_FIN ===\n"}
-,{"stream_name":"stdout","time":1847.341688113,"data":"LISTO · pega el bloque CALIBRACION_JSONL en el chat o en la caja de Importar telemetria del Studio.\n"}
-,{"stream_name":"stderr","time":1852.561627289,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":1852.561655355,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":1852.745847465,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":1852.745879546,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":1853.563534712,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
-,{"stream_name":"stderr","time":1853.649902725,"data":"[NbConvertApp] Writing 121481 bytes to __notebook__.ipynb\n"}
-,{"stream_name":"stderr","time":1856.147418714,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
-,{"stream_name":"stderr","time":1856.720734997,"data":"[NbConvertApp] Writing 422998 bytes to __results__.html\n"}
+[{"stream_name":"stderr","time":8.426684012,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.426728982,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.426733554,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.426736254,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.043300731,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.043388448,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.043396166,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.043400735,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.21161844,"data":"HOLYai0wood CELDA v4.0 · binario CUDA12 precompilado · ultra gore a todo color\n"}
+,{"stream_name":"stdout","time":10.211664755,"data":"== A · AUDITORIA REAL DE HARDWARE (antes de asignar cualquier bloque) ==\n"}
+,{"stream_name":"stdout","time":10.211670125,"data":"$ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader\n"}
+,{"stream_name":"stdout","time":10.249506243,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":10.249531218,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":10.250395241,"data":"$ free -h\n"}
+,{"stream_name":"stdout","time":10.271475732,"data":"total        used        free      shared  buff/cache   available\n"}
+,{"stream_name":"stdout","time":10.271493398,"data":"Mem:            31Gi       1.3Gi        25Gi       1.8Mi       5.1Gi        30Gi\n"}
+,{"stream_name":"stdout","time":10.27149818,"data":"Swap:             0B          0B          0B\n"}
+,{"stream_name":"stdout","time":10.272385037,"data":"$ df -h .\n"}
+,{"stream_name":"stdout","time":10.276649907,"data":"Filesystem      Size  Used Avail Use% Mounted on\n"}
+,{"stream_name":"stdout","time":10.276666797,"data":"/dev/loop2       20G  132K   20G   1% /kaggle/working\n"}
+,{"stream_name":"stdout","time":10.277401639,"data":"$ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader,nounits\n"}
+,{"stream_name":"stdout","time":10.314271759,"data":"GPU=Tesla T4, 15360 | VRAM=15360 MB | RAM=32098 MB | DISCO_LIBRE=19970 MB\n"}
+,{"stream_name":"stdout","time":10.315228102,"data":"PERFIL AUTODETECTADO: local_high_vram\n"}
+,{"stream_name":"stdout","time":10.315993686,"data":"== 1 · REPO Y DEPENDENCIAS ==\n"}
+,{"stream_name":"stdout","time":10.316010552,"data":"$ git clone --branch arena/d26a3883-holyai0wood --single-branch https://github.com/MOVIECR/HOLYai0wood.git /kaggle/working/HOLYai0wood\n"}
+,{"stream_name":"stdout","time":11.64982098,"data":"$ /usr/bin/python3 -m pip install -q -r requirements.txt\n"}
+,{"stream_name":"stdout","time":14.943291071,"data":"== 2 · CONTRATO + AUDITORIA DE HUELLA ANTES DE DESCARGAR PESOS ==\n"}
+,{"stream_name":"stdout","time":14.943322697,"data":"modelo automatico: unsloth/MiniMax-H3-GGUF:Q2_K\n"}
+,{"stream_name":"stdout","time":14.944310742999999,"data":"estimado: VRAM 3650/24000 MB | RAM 7786/16000 MB | 202 ms/frame | estado=optimo\n"}
+,{"stream_name":"stdout","time":14.946156324,"data":"contrato externo: guion_pura_vida.json (9 planos)\n"}
+,{"stream_name":"stdout","time":14.946966184,"data":"PLANOS=9 FRAMES=2034 | estimado VRAM/RAM=5674/11790 MB | 294 ms/frame | ~9.97 min | estado=optimo | costo=$0.00\n"}
+,{"stream_name":"stdout","time":15.144876455,"data":"== 3 · DESCARGAR PESOS EXACTOS DEL CHECKPOINT AUDITADO ==\n"}
+,{"stream_name":"stdout","time":15.905536095,"data":"repo: unsloth/MiniMax-H3-GGUF | quant: Q2_K | archivos: ['minimax_h3_fl2va_pruned-Q2_K.gguf', 'minimax_h3_fl2va_pruned-UD-Q2_K_XL.gguf', 'minimax_h3_ref2va_pruned-Q2_K.gguf', 'qwen3vl_32b_minimax_h3-Q2_K_M.gguf']\n"}
+,{"stream_name":"stderr","time":15.969285507,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":15.969317129,"data":"\n"}
+,{"stream_name":"stderr","time":15.969320612,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":146.586457499,"data":"pesos locales: /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/minimax_h3_fl2va_pruned-Q2_K.gguf /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/qwen3vl_32b_minimax_h3-Q2_K_M.gguf /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/vae/minimax_h3_video_vae_fp16.safetensors /root/.cache/huggingface/hub/models--unsloth--MiniMax-H3-GGUF/snapshots/babc040eff0084465460ead58fdb8ec44296f8dd/vae/minimax_h3_audio_vae_fp32.safetensors\n"}
+,{"stream_name":"stdout","time":146.587423751,"data":"== 4 · sd-server CUDA12 (binario oficial precompilado, sin compilar) ==\n"}
+,{"stream_name":"stdout","time":146.587440596,"data":"descargando sd-server CUDA12 precompilado (sin compilar)...\n"}
+,{"stream_name":"stdout","time":146.588367339,"data":"$ curl -fL --retry 2 -o /kaggle/working/sdcpp_cuda12.zip https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1339-75c49f8/sd-master-75c49f8-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip\n"}
+,{"stream_name":"stdout","time":153.508387686,"data":"descarga binario rc: 0\n"}
+,{"stream_name":"stdout","time":153.509353021,"data":"$ unzip -oq /kaggle/working/sdcpp_cuda12.zip -d /kaggle/working/sdcpp_prebuilt\n"}
+,{"stream_name":"stdout","time":167.86008819,"data":"zip extraido con unzip (symlinks OK)\n"}
+,{"stream_name":"stdout","time":167.863044087,"data":"sd-server precompilado: /kaggle/working/sdcpp_prebuilt/sd-server | libcudart: True\n"}
+,{"stream_name":"stdout","time":167.864450153,"data":"$ curl -s -m 1 http://127.0.0.1:8368/sdcpp/v1/capabilities\n"}
+,{"stream_name":"stdout","time":168.879210922,"data":"$ curl -s -m 1 http://127.0.0.1:8368/sdcpp/v1/capabilities\n"}
+,{"stream_name":"stdout","time":168.89044541,"data":"sd-server listo: True | pid: 252 | rc: None | log: /kaggle/working/sd_server.log\n"}
+,{"stream_name":"stdout","time":168.891145122,"data":"== 5 · RENDER MEDIDO (estimado vs medido por plano) ==\n"}
+,{"stream_name":"stdout","time":168.891175661,"data":"$ /usr/bin/python3 python/pipeline.py --contract guion_pura_vida.json --out guion_pura_vida.json --render --engine-url http://127.0.0.1:8368 --width 768 --height 448 --measure --max-planos 0\n"}
+,{"stream_name":"stdout","time":14560.515164659,"data":"ida_maldita_muerte\",\n"}
+,{"stream_name":"stdout","time":14560.515830092,"data":"      \"plano_id\": 6,\n"}
+,{"stream_name":"stdout","time":14560.515842314,"data":"      \"frames\": 226,\n"}
+,{"stream_name":"stdout","time":14560.515847862,"data":"      \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":14560.515852863,"data":"      \"estimado\": {\n"}
+,{"stream_name":"stdout","time":14560.51585707,"data":"        \"vram_peak_mb\": 5674,\n"}
+,{"stream_name":"stdout","time":14560.515861402,"data":"        \"ram_peak_mb\": 11790,\n"}
+,{"stream_name":"stdout","time":14560.515872419,"data":"        \"ms_per_frame\": 294\n"}
+,{"stream_name":"stdout","time":14560.515876031,"data":"      },\n"}
+,{"stream_name":"stdout","time":14560.515879324,"data":"      \"medido\": {\n"}
+,{"stream_name":"stdout","time":14560.515882672,"data":"        \"vram_peak_mb\": 12655,\n"}
+,{"stream_name":"stdout","time":14560.515886029,"data":"        \"ram_peak_mb\": 0,\n"}
+,{"stream_name":"stdout","time":14560.515889451,"data":"        \"ms_per_frame\": 7070\n"}
+,{"stream_name":"stdout","time":14560.515892862,"data":"      },\n"}
+,{"stream_name":"stdout","time":14560.51589613,"data":"      \"delta\": {\n"}
+,{"stream_name":"stdout","time":14560.51591687,"data":"        \"vram_mb\": 6981,\n"}
+,{"stream_name":"stdout","time":14560.515921167,"data":"        \"ms_per_frame\": 6776\n"}
+,{"stream_name":"stdout","time":14560.515925725,"data":"      },\n"}
+,{"stream_name":"stdout","time":14560.515929895,"data":"      \"vram_peak_mb\": 5674,\n"}
+,{"stream_name":"stdout","time":14560.515934238,"data":"      \"ram_peak_mb\": 11790,\n"}
+,{"stream_name":"stdout","time":14560.515937918,"data":"      \"ms_per_frame\": 294,\n"}
+,{"stream_name":"stdout","time":14560.515941426,"data":"      \"elapsed_ms\": 1597734,\n"}
+,{"stream_name":"stdout","time":14560.515945095,"data":"      \"preview\": false,\n"}
+,{"stream_name":"stdout","time":14560.515948681,"data":"      \"presupuesto_usado_usd\": 0.0,\n"}
+,{"stream_name":"stdout","time":14560.51595597,"data":"      \"cache_purged\": true,\n"}
+,{"stream_name":"stdout","time":14560.515959656,"data":"      \"purged_paths\": 1,\n"}
+,{"stream_name":"stdout","time":14560.515963705,"data":"      \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_06.mp4\"\n"}
+,{"stream_name":"stdout","time":14560.515967626,"data":"    },\n"}
+,{"stream_name":"stdout","time":14560.515971088,"data":"    {\n"}
+,{"stream_name":"stdout","time":14560.515974503,"data":"      \"proyecto_id\": \"pura_vida_maldita_muerte\",\n"}
+,{"stream_name":"stdout","time":14560.515978217,"data":"      \"plano_id\": 7,\n"}
+,{"stream_name":"stdout","time":14560.515981834,"data":"      \"frames\": 226,\n"}
+,{"stream_name":"stdout","time":14560.515985339,"data":"      \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":14560.515989177,"data":"      \"estimado\": {\n"}
+,{"stream_name":"stdout","time":14560.515998288,"data":"        \"vram_peak_mb\": 5674,\n"}
+,{"stream_name":"stdout","time":14560.516020232,"data":"        \"ram_peak_mb\": 11790,\n"}
+,{"stream_name":"stdout","time":14560.516024628,"data":"        \"ms_per_frame\": 294\n"}
+,{"stream_name":"stdout","time":14560.516029008,"data":"      },\n"}
+,{"stream_name":"stdout","time":14560.516033064,"data":"      \"medido\": {\n"}
+,{"stream_name":"stdout","time":14560.516037306,"data":"        \"vram_peak_mb\": 12651,\n"}
+,{"stream_name":"stdout","time":14560.516041451,"data":"        \"ram_peak_mb\": 53,\n"}
+,{"stream_name":"stdout","time":14560.516045136,"data":"        \"ms_per_frame\": 7052\n"}
+,{"stream_name":"stdout","time":14560.516048886,"data":"      },\n"}
+,{"stream_name":"stdout","time":14560.516052364,"data":"      \"delta\": {\n"}
+,{"stream_name":"stdout","time":14560.516055912,"data":"        \"vram_mb\": 6977,\n"}
+,{"stream_name":"stdout","time":14560.516059503,"data":"        \"ms_per_frame\": 6758\n"}
+,{"stream_name":"stdout","time":14560.516063144,"data":"      },\n"}
+,{"stream_name":"stdout","time":14560.51606715,"data":"      \"vram_peak_mb\": 5674,\n"}
+,{"stream_name":"stdout","time":14560.516071188,"data":"      \"ram_peak_mb\": 11790,\n"}
+,{"stream_name":"stdout","time":14560.51607953,"data":"      \"ms_per_frame\": 294,\n"}
+,{"stream_name":"stdout","time":14560.516083442,"data":"      \"elapsed_ms\": 1593817,\n"}
+,{"stream_name":"stdout","time":14560.516088362,"data":"      \"preview\": false,\n"}
+,{"stream_name":"stdout","time":14560.516091896,"data":"      \"presupuesto_usado_usd\": 0.0,\n"}
+,{"stream_name":"stdout","time":14560.516095956,"data":"      \"cache_purged\": true,\n"}
+,{"stream_name":"stdout","time":14560.516100223,"data":"      \"purged_paths\": 1,\n"}
+,{"stream_name":"stdout","time":14560.516104711,"data":"      \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_07.mp4\"\n"}
+,{"stream_name":"stdout","time":14560.516109122,"data":"    },\n"}
+,{"stream_name":"stdout","time":14560.516113354,"data":"    {\n"}
+,{"stream_name":"stdout","time":14560.516117423,"data":"      \"proyecto_id\": \"pura_vida_maldita_muerte\",\n"}
+,{"stream_name":"stdout","time":14560.516121454,"data":"      \"plano_id\": 8,\n"}
+,{"stream_name":"stdout","time":14560.516125453,"data":"      \"frames\": 226,\n"}
+,{"stream_name":"stdout","time":14560.516128982,"data":"      \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":14560.516132604,"data":"      \"estimado\": {\n"}
+,{"stream_name":"stdout","time":14560.516136418,"data":"        \"vram_peak_mb\": 5674,\n"}
+,{"stream_name":"stdout","time":14560.51614008,"data":"        \"ram_peak_mb\": 11790,\n"}
+,{"stream_name":"stdout","time":14560.516144399,"data":"        \"ms_per_frame\": 294\n"}
+,{"stream_name":"stdout","time":14560.516147862,"data":"      },\n"}
+,{"stream_name":"stdout","time":14560.516152062,"data":"      \"medido\": {\n"}
+,{"stream_name":"stdout","time":14560.516156116,"data":"        \"vram_peak_mb\": 12649,\n"}
+,{"stream_name":"stdout","time":14560.516160176,"data":"        \"ram_peak_mb\": 7,\n"}
+,{"stream_name":"stdout","time":14560.516164382,"data":"        \"ms_per_frame\": 7042\n"}
+,{"stream_name":"stdout","time":14560.516168533,"data":"      },\n"}
+,{"stream_name":"stdout","time":14560.516172462,"data":"      \"delta\": {\n"}
+,{"stream_name":"stdout","time":14560.51617603,"data":"        \"vram_mb\": 6975,\n"}
+,{"stream_name":"stdout","time":14560.516183861,"data":"        \"ms_per_frame\": 6748\n"}
+,{"stream_name":"stdout","time":14560.516187672,"data":"      },\n"}
+,{"stream_name":"stdout","time":14560.516191088,"data":"      \"vram_peak_mb\": 5674,\n"}
+,{"stream_name":"stdout","time":14560.51619465,"data":"      \"ram_peak_mb\": 11790,\n"}
+,{"stream_name":"stdout","time":14560.516198232,"data":"      \"ms_per_frame\": 294,\n"}
+,{"stream_name":"stdout","time":14560.516201814,"data":"      \"elapsed_ms\": 1591398,\n"}
+,{"stream_name":"stdout","time":14560.516205396,"data":"      \"preview\": false,\n"}
+,{"stream_name":"stdout","time":14560.516208998,"data":"      \"presupuesto_usado_usd\": 0.0,\n"}
+,{"stream_name":"stdout","time":14560.516220807,"data":"      \"cache_purged\": true,\n"}
+,{"stream_name":"stdout","time":14560.516224859,"data":"      \"purged_paths\": 1,\n"}
+,{"stream_name":"stdout","time":14560.516230032,"data":"      \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_08.mp4\"\n"}
+,{"stream_name":"stdout","time":14560.516233802,"data":"    },\n"}
+,{"stream_name":"stdout","time":14560.516239015,"data":"    {\n"}
+,{"stream_name":"stdout","time":14560.516242534,"data":"      \"proyecto_id\": \"pura_vida_maldita_muerte\",\n"}
+,{"stream_name":"stdout","time":14560.516246868,"data":"      \"plano_id\": 9,\n"}
+,{"stream_name":"stdout","time":14560.51625131,"data":"      \"frames\": 226,\n"}
+,{"stream_name":"stdout","time":14560.51627512,"data":"      \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":14560.516283965,"data":"      \"estimado\": {\n"}
+,{"stream_name":"stdout","time":14560.516287708,"data":"        \"vram_peak_mb\": 5674,\n"}
+,{"stream_name":"stdout","time":14560.516291328,"data":"        \"ram_peak_mb\": 11790,\n"}
+,{"stream_name":"stdout","time":14560.516294938,"data":"        \"ms_per_frame\": 294\n"}
+,{"stream_name":"stdout","time":14560.516315452,"data":"      },\n"}
+,{"stream_name":"stdout","time":14560.516319077,"data":"      \"medido\": {\n"}
+,{"stream_name":"stdout","time":14560.516322854,"data":"        \"vram_peak_mb\": 12665,\n"}
+,{"stream_name":"stdout","time":14560.516328814,"data":"        \"ram_peak_mb\": 0,\n"}
+,{"stream_name":"stdout","time":14560.516332704,"data":"        \"ms_per_frame\": 7053\n"}
+,{"stream_name":"stdout","time":14560.516338483,"data":"      },\n"}
+,{"stream_name":"stdout","time":14560.516362192,"data":"      \"delta\": {\n"}
+,{"stream_name":"stdout","time":14560.516366788,"data":"        \"vram_mb\": 6991,\n"}
+,{"stream_name":"stdout","time":14560.516370627,"data":"        \"ms_per_frame\": 6759\n"}
+,{"stream_name":"stdout","time":14560.516374452,"data":"      },\n"}
+,{"stream_name":"stdout","time":14560.516378116,"data":"      \"vram_peak_mb\": 5674,\n"}
+,{"stream_name":"stdout","time":14560.516381884,"data":"      \"ram_peak_mb\": 11790,\n"}
+,{"stream_name":"stdout","time":14560.516385731,"data":"      \"ms_per_frame\": 294,\n"}
+,{"stream_name":"stdout","time":14560.516389529,"data":"      \"elapsed_ms\": 1593907,\n"}
+,{"stream_name":"stdout","time":14560.516393432,"data":"      \"preview\": false,\n"}
+,{"stream_name":"stdout","time":14560.516397299,"data":"      \"presupuesto_usado_usd\": 0.0,\n"}
+,{"stream_name":"stdout","time":14560.516401082,"data":"      \"cache_purged\": true,\n"}
+,{"stream_name":"stdout","time":14560.516404941,"data":"      \"purged_paths\": 1,\n"}
+,{"stream_name":"stdout","time":14560.516408847,"data":"      \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_09.mp4\"\n"}
+,{"stream_name":"stdout","time":14560.516412922,"data":"    }\n"}
+,{"stream_name":"stdout","time":14560.516416572,"data":"  ],\n"}
+,{"stream_name":"stdout","time":14560.516422162,"data":"  \"planos_renderizados\": 9,\n"}
+,{"stream_name":"stdout","time":14560.516430302,"data":"  \"telemetria\": \"guion_pura_vida.telemetria.jsonl\"\n"}
+,{"stream_name":"stdout","time":14560.516448832,"data":"}\n"}
+,{"stream_name":"stdout","time":14560.516453272,"data":"\n"}
+,{"stream_name":"stdout","time":14560.516457487,"data":"== 6 · TELEMETRIA Y CALIBRACION ==\n"}
+,{"stream_name":"stdout","time":14560.516463056,"data":"plano 1: ok | estimado {'vram_peak_mb': 5674, 'ram_peak_mb': 11790, 'ms_per_frame': 294} | medido {'vram_peak_mb': 12675, 'ram_peak_mb': 45, 'ms_per_frame': 7158} | delta {'vram_mb': 7001, 'ms_per_frame': 6864}\n"}
+,{"stream_name":"stdout","time":14560.517138819,"data":"plano 2: ok | estimado {'vram_peak_mb': 5674, 'ram_peak_mb': 11790, 'ms_per_frame': 294} | medido {'vram_peak_mb': 12647, 'ram_peak_mb': 276, 'ms_per_frame': 7076} | delta {'vram_mb': 6973, 'ms_per_frame': 6782}\n"}
+,{"stream_name":"stdout","time":14560.518290092,"data":"plano 3: ok | estimado {'vram_peak_mb': 5674, 'ram_peak_mb': 11790, 'ms_per_frame': 294} | medido {'vram_peak_mb': 12645, 'ram_peak_mb': 0, 'ms_per_frame': 7066} | delta {'vram_mb': 6971, 'ms_per_frame': 6772}\n"}
+,{"stream_name":"stdout","time":14560.519430623,"data":"plano 4: ok | estimado {'vram_peak_mb': 5674, 'ram_peak_mb': 11790, 'ms_per_frame': 294} | medido {'vram_peak_mb': 12655, 'ram_peak_mb': 0, 'ms_per_frame': 7103} | delta {'vram_mb': 6981, 'ms_per_frame': 6809}\n"}
+,{"stream_name":"stdout","time":14560.52054987,"data":"plano 5: ok | estimado {'vram_peak_mb': 5674, 'ram_peak_mb': 11790, 'ms_per_frame': 294} | medido {'vram_peak_mb': 12667, 'ram_peak_mb': 0, 'ms_per_frame': 7058} | delta {'vram_mb': 6993, 'ms_per_frame': 6764}\n"}
+,{"stream_name":"stdout","time":14560.52161303,"data":"plano 6: ok | estimado {'vram_peak_mb': 5674, 'ram_peak_mb': 11790, 'ms_per_frame': 294} | medido {'vram_peak_mb': 12655, 'ram_peak_mb': 0, 'ms_per_frame': 7070} | delta {'vram_mb': 6981, 'ms_per_frame': 6776}\n"}
+,{"stream_name":"stdout","time":14560.522616734,"data":"plano 7: ok | estimado {'vram_peak_mb': 5674, 'ram_peak_mb': 11790, 'ms_per_frame': 294} | medido {'vram_peak_mb': 12651, 'ram_peak_mb': 53, 'ms_per_frame': 7052} | delta {'vram_mb': 6977, 'ms_per_frame': 6758}\n"}
+,{"stream_name":"stdout","time":14560.523413979,"data":"plano 8: ok | estimado {'vram_peak_mb': 5674, 'ram_peak_mb': 11790, 'ms_per_frame': 294} | medido {'vram_peak_mb': 12649, 'ram_peak_mb': 7, 'ms_per_frame': 7042} | delta {'vram_mb': 6975, 'ms_per_frame': 6748}\n"}
+,{"stream_name":"stdout","time":14560.524261588,"data":"plano 9: ok | estimado {'vram_peak_mb': 5674, 'ram_peak_mb': 11790, 'ms_per_frame': 294} | medido {'vram_peak_mb': 12665, 'ram_peak_mb': 0, 'ms_per_frame': 7053} | delta {'vram_mb': 6991, 'ms_per_frame': 6759}\n"}
+,{"stream_name":"stdout","time":14561.934419532,"data":"$ /usr/bin/python3 scripts/receive_telemetry.py --inputs guion_pura_vida.telemetria.jsonl\n"}
+,{"stream_name":"stdout","time":14562.374483797,"data":"=== CALIBRACION_JSONL_INICIO (copia todo hasta FIN) ===\n"}
+,{"stream_name":"stdout","time":14562.374511331,"data":"{\"proyecto_id\": \"pura_vida_maldita_muerte\", \"plano_id\": 1, \"frames\": 226, \"status\": \"ok\", \"estimado\": {\"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294}, \"medido\": {\"vram_peak_mb\": 12675, \"ram_peak_mb\": 45, \"ms_per_frame\": 7158}, \"delta\": {\"vram_mb\": 7001, \"ms_per_frame\": 6864}, \"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294, \"elapsed_ms\": 1617734, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1, \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_01.mp4\"}\n"}
+,{"stream_name":"stdout","time":14562.374520792,"data":"{\"proyecto_id\": \"pura_vida_maldita_muerte\", \"plano_id\": 2, \"frames\": 226, \"status\": \"ok\", \"estimado\": {\"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294}, \"medido\": {\"vram_peak_mb\": 12647, \"ram_peak_mb\": 276, \"ms_per_frame\": 7076}, \"delta\": {\"vram_mb\": 6973, \"ms_per_frame\": 6782}, \"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294, \"elapsed_ms\": 1599100, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1, \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_02.mp4\"}\n"}
+,{"stream_name":"stdout","time":14562.374527909,"data":"{\"proyecto_id\": \"pura_vida_maldita_muerte\", \"plano_id\": 3, \"frames\": 226, \"status\": \"ok\", \"estimado\": {\"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294}, \"medido\": {\"vram_peak_mb\": 12645, \"ram_peak_mb\": 0, \"ms_per_frame\": 7066}, \"delta\": {\"vram_mb\": 6971, \"ms_per_frame\": 6772}, \"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294, \"elapsed_ms\": 1596899, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1, \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_03.mp4\"}\n"}
+,{"stream_name":"stdout","time":14562.374535391,"data":"{\"proyecto_id\": \"pura_vida_maldita_muerte\", \"plano_id\": 4, \"frames\": 226, \"status\": \"ok\", \"estimado\": {\"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294}, \"medido\": {\"vram_peak_mb\": 12655, \"ram_peak_mb\": 0, \"ms_per_frame\": 7103}, \"delta\": {\"vram_mb\": 6981, \"ms_per_frame\": 6809}, \"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294, \"elapsed_ms\": 1605207, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1, \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_04.mp4\"}\n"}
+,{"stream_name":"stdout","time":14562.374552782,"data":"{\"proyecto_id\": \"pura_vida_maldita_muerte\", \"plano_id\": 5, \"frames\": 226, \"status\": \"ok\", \"estimado\": {\"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294}, \"medido\": {\"vram_peak_mb\": 12667, \"ram_peak_mb\": 0, \"ms_per_frame\": 7058}, \"delta\": {\"vram_mb\": 6993, \"ms_per_frame\": 6764}, \"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294, \"elapsed_ms\": 1595193, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1, \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_05.mp4\"}\n"}
+,{"stream_name":"stdout","time":14562.374564076,"data":"{\"proyecto_id\": \"pura_vida_maldita_muerte\", \"plano_id\": 6, \"frames\": 226, \"status\": \"ok\", \"estimado\": {\"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294}, \"medido\": {\"vram_peak_mb\": 12655, \"ram_peak_mb\": 0, \"ms_per_frame\": 7070}, \"delta\": {\"vram_mb\": 6981, \"ms_per_frame\": 6776}, \"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294, \"elapsed_ms\": 1597734, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1, \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_06.mp4\"}\n"}
+,{"stream_name":"stdout","time":14562.374567946,"data":"{\"proyecto_id\": \"pura_vida_maldita_muerte\", \"plano_id\": 7, \"frames\": 226, \"status\": \"ok\", \"estimado\": {\"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294}, \"medido\": {\"vram_peak_mb\": 12651, \"ram_peak_mb\": 53, \"ms_per_frame\": 7052}, \"delta\": {\"vram_mb\": 6977, \"ms_per_frame\": 6758}, \"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294, \"elapsed_ms\": 1593817, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1, \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_07.mp4\"}\n"}
+,{"stream_name":"stdout","time":14562.374572061,"data":"{\"proyecto_id\": \"pura_vida_maldita_muerte\", \"plano_id\": 8, \"frames\": 226, \"status\": \"ok\", \"estimado\": {\"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294}, \"medido\": {\"vram_peak_mb\": 12649, \"ram_peak_mb\": 7, \"ms_per_frame\": 7042}, \"delta\": {\"vram_mb\": 6975, \"ms_per_frame\": 6748}, \"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294, \"elapsed_ms\": 1591398, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1, \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_08.mp4\"}\n"}
+,{"stream_name":"stdout","time":14562.374575853,"data":"{\"proyecto_id\": \"pura_vida_maldita_muerte\", \"plano_id\": 9, \"frames\": 226, \"status\": \"ok\", \"estimado\": {\"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294}, \"medido\": {\"vram_peak_mb\": 12665, \"ram_peak_mb\": 0, \"ms_per_frame\": 7053}, \"delta\": {\"vram_mb\": 6991, \"ms_per_frame\": 6759}, \"vram_peak_mb\": 5674, \"ram_peak_mb\": 11790, \"ms_per_frame\": 294, \"elapsed_ms\": 1593907, \"preview\": false, \"presupuesto_usado_usd\": 0.0, \"cache_purged\": true, \"purged_paths\": 1, \"media\": \"/kaggle/working/HOLYai0wood/data/python_shots/plano_09.mp4\"}\n"}
+,{"stream_name":"stdout","time":14562.375200823,"data":"=== CALIBRACION_JSONL_FIN ===\n"}
+,{"stream_name":"stdout","time":14562.376102593,"data":"LISTO · pega el bloque CALIBRACION_JSONL en el chat o en la caja de Importar telemetria del Studio.\n"}
+,{"stream_name":"stderr","time":14568.150385802,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14568.150419289,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14568.459388768,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14568.459440361,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":14569.69937344,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":14569.789980877,"data":"[NbConvertApp] Writing 129679 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":14572.524435737,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":14573.458994772,"data":"[NbConvertApp] Writing 434928 bytes to __results__.html\n"}
 ]
