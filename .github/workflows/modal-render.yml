@@ -23,6 +23,11 @@ on:
         options:
           - L4
           - T4
+      max_planos:
+        description: 'Planos a renderizar (1 = experimento de costo; 0 = todos)'
+        required: true
+        default: '1'
+        type: string
 
 permissions:
   contents: write
@@ -61,7 +66,7 @@ jobs:
       - name: Render MiniMax-H3 en Modal (GPU ${{ inputs.gpu }})
         env:
           MODAL_PROFILE: tramitepara-lang
-        run: python3 scripts/modal_h3.py --run --gpu "${{ inputs.gpu }}"
+        run: python3 scripts/modal_h3.py --run --gpu "${{ inputs.gpu }}" --max-planos "${{ inputs.max_planos }}"
 
       - name: Subir artefacto (MP4 + telemetría + calibración)
         if: always()

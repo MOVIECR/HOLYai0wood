@@ -57,10 +57,10 @@ def cargar_guion(ruta: str | Path) -> dict:
     return json.loads(Path(ruta).read_text(encoding="utf-8"))
 
 
-def plan(guion: dict, gpu: str = "L4") -> dict:
+def plan(guion: dict, gpu: str = "L4", max_planos: int = 0) -> dict:
     if gpu not in GPU_PRECIO_S:
         raise ValueError(f"GPU no soportada: {gpu} (usa {sorted(GPU_PRECIO_S)})")
-    escenas = guion.get("escenas") or []
+    escenas = (guion.get("escenas") or [])[:max_planos] if max_planos and max_planos > 0 else (guion.get("escenas") or [])
     frames = [round(float(e.get("duracion_segundos", 10)) * FPS) for e in escenas]
     total_frames = sum(frames)
     horas_gpu = total_frames * MS_FRAME_ESTIMADO / 3_600_000
@@ -318,6 +318,8 @@ def build_app():
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="HOLYai0wood · MiniMax-H3 en Modal (serverless)")
     p.add_argument("--guion", default=str(ROOT / "guion_produccion.json"))
+    p.add_argument("--max-planos", type=int, default=0,
+                   help="Renderizar solo los primeros N planos (0 = todos; 1 = experimento de costo)")
     p.add_argument("--gpu", default="L4", choices=sorted(GPU_PRECIO_S))
     p.add_argument("--dry-run", action="store_true", help="imprime el plan; no gasta nada")
     p.add_argument("--run", action="store_true", help="ejecución real (requiere token Modal)")
@@ -325,6 +327,8 @@ def main(argv=None) -> int:
     args = p.parse_args(argv)
 
     guion = cargar_guion(args.guion)
+    if args.max_planos and args.max_planos > 0:
+        guion = {**guion, "escenas": (guion.get("escenas") or [])[:args.max_planos]}
     el_plan = plan(guion, args.gpu)
     if args.dry_run or not args.run:
         print(json.dumps(el_plan, ensure_ascii=False, indent=2))

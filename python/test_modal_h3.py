@@ -58,6 +58,13 @@ class TestModalH3(unittest.TestCase):
             self.assertTrue(enlace.is_symlink())
             self.assertEqual(enlace.read_bytes(), b"\x7fELF-real")
 
+    def test_plan_max_planos_experimento(self):
+        raiz = Path(__file__).parents[1]
+        guion = mh.cargar_guion(raiz / "guion_produccion.json")
+        p1 = mh.plan(guion, "L4", max_planos=1)
+        self.assertEqual(p1["escenas"], 1)
+        self.assertEqual(p1["frames_totales"], 226)
+
     def test_dry_run_sin_token(self):
         buf = io.StringIO()
         with redirect_stdout(buf):
