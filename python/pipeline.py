@@ -488,6 +488,21 @@ def substitute(template: Any, values: dict[str, str]) -> Any:
     return template
 
 
+def _sdcpp_timeout_s() -> float:
+    """Tope de espera por job en sd-server (default 3600 s; un plano real en T4 tarda >600 s)."""
+    try:
+        return max(30.0, float(os.environ.get("HOLY_SDCPP_TIMEOUT_S", "3600")))
+    except ValueError:
+        return 3600.0
+
+
+def _sdcpp_poll_s() -> float:
+    try:
+        return min(30.0, max(0.05, float(os.environ.get("HOLY_SDCPP_POLL_S", "2"))))
+    except ValueError:
+        return 2.0
+
+
 async def render_via_sdcpp(client: httpx.AsyncClient, base_url: str, guion: GuionProduccion,
                            escena: Escena, frames: int, out_file: Path, width: int, height: int) -> tuple[str, str]:
     """P2 · Adaptador nativo sdcpp: POST vid_gen/img_gen + polling + descarga."""
@@ -513,15 +528,28 @@ async def render_via_sdcpp(client: httpx.AsyncClient, base_url: str, guion: Guio
     res.raise_for_status()
     job = res.json()
     job_id = job["id"]
-    for _ in range(1200):
-        await asyncio.sleep(0.5)
+    # sd-server encola y genera en background (status queued/generating/completed):
+    # se pollea hasta completar con TOPE POR JOB configurable
+    # (HOLY_SDCPP_TIMEOUT_S, default 3600 s). El tope fijo anterior de 600 s
+    # abortaba cada plano real en la T4: VRAM ~12,6 GB medidos con el job aun en
+    # "generating", y los planos siguientes nunca arrancaban (quedaban en cola).
+    timeout_s = _sdcpp_timeout_s()
+    poll_s = _sdcpp_poll_s()
+    started = time.monotonic()
+    deadline = started + timeout_s
+    last_log = 0.0
+    state = "queued"
+    while time.monotonic() < deadline:
+        await asyncio.sleep(poll_s)
         status = (await client.get(f"{base_url.rstrip('/')}/sdcpp/v1/jobs/{job_id}", timeout=20)).json()
-        if status.get("status") in {"completed", "failed", "cancelled"}:
-            if status["status"] != "completed":
-                return "error", str(status.get("error") or status["status"])
-            result = status.get("result") or {}
+        state = str(status.get("status") or status.get("state") or "")
+        if state in {"failed", "cancelled", "error"}:
+            return "error", str(status.get("error") or status.get("error_message") or state)
+        result = status.get("result") or {}
+        imagenes = result.get("images") if isinstance(result.get("images"), list) else []
+        b64 = result.get("b64_json") or (imagenes[0].get("b64_json") if imagenes and isinstance(imagenes[0], dict) else None)
+        if state in {"completed", "succeeded", "success", "done", "finished"} or b64:
             # sd-server devuelve los bytes codificados en b64_json (vid_gen) o images[].b64_json (img_gen).
-            b64 = result.get("b64_json") or (result.get("images") or [{}])[0].get("b64_json")
             if b64:
                 out_file.write_bytes(base64.b64decode(b64))
                 return "ok", json.dumps({k: v for k, v in result.items() if k != "b64_json"})[:2000]
@@ -533,7 +561,15 @@ async def render_via_sdcpp(client: httpx.AsyncClient, base_url: str, guion: Guio
                     out_file.write_bytes(media.content)
                     return "ok", json.dumps(result)[:2000]
             return "error", "job completado sin medios (b64_json/filename)"
-    return "error", "sdcpp job timeout"
+        now = time.monotonic()
+        if now - last_log >= 30:
+            last_log = now
+            prog = status.get("progress") or {}
+            print(f"[sdcpp] job {job_id} status={state or '?'} stage={prog.get('stage')} "
+                  f"detalle={prog.get('detail')} pass={prog.get('pass')} "
+                  f"progreso={prog.get('completed')}/{prog.get('total')} "
+                  f"cola={status.get('queue_position')} elapsed={int(now - started)}s", flush=True)
+    return "error", f"sdcpp job timeout ({state} tras {int(timeout_s)}s; HOLY_SDCPP_TIMEOUT_S)"
 
 
 async def render_via_comfy(client: httpx.AsyncClient, base_url: str, workflow: dict[str, Any],
@@ -582,6 +618,7 @@ async def render_shot(guion: GuionProduccion, escena: Escena, metrics: dict[str,
     sampler = VramSampler(enabled=measure)
     await sampler.start()
     status, output = "dry_run", ""
+    media_path = None
     try:
         values = {
             "PROMPT": escena.prompt_visual, "FRAMES": str(frames),
@@ -605,6 +642,10 @@ async def render_shot(guion: GuionProduccion, escena: Escena, metrics: dict[str,
             async with httpx.AsyncClient(timeout=30) as client:
                 status, output = await render_via_sdcpp(client, engine_url, guion, escena, frames, out_file, width, height)
     finally:
+        if status == "ok" and out_file.exists():
+            # El temporal del plano se purga siempre: el MP4 ok se mueve a work_dir.
+            media_path = work_dir / f"plano_{escena.plano_id:02d}.mp4"
+            shutil.move(str(out_file), str(media_path))
         vram_measured = await sampler.stop()
         rss_after = child_max_rss_mb() if measure else None
         purged = purge_after_shot([temp_dir])
@@ -639,6 +680,7 @@ async def render_shot(guion: GuionProduccion, escena: Escena, metrics: dict[str,
         "presupuesto_usado_usd": 0.0,
         "cache_purged": purged > 0,
         "purged_paths": purged,
+        "media": str(media_path) if media_path else None,
     }
     with telemetry_path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(record, ensure_ascii=False) + "\n")
@@ -693,7 +735,8 @@ async def run(args: argparse.Namespace) -> int:
     cmd = shlex.split(args.engine_cmd) if args.engine_cmd else None
     comfy_workflow = json.loads(Path(args.comfy_workflow).read_text(encoding="utf-8")) if args.comfy_workflow else None
     iterations = []
-    for escena in guion.escenas:
+    escenas = guion.escenas[:args.max_planos] if args.max_planos and args.max_planos > 0 else guion.escenas
+    for escena in escenas:
         try:
             iterations.append(await render_shot(
                 guion, escena, audit["metrics"], cmd, work_dir, telemetry_path,
@@ -703,11 +746,11 @@ async def run(args: argparse.Namespace) -> int:
         except RuntimeError as exc:
             print(json.dumps({"error": str(exc), "plano_id": escena.plano_id}, ensure_ascii=False), file=sys.stderr)
             return 3
-    print(json.dumps({"render": iterations, "telemetria": str(telemetry_path)}, ensure_ascii=False, indent=2))
+    print(json.dumps({"render": iterations, "planos_renderizados": len(iterations), "telemetria": str(telemetry_path)}, ensure_ascii=False, indent=2))
     return 0
 
 
-def main() -> int:
+def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="HOLYai0wood · guion_produccion.json + render $0")
     p.add_argument("--brief", help="JSON con el brief (title, synopsis, genre, continuity, ...)")
     p.add_argument("--contract", default="", help="Usar guion_produccion.json existente sin regenerarlo")
@@ -733,7 +776,12 @@ def main() -> int:
     p.add_argument("--measure", dest="measure", action="store_true", default=True, help="Muestrear VRAM/RAM/ms-frame reales")
     p.add_argument("--no-measure", dest="measure", action="store_false")
     p.add_argument("--work-dir", default="data/python_shots")
-    return asyncio.run(run(p.parse_args()))
+    p.add_argument("--max-planos", type=int, default=0, help="Renderizar solo los primeros N planos (0 = todos; 1 = calibración real rápida)")
+    return p
+
+
+def main() -> int:
+    return asyncio.run(run(build_parser().parse_args()))
 
 
 if __name__ == "__main__":

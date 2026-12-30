@@ -3,6 +3,7 @@
 import asyncio
 import base64
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -140,6 +141,52 @@ class TestSdcppAdapter(unittest.TestCase):
             self.assertIn("frame_count", detail)
             self.assertIn(("POST", "/sdcpp/v1/vid_gen"), calls)
 
+    def test_sdcpp_timeout_desde_entorno(self):
+        import unittest.mock as mock
+        with mock.patch.dict(os.environ, {"HOLY_SDCPP_TIMEOUT_S": "45", "HOLY_SDCPP_POLL_S": "0.5"}):
+            self.assertEqual(pl._sdcpp_timeout_s(), 45.0)
+            self.assertEqual(pl._sdcpp_poll_s(), 0.5)
+        with mock.patch.dict(os.environ, {"HOLY_SDCPP_TIMEOUT_S": "basura", "HOLY_SDCPP_POLL_S": "basura"}):
+            self.assertEqual(pl._sdcpp_timeout_s(), 3600.0)
+            self.assertEqual(pl._sdcpp_poll_s(), 2.0)
+
+    def test_max_planos_default_cero(self):
+        self.assertEqual(pl.build_parser().parse_args([]).max_planos, 0)
+        self.assertEqual(pl.build_parser().parse_args(["--max-planos", "1"]).max_planos, 1)
+
+    def test_sdcpp_poll_espera_generating_hasta_completed(self):
+        import unittest.mock as mock
+        import httpx
+        polls = {"n": 0}
+
+        def handler(req: httpx.Request) -> httpx.Response:
+            if req.url.path.endswith("/vid_gen"):
+                return httpx.Response(202, json={"id": "job_2", "status": "queued"})
+            if req.url.path.endswith("/jobs/job_2"):
+                polls["n"] += 1
+                if polls["n"] < 3:
+                    return httpx.Response(200, json={"status": "generating",
+                                                     "progress": {"stage": "sampling", "completed": 1, "total": 226}})
+                return httpx.Response(200, json={"status": "completed",
+                                                 "result": {"b64_json": base64.b64encode(b"MP4").decode()}})
+            return httpx.Response(404)
+
+        with mock.patch.dict(os.environ, {"HOLY_SDCPP_TIMEOUT_S": "30", "HOLY_SDCPP_POLL_S": "0.01"}):
+            with tempfile.TemporaryDirectory() as d:
+                data = pl.local_screenplay({"title": "Romero", "synopsis": "Iglesia.", "num_scenes": 1})
+                guion, _ = pl.validate_guion(data)
+                out = Path(d) / "shot.mp4"
+
+                async def call():
+                    async with httpx.AsyncClient(transport=httpx.MockTransport(handler), base_url="http://mock") as client:
+                        return await pl.render_via_sdcpp(
+                            client, "http://mock", guion, guion.escenas[0], 226, out, 768, 512)
+
+                status, _detalle = asyncio.run(call())
+                self.assertEqual(status, "ok")
+                self.assertGreaterEqual(polls["n"], 3)
+                self.assertEqual(out.read_bytes(), b"MP4")
+
 
 @unittest.skipIf(pl.httpx is None, "httpx no instalado")
 class TestLocalEngineEndToEnd(unittest.TestCase):
@@ -165,6 +212,9 @@ class TestLocalEngineEndToEnd(unittest.TestCase):
                 self.assertEqual(rec["status"], "ok")
                 self.assertEqual(rec["frames"], 226)
                 self.assertTrue(rec["cache_purged"])
+                # El MP4 ok NO se pierde con la purga del temporal del plano.
+                self.assertEqual(rec["media"], str(Path(d) / "plano_01.mp4"))
+                self.assertTrue((Path(d) / "plano_01.mp4").exists())
                 self.assertIn("estimado", rec)
                 self.assertIn("medido", rec)
         finally:

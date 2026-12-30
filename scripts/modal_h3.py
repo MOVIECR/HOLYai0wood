@@ -173,6 +173,11 @@ def _post_json(url: str, payload: dict, timeout: float = 1800) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def _get_json(url: str, timeout: float = 30) -> dict:
+    with urllib.request.urlopen(url, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
 def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str) -> list[dict]:
     """Arranca sd-server desde el Volumen y renderiza cada plano del contrato."""
     pesos = vol / "weights"
@@ -224,8 +229,25 @@ def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str) -> list[dict]
             }
             t0 = time.perf_counter()
             resp = _post_json("http://127.0.0.1:8368/sdcpp/v1/vid_gen", payload)
-            ms = round((time.perf_counter() - t0) * 1000)
             b64 = (resp.get("result") or {}).get("b64_json") or resp.get("b64_json")
+            if not b64 and resp.get("id"):
+                # vid_gen es async (job queued/generating): polling hasta completar,
+                # con el mismo timeout amplio por job que la Celda (default 3600 s).
+                try:
+                    _tope = max(60.0, float(os.environ.get("HOLY_SDCPP_TIMEOUT_S", "3600")))
+                except ValueError:
+                    _tope = 3600.0
+                _plazo = time.time() + _tope
+                while time.time() < _plazo and not b64:
+                    time.sleep(2)
+                    _est = _get_json(f"http://127.0.0.1:8368/sdcpp/v1/jobs/{resp['id']}")
+                    _estado = str(_est.get("status") or "")
+                    if _estado == "completed":
+                        b64 = (_est.get("result") or {}).get("b64_json")
+                        break
+                    if _estado in ("failed", "cancelled"):
+                        raise RuntimeError(f"job sd-server {_estado} en plano {escena.get('plano_id')}: {str(_est)[:300]}")
+            ms = round((time.perf_counter() - t0) * 1000)
             if not b64:
                 raise RuntimeError(f"sin b64_json en respuesta del plano {escena.get('plano_id')}: {str(resp)[:300]}")
             nombre = f"shot_{int(escena.get('plano_id', 0)):02d}.mp4"

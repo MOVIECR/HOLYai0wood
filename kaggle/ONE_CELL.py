@@ -203,9 +203,14 @@ else:
 
 print("== 5 · RENDER MEDIDO (estimado vs medido por plano) ==")
 if engine_ok:
+    # Calibracion real primero: 1 plano por defecto, con timeout amplio por job
+    # (un plano real en T4 tarda >600 s; HOLY_MAX_PLANOS=0 renderiza el corto completo).
+    os.environ.setdefault("HOLY_SDCPP_TIMEOUT_S", "3600")
+    max_planos = os.environ.get("HOLY_MAX_PLANOS", "1")
     r = sh([sys.executable, "python/pipeline.py", "--contract", "guion_produccion.json",
             "--out", "guion_produccion.json", "--render", "--engine-url",
-            "http://127.0.0.1:8368", "--width", "768", "--height", "448", "--measure"])
+            "http://127.0.0.1:8368", "--width", "768", "--height", "448", "--measure",
+            "--max-planos", max_planos])
     print((r.stdout or "")[-3000:], flush=True)
     if r.returncode: print("pipeline stderr:", (r.stderr or "")[-1500:], flush=True)
 else:
@@ -213,17 +218,19 @@ else:
 
 print("== 6 · TELEMETRIA Y CALIBRACION ==")
 tel = Path("guion_produccion.telemetria.jsonl")
+planos_ok = 0
 if tel.exists():
     lineas = [json.loads(x) for x in tel.read_text(encoding="utf-8").splitlines() if x.strip()]
     for rec in lineas:
         if not rec.get("preview"):
+            planos_ok += int(rec.get("status") == "ok")
             print(f"plano {rec['plano_id']}: {rec['status']} | estimado {rec['estimado']} | "
                   f"medido {rec['medido']} | delta {rec['delta']}", flush=True)
     # Kaggle solo expone como outputs la raiz de /kaggle/working: copiar alli
     # telemetria y MP4 para que la API los recoja sin quedarse en subcarpeta.
     try:
         shutil.copy(tel, WORK / "guion_produccion.telemetria.jsonl")
-        for mp4 in ROOT.glob("*.mp4"):
+        for mp4 in list(ROOT.glob("*.mp4")) + list((ROOT / "data" / "python_shots").glob("*.mp4")):
             shutil.copy(mp4, WORK / mp4.name)
     except Exception as exc:
         print("copia a raiz de outputs fallo (no critica):", repr(exc), flush=True)
@@ -233,4 +240,6 @@ if tel.exists():
     print("=== CALIBRACION_JSONL_FIN ===", flush=True)
 if not engine_ok:
     raise RuntimeError("SIN RENDER GPU REAL: sd-server no arranco; se marca ERROR a proposito para no fingir un exito vacio (revisar log de arriba)")
+if not planos_ok:
+    raise RuntimeError("SIN RENDER GPU REAL: sd-server arranco pero ningun plano termino ok en el tiempo dado (revisar el timeout y el progreso [sdcpp] en el log); no se finge exito")
 print("LISTO · pega el bloque CALIBRACION_JSONL en el chat o en la caja de Importar telemetria del Studio.", flush=True)

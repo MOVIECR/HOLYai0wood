@@ -231,6 +231,30 @@ export class KaggleApiClient {
     return Buffer.from(await res.arrayBuffer());
   }
 
+  async collectKernelOutput(out, dir) {
+    const files = out?.files || [];
+    fs.mkdirSync(dir, { recursive: true });
+    if (out?.log) fs.writeFileSync(path.join(dir, 'log.txt'), out.log, 'utf8');
+    const saved = [];
+    for (const f of files) {
+      if (!f || !f.url || !f.file_name) continue;
+      const name = path.basename(f.file_name);
+      if (!/telemetria\.jsonl$|\.json$|status\.txt$/.test(name)) continue;
+      const bytes = await this.downloadOutput(f.url, { authenticated: f.url.startsWith(this.baseUrl) });
+      fs.writeFileSync(path.join(dir, name), bytes);
+      saved.push(name);
+    }
+    const telemetryPath = path.join(dir, 'guion_produccion.telemetria.jsonl');
+    if (!fs.existsSync(telemetryPath) && out?.log) {
+      const bloque = extraerBloqueTelemetria(out.log);
+      if (bloque) {
+        fs.writeFileSync(telemetryPath, bloque.endsWith('\n') ? bloque : bloque + '\n', 'utf8');
+        saved.push('guion_produccion.telemetria.jsonl (rescatada del log)');
+      }
+    }
+    return { saved, telemetryPath, telemetryFound: fs.existsSync(telemetryPath), log: out?.log || '' };
+  }
+
   async runAndCollect({ slug, title, notebookPath, outDir, reuseRef = '', existingRef = '',
     slotWaitMs = 0, slotPollMs = 120000,
     pollIntervalMs = 30000, maxWaitMs = 90 * 60 * 1000, onProgress = () => {} }) {
@@ -281,11 +305,22 @@ export class KaggleApiClient {
       if (['ERROR', 'FAILED', 'CANCELLED', 'KERNEL_ERROR'].includes(status)) {
         // failure_message suele venir null: el motivo real está en el log de salida del kernel.
         let detalle = s.failure_message || 'sin detalle';
+        let harvested = null;
         try {
           const salida = await this.kernelsOutput(ref);
           if (salida?.log) detalle += ` | log kernel: ${extraerColaLog(salida.log)}`;
+          // Cosechar telemetria/log ANTES de lanzar: el bloque CALIBRACION del
+          // log vale aunque el kernel cierre ERROR (timeout o RuntimeError final).
+          harvested = await this.collectKernelOutput(
+            salida, path.resolve(outDir || path.join(ROOT, 'data', 'kaggle_real')));
         } catch { /* output aún no disponible */ }
-        throw new KaggleApiError(`Kaggle kernel ${status}: ${detalle}`, { code: 'KERNEL' });
+        const err = new KaggleApiError(`Kaggle kernel ${status}: ${detalle}`, { code: 'KERNEL' });
+        if (harvested) {
+          err.telemetryPath = harvested.telemetryPath;
+          err.telemetryFound = harvested.telemetryFound;
+          err.files = harvested.saved;
+        }
+        throw err;
       }
       try {
         const candidate = await this.kernelsOutput(ref);
@@ -300,28 +335,10 @@ export class KaggleApiClient {
     }
     if (status !== 'COMPLETE') throw new KaggleApiError(`Timeout esperando Kaggle (${status})`, { code: 'TIMEOUT' });
     out = out || await this.kernelsOutput(ref);
-    const files = out.files || [];
-    const dir = path.resolve(outDir || path.join(ROOT, 'data', 'kaggle_real'));
-    fs.mkdirSync(dir, { recursive: true });
-    if (out.log) fs.writeFileSync(path.join(dir, 'log.txt'), out.log, 'utf8');
-    const saved = [];
-    for (const f of files) {
-      if (!f || !f.url || !f.file_name) continue;
-      const name = path.basename(f.file_name);
-      if (!/telemetria\.jsonl$|\.json$|status\.txt$/.test(name)) continue;
-      const bytes = await this.downloadOutput(f.url, { authenticated: f.url.startsWith(this.baseUrl) });
-      fs.writeFileSync(path.join(dir, name), bytes);
-      saved.push(name);
-    }
-    const telemetryPath = path.join(dir, 'guion_produccion.telemetria.jsonl');
-    if (!fs.existsSync(telemetryPath) && out.log) {
-      const bloque = extraerBloqueTelemetria(out.log);
-      if (bloque) {
-        fs.writeFileSync(telemetryPath, bloque.endsWith('\n') ? bloque : bloque + '\n', 'utf8');
-        saved.push('guion_produccion.telemetria.jsonl (rescatada del log)');
-      }
-    }
+    const collected = await this.collectKernelOutput(
+      out, path.resolve(outDir || path.join(ROOT, 'data', 'kaggle_real')));
     return { ref, url, status,
-      files: saved, log: out.log || '', telemetryPath, telemetryFound: fs.existsSync(telemetryPath) };
+      files: collected.saved, log: collected.log,
+      telemetryPath: collected.telemetryPath, telemetryFound: collected.telemetryFound };
   }
 }

@@ -194,12 +194,17 @@ jobs:
           if-no-files-found: ignore
 
       - name: Guardar telemetria y calibracion real en la rama
+        if: always()
         run: |
           set -euo pipefail
           git config user.name "holyai0wood-bot"
           git config user.email "bot@users.noreply.github.com"
+          if [ -f data/kaggle_real/guion_produccion.telemetria.jsonl ]; then
+            python3 scripts/receive_telemetry.py --inputs data/kaggle_real/guion_produccion.telemetria.jsonl || true
+          fi
           git add data/kaggle_real || true
-          git add data/calibracion.json data/calibracion_informe.json || true
+          git add data/calibracion.json || true
+          git add data/calibracion_informe.json || true
           if git diff --cached --quiet; then
             echo "sin cambios que commitear"
             exit 0

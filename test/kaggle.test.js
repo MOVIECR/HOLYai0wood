@@ -137,6 +137,31 @@ test('runAndCollect en ERROR adjunta la cola del log del kernel al mensaje', asy
   } finally { await close(server); fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('runAndCollect en ERROR cosecha telemetria y log antes de lanzar', async () => {
+  const rec = { plano_id: 1, status: 'error', preview: false, medido: { vram_peak_mb: 12605, ms_per_frame: null } };
+  const log = 'salida\n=== CALIBRACION_JSONL_INICIO (copia todo hasta FIN) ===\n' + JSON.stringify(rec) + '\n=== CALIBRACION_JSONL_FIN ===\nRuntimeError: boom';
+  const server = http.createServer(async (req, res) => {
+    let body = '';
+    for await (const chunk of req) body += chunk;
+    const send = data => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(data)); };
+    if (req.url.includes('GetKernelSessionStatus')) send({ status: 'ERROR' });
+    else if (req.url.includes('ListKernelSessionOutput')) send({ log, files: [] });
+    else send({});
+  });
+  const base = await listen(server);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holy-errharvest-'));
+  try {
+    const client = new KaggleApiClient({ baseUrl: base, token: TOKEN, timeoutMs: 5000 });
+    await assert.rejects(
+      () => client.runAndCollect({ reuseRef: '/code/teacher_user/demo', outDir: dir, pollIntervalMs: 10 }),
+      err => err.code === 'KERNEL' && err.telemetryFound === true && /Kaggle kernel ERROR/.test(err.message),
+    );
+    const tel = fs.readFileSync(path.join(dir, 'guion_produccion.telemetria.jsonl'), 'utf8');
+    assert.equal(JSON.parse(tel.trim()).medido.vram_peak_mb, 12605);
+    assert.ok(fs.existsSync(path.join(dir, 'log.txt')));
+  } finally { await close(server); fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('rescate de telemetria desde el bloque CALIBRACION_JSONL del log', async () => {
   const rec = { plano_id: 1, status: 'ok', inferencia_real: true, preview: false };
   const log = 'salida previa\n=== CALIBRACION_JSONL_INICIO (copia todo hasta FIN) ===\n'

@@ -8,7 +8,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
-  KaggleApiClient, KaggleApiError, loadKaggleToken, maskToken, normalizeNotebook, pushPayload,
+  KaggleApiClient, KaggleApiError, extraerBloqueTelemetria, loadKaggleToken, maskToken, normalizeNotebook, pushPayload,
 } from '../src/kaggle.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -115,6 +115,14 @@ Token: ${maskToken(token) || 'AUSENTE (~/.kaggle/access_token)'}`);
       fs.writeFileSync(path.join(dir, name), bytes);
       files.push(name);
     }
+    const telPath = path.join(dir, 'guion_produccion.telemetria.jsonl');
+    if (!fs.existsSync(telPath) && data.log) {
+      const bloque = extraerBloqueTelemetria(data.log);
+      if (bloque) {
+        fs.writeFileSync(telPath, bloque.endsWith('\n') ? bloque : bloque + '\n', 'utf8');
+        files.push('guion_produccion.telemetria.jsonl (rescatada del log)');
+      }
+    }
     out({ ref, files, log: data.log || '', dir });
     return 0;
   }
@@ -145,6 +153,6 @@ Token: ${maskToken(token) || 'AUSENTE (~/.kaggle/access_token)'}`);
 }
 
 main().catch(err => {
-  console.error(JSON.stringify({ error: err.message, code: err.code || 'API_ERROR', status: err.status || null }));
+  console.error(JSON.stringify({ error: err.message, code: err.code || 'API_ERROR', status: err.status || null, telemetryPath: err.telemetryPath || null, telemetryFound: err.telemetryFound ?? null }));
   process.exit(1);
 });
