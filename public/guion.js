@@ -413,3 +413,22 @@ $('g-research').addEventListener('click', async () => {
 });
 
 init();
+
+// Modal (reserva): el token se pega en el Studio y queda solo en el servidor
+// (~/.modal.toml chmod 600); jamas en el repo ni en la respuesta (sin valores).
+function showModal(data) { const el = $('m-out'); if (el) el.textContent = JSON.stringify(data, null, 2); }
+$('m-save')?.addEventListener('click', async () => {
+  const tokenId = $('m-token-id').value.trim();
+  const tokenSecret = $('m-token-secret').value.trim();
+  if (!tokenId || !tokenSecret) { toast('Pega Token ID y Token Secret de Modal', 'error'); return; }
+  try {
+    const r = await api('/api/modal/credentials', { method: 'POST', body: { tokenId, tokenSecret } });
+    $('m-token-secret').value = '';
+    showModal(r);
+    toast('Token de Modal guardado en el servidor', 'ok');
+  } catch (err) { showModal({ error: err.message }); toast(err.message, 'error'); }
+});
+$('m-status')?.addEventListener('click', async () => {
+  try { showModal(await api('/api/modal/status')); }
+  catch (err) { showModal({ error: err.message }); toast(err.message, 'error'); }
+});

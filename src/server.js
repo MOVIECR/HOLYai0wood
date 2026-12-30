@@ -1,7 +1,8 @@
 import http from 'node:http';
-import { spawn } from 'node:child_process';
+import { spawn, execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { getConfig, ROOT } from './config.js';
 import { SdEngine } from './engine.js';
@@ -24,6 +25,37 @@ import { JobManager } from './jobs.js';
 
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const MAX_BODY_BYTES = 32 * 1024 * 1024;
+
+// Modal (reserva): el token vive SOLO en ~/.modal.toml del servidor (chmod 600),
+// nunca en el repo ni en respuestas/logs. Nunca se devuelve su valor.
+const MODAL_PERFIL = 'tramitepara-lang';
+function rutaModalToml() { return path.join(os.homedir(), '.modal.toml'); }
+function leerModalToml() {
+  try {
+    const texto = fs.readFileSync(rutaModalToml(), 'utf8');
+    return { tieneId: /token_id\s*=\s*"/.test(texto), tieneSecret: /token_secret\s*=\s*"/.test(texto) };
+  } catch { return { tieneId: false, tieneSecret: false }; }
+}
+function guardarModalToml(tokenId, tokenSecret) {
+  const contenido = `[${MODAL_PERFIL}]\ntoken_id = "${tokenId}"\ntoken_secret = "${tokenSecret}"\nactive = true\n`;
+  const archivo = rutaModalToml();
+  fs.writeFileSync(archivo, contenido, { encoding: 'utf8', mode: 0o600 });
+  try { fs.chmodSync(archivo, 0o600); } catch { /* best effort */ }
+}
+function execFileAsync(cmd, args) {
+  return new Promise((resolve) => {
+    execFile(cmd, args, { cwd: ROOT, timeout: 30000 }, (error, stdout, stderr) => {
+      resolve({ ok: !error, stdout: String(stdout || ''), stderr: String(stderr || '') });
+    });
+  });
+}
+async function intentarGithubSecrets(tokenId, tokenSecret) {
+  const a = await execFileAsync('gh', ['secret', 'set', 'MODAL_TOKEN_ID', '--body', tokenId]);
+  if (!a.ok) return `rechazado por GitHub: ${a.stderr.split('\n')[0].slice(0, 160)}`;
+  const b = await execFileAsync('gh', ['secret', 'set', 'MODAL_TOKEN_SECRET', '--body', tokenSecret]);
+  if (!b.ok) return `rechazado por GitHub: ${b.stderr.split('\n')[0].slice(0, 160)}`;
+  return 'creados';
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -595,6 +627,52 @@ export function createServer(config = getConfig()) {
       }
 
       // Demo «Romero en ruinas»: vídeo real, metadatos medidos y diff exacto del guion.
+      if (pathname === '/api/modal/status' && req.method === 'GET') {
+        const cfg = leerModalToml();
+        json(res, 200, { perfil: MODAL_PERFIL, configurado: cfg.tieneId && cfg.tieneSecret,
+          fuente: 'servidor local (~/.modal.toml, fuera del repo)' });
+        return;
+      }
+
+      if (pathname === '/api/modal/credentials' && req.method === 'POST') {
+        let body = {};
+        try { body = JSON.parse(await readRawBody(req)); } catch { json(res, 400, { error: 'JSON invalido' }); return; }
+        const tokenId = String(body.tokenId || '').trim();
+        const tokenSecret = String(body.tokenSecret || '').trim();
+        if (!tokenId.startsWith('ak-') || !tokenSecret.startsWith('as-')) {
+          json(res, 400, { error: 'Formato invalido: el Token ID empieza con ak- y el Token Secret con as-' });
+          return;
+        }
+        guardarModalToml(tokenId, tokenSecret);
+        const githubSecrets = process.env.HOLY_NO_GH_SECRETS === '1'
+          ? 'omitido (entorno de prueba)'
+          : await intentarGithubSecrets(tokenId, tokenSecret);
+        json(res, 200, { guardadoLocal: true, perfil: MODAL_PERFIL, githubSecrets });
+        return;
+      }
+
+      if (pathname === '/api/pura-vida/video' && (req.method === 'GET' || req.method === 'HEAD')) {
+        const video = path.join(ROOT, 'data', 'demo', 'pura_vida_corto.mp4');
+        if (!fs.existsSync(video)) { json(res, 404, { error: 'Cortometraje aun no cosechado de Kaggle' }); return; }
+        const size = fs.statSync(video).size;
+        const range = req.headers.range;
+        const headers = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' };
+        if (range) {
+          const [s, e] = range.replace(/bytes=/, '').split('-');
+          const start = Number(s) || 0;
+          const end = e ? Math.min(Number(e), size - 1) : size - 1;
+          if (start >= size || end < start) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }); res.end(); return; }
+          res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
+          if (req.method === 'HEAD') { res.end(); return; }
+          fs.createReadStream(video, { start, end }).pipe(res);
+        } else {
+          res.writeHead(200, { ...headers, 'Content-Length': size });
+          if (req.method === 'HEAD') { res.end(); return; }
+          fs.createReadStream(video).pipe(res);
+        }
+        return;
+      }
+
       if (pathname === '/api/demo/metadata' && req.method === 'GET') {
         const meta = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'demo', 'telemetria_demo.json'), 'utf8')); } catch { return null; } })();
         const contract = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'guion_produccion.json'), 'utf8')); } catch { return null; } })();

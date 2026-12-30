@@ -55,8 +55,8 @@ test('Page-Hinkley detecta drift en series de mediciones', () => {
 test('Scouting lee evidencia real y no inventa calibración', () => {
   const out = scoutImprovements();
   assert.equal(out.proyecto.obra, 'Romero en ruinas');
-  assert.ok(out.mejoras.some(m => m.id === 'calibracion_gpu_pendiente'));
-  assert.match(out.human_needed, /Colab T4|Kaggle/);
+  assert.ok(!out.mejoras.some(m => m.id === 'calibracion_gpu_pendiente')); // ya medida en Kaggle: no repetir
+  assert.match(out.human_needed, /Ninguna acción física pendiente/);
   assert.ok(out.learned.length > 0);
 });
 

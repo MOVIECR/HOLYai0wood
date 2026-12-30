@@ -198,7 +198,8 @@ test('measureAll mide entorno real, corto a todo color ultra gore y contrato de 
   assert.equal(m.corto.estilo, 'ultra_gore_color');
   assert.ok(m.corto.bytes > 1000000);
   assert.equal(m.contrato.planos, 6);
-  assert.equal(m.evidencia.calibrado, false);
+  assert.equal(m.evidencia.calibrado, true); // calibracion REAL de Kaggle (10 muestras)
+  assert.ok(m.evidencia.muestras_calibracion >= 10);
   assert.equal(m.evidencia.cpu_telemetry_inferencia_real, 0);
 });
 
@@ -233,14 +234,16 @@ test('Studio expone vídeo con Range, diff del guion y auditoría dry-run sin co
     assert.ok(diff.cambios.some(c => c.campo.includes('cmake')));
     assert.ok(diff.cambios.some(c => c.ahora.includes('ultra gore')));
 
+    const calibAntes = fs.readFileSync(path.join(ROOT, 'data', 'calibracion.json'), 'utf8');
     const audit = await (await fetch(`${base}/api/cognitive/audit`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ log: LOG_COLAB_T4, dry_run: true }),
     })).json();
     assert.equal(audit.dry_run, true);
     assert.ok(audit.diagnosticos.some(d => d.id === 'cmake_source_dir_faltante'));
-    assert.equal(audit.mediciones.evidencia.calibrado, false);
-    assert.equal(fs.existsSync(path.join(ROOT, 'data', 'calibracion.json')), false);
+    assert.equal(audit.mediciones.evidencia.calibrado, true);
+    // el dry-run no contamina la calibracion real: el archivo queda intacto
+    assert.equal(fs.readFileSync(path.join(ROOT, 'data', 'calibracion.json'), 'utf8'), calibAntes);
 
     const repair = await (await fetch(`${base}/api/cognitive/repair-cell`)).json();
     assert.match(repair.celda, /cmake -S /);

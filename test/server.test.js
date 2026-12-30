@@ -452,3 +452,41 @@ test('POST /api/calibracion/import calibra con telemetria real y rechaza sinteti
     assert.equal((await r3.json()).muestras, 2);
   } finally { await s.close(); }
 });
+
+test('Modal: el token se guarda solo en el servidor (600) y nunca se devuelve', async () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'holy-home-'));
+  const prevHome = process.env.HOME;
+  const prevNoGh = process.env.HOLY_NO_GH_SECRETS;
+  process.env.HOME = home;
+  process.env.HOLY_NO_GH_SECRETS = '1';
+  const s = await studio();
+  try {
+    const antes = await (await fetch(`${s.base}/api/modal/status`)).json();
+    assert.equal(antes.configurado, false);
+    assert.ok(!JSON.stringify(antes).includes('ak-'));
+    const res = await fetch(`${s.base}/api/modal/credentials`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ tokenId: 'ak-fake123', tokenSecret: 'as-fake456' }),
+    });
+    const cuerpo = await res.text();
+    assert.equal(res.status, 200);
+    assert.ok(!cuerpo.includes('as-fake456'));
+    assert.ok(!cuerpo.includes('ak-fake123'));
+    const archivo = path.join(home, '.modal.toml');
+    assert.ok(fs.existsSync(archivo));
+    assert.equal(fs.statSync(archivo).mode & 0o777, 0o600);
+    const despues = await (await fetch(`${s.base}/api/modal/status`)).json();
+    assert.equal(despues.configurado, true);
+    assert.ok(!JSON.stringify(despues).includes('fake'));
+    const malo = await fetch(`${s.base}/api/modal/credentials`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ tokenId: 'sin-prefijo', tokenSecret: 'as-fake456' }),
+    });
+    assert.equal(malo.status, 400);
+  } finally {
+    await s.close();
+    if (prevHome === undefined) delete process.env.HOME; else process.env.HOME = prevHome;
+    if (prevNoGh === undefined) delete process.env.HOLY_NO_GH_SECRETS; else process.env.HOLY_NO_GH_SECRETS = prevNoGh;
+    fs.rmSync(home, { recursive: true, force: true });
+  }
+});
