@@ -2,7 +2,9 @@
   "proyecto_id": "pura_vida_maldita_muerte",
   "telemetria_cerebro": {
     "estado_sistema": "optimo",
-    "herramientas_descubiertas": ["guionista_local:0.0"],
+    "herramientas_descubiertas": [
+      "guionista_local:0.0"
+    ],
     "presupuesto_usado_usd": 0.0
   },
   "configuracion_hardware": {
@@ -71,7 +73,7 @@
     {
       "plano_id": 5,
       "duracion_segundos": 9.42,
-      "prompt_visual": "EXT. CARRETERA DE MONTAÑA EN EL ZURQUÍ, NOCHE: decenas de zombis ticos avanzan arrastrando los pies sobre el pavimento mojado entre la neblina y los cafetales — campesino con impermeable amarillo roto y botas de hule, oficinista con corbata floja y maletín, turista varado en chanclas con mapa de Costa Rica, repartidor con casco quebrado y caja de pizza — piel gris verdosa, heridas abiertas, sangre oscura a todo color chorreando bajo la lluvia, faroles apagados, la soda iluminada roja al final de la cuesta, picado bajo imponente, 35mm, estilo Romero, SIN blanco y negro",
+      "prompt_visual": "EXT. CARRETERA DE MONTAÑA EN EL ZURQUÍ, NOCHE: decenas de zombis ticos avanzan arrastrando los pies sobre el pavimento mojado entre la neblina y los cafetales — campesino con impermeable amarillo roto y botas de hule, oficinista con corbata floja y maletín, turista varado en chanclas con mapa de Costa Rica, repartidor con casco quebrado y caja de pizza, y muchas góticas hermosas y sexys con corsé negro, eyeliner corrido y crucifijos rotos — piel gris verdosa, heridas abiertas, sangre oscura a todo color chorreando bajo la lluvia, faroles apagados, la soda iluminada roja al final de la cuesta, picado bajo imponente, 35mm, estilo Romero, SIN blanco y negro",
       "dialogo_audio": {
         "idioma": "es",
         "texto": "No es una huelga ni un bloqueo, señor. Es una plaga. Mírelos... siguen caminando como si fueran en presa un viernes por la tarde, sin saber ni para dónde van.",
@@ -85,7 +87,7 @@
     {
       "plano_id": 6,
       "duracion_segundos": 9.42,
-      "prompt_visual": "DoñaMaria_machete_delantal_floreado sale de la cocina con el machete largo y brillante alzado y bloquea el pasillo lanzando una olla de aceite caliente que chisporrotea sobre el umbral; los primeros zombis chocan contra el ventanal y el vidrio estalla en pedazos con manos pálidas arañando las mesas, OficialMora_chaleco_reflectivo_escopeta recarga su escopeta junto a la ventana, vapor de aceite y humo de café en la luz roja, ultra gore a todo color con sangre arterial salpicando el mostrador, 35mm, estilo Romero y Tarantino, SIN blanco y negro",
+      "prompt_visual": "DoñaMaria_machete_delantal_floreado, hermosísima y sexy con su blusa roja escotada, sale de la cocina con el machete largo y brillante alzado y bloquea el pasillo lanzando una olla de aceite caliente que chisporrotea sobre el umbral; los primeros zombis chocan contra el ventanal y el vidrio estalla en pedazos con manos pálidas arañando las mesas, OficialMora_chaleco_reflectivo_escopeta recarga su escopeta junto a la ventana, vapor de aceite y humo de café en la luz roja, ultra gore a todo color con sangre arterial salpicando el mostrador, 35mm, estilo Romero y Tarantino, SIN blanco y negro",
       "dialogo_audio": {
         "idioma": "es",
         "texto": "¡Ah, no! ¡A mí nadie me viene a quebrar los vidrios sin pagar el desayuno!",
@@ -127,7 +129,7 @@
     {
       "plano_id": 9,
       "duracion_segundos": 9.42,
-      "prompt_visual": "Amanecer en el Zurquí: los primeros rayos del sol rompen la neblina sobre las montañas de Heredia revelando cientos de siluetas de zombis subiendo la carretera mojada hacia San José; dentro de la soda en penumbra, el grupo tras la barricada de mesas respira exhausto, DonaMaria_machete_delantal_floreado apoya el machete sobre el mostrador con los brazos cruzados mirando a cámara, Jules_filosofo_calvo_cafe_chorreado junto al maletín plateado abierto, Vince_sicario_traje_negro_empapado limpiando sus zapatos llenos de barro, plano final simétrico Kubrick y CORTE A NEGRO, ultra gore a todo color, 35mm, estilo Romero y Tarantino, SIN blanco y negro",
+      "prompt_visual": "Amanecer en el Zurquí: los primeros rayos del sol rompen la neblina sobre las montañas de Heredia revelando cientos de siluetas de zombis —muchas de ellas góticas hermosas con corsé negro— subiendo la carretera mojada hacia San José; dentro de la soda en penumbra, el grupo tras la barricada de mesas respira exhausto, DonaMaria_machete_delantal_floreado apoya el machete sobre el mostrador con los brazos cruzados mirando a cámara, Jules_filosofo_calvo_cafe_chorreado junto al maletín plateado abierto, Vince_sicario_traje_negro_empapado limpiando sus zapatos llenos de barro, plano final simétrico Kubrick y CORTE A NEGRO, ultra gore a todo color, 35mm, estilo Romero y Tarantino, SIN blanco y negro",
       "dialogo_audio": {
         "idioma": "es",
         "texto": "Muy bonito el sermón, muchacho. Pero aquí nadie sale vivo sin dejarme cinco mil colones por los casados.",

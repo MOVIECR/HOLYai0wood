@@ -3,7 +3,7 @@
   "escrito_dirigido_por": "George A. Romero & Quentin Tarantino (boceto del usuario, dic 2026)",
   "ubicacion": "Una soda de carretera en las montañas del Zurquí, Heredia, Costa Rica",
   "genero": "Terror gore / crimen / sátira tropical",
-  "casting_global": "Todos los humanos son modelos y modelos costarricenses adultos, de presencia cinematográfica: fenotipos diversos del país (mestizo del Valle Central, afrocaribeño de Limón, rasgos indígenas borucas, rubio de Escazú), piel mojada por la lluvia de montaña, glamour de editorial mezclado con barro, pólvora y sangre. Nada de maniquíes de catálogo: personas hermosas en el fin del mundo.",
+  "casting_global": "Todos los humanos son modelos y modelos costarricenses adultos, de presencia cinematográfica: fenotipos diversos del país (mestizo del Valle Central, afrocaribeño de Limón, rasgos indígenas borucas, rubio de Escazú), piel mojada por la lluvia de montaña, glamour de editorial mezclado con barro, pólvora y sangre. Nada de maniquíes de catálogo: personas hermosas en el fin del mundo. Todas las femeninas —humanas y zombis, hasta la señora— son hermosas y sexys, sin excepción.",
   "prohibido": "SIN blanco y negro. Ultra gore a todo color siempre.",
   "estilo": {
     "camara_kubrick_coppola": [
@@ -35,7 +35,10 @@
       "edad": "38",
       "casting": "Modelo masculino costarricense de 1,88 m, facciones de editorial, mandíbula marcada, barba de tres días entre sal y pimienta, pelo negro peinado hacia atrás goteando lluvia. Ojos claros color miel con mirada de aburrimiento profesional.",
       "vestuario": "Traje italiano negro empapado hasta los huesos, camisa blanca abierta en el primer botón, zapatos de cuero llenos de barro de Heredia",
-      "props": ["Pistola cromada", "Casado completo con gallo pinto que mira con desconfianza"],
+      "props": [
+        "Pistola cromada",
+        "Casado completo con gallo pinto que mira con desconfianza"
+      ],
       "personalidad": "Deadpan, seco, quejumbroso con clase. Hasta en el fin del mundo le toca hacer fila.",
       "voz": "Barítono suave, ritmo de conversación de madrugada, ironía permanente",
       "lineas_firma": [
@@ -53,7 +56,11 @@
       "edad": "41",
       "casting": "Modelo masculino afrocaribeño de Limón, 1,85 m, calvo de piel brillante con barro y lluvia, barba precisa recortada, mirada intensa de predicador, sonrisa de ángel caído. Presencia magnética, la estrella del plano.",
       "vestuario": "Camisa negra de lino abierta empapada, cadena dorada al cuello, pantalón oscuro, un libro de filosofía de bolsillo empapado bajo el brazo",
-      "props": ["Jarro de café negro chorreado humeante", "Libro de filosofía mojado", "El maletín plateado que abre en el monólogo final"],
+      "props": [
+        "Jarro de café negro chorreado humeante",
+        "Libro de filosofía mojado",
+        "El maletín plateado que abre en el monólogo final"
+      ],
       "personalidad": "Filósofo callejero con cadencia de púlpito. Todo lo convierte en sermón: la Lizano, la presa, los muertos.",
       "voz": "Tenor cálido con ritmo de sermón, pausas dramáticas, humor bíblico tropical",
       "lineas_firma": [
@@ -69,9 +76,13 @@
       "nombre": "DOÑA MARÍA",
       "rol": "Dueña de la soda. Delantal floreado, machete bajo el mostrador y cero paciencia. La matriarca Coppola",
       "edad": "52",
-      "casting": "Modela costarricense madura de presencia monumental, pelo negro ondulado con una mecha plateada, labios rojos, ojos de capitana, belleza madura y poderosa con pulseras doradas tintineando. La dueña del plano en cuanto entra.",
-      "vestuario": "Blusa roja escotada, delantal floreado de cocina sobre falda negra, pelo recogido con pañuelo, machete largo y brillante siempre a la mano",
-      "props": ["Machete largo y brillante", "Olla de aceite caliente para el umbral", "El mostrador como trono: nadie sale sin pagar"],
+      "casting": "Modela costarricense madura, hermosísima y sexy, ex reina de belleza de Heredia. Pelo negro ondulado con mecha plateada, labios rojos carnosos, escote elegante, pulseras doradas tintineando, ojos de capitana. Belleza madura y poderosa: la dueña del plano en cuanto entra, aunque se acabe el mundo.",
+      "vestuario": "Blusa roja escotada y ajustada, delantal floreado de cocina anudado a la cintura sobre falda negra entallada, pelo recogido con pañuelo, machete largo y brillante siempre a la mano",
+      "props": [
+        "Machete largo y brillante",
+        "Olla de aceite caliente para el umbral",
+        "El mostrador como trono: nadie sale sin pagar"
+      ],
       "personalidad": "Cero paciencia, humor de fogón, lógica impecable de negocio: ni el apocalipsis exime del pago del desayuno.",
       "voz": "Contralto herediano directo, sin rodeos, con el filo del machete en cada frase",
       "lineas_firma": [
@@ -79,7 +90,7 @@
         "Muy bonito el sermón, muchacho. Pero aquí nadie sale vivo sin dejarme cinco mil colones por los casados."
       ],
       "prompt_tag": "DonaMaria_machete_delantal_floreado",
-      "prompt_h3": "Beautiful mature Costa Rican woman model in her early 50s, soda owner matriarch, wavy black hair with a silver streak, red lipstick, red blouse under a floral apron, gold bracelets, holding a long gleaming machete, steam of frying ripe plantains around her, commanding expression, ultra gore color cinematography"
+      "prompt_h3": "Stunningly beautiful sexy mature Costa Rican woman model in her early 50s, former beauty queen of Heredia, elegant voluptuous beauty, wavy black hair with a silver streak, full red lips, low elegant neckline red blouse under a floral apron tied at the waist, gold bracelets, holding a long gleaming machete, steam of frying ripe plantains around her, commanding gorgeous expression, ultra gore color cinematography"
     },
     {
       "id": "oficial_mora",
@@ -88,7 +99,10 @@
       "edad": "35",
       "casting": "Modelo masculino costarricense atlético, trigueño, gorra de tránsito calada, respiración agitada de quien subió corriendo la cuesta, barro hasta las rodillas. Héroe accidental de la carretera.",
       "vestuario": "Uniforme caqui empapado, chaleco reflectante fluorescente, botas de hule con lodo, escopeta vieja recargándose junto a la ventana",
-      "props": ["Escopeta vieja", "Chaleco reflectante que brilla entre la neblina"],
+      "props": [
+        "Escopeta vieja",
+        "Chaleco reflectante que brilla entre la neblina"
+      ],
       "personalidad": "Funcionario serio en un mundo que dejó de tener horario de oficina. Traduce el apocalipsis a lenguaje de tránsito.",
       "voz": "Tenor tenso, entrecortado por la carrera, luego seco y fatalista",
       "lineas_firma": [
@@ -105,7 +119,10 @@
       "edad": "29",
       "casting": "Modelo masculino joven costarricense de rasgos finos, pelo castaño pegado por el sudor y la lluvia, ojeras de tres noches sin dormir, manos temblorosas de violinista. El único que no pertenece a esta provincia y lo repite como mantra.",
       "vestuario": "Camisa de rayas empapada y pegada al cuerpo, pantalón de vestir mojado, una muñeca esposada al maletín plateado de aluminio",
-      "props": ["Maletín plateado esposado a su muñeca (su única identidad)", "Mesa de madera bajo la que se esconde en el asedio"],
+      "props": [
+        "Maletín plateado esposado a su muñeca (su única identidad)",
+        "Mesa de madera bajo la que se esconde en el asedio"
+      ],
       "personalidad": "Pánico con buenos modales. Solo venía a entregar el paquete.",
       "voz": "Tenor agudo y tembloroso, frases atropelladas, súplicas constantes",
       "lineas_firma": [
@@ -118,7 +135,7 @@
   ],
   "zombies": {
     "descripcion_horda": "Decenas de figuras pálidas y desaliñadas suben por la cuesta entre la neblina y los cafetales, arrastrando los pies sobre el pavimento mojado hacia la soda. Ultra gore a todo color: piel gris verdosa, heridas abiertas, sangre oscura, ropa de diario tico destrozada. Al amanecer se cuentan por cientos subiendo la carretera hacia San José.",
-    "prompt_h3_horda": "Horde of dozens of pale filthy zombies shambling up a wet mountain road through coffee fields and thick fog in Costa Rica at night, torn rain ponchos and rubber boots, grey-green skin, open wounds, dark blood, ultra gore in saturated color, cinematic Romero atmosphere, sightly low angle"
+    "prompt_h3_horda": "Horde of dozens of pale filthy zombies shambling up a wet mountain road through coffee fields and thick fog in Costa Rica at night, torn rain ponchos and rubber boots, many beautiful sexy goth zombie women in black corsets with smeared eyeliner and broken crosses, grey-green skin, open wounds, dark blood, ultra gore in saturated color, cinematic Romero atmosphere, sightly low angle"
   },
   "zombie_tipos": [
     {
@@ -129,7 +146,7 @@
     {
       "id": "z_oficinista",
       "nombre": "La Oficinista de San José",
-      "prompt_h3": "Female office worker zombie from San Jose, soaked grey blazer, loose tie, briefcase dragging, empty staring eyes, arterial blood stain across her white blouse, wet pavement reflections"
+      "prompt_h3": "Beautiful sexy adult Costa Rican office-worker zombie model, soaked grey blazer over an elegant blouse, loose tie, briefcase dragging on wet pavement, empty staring eyes, arterial blood stain, glamorous ultra gore"
     },
     {
       "id": "z_turista",
@@ -144,12 +161,32 @@
     {
       "id": "z_senora_bus",
       "nombre": "La Señora del Bus",
-      "prompt_h3": "Elderly Costa Rican lady zombie with hair rollers and a broken umbrella, patterned raincoat, clutching an empty purse, shambling through mountain fog, ultra gore color"
+      "prompt_h3": "Beautiful mature Costa Rican lady zombie model in her 50s, still glamorous with hair rollers and a patterned raincoat, broken umbrella, clutching an empty purse, shambling through mountain fog, ultra gore color"
     },
     {
-      "id": "z_colegial",
-      "nombre": "El Colegial con Audífonos",
-      "prompt_h3": "Teenage schoolboy zombie in a soaked hoodie, school backpack, white earbuds with no music, blank milky stare, rain dripping from his uniform"
+      "id": "z_gotica_skater",
+      "nombre": "La Skater Gótica",
+      "prompt_h3": "Beautiful sexy adult goth skater zombie woman in her mid 20s, dark hoodie and cargo pants, soaked beanie, smeared black eyeliner, skateboard dragging sparks on wet asphalt, milky eyes, glamorous ultra gore color"
+    },
+    {
+      "id": "z_gotica_bar",
+      "nombre": "La Gótica del Bar",
+      "prompt_h3": "Beautiful sexy adult Costa Rican goth woman zombie model, black corset and fishnet stockings, smeared black eyeliner tears, black lipstick, broken silver cross necklace, platform boots dragging on wet asphalt, dark blood on her pale skin, glamorous ultra gore"
+    },
+    {
+      "id": "z_gotica_metalera",
+      "nombre": "La Metalera de la Cuesta",
+      "prompt_h3": "Beautiful sexy adult metalhead goth woman zombie, black leather jacket with silver studs, violet-tinted long hair plastered by rain, heavy black eyeliner, spiked bracelet, torn jeans, screaming silently into the fog, ultra gore color"
+    },
+    {
+      "id": "z_gotica_brujita",
+      "nombre": "La Brujita del Mercado",
+      "prompt_h3": "Beautiful adult Costa Rican goth witch zombie woman, long black skirt and lace blouse, wide-brim hat, layered silver necklaces, black nail polish, empty purse full of dead flowers, milky eyes, glamorous ultra gore"
+    },
+    {
+      "id": "z_gotica_turista",
+      "nombre": "La Turista Gótica Varada",
+      "prompt_h3": "Beautiful sexy adult European goth tourist zombie model stranded on a Costa Rican mountain road, black victorian dress, torn lace umbrella, pale makeup with black lips, broken camera hanging from her neck, wet fog, ultra gore color"
     }
   ],
   "presupuesto_usado_usd": 0.0

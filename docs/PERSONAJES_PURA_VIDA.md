@@ -8,7 +8,7 @@
 
 ## El casting
 
-Todos los humanos son **modelos y modelos costarricenses adultos**, de presencia cinematográfica: fenotipos diversos del país (mestizo del Valle Central, afrocaribeño de Limón, rubio de Escazú), piel mojada por la lluvia de montaña, glamour de editorial mezclado con barro, pólvora y sangre. Nada de maniquíes: personas hermosas en el fin del mundo.
+Todos los humanos son **modelos y modelos costarricenses adultos**, de presencia cinematográfica: fenotipos diversos del país (mestizo del Valle Central, afrocaribeño de Limón, rubio de Escazú), piel mojada por la lluvia de montaña, glamour de editorial mezclado con barro, pólvora y sangre. Nada de maniquíes: personas hermosas en el fin del mundo. **Todas las femeninas —humanas y zombis, hasta la señora— son hermosas y sexys, sin excepción.**
 
 Cada personaje tiene un **`prompt_tag`** corto (continuidad de sujeto) que se repite literal en cada `prompt_visual` del contrato para que el modelo no pierda al personaje entre planos, igual que `Elena_abrigo_gris` en *Romero en ruinas*.
 
@@ -35,11 +35,11 @@ Cada personaje tiene un **`prompt_tag`** corto (continuidad de sujeto) que se re
 ## DOÑA MARÍA — `DonaMaria_machete_delantal_floreado`
 
 - **Rol:** Dueña de la soda. Delantal floreado, machete bajo el mostrador, cero paciencia. La matriarca Coppola.
-- **Casting:** Modela tica madura de 52 años, presencia monumental: pelo negro ondulado con mecha plateada, labios rojos, pulseras doradas, ojos de capitana.
-- **Vestuario:** Blusa roja, delantal floreado sobre falda negra.
+- **Casting:** Modela tica madura de 52 años, **hermosísima y sexy** —ex reina de belleza de Heredia—: pelo negro ondulado con mecha plateada, labios rojos carnosos, escote elegante, pulseras doradas tintineando, ojos de capitana. Presencia monumental, machete en mano.
+- **Vestuario:** Blusa roja escotada y ajustada, delantal floreado anudado a la cintura sobre falda negra entallada.
 - **Props:** Machete largo y brillante · olla de aceite caliente para el umbral · el mostrador como trono.
 - **Voz:** Contralto herediano directo. *«Nadie sale vivo sin dejarme cinco mil colones por los casados.»*
-- **H3 (EN):** *Beautiful mature Costa Rican woman model in her early 50s, soda owner matriarch, wavy black hair with a silver streak, red lipstick, red blouse under a floral apron, gold bracelets, holding a long gleaming machete, steam of frying ripe plantains around her, commanding expression, ultra gore color cinematography*
+- **H3 (EN):** *Stunningly beautiful sexy mature Costa Rican woman model in her early 50s, former beauty queen of Heredia, elegant voluptuous beauty, wavy black hair with a silver streak, full red lips, low elegant neckline red blouse under a floral apron tied at the waist, gold bracelets, holding a long gleaming machete, steam of frying ripe plantains around her, commanding gorgeous expression, ultra gore color cinematography*
 
 ## EL OFICIAL MORA — `OficialMora_chaleco_reflectivo_escopeta`
 
@@ -68,13 +68,17 @@ Decenas suben por la cuesta entre cafetales y neblina (**cientos al amanecer**).
 | Tipo | Señal visual |
 |---|---|
 | Campesino cafetalero | Impermeable amarillo roto, botas de hule, machete oxidado arrastrando |
-| Oficinista de San José | Blazer gris empapado, corbata floja, maletín, mancha arterial en la blusa |
+| Oficinista de San José | Hermosa y sexy: blazer gris empapado, corbata floja, maletín, mancha arterial en la blusa |
 | Turista varado | Camisa hawaiana, chanclas, mapa de Costa Rica, cámara colgando rota |
 | Repartidor de moto | Casco quebrado, jacket reflectiva, caja de pizza a la espalda |
-| Señora del bus | Rulos, sombrilla rota, impermeable estampado, cartera vacía |
-| Colegial con audífonos | Hoodie mojado, mochila del cole, audífonos sin música |
+| Señora del bus | Hermosa madura: rulos, sombrilla rota, impermeable estampado, cartera vacía |
+| Skater gótica | Hermosa y sexy: hoodie oscuro, gorro, patineta arrastrando chispas, eyeliner corrido |
+| Gótica del bar | **Hermosa y sexy**: corsé negro, medias de red, crucifijo roto, labios negros |
+| Metalera de la cuesta | Cuero negro con tachuelas, pelo violeta pegado por la lluvia, eyeliner pesado |
+| Brujita del mercado | Falda larga negra, sombrero de ala ancha, collares de plata, flores muertas en la cartera |
+| Turista gótica varada | Vestido victoriano negro, sombrilla de encaje rota, cámara colgando quebrada |
 
-**Prompt horda (EN):** *Horde of dozens of pale filthy zombies shambling up a wet mountain road through coffee fields and thick fog in Costa Rica at night, torn rain ponchos and rubber boots, grey-green skin, open wounds, dark blood, ultra gore in saturated color, cinematic Romero atmosphere, slightly low angle.*
+**Prompt horda (EN):** *Horde of dozens of pale filthy zombies shambling up a wet mountain road through coffee fields and thick fog in Costa Rica at night, torn rain ponchos and rubber boots, many beautiful sexy goth zombie women in black corsets with smeared eyeliner and broken crosses, grey-green skin, open wounds, dark blood, ultra gore in saturated color, cinematic Romero atmosphere, slightly low angle.*
 
 ---
 

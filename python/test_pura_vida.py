@@ -42,6 +42,18 @@ class TestPuraVidaContract(unittest.TestCase):
         self.assertIn("plaga", dialogos)
         self.assertIn("cinco mil colones", dialogos)
 
+    def test_femeninas_hermosas_y_goticas(self):
+        biblia = json.loads((ROOT / "data" / "personajes_pura_vida.json").read_text(encoding="utf-8"))
+        maria = next(h for h in biblia["humanos"] if h["id"] == "dona_maria")
+        texto_maria = (maria["casting"] + " " + maria["prompt_h3"]).lower()
+        self.assertTrue("hermosa" in texto_maria or "hermosísima" in texto_maria)  # hasta la señora
+        self.assertIn("sexy", texto_maria)
+        goticas = [t for t in biblia["zombie_tipos"] if "gotica" in t["id"]]
+        self.assertGreaterEqual(len(goticas), 4)
+        for t in goticas:
+            self.assertIn("goth", t["prompt_h3"].lower())
+        self.assertIn("goth", biblia["zombies"]["prompt_h3_horda"].lower())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
