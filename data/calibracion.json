@@ -1,0 +1,11 @@
+{
+  "calibrado": true,
+  "muestras": 10,
+  "muestras_vram": 10,
+  "muestras_ms": 10,
+  "vram_scale": 2.2303,
+  "ms_scale": 24.0408,
+  "delta_medio_vram_mb": 7179.8,
+  "delta_medio_ms_per_frame": 6818.9,
+  "presupuesto_usado_usd": 0.0
+}

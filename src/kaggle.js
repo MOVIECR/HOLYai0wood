@@ -70,7 +70,18 @@ export function extraerColaLog(log, max = 1400) {
 // Si la telemetria quedo en una subcarpeta que Kaggle no expone como output,
 // el bloque CALIBRACION_JSONL_INICIO/FIN del log stdout la rescata completa.
 export function extraerBloqueTelemetria(log) {
-  const texto = String(log || '');
+  let texto = String(log || '');
+  // La API de Kaggle devuelve el log como string JSON (array de chunks {data}):
+  // sin desenvolverlo, las lineas del bloque quedan escapadas y no se rescatan.
+  const limpio = texto.trim();
+  if (limpio.startsWith('[')) {
+    try {
+      const arr = JSON.parse(limpio);
+      if (Array.isArray(arr)) {
+        texto = arr.map(e => (e && typeof e === 'object' ? String(e.data ?? '') : String(e ?? ''))).join('');
+      }
+    } catch { /* no era JSON: se usa el texto tal cual */ }
+  }
   const ini = texto.indexOf('CALIBRACION_JSONL_INICIO');
   if (ini < 0) return '';
   const resto = texto.slice(ini);
@@ -246,7 +257,7 @@ export class KaggleApiClient {
     for (const f of files) {
       if (!f || !f.url || !f.file_name) continue;
       const name = path.basename(f.file_name);
-      if (!/telemetria\.jsonl$|\.json$|status\.txt$/.test(name)) continue;
+      if (!/telemetria\.jsonl$|\.json$|\.mp4$|status\.txt$/.test(name)) continue;
       const bytes = await this.downloadOutput(f.url, { authenticated: f.url.startsWith(this.baseUrl) });
       fs.writeFileSync(path.join(dir, name), bytes);
       saved.push(name);

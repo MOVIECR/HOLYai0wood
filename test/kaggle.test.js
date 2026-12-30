@@ -337,3 +337,11 @@ test('normalizeNotebook inyecta entorno HOLY_* al inicio de la celda de codigo',
     assert.deepEqual(salida.cells[0].outputs, []);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('extraerBloqueTelemetria desenvuelve el log JSON de la API de Kaggle', () => {
+  const rec = { plano_id: 9, status: 'ok', preview: false };
+  const plano = 'salida\n=== CALIBRACION_JSONL_INICIO (copia todo hasta FIN) ===\n'
+    + JSON.stringify(rec) + '\n=== CALIBRACION_JSONL_FIN ===\nLISTO';
+  const logApi = JSON.stringify([{ stream_name: 'stdout', data: plano }]);
+  assert.equal(extraerBloqueTelemetria(logApi), JSON.stringify(rec));
+});
