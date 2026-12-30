@@ -8,6 +8,7 @@ data/*
 !data/brief_demo.json
 !data/calibracion.json
 !data/calibracion_informe.json
+!data/personajes_pura_vida.json
 data/kaggle_real/*
 data/colab_real/*
 data/demo/*
