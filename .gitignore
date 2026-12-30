@@ -19,6 +19,12 @@ data/demo/*
 !data/kaggle_real/*.txt
 !data/colab_real/*.jsonl
 !data/colab_real/audit_ultimo.json
+!data/modal_real/
+data/modal_real/*
+!data/modal_real/*.mp4
+!data/modal_real/*.jsonl
+!data/demo/revision_calidad_contacto.jpg
+!data/demo/prueba28_modal_contacto.jpg
 models/
 output/
 vendor/
