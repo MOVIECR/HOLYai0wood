@@ -17,6 +17,21 @@ on:
         description: 'Reutilizar kernel existente usuario/slug (sin crear sesion GPU nueva)'
         required: false
         default: ''
+      guion:
+        description: 'Contrato a renderizar (vacio = guion_produccion.json)'
+        required: false
+        default: ''
+        type: string
+      max_planos:
+        description: 'HOLY_MAX_PLANOS (0 = corto completo; vacio = default celda 1)'
+        required: false
+        default: ''
+        type: string
+      timeout_s:
+        description: 'Timeout por job sd-server en segundos (vacio = 3600)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -28,7 +43,7 @@ concurrency:
 jobs:
   puente-kaggle:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 355
     if: "!contains(github.event.head_commit.message, '[skip-kaggle]')"
     steps:
       - name: Checkout de la rama
@@ -150,7 +165,10 @@ jobs:
             fi
             RUN_ARGS="--user $USER"
           fi
-          bash -lc "node scripts/kaggle_api.mjs run $RUN_ARGS --wait-min 300 --slot-wait-min 60 --out data/kaggle_real" > /tmp/runk.log 2>&1 || {
+          if [ -n "${{ github.event.inputs.guion }}" ]; then RUN_ARGS="$RUN_ARGS --guion ${{ github.event.inputs.guion }}"; fi
+          if [ -n "${{ github.event.inputs.max_planos }}" ]; then RUN_ARGS="$RUN_ARGS --max-planos ${{ github.event.inputs.max_planos }}"; fi
+          if [ -n "${{ github.event.inputs.timeout_s }}" ]; then RUN_ARGS="$RUN_ARGS --timeout-s ${{ github.event.inputs.timeout_s }}"; fi
+          bash -lc "node scripts/kaggle_api.mjs run $RUN_ARGS --wait-min 345 --slot-wait-min 115 --out data/kaggle_real" > /tmp/runk.log 2>&1 || {
             echo "result=$(tail -c 600 /tmp/runk.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
             cat /tmp/runk.log
             exit 1

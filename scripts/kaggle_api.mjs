@@ -131,10 +131,15 @@ Token: ${maskToken(token) || 'AUSENTE (~/.kaggle/access_token)'}`);
       throw new KaggleApiError('Indica --user <tu_usuario_de_kaggle>, --ref <usuario/slug> o --update <usuario/slug>');
     }
     const dir = path.resolve(opts.out || path.join(ROOT, 'data', 'kaggle_real'));
+    const env = {};
+    if (opts.guion) env.HOLY_GUION = String(opts.guion);
+    if (opts['max-planos']) env.HOLY_MAX_PLANOS = String(opts['max-planos']);
+    if (opts['timeout-s']) env.HOLY_SDCPP_TIMEOUT_S = String(opts['timeout-s']);
     const res = await client.runAndCollect({
       slug: opts.user ? `${opts.user}/${slug}` : '', title, notebookPath: notebook, outDir: dir,
       reuseRef: opts.ref || '',
       existingRef,
+      env,
       slotWaitMs: Math.max(0, Number(opts['slot-wait-min']) || 0) * 60 * 1000,
       maxWaitMs: Math.max(1, Number(opts['wait-min']) || 90) * 60 * 1000,
       pollIntervalMs: Math.max(2, Number(opts['poll-sec']) || 30) * 1000,

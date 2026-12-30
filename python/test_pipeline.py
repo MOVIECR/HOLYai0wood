@@ -232,7 +232,8 @@ class TestLocalEngineEndToEnd(unittest.TestCase):
         self.assertEqual("".join(nb["cells"][1]["source"]), source)
         self.assertIn("nvidia-smi", source)
         self.assertIn("auto_select_model", source)
-        self.assertIn("guion_produccion.telemetria.jsonl", source)
+        self.assertIn(".telemetria.jsonl", source)
+        self.assertIn("CONTRATO_NOMBRE", source)
         compile(source, "ONE_CELL.py", "exec")
 
 

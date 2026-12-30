@@ -48,9 +48,17 @@ COMPONENTES = [
 # Precios de lista modal.com/pricing (USD/segundo, verificados dic 2026).
 GPU_PRECIO_S = {"T4": 0.000150, "L4": 0.000206}
 CREDITOS_INCLUIDOS_USD = 30.0  # plan Starter, cómputo/mes
+RAM_PRECIO_GIB_S = 0.00000222    # $/GiB/s (16 GiB en las funciones de render)
 MS_FRAME_ESTIMADO = 202        # estimación previa (Colab v3.4); NO es calibración
 FPS = 24
 ANCHO, ALTO, PASOS = 768, 448, 8
+
+
+
+
+def costo_render_usd(segundos_gpu: float, gpu: str, ram_gib: float = 16) -> float:
+    """Costo estimado GPU+RAM de render (la preparación de pesos suma ~$0,02 una vez)."""
+    return float(segundos_gpu) * GPU_PRECIO_S[gpu] + float(ram_gib) * float(segundos_gpu) * RAM_PRECIO_GIB_S + 0.02
 
 
 def cargar_guion(ruta: str | Path) -> dict:
@@ -178,7 +186,7 @@ def _get_json(url: str, timeout: float = 30) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str) -> list[dict]:
+def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str, max_usd: float = 0.0) -> list[dict]:
     """Arranca sd-server desde el Volumen y renderiza cada plano del contrato."""
     pesos = vol / "weights"
     salida = vol / "out"
@@ -218,8 +226,15 @@ def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str) -> list[dict]
             cola = log_path.read_text(errors="replace")[-2000:] if log_path.exists() else ""
             raise RuntimeError(f"sd-server no arrancó (rc={srv.poll()}): {cola}")
         registros = []
+        segundos_gpu_acum = 0.0
         for escena in guion.get("escenas") or []:
             frames = round(float(escena.get("duracion_segundos", 10)) * FPS)
+            if max_usd and max_usd > 0:
+                _ok = sum(1 for r in registros if r.get("status") == "ok")
+                _est_s = (segundos_gpu_acum / _ok) if _ok else frames * MS_FRAME_ESTIMADO / 1000
+                if costo_render_usd(segundos_gpu_acum + _est_s, gpu_nombre) > max_usd:
+                    _log(f"[presupuesto] tope ${max_usd} USD alcanzado antes del plano {escena.get('plano_id')}: se entrega lo renderizado")
+                    break
             payload = {
                 "prompt": escena.get("prompt_visual", ""),
                 "width": ANCHO, "height": ALTO, "seed": -1,
@@ -228,30 +243,49 @@ def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str) -> list[dict]
                                   "guidance": {"txt_cfg": 1.0}},
             }
             t0 = time.perf_counter()
-            resp = _post_json("http://127.0.0.1:8368/sdcpp/v1/vid_gen", payload)
-            b64 = (resp.get("result") or {}).get("b64_json") or resp.get("b64_json")
-            if not b64 and resp.get("id"):
-                # vid_gen es async (job queued/generating): polling hasta completar,
-                # con el mismo timeout amplio por job que la Celda (default 3600 s).
-                try:
-                    _tope = max(60.0, float(os.environ.get("HOLY_SDCPP_TIMEOUT_S", "3600")))
-                except ValueError:
-                    _tope = 3600.0
-                _plazo = time.time() + _tope
-                while time.time() < _plazo and not b64:
-                    time.sleep(2)
-                    _est = _get_json(f"http://127.0.0.1:8368/sdcpp/v1/jobs/{resp['id']}")
-                    _estado = str(_est.get("status") or "")
-                    if _estado == "completed":
-                        b64 = (_est.get("result") or {}).get("b64_json")
-                        break
-                    if _estado in ("failed", "cancelled"):
-                        raise RuntimeError(f"job sd-server {_estado} en plano {escena.get('plano_id')}: {str(_est)[:300]}")
-            ms = round((time.perf_counter() - t0) * 1000)
-            if not b64:
-                raise RuntimeError(f"sin b64_json en respuesta del plano {escena.get('plano_id')}: {str(resp)[:300]}")
+            try:
+                resp = _post_json("http://127.0.0.1:8368/sdcpp/v1/vid_gen", payload)
+                b64 = (resp.get("result") or {}).get("b64_json") or resp.get("b64_json")
+                if not b64 and resp.get("id"):
+                    # vid_gen es async (job queued/generating): polling hasta completar,
+                    # con el mismo timeout amplio por job que la Celda (default 3600 s).
+                    try:
+                        _tope = max(60.0, float(os.environ.get("HOLY_SDCPP_TIMEOUT_S", "3600")))
+                    except ValueError:
+                        _tope = 3600.0
+                    _plazo = time.time() + _tope
+                    while time.time() < _plazo and not b64:
+                        time.sleep(2)
+                        _est = _get_json(f"http://127.0.0.1:8368/sdcpp/v1/jobs/{resp['id']}")
+                        _estado = str(_est.get("status") or "")
+                        if _estado == "completed":
+                            b64 = (_est.get("result") or {}).get("b64_json")
+                            break
+                        if _estado in ("failed", "cancelled"):
+                            raise RuntimeError(f"job sd-server {_estado} en plano {escena.get('plano_id')}: {str(_est)[:300]}")
+                ms = round((time.perf_counter() - t0) * 1000)
+                if not b64:
+                    raise RuntimeError(f"sin b64_json en respuesta del plano {escena.get('plano_id')}: {str(resp)[:300]}")
+            except Exception as exc:
+                registros.append({
+                    "plano_id": escena.get("plano_id"),
+                    "status": "error",
+                    "inferencia_real": False,
+                    "preview": False,
+                    "backend": "modal",
+                    "gpu": gpu_nombre,
+                    "frames": frames,
+                    "estimado": {"vram_peak_mb": None, "ram_peak_mb": None, "ms_per_frame": MS_FRAME_ESTIMADO},
+                    "medido": {"vram_peak_mb": None, "ram_peak_mb": None, "ms_per_frame": None},
+                    "elapsed_ms": round((time.perf_counter() - t0) * 1000),
+                    "error": str(exc)[:300],
+                    "presupuesto_usado_usd": 0.0,
+                })
+                _log(f"plano {escena.get('plano_id')}: ERROR {exc} (se entrega corte parcial)")
+                break
             nombre = f"shot_{int(escena.get('plano_id', 0)):02d}.mp4"
             (salida / nombre).write_bytes(base64.b64decode(b64))
+            segundos_gpu_acum += ms / 1000
             registros.append({
                 "plano_id": escena.get("plano_id"),
                 "status": "ok",
@@ -296,15 +330,15 @@ def build_app():
         vol.commit()
         return inv
 
-    @app.function(volumes={VOL_PATH: vol}, timeout=7200, memory=16384, gpu="L4")
-    def renderizar_l4(guion: dict) -> list:
-        regs = renderizar_en_volumen(Path(VOL_PATH), guion, "L4")
+    @app.function(volumes={VOL_PATH: vol}, timeout=21600, memory=16384, gpu="L4")
+    def renderizar_l4(guion: dict, max_usd: float = 0.0) -> list:
+        regs = renderizar_en_volumen(Path(VOL_PATH), guion, "L4", max_usd)
         vol.commit()
         return regs
 
-    @app.function(volumes={VOL_PATH: vol}, timeout=7200, memory=16384, gpu="T4")
-    def renderizar_t4(guion: dict) -> list:
-        regs = renderizar_en_volumen(Path(VOL_PATH), guion, "T4")
+    @app.function(volumes={VOL_PATH: vol}, timeout=21600, memory=16384, gpu="T4")
+    def renderizar_t4(guion: dict, max_usd: float = 0.0) -> list:
+        regs = renderizar_en_volumen(Path(VOL_PATH), guion, "T4", max_usd)
         vol.commit()
         return regs
 
@@ -318,6 +352,8 @@ def build_app():
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="HOLYai0wood · MiniMax-H3 en Modal (serverless)")
     p.add_argument("--guion", default=str(ROOT / "guion_produccion.json"))
+    p.add_argument("--max-usd", type=float, default=0.0,
+                   help="Tope de costo estimado USD (0 = sin tope; el turno noche usa 3)")
     p.add_argument("--max-planos", type=int, default=0,
                    help="Renderizar solo los primeros N planos (0 = todos; 1 = experimento de costo)")
     p.add_argument("--gpu", default="L4", choices=sorted(GPU_PRECIO_S))
@@ -350,7 +386,7 @@ def main(argv=None) -> int:
     _log("== Modal: preparar pesos (CPU -> Volumen) ==")
     print(json.dumps(preparar_pesos.remote(), ensure_ascii=False)[:800])
     _log(f"== Modal: render GPU {args.gpu} ==")
-    registros = renderizar[args.gpu].remote(guion)
+    registros = renderizar[args.gpu].remote(guion, args.max_usd)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for reg in registros:

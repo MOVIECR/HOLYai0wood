@@ -65,6 +65,12 @@ class TestModalH3(unittest.TestCase):
         self.assertEqual(p1["escenas"], 1)
         self.assertEqual(p1["frames_totales"], 226)
 
+    def test_costo_render_tope(self):
+        # 1200 s en L4: GPU $0,2472 + RAM 16 GiB $0,0426 + margen $0,02
+        self.assertAlmostEqual(mh.costo_render_usd(1200, "L4"), 0.3098, places=3)
+        self.assertLess(mh.costo_render_usd(900, "L4"), 3.0)
+        self.assertGreater(mh.costo_render_usd(20000, "L4"), 3.0)
+
     def test_dry_run_sin_token(self):
         buf = io.StringIO()
         with redirect_stdout(buf):

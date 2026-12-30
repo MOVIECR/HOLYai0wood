@@ -28,6 +28,16 @@ on:
         required: true
         default: '1'
         type: string
+      guion:
+        description: 'Contrato a renderizar'
+        required: true
+        default: 'guion_pura_vida.json'
+        type: string
+      max_usd:
+        description: 'Tope de costo estimado USD (turno noche: 3)'
+        required: true
+        default: '3'
+        type: string
 
 permissions:
   contents: write
@@ -66,7 +76,7 @@ jobs:
       - name: Render MiniMax-H3 en Modal (GPU ${{ inputs.gpu }})
         env:
           MODAL_PROFILE: tramitepara-lang
-        run: python3 scripts/modal_h3.py --run --gpu "${{ inputs.gpu }}" --max-planos "${{ inputs.max_planos }}"
+        run: python3 scripts/modal_h3.py --run --gpu "${{ inputs.gpu }}" --max-planos "${{ inputs.max_planos }}" --guion "${{ inputs.guion }}" --max-usd "${{ inputs.max_usd }}"
 
       - name: Subir artefacto (MP4 + telemetría + calibración)
         if: always()

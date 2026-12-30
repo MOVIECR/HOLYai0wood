@@ -69,16 +69,22 @@ print(f"estimado: VRAM {metrics['vram_peak_mb']}/{metrics['vram_budget_mb']} MB 
       f"{metrics['ms_per_frame']} ms/frame | estado={metrics['estado']}", flush=True)
 assert metrics["vram_peak_mb"] <= vram and metrics["ram_peak_mb"] <= ram, "excede hardware real"
 
-contract = pl.local_screenplay({
-    "title": "Romero en ruinas",
-    "genre": "zombis ultra gore a todo color, sangre arterial y viscera, sin blanco y negro, 35mm, estilo Romero y Tarantino",
-    "synopsis": "Una ciudad muerta. Elena y Clara, dos supervivientes, defienden una iglesia abandonada.",
-    "num_scenes": 6, "clip_seconds": 10, "language": "es", "tone": "tenso",
-    "continuity": "Elena_abrigo_gris_y_Clara_vestido_rojo", "lighting": "nocturna_fria",
-    "dialogue": ["¿Quién queda ahí fuera?", "Cierra la puerta. No mires atrás.",
-                 "¡No es humana!", "¡Atrás! ¡Atrás!", "Cuenta los cartuchos.", "Seguimos aquí."],
-    "perfil": PERFIL, "modelo": modelo,
-})
+CONTRATO_NOMBRE = os.environ.get("HOLY_GUION", "guion_produccion.json")
+_ruta_contrato = ROOT / CONTRATO_NOMBRE
+if CONTRATO_NOMBRE != "guion_produccion.json" and _ruta_contrato.exists():
+    contract = json.loads(_ruta_contrato.read_text(encoding="utf-8"))
+    print(f"contrato externo: {CONTRATO_NOMBRE} ({len(contract.get('escenas', []))} planos)", flush=True)
+else:
+    contract = pl.local_screenplay({
+        "title": "Romero en ruinas",
+        "genre": "zombis ultra gore a todo color, sangre arterial y viscera, sin blanco y negro, 35mm, estilo Romero y Tarantino",
+        "synopsis": "Una ciudad muerta. Elena y Clara, dos supervivientes, defienden una iglesia abandonada.",
+        "num_scenes": 6, "clip_seconds": 10, "language": "es", "tone": "tenso",
+        "continuity": "Elena_abrigo_gris_y_Clara_vestido_rojo", "lighting": "nocturna_fria",
+        "dialogue": ["¿Quién queda ahí fuera?", "Cierra la puerta. No mires atrás.",
+                     "¡No es humana!", "¡Atrás! ¡Atrás!", "Cuenta los cartuchos.", "Seguimos aquí."],
+        "perfil": PERFIL, "modelo": modelo,
+    })
 guion, audit = pl.validate_guion(contract)
 assert guion is not None, audit["errors"]
 m = audit["metrics"]
@@ -87,7 +93,7 @@ print(f"PLANOS={len(guion.escenas)} FRAMES={m['total_frames']} | "
       f"{m['ms_per_frame']} ms/frame | ~{m['estimated_render_minutes']} min | "
       f"estado={m['estado']} | costo=$0.00", flush=True)
 assert m["estado"] == "optimo", "auditoria rechazo el bloque"
-Path("guion_produccion.json").write_text(json.dumps(contract, ensure_ascii=False, indent=2), encoding="utf-8")
+Path(CONTRATO_NOMBRE).write_text(json.dumps(contract, ensure_ascii=False, indent=2), encoding="utf-8")
 
 print("== 3 · DESCARGAR PESOS EXACTOS DEL CHECKPOINT AUDITADO ==")
 repo, quant = modelo.split(":", 1)
@@ -207,8 +213,8 @@ if engine_ok:
     # (un plano real en T4 tarda >600 s; HOLY_MAX_PLANOS=0 renderiza el corto completo).
     os.environ.setdefault("HOLY_SDCPP_TIMEOUT_S", "3600")
     max_planos = os.environ.get("HOLY_MAX_PLANOS", "1")
-    r = sh([sys.executable, "python/pipeline.py", "--contract", "guion_produccion.json",
-            "--out", "guion_produccion.json", "--render", "--engine-url",
+    r = sh([sys.executable, "python/pipeline.py", "--contract", CONTRATO_NOMBRE,
+            "--out", CONTRATO_NOMBRE, "--render", "--engine-url",
             "http://127.0.0.1:8368", "--width", "768", "--height", "448", "--measure",
             "--max-planos", max_planos])
     print((r.stdout or "")[-3000:], flush=True)
@@ -217,7 +223,7 @@ else:
     print("SIN RENDER GPU REAL: no se fabrican metricas medidas.", flush=True)
 
 print("== 6 · TELEMETRIA Y CALIBRACION ==")
-tel = Path("guion_produccion.telemetria.jsonl")
+tel = Path(CONTRATO_NOMBRE).with_suffix(".telemetria.jsonl")
 planos_ok = 0
 if tel.exists():
     lineas = [json.loads(x) for x in tel.read_text(encoding="utf-8").splitlines() if x.strip()]
@@ -229,7 +235,7 @@ if tel.exists():
     # Kaggle solo expone como outputs la raiz de /kaggle/working: copiar alli
     # telemetria y MP4 para que la API los recoja sin quedarse en subcarpeta.
     try:
-        shutil.copy(tel, WORK / "guion_produccion.telemetria.jsonl")
+        shutil.copy(tel, WORK / tel.name)
         for mp4 in list(ROOT.glob("*.mp4")) + list((ROOT / "data" / "python_shots").glob("*.mp4")):
             shutil.copy(mp4, WORK / mp4.name)
     except Exception as exc:

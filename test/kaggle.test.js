@@ -319,3 +319,21 @@ test('Studio /api/kaggle/* recoge output y aplica calibracion', async () => {
     assert.equal((await (await fetch(`${studioBase}/api/calibracion`)).json()).muestras, 1);
   } finally { await close(server); await close(mock.server); fs.rmSync(dataDir, { recursive: true, force: true }); }
 });
+
+test('normalizeNotebook inyecta entorno HOLY_* al inicio de la celda de codigo', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holy-envnb-'));
+  try {
+    const nbPath = path.join(dir, 'nb.ipynb');
+    fs.writeFileSync(nbPath, JSON.stringify({
+      cells: [{ cell_type: 'code', source: ['print(1)'], outputs: [{ x: 1 }], metadata: {} }],
+      metadata: {}, nbformat: 4, nbformat_minor: 5,
+    }));
+    const salida = JSON.parse(normalizeNotebook(nbPath, { HOLY_GUION: 'guion_pura_vida.json', HOLY_MAX_PLANOS: '0' }));
+    const fuente = salida.cells[0].source;
+    assert.ok(fuente.startsWith('import os as _os'));
+    assert.ok(fuente.includes('_os.environ["HOLY_GUION"] = "guion_pura_vida.json"'));
+    assert.ok(fuente.includes('_os.environ["HOLY_MAX_PLANOS"] = "0"'));
+    assert.ok(fuente.includes('print(1)'));
+    assert.deepEqual(salida.cells[0].outputs, []);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});

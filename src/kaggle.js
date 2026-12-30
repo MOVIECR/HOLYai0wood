@@ -83,7 +83,7 @@ export function extraerBloqueTelemetria(log) {
     .join('\n');
 }
 
-export function normalizeNotebook(notebookPath) {
+export function normalizeNotebook(notebookPath, env = {}) {
   const raw = fs.readFileSync(notebookPath, 'utf8');
   const nb = JSON.parse(raw);
   if (!nb || !Array.isArray(nb.cells)) throw new KaggleApiError('Notebook sin celdas válidas');
@@ -91,11 +91,18 @@ export function normalizeNotebook(notebookPath) {
     if (cell.cell_type === 'code') cell.outputs = [];
     if (Array.isArray(cell.source)) cell.source = cell.source.join('');
   }
+  const claves = Object.keys(env || {});
+  if (claves.length) {
+    const inyeccion = ['import os as _os',
+      ...claves.map(k => `_os.environ[${JSON.stringify(k)}] = ${JSON.stringify(String(env[k]))}`), ''].join('\n');
+    const celda = nb.cells.find(c => c.cell_type === 'code');
+    if (celda) celda.source = inyeccion + celda.source;
+  }
   return JSON.stringify(nb);
 }
 
 export function pushPayload({ slug, title = 'HOLYai0wood Studio · Romero en ruinas · T4x2', text,
-  machineShape = 'NvidiaTeslaT4', isPrivate = true, enableInternet = true, timeoutSeconds = 7200 }) {
+  machineShape = 'NvidiaTeslaT4', isPrivate = true, enableInternet = true, timeoutSeconds = 21600 }) {
   return {
     slug,
     new_title: title,
@@ -257,7 +264,7 @@ export class KaggleApiClient {
 
   async runAndCollect({ slug, title, notebookPath, outDir, reuseRef = '', existingRef = '',
     slotWaitMs = 0, slotPollMs = 120000,
-    pollIntervalMs = 30000, maxWaitMs = 90 * 60 * 1000, onProgress = () => {} }) {
+    pollIntervalMs = 30000, maxWaitMs = 90 * 60 * 1000, onProgress = () => {}, env = {} }) {
     let ref, url;
     if (reuseRef) {
       ref = normalizeRef(reuseRef);
@@ -270,7 +277,7 @@ export class KaggleApiClient {
         title = meta.metadata?.title || title;
         onProgress({ phase: 'updating_existing', slug, title });
       }
-      const text = normalizeNotebook(notebookPath || path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'));
+      const text = normalizeNotebook(notebookPath || path.join(ROOT, 'colab', 'HOLYai0wood_H3_T4.ipynb'), env);
       let pushed, slotStart = Date.now(), waiting = false;
       while (true) {
         try {
