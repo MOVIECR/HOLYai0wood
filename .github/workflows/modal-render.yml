@@ -67,6 +67,11 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
+      - name: Python 3.11 (serialized de Modal exige la version de la imagen)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
       - name: Configurar token Modal (desde Secrets, nunca en logs)
         env:
           MODAL_TOKEN_ID: ${{ inputs.modal_token_id || secrets.MODAL_TOKEN_ID }}
@@ -79,7 +84,7 @@ jobs:
           fi
           printf "%s\n" "[tramitepara-lang]" "token_id = '$MODAL_TOKEN_ID'" "token_secret = '$MODAL_TOKEN_SECRET'" "active = true" > "$HOME/.modal.toml"
           chmod 600 "$HOME/.modal.toml"
-          python3 -m pip install -q modal pydantic httpx
+          python3 -m pip install -q "modal==1.7.1" pydantic httpx
           modal profile activate tramitepara-lang || true
           echo "TOKEN_CONFIGURADO=true"
 
