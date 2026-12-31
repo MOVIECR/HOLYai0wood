@@ -6,42 +6,42 @@
 export const FOTO = {
   retrato_rome: {
     encuadre: 'primer plano extremo → medio',
-    lente_mm: 85, apertura: 'f/1.8', profundidad: 'muy corta, fondo cremoso',
+    lente_mm: 85, temp_k: 3200, apertura: 'f/1.8', profundidad: 'muy corta, fondo cremoso',
     luz: 'ventana lateral amanecer 3200K, relleno cálido bajo',
     movimiento_camara: 'empuje lento 5% en 2.3s, sin pan',
     ratio: '16:9 recorte 864x480 seguro en centro',
   },
   soda_amanecer: {
     encuadre: 'plano medio cerrado',
-    lente_mm: 50, apertura: 'f/2.0', profundidad: 'media, vapor visible',
+    lente_mm: 50, temp_k: 3400, apertura: 'f/2.0', profundidad: 'media, vapor visible',
     luz: 'luz de puerta + tungsteno interior, contraste dorado',
     movimiento_camara: 'estático con micro-drift de 2px',
     ratio: '16:9',
   },
   carretera_niebla: {
     encuadre: 'plano general con siluetas',
-    lente_mm: 35, apertura: 'f/2.8', profundidad: 'niebla por capas',
+    lente_mm: 35, temp_k: 5600, apertura: 'f/2.8', profundidad: 'niebla por capas',
     luz: 'amanecer frío tras niebla, siluetas rim',
     movimiento_camara: 'travelling lento hacia el peligro',
     ratio: '16:9',
   },
   horda: {
     encuadre: 'plano general bajo, multitud',
-    lente_mm: 24, apertura: 'f/4', profundidad: 'profunda, capas de cuerpos',
+    lente_mm: 24, temp_k: 5800, apertura: 'f/4', profundidad: 'profunda, capas de cuerpos',
     luz: 'contraluz amanecer, polvo en el aire',
     movimiento_camara: 'lento dolly-in, nunca corte seco',
     ratio: '16:9',
   },
   accion: {
     encuadre: 'plano medio a cuerpo entero',
-    lente_mm: 28, apertura: 'f/3.2', profundidad: 'media',
+    lente_mm: 28, temp_k: 5600, apertura: 'f/3.2', profundidad: 'media',
     luz: 'exteriores alto contraste, relleno negativo',
     movimiento_camara: 'seguimiento estabilizado, whip-pan solo al golpe',
     ratio: '16:9',
   },
   intimo_dos: {
     encuadre: 'dos personas, contraplano suave',
-    lente_mm: 65, apertura: 'f/2.2', profundidad: 'media-corta',
+    lente_mm: 65, temp_k: 3000, apertura: 'f/2.2', profundidad: 'media-corta',
     luz: 'winchester cálido, práctica de soda encendida',
     movimiento_camara: 'estático, respiración de cámara',
     ratio: '16:9',
@@ -65,6 +65,18 @@ export const AUDIO = {
     pico_maximo: '-1.5 dBTP',
     rango_dinamico: 'alto: diálogos bajos, golpes de horda con cuerpo',
     regla_oro: 'el silencio antes del golpe vale más que el golpe',
+    // EBU R128 en dos pasadas (ffmpeg loudnorm): la 1ª mide, la 2ª normaliza
+    // con linear=true para no comprimir. Objetivo web: I=-16, TP=-1.0, LRA=11.
+    loudnorm: {
+      objetivo: 'I=-16:TP=-1.0:LRA=11',
+      pasada1_medicion: 'ffmpeg -i <entrada> -af loudnorm=I=-16:TP=-1.0:LRA=11:print_format=json -f null -',
+      pasada2_plantilla: 'loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true',
+    },
+    // Ducking por sidechain: el ambiente baja ~6 dB cuando entra el diálogo.
+    sidechain: {
+      origen: 'pista de diálogo', destino: 'ambiente bus/feria/soda', atenuacion_db: -6,
+      filtro: 'sidechaincompress=threshold=0.02:ratio=4:attack=10:release=250',
+    },
   },
 };
 
@@ -97,11 +109,27 @@ export function enriquecerGuion(texto = '', sujeto = '') {
   };
 }
 
+// Genera el filtro de la pasada 2 desde la medición de la pasada 1
+// (input_i, input_tp, input_lra, input_thresh, target_offset de ffmpeg).
+export function loudnormDosPasadas(medicion = {}) {
+  const requeridos = ['input_i', 'input_tp', 'input_lra', 'input_thresh'];
+  if (!requeridos.every((k) => medicion[k] !== undefined)) {
+    return { ok: false, motivo: `faltan mediciones: ${requeridos.filter((k) => medicion[k] === undefined).join(',')}` };
+  }
+  const p2 = AUDIO.mezcla.loudnorm.pasada2_plantilla
+    .replace('{input_i}', medicion.input_i).replace('{input_tp}', medicion.input_tp)
+    .replace('{input_lra}', medicion.input_lra).replace('{input_thresh}', medicion.input_thresh)
+    .replace('{target_offset}', medicion.target_offset ?? 0);
+  return { ok: true, pasada1: AUDIO.mezcla.loudnorm.pasada1_medicion, pasada2: p2, sidechain: AUDIO.mezcla.sidechain };
+}
+
 export function resumenOrquesta() {
   return {
     departamentos_foto: Object.keys(FOTO),
     voces: Object.keys(AUDIO.voces),
     ambientes: Object.keys(AUDIO.ambientes),
     mezcla: AUDIO.mezcla.loudness_integrado,
+    loudnorm_objetivo: AUDIO.mezcla.loudnorm.objetivo,
+    sidechain_atenuacion_db: AUDIO.mezcla.sidechain.atenuacion_db,
   };
 }

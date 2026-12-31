@@ -96,13 +96,17 @@ jobs:
         continue-on-error: true
         run: node scripts/probar_modelos.mjs
 
-      - name: Meta-QA (audita al propio QA)
+      - name: Meta-QA (audita al propio QA, canary + CUSUM)
         continue-on-error: true
-        run: python3 scripts/meta_qa.py
+        run: PYTHONPATH=/tmp/pydeps python3 scripts/meta_qa.py
 
       - name: Bocetista (storyboard SVG + prompts de imagen)
         continue-on-error: true
         run: node scripts/bocetista.mjs
+
+      - name: Blackboard + FSM + Pre-Flight (SQLite WAL, rechazo $0)
+        continue-on-error: true
+        run: python3 scripts/bot_produccion.py
 
       - name: El cerebro ordena pruebas (Modal si hay token y guion_auto nuevo)
         continue-on-error: true
@@ -113,6 +117,7 @@ jobs:
         run: |
           G=$(node -e "const d=JSON.parse(require('fs').readFileSync('data/produccion/modelos_candidatos.json','utf8')); const p=(d.plan_de_pruebas||[]).find(p=>p.guion); console.log(p&&p.guion&&d.ultima_prueba!==p.guion?p.guion:'')" 2>/dev/null || true)
           if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$G" ]; then echo "sin token Modal o sin guion_auto nuevo, el plan queda registrado"; exit 0; fi
+          if ! python3 -c "import json,sys; d=json.load(open('data/produccion/scene_spec_validacion.json')); sys.exit(0 if d.get('ok') else 1)" 2>/dev/null; then echo "Pre-Flight REJECTED: scene_spec invalido, no se enciende GPU"; exit 0; fi
           gh workflow run modal-render.yml --ref "${{ github.ref_name }}" -f gpu=A100-80GB -f guion="$G" -f max_usd=5
           node -e "const fs=require('fs');const f='data/produccion/modelos_candidatos.json';const d=JSON.parse(fs.readFileSync(f,'utf8'));d.ultima_prueba='$G';fs.writeFileSync(f,JSON.stringify(d,null,2)+'\n')" || true
           echo "prueba ordenada por el cerebro: $G"
@@ -150,7 +155,7 @@ jobs:
           set -euo pipefail
           git config user.name "holyai0wood-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/produccion/estado.json data/produccion/cola.json data/produccion/qc_video.json data/produccion/sugerencias.json data/produccion/cerebro_gemini.json data/produccion/investigacion.json data/produccion/iteraciones.json data/produccion/tendencias.json data/produccion/guiones_ideas.json data/produccion/guion_hoy.md data/produccion/modelos_candidatos.json data/produccion/meta_qa.json data/produccion/bocetos_hoy.svg data/produccion/prompts_imagen.json data/produccion/reporte_tecnico.md guion_auto_*.json data/produccion/telegram_offset.json || true
+          git add data/produccion/estado.json data/produccion/cola.json data/produccion/qc_video.json data/produccion/sugerencias.json data/produccion/cerebro_gemini.json data/produccion/investigacion.json data/produccion/iteraciones.json data/produccion/tendencias.json data/produccion/guiones_ideas.json data/produccion/guion_hoy.md data/produccion/modelos_candidatos.json data/produccion/meta_qa.json data/produccion/bocetos_hoy.svg data/produccion/prompts_imagen.json data/produccion/reporte_tecnico.md data/produccion/scene_spec.json data/produccion/scene_spec_validacion.json data/produccion/blackboard_resumen.json data/produccion/thompson_brazos.json data/produccion/tested_models.json data/produccion/tendencias_historial.json guion_auto_*.json data/produccion/telegram_offset.json || true
           if git diff --cached --quiet; then
             echo "sin cambios que commitear"
             exit 0

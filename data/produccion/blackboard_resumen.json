@@ -1,0 +1,70 @@
+{
+  "generado": "2026-12-31T19:44:31Z",
+  "modo": "SQLite WAL",
+  "tareas_por_estado": {
+    "DRAFTED": 5
+  },
+  "modelos_probados": 0,
+  "circuitos_abiertos": [],
+  "thompson_brazos": {
+    "img_cfg_alto": {
+      "alpha": 3.0,
+      "beta": 6.0,
+      "esperado": 0.333
+    },
+    "q8_pruned": {
+      "alpha": 3.0,
+      "beta": 1.0,
+      "esperado": 0.75
+    },
+    "sin_tiling_vae": {
+      "alpha": 3.0,
+      "beta": 4.0,
+      "esperado": 0.429
+    },
+    "pasos_35": {
+      "alpha": 3.0,
+      "beta": 1.0,
+      "esperado": 0.75
+    },
+    "flow_shift_1": {
+      "alpha": 3.0,
+      "beta": 1.0,
+      "esperado": 0.75
+    },
+    "res_864": {
+      "alpha": 3.0,
+      "beta": 1.0,
+      "esperado": 0.75
+    },
+    "prompt_corto": {
+      "alpha": 1.0,
+      "beta": 3.0,
+      "esperado": 0.25
+    },
+    "vae_fp32": {
+      "alpha": 1.0,
+      "beta": 1.0,
+      "esperado": 0.5
+    }
+  },
+  "cusum_ruido": {
+    "puntos": 5,
+    "s_final": 0.0,
+    "alerta": false
+  },
+  "pasos": {
+    "tested_models_espejados": 0,
+    "thompson_brazos_espejados": 8,
+    "scene_spec_ok": true,
+    "escenas_drafted": 5,
+    "gemini": "sin_archivo"
+  },
+  "scene_spec_validacion": {
+    "generado": "2026-12-31T19:42:39.603Z",
+    "ok": true,
+    "escenas": 5,
+    "hash_contrato": "a540045b563cf508d0089747e7f0aa1f3fcb069e2349d94cfc978cc7ae2d60b4",
+    "errores": []
+  }
+}

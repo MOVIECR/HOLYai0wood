@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-31T19:09:31Z",
+  "generado": "2026-12-31T19:43:39Z",
   "ok": true,
   "metodo": "señal=log(hn)+log(github)+log(hf); z-score entre temas; P=logística(1.6z)",
   "temas": {
@@ -15,7 +15,7 @@
     "video_ia_generativo": {
       "senal_cruda": 11.662,
       "hn_puntos": 0,
-      "github_estrellas_top": 116082,
+      "github_estrellas_top": 116087,
       "hf_descargas_top": 0,
       "hits_hn": 0,
       "momentum_z": 1.279,
@@ -51,7 +51,7 @@
     "diffusion_modelos": {
       "senal_cruda": 8.961,
       "hn_puntos": 0,
-      "github_estrellas_top": 7794,
+      "github_estrellas_top": 7796,
       "hf_descargas_top": 0,
       "hits_hn": 0,
       "momentum_z": 0.513,
@@ -68,5 +68,12 @@
     "hf:video_ia_generativo:<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
     "hn:MiniMax H3:<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
     "hn:stable-diffusion.cpp minimax:<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
-  ]
+  ],
+  "ruptura_pelt": {
+    "metodo": "historial_insuficiente",
+    "puntos": 1,
+    "rupturas": [],
+    "cambio_estructural": null
+  },
+  "historial_puntos": 1
 }

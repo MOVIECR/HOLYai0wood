@@ -1,12 +1,16 @@
-# Reporte técnico de la Orquesta — 2026-12-31 19:36:35 UTC
+# Reporte técnico de la Orquesta — 2026-12-31 19:44:31 UTC
 
 ## Foto en vivo
 - **Meta-QA score:** 100/100 (ok=true, hallazgos=0)
 - **Tendencia top:** video_ia_generativo (P=0.886)
-- **Iteraciones registradas:** 5
+- **Iteraciones registradas:** 6
 - **Modelo candidato #1:** s/d · Plataformas externas listas: ninguna (sin keys)
 - **Guion vigente:** idea_2026-12-31 — PURA VIDA, MALDITA MUERTE — EL MERCADO CENTRAL ENTRE TOLDOS
 - **Cola Kaggle:** 14 planos
+- **Meta-QA canary/CUSUM:** canary ejecutado=true ok=true (residuo 2.17→13.14) · CUSUM alerta=false (S=0, snapshot_qc_actual) · bloqueo_entregas=false
+- **Thompson Sampling:** siguiente brazo = flow_shift_1 (muestra 0.8916)
+- **Blackboard (SQLite WAL):** tareas {"DRAFTED":5} · modelos probados por hash=0 · circuitos abiertos=ninguno
+- **Pre-Flight scene_spec:** ok=true (5 escenas, errores 0)
 
 ### Veredictos QC por video
 - `data/modal_real/shot_01.mp4` — ruido 5.22 · sim 24.86 · parpadeo 0.0462 · color 0.037 → **no_respeta_keyframe, ruido_alto**
@@ -18,18 +22,25 @@
 ## Especificación por cerebro
 | Cerebro | Archivo | Qué hace (algoritmos) | Entrada → Salida |
 |---|---|---|---|
-| 🎬 Director + memoria | `director.js + director_iterar.mjs` | Biblia de consistencia (rostros canónicos kf15/kf11/kf09, dos pisos anti-filtro). Algoritmo: reglas sobre el veredicto QC → siguiente experimento; historial iteraciones.json (tope 300) para no repetir palancas a ciegas. | qc_video.json → sugerencias.json |
-| 🔍 QA de video v2 | `qc_video.py` | Por MP4: luminancia, bordes (FIND_EDGES), residuo de ruido (frame − gaussiano), saturación, movimiento, similitud vs keyframe, divergencia de color (histograma 4×4×4, chi-cuadrado) y parpadeo (variación relativa de luminancia). Reglas relativas contra la foto. UMBRALES calibrados con el AB2 limpio como regresión. | MP4s → qc_video.json |
-| 🧠 Meta-QA (QA del QA) | `meta_qa.py` | Audita al auditor: cobertura (todo MP4 con veredicto), regresión (AB2 bueno sigue limpio, kf02 malo sigue marcado), consistencia interna (ruido medio vs frames) y orden esperado de similitudes. Score 0–100. | qc_video.json → meta_qa.json |
-| 🧠 Cerebro Gemini | `cerebro_gemini.mjs` | LLM externo (gemini-flash-latest, validado contra models.list). Recibe resumen del QC + sugerencias + cola; devuelve diagnóstico JSON (causa, siguiente experimento, riesgo). Guarded: sin key responde sin_gemini_key y sale 0. | qc + cola → cerebro_gemini.json |
+| 🎬 Director + memoria | `director.js + director_iterar.mjs` | Biblia de consistencia (rostros canónicos kf15/kf11/kf09, dos pisos anti-filtro). Thompson Sampling Beta(α,β) por palanca (img_cfg, Q8, sin tiling, pasos, flow_shift, 864p, prompt corto): limpio α++, fallo β++; elige el brazo ganador por muestra sin dejar de explorar. Historial iteraciones.json (tope 300). | qc_video.json → sugerencias.json + thompson_brazos.json |
+| 🔍 QA de video v3 | `qc_video.py` | Por MP4: residuo de ruido (frame − gaussiano), saturación, movimiento, similitud vs keyframe, deriva de color χ² (histograma 4×4×4), parpadeo y FLUJO ÓPTICO (Farnebäck OpenCV si está; proxy block-matching SAD en CPU si no) sobre frames consecutivos → morphing_temporal. Identidad facial InsightFace buffalo_l (coseno ≥0.65) cuando el modelo está disponible, guarded. Umbrales calibrados con AB2 limpio. | MP4s → qc_video.json |
+| 🧠 Meta-QA (QA del QA) | `meta_qa.py` | Cobertura, regresión (AB2 limpio, kf02 marcado), consistencia interna + CANARY (inyecta ruido σ=18 al AB2 y exige que el QA lo detecte; si aprueba, score=0 y bloqueo de entregas) + CUSUM sobre la serie de ruido medio por tick (alerta de recalibración). Score 0–100. | qc_video.json → meta_qa.json (+ blackboard.db) |
+| 🧠 Cerebro Gemini | `cerebro_gemini.mjs` | LLM externo (gemini-flash-latest, validado contra models.list). Recibe resumen del QC + sugerencias + cola; devuelve diagnóstico JSON. Guarded con circuit breaker: sin key/error cuenta fallo; tras 3 ticks el circuito abre 30 min y el Director sigue con heurísticos locales. | qc + cola → cerebro_gemini.json |
 | 🔎 Investigador | `investigar.mjs` | Cada tick escanea GitHub (repos/issues de MiniMax H3, releases leejet/stable-diffusion.cpp) y Hugging Face (modelos, por última modificación). Sin red degrada a ok=false sin romper el bot. | APIs públicas → investigacion.json |
-| 📈 Científico de Datos | `tendencias.py` | Señales por tema desde HN/GitHub/HF. leakage-safe por construcción (solo datos públicos pasados). Momentum z-score entre temas + probabilidad logística P=σ(1.6·z) de crecimiento a 30 días. Salida: ranking con probabilidad. | APIs → tendencias.json |
+| 📈 Científico de Datos | `tendencias.py` | Señales HN/GitHub/HF → z-score + P=logística(1.6z). Historial persistente por tick + PELT (ruptures, guarded; fallback de ventanas) para separar picos de un día de cambios estructurales. | APIs → tendencias.json + tendencias_historial.json |
 | ✍️ Guionista en jefe | `guionista.mjs` | Motor de beats (Romero) con RNG mulberry32 sembrado por fecha (determinista anti-duplicado). Anclas de realidad CR + humor oscuro + enseñanza tejida; pack SEO (título, descripción, keywords, hashtags) para Google. | tendencias → guiones_ideas.json + guion_hoy.md |
-| 🎥/🔊 Orquesta Foto+Audio | `cerebro_cine.mjs` | Rulebook por tipo de escena: encuadre, lente mm, apertura, luz (K), movimiento de cámara; voces por personaje, capas de ambiente y mezcla (−16 LUFS). Lo consumen Guionista y Bocetista. | guion → especificaciones por plano |
-| ✏️ Bocetista | `bocetista.mjs` | Genera el storyboard SVG desde el guion (horizonte/plano por encuadre, tercios, siluetas por escala, paleta por luz) y prompts de imagen EN + negativos listos para motores de frames. | guion → bocetos_hoy.svg + prompts_imagen.json |
-| 🔬 Probador de modelos | `probar_modelos.mjs` | Descubre modelos de generación en HF, los puntúa (recencia exp-decay 90d + log descargas + relevancia), revisa siblings .gguf FL2VA del #1 y escribe guion_auto si existe. Catálogo de plataformas externas (Agnes, fal, Replicate…): con key en entorno = lista_para_probar. El bot ordena la prueba solo si hay token Modal (1 por modelo, con marca anti-duplicado). | HF/GitHub → modelos_candidatos.json (+ guion_auto_*.json) |
-| 🗂️ Bot de producción | `bot-produccion.yml` | Orquesta horaria→cada 5 min: estado, QC, Director, Gemini, Investigación, Meta-QA, Tendencias, Guionista, Bocetista, Probador, orden de pruebas, Reporte, Telegram. Cada paso guarded (continue-on-error); commitea el estado: memoria entre ticks. | todo → repo (estado vivo) |
+| 🎥/🔊 Orquesta Foto+Audio | `cerebro_cine.mjs` | Rulebook por escena: encuadre, lente mm, apertura, temp_k (Kelvin explícito por escena), movimiento de cámara; voces, ambientes por capas y DSP EBU R128 en dos pasadas (loudnorm=I=-16:TP=-1.0:LRA=11) + sidechain ducking −6 dB del ambiente bajo el diálogo. | guion → especificaciones por plano |
+| ✏️ Bocetista + contrato | `bocetista.mjs + validar_scene_spec.py` | Storyboard SVG + prompts EN/negativos + scene_spec.json firmado por plano (foto K, paleta, prompt, audio/DSP) con hash SHA-256 por escena y del contrato. El validador rechaza en CPU (ms) si la paleta no casa con los Kelvin, ANTES de encender GPU. | guion → bocetos_hoy.svg + prompts_imagen.json + scene_spec.json → scene_spec_validacion.json |
+| 🔬 Probador de modelos | `probar_modelos.mjs` | Descubre/puntúa en HF (recencia exp-decay 90d + log descargas + relevancia); si el #1 trae .gguf FL2VA calcula SHA-256(URL+archivo): si ya está en tested_models.json aborta sin gastar GPU; si no, escribe guion_auto con la receta ganadora. El bot despacha Modal solo con token (marca anti-duplicado). | HF/GitHub → modelos_candidatos.json + tested_models.json (+ guion_auto_*.json) |
+| 🗂️ Blackboard + FSM + Bot | `blackboard.py + bot_produccion.py + bot-produccion.yml` | Pizarra SQLite WAL como fuente única de verdad (tareas PENDING→DRAFTED→RENDERING→QA_VERIFY→APPROVED/REJECTED, health con circuit breakers, brazos Thompson, historial QC). Escritura JSON atómica (tmp+fsync+replace). Bot cada 5 min: todos los pasos guarded y commiteando estado como memoria entre ticks. | todo → blackboard.db + espejos JSON en el repo |
 | 📡 Telegram | `telegram.js + telegram_brain.mjs + poller Studio` | Comandos /estado /qc /siguiente /refresh /publicar /despachar_kaggle /ayuda. Solo chat autorizado. Long-polling en Studio + barrido --once en el bot. | Telegram ↔ gh/workflows |
+
+## Blueprint (open-source, zero-cost)
+- **Pizarra SQLite WAL** (`blackboard.py`): fuente única de verdad, lectores concurrentes sin servidor; JSON atómico tmp+fsync+replace en Director/Bocetista/Probador/Reporte.
+- **FSM + circuit breakers** (`bot_produccion.py`): PENDING→DRAFTED→RENDERING→QA_VERIFY→APPROVED/REJECTED; 3 fallos de un cerebro abren su circuito 30 min y el resto sigue.
+- **Pre-flight $0**: scene_spec inválido (paleta/Kelvin, prompt, negativo) se rechaza en CPU antes de Modal/Kaggle.
+- **Idempotencia SHA-256**: `tested_models.json` bloquea re-probar el mismo URL+.gguf.
+- **Canary + CUSUM**: el QA se auto-audita con ruido inyectado y vigila deriva temporal del ruido medio.
 
 ## Cadencia y resiliencia
 - Bot cada 5 minutos (GitHub cron; en rama no-default el pulso va por push/dispatch hasta el merge a main).

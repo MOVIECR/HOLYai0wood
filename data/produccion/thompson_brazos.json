@@ -1,0 +1,44 @@
+{
+  "brazos": {
+    "img_cfg_alto": {
+      "alpha": 3,
+      "beta": 6
+    },
+    "q8_pruned": {
+      "alpha": 3,
+      "beta": 1
+    },
+    "sin_tiling_vae": {
+      "alpha": 3,
+      "beta": 4
+    },
+    "pasos_35": {
+      "alpha": 3,
+      "beta": 1
+    },
+    "flow_shift_1": {
+      "alpha": 3,
+      "beta": 1
+    },
+    "res_864": {
+      "alpha": 3,
+      "beta": 1
+    },
+    "prompt_corto": {
+      "alpha": 1,
+      "beta": 3
+    },
+    "vae_fp32": {
+      "alpha": 1,
+      "beta": 1
+    }
+  },
+  "evidencia_contada": [
+    "data/modal_real/shot_01.mp4|no_respeta_keyframe,ruido_alto|5",
+    "data/demo/modal_kf01_anim.mp4|no_respeta_keyframe,ruido_alto|4",
+    "data/demo/ab2_kf15_fase2.mp4||2",
+    "data/demo/ab_kf15_mejorado.mp4|ruido_alto|4",
+    "data/demo/master_kf11_dona_maria.mp4||4"
+  ],
+  "actualizado": "2026-12-31T19:42:48.206Z"
+}

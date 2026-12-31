@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data' / 'produccion' / 'tendencias.json'
+HIST = ROOT / 'data' / 'produccion' / 'tendencias_historial.json'
 UA = {'User-Agent': 'HOLYai0wood-Tendencias/1.0'}
 TOPICS = {
     'cine_zombie_horror': ['zombie horror film', 'horror movie'],
@@ -31,6 +32,28 @@ def get_json(url, timeout=10):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode('utf-8', 'replace'))
+
+
+def detectar_ruptura(serie):
+    """PELT (ruptures) sobre la serie historica de la señal top: separa
+    picos de un solo dia de cambios estructurales de media. Guarded: sin
+    ruptures usa un fallback de ventanas (primera mitad vs ultimos 3)."""
+    vals = [float(v) for v in serie if v is not None]
+    if len(vals) < 8:
+        return {'metodo': 'historial_insuficiente', 'puntos': len(vals), 'rupturas': [], 'cambio_estructural': None}
+    try:
+        import ruptures  # type: ignore
+        bkps = ruptures.Pelt(model='rbf', min_size=2).fit(vals).predict(pen=5)
+        rupturas = [int(b) for b in bkps if int(b) < len(vals)]
+        return {'metodo': 'pelt_rbf', 'puntos': len(vals), 'rupturas': rupturas,
+                'cambio_estructural': bool(rupturas)}
+    except Exception:  # noqa: BLE001
+        mitad = max(1, len(vals) // 2)
+        m_media = statistics.mean(vals[:mitad])
+        m_final = statistics.mean(vals[-3:])
+        return {'metodo': 'fallback_ventanas', 'puntos': len(vals), 'rupturas': [],
+                'cambio_estructural': abs(m_final - m_media) > 1.5,
+                'media_base': round(m_media, 3), 'media_final': round(m_final, 3)}
 
 
 def logistic(x):
@@ -85,11 +108,28 @@ def main():
         'top_tendencia': ranking[0][0] if ranking and ok else None,
         'errores': list(dict.fromkeys(errores))[:8],
     }
+    # Historial persistente para PELT: una entrada por tick (solo si hay señal).
+    try:
+        historial = json.loads(HIST.read_text(encoding='utf-8')) if HIST.exists() else []
+        if not isinstance(historial, list):
+            historial = []
+    except Exception:  # noqa: BLE001
+        historial = []
+    if ok and salida['top_tendencia']:
+        historial.append({'generado': salida['generado'], 'top_tendencia': salida['top_tendencia'],
+                          'senal_top': ranking[0][1]['senal_cruda']})
+        historial = historial[-500:]
+    salida['ruptura_pelt'] = detectar_ruptura([h.get('senal_top') for h in historial])
+    salida['historial_puntos'] = len(historial)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(salida, ensure_ascii=False, indent=2) + '\n')
+    OUT.write_text(json.dumps(salida, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    try:
+        HIST.write_text(json.dumps(historial, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    except Exception:  # noqa: BLE001
+        pass
     print(json.dumps({'ok': ok, 'top_tendencia': salida['top_tendencia'],
                       'prob_top': ranking[0][1]['prob_crecimiento_30d'] if ranking and ok else None,
-                      'errores': salida['errores'][:3]}))
+                      'ruptura_pelt': salida['ruptura_pelt'], 'errores': salida['errores'][:3]}))
 
 
 if __name__ == '__main__':

@@ -69,3 +69,10 @@ dist-sitio/
 !data/produccion/prompts_imagen.json
 !data/produccion/reporte_tecnico.md
 !guion_auto_*.json
+!data/produccion/scene_spec.json
+!data/produccion/scene_spec_validacion.json
+!data/produccion/blackboard_resumen.json
+!data/produccion/thompson_brazos.json
+!data/produccion/tested_models.json
+!data/produccion/tendencias_historial.json
+data/produccion/blackboard.db*

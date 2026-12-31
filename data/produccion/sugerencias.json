@@ -1,11 +1,79 @@
 {
-  "generado": "2026-12-31T19:35:53.419Z",
+  "generado": "2026-12-31T19:42:48.207Z",
+  "thompson": {
+    "metodo": "Thompson Sampling Beta(α,β); limpio α++, fallo β++; se elige max muestra",
+    "brazos": {
+      "img_cfg_alto": {
+        "alpha": 3,
+        "beta": 6
+      },
+      "q8_pruned": {
+        "alpha": 3,
+        "beta": 1
+      },
+      "sin_tiling_vae": {
+        "alpha": 3,
+        "beta": 4
+      },
+      "pasos_35": {
+        "alpha": 3,
+        "beta": 1
+      },
+      "flow_shift_1": {
+        "alpha": 3,
+        "beta": 1
+      },
+      "res_864": {
+        "alpha": 3,
+        "beta": 1
+      },
+      "prompt_corto": {
+        "alpha": 1,
+        "beta": 3
+      },
+      "vae_fp32": {
+        "alpha": 1,
+        "beta": 1
+      }
+    },
+    "evidencia_contada": 5,
+    "siguiente": {
+      "brazo": "flow_shift_1",
+      "descripcion": "flow_shift=1",
+      "muestra": 0.8916
+    },
+    "ranking_top3": [
+      {
+        "brazo": "flow_shift_1",
+        "descripcion": "flow_shift=1",
+        "alpha": 3,
+        "beta": 1,
+        "esperado": 0.75,
+        "muestra": 0.8916
+      },
+      {
+        "brazo": "q8_pruned",
+        "descripcion": "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
+        "alpha": 3,
+        "beta": 1,
+        "esperado": 0.75,
+        "muestra": 0.8686
+      },
+      {
+        "brazo": "res_864",
+        "descripcion": "864x480 (receta oficial FL2VA, menos textura sintética)",
+        "alpha": 3,
+        "beta": 1,
+        "esperado": 0.75,
+        "muestra": 0.7698
+      }
+    ]
+  },
   "videos_analizados": 5,
   "videos_con_problemas": [
     "data/modal_real/shot_01.mp4",
     "data/demo/modal_kf01_anim.mp4",
-    "data/demo/ab_kf15_mejorado.mp4",
-    "data/demo/master_kf11_dona_maria.mp4"
+    "data/demo/ab_kf15_mejorado.mp4"
   ],
   "sugerencias": [
     {
@@ -34,11 +102,11 @@
       ]
     },
     {
-      "titulo": "Re-render de este plano con el preset curado",
-      "video": "data/demo/master_kf11_dona_maria.mp4",
+      "titulo": "Thompson Sampling: probar flow_shift_1",
+      "video": "flow_shift_1",
       "cambios": [
-        "864x480 + flow_shift=1 + img_cfg=2 + sin tiling (preset del A/B)",
-        "El primer frame no calca el keyframe: subir img_cfg, acortar el prompt a solo movimiento y verificar que init_image sea exactamente 1344x768."
+        "flow_shift=1",
+        "Top3: flow_shift_1 (μ=0.75, muestra=0.8916) · q8_pruned (μ=0.75, muestra=0.8686) · res_864 (μ=0.75, muestra=0.7698)"
       ]
     }
   ]

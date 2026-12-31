@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-31T19:36:37.390Z",
+  "generado_en": "2026-12-31T19:44:33.317Z",
   "rama": "arena/d26a3883-holyai0wood",
   "obra": "Pura vida, maldita muerte",
   "lema": "Cine con corazón, escrito por humanos: Romero × Tarantino × Coppola × Kubrick. Gore a todo color, sin blanco y negro.",
@@ -15,7 +15,7 @@
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53021060591",
         "creado_en": "2026-12-31T18:56:58Z",
         "actualizado_en": "2026-12-31T19:01:02Z",
-        "transcurrido_min": 39.7,
+        "transcurrido_min": 47.6,
         "ventana_total_min": [
           18,
           40
@@ -25,7 +25,7 @@
           0
         ],
         "progreso_pct": null,
-        "costo_estimado_usd": 1.7794
+        "costo_estimado_usd": 2.1334
       },
       {
         "tipo": "modal",
@@ -37,7 +37,7 @@
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53018805795",
         "creado_en": "2026-12-31T18:40:39Z",
         "actualizado_en": "2026-12-31T18:51:05Z",
-        "transcurrido_min": 56,
+        "transcurrido_min": 63.9,
         "ventana_total_min": [
           18,
           40
@@ -47,7 +47,7 @@
           0
         ],
         "progreso_pct": null,
-        "costo_estimado_usd": 2.5099
+        "costo_estimado_usd": 2.864
       }
     ],
     "kaggle": [
@@ -55,20 +55,20 @@
         "tipo": "kaggle",
         "titulo": "Kaggle T4×2",
         "detalle": "i2v FL2VA · 768×448 · 56 frames · 28 pasos",
-        "run_id": 53026514378,
+        "run_id": 53026586744,
         "estado": "pending",
         "conclusion": null,
-        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53026514378",
-        "creado_en": "2026-12-31T19:36:26Z",
-        "actualizado_en": "2026-12-31T19:36:27Z",
-        "transcurrido_min": 0.2,
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53026586744",
+        "creado_en": "2026-12-31T19:36:59Z",
+        "actualizado_en": "2026-12-31T19:37:00Z",
+        "transcurrido_min": 7.6,
         "ventana_total_min": [
           45,
           150
         ],
         "eta_restante_min": [
-          45,
-          150
+          37,
+          142
         ],
         "progreso_pct": null,
         "costo_estimado_usd": 0
@@ -77,13 +77,13 @@
         "tipo": "kaggle",
         "titulo": "Kaggle T4×2",
         "detalle": "i2v FL2VA · 768×448 · 56 frames · 28 pasos",
-        "run_id": 53026453061,
+        "run_id": 53026514378,
         "estado": "completed",
         "conclusion": "cancelled",
-        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53026453061",
-        "creado_en": "2026-12-31T19:35:59Z",
-        "actualizado_en": "2026-12-31T19:36:27Z",
-        "transcurrido_min": 0.6,
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53026514378",
+        "creado_en": "2026-12-31T19:36:26Z",
+        "actualizado_en": "2026-12-31T19:37:01Z",
+        "transcurrido_min": 8.1,
         "ventana_total_min": [
           45,
           150
@@ -124,7 +124,7 @@
       "url": null,
       "existe": true,
       "bytes": 65412975,
-      "mtime": "2026-12-31T19:36:32.529Z"
+      "mtime": "2026-12-31T19:36:53.490Z"
     }
   ],
   "keyframes": {
@@ -822,6 +822,17 @@
           "movimiento": 12.39,
           "parpadeo_relativo": 0.0462,
           "color_divergencia": 0.037,
+          "flujo_optico": {
+            "magnitud_media": 0.574,
+            "magnitud_std": 1.037,
+            "salto_max_relativo": 0.627,
+            "pares": 9,
+            "metodo": "bloques_sad_pillow"
+          },
+          "identidad_facial": {
+            "ok": false,
+            "razon": "insightface_no_disponible"
+          },
           "similitud_keyframe": {
             "keyframe": "data/keyframes/kf02_carretera_zombis_1344.jpg",
             "diff_media": 24.86
@@ -869,6 +880,17 @@
           "movimiento": 11.38,
           "parpadeo_relativo": 0.0555,
           "color_divergencia": 0.0351,
+          "flujo_optico": {
+            "magnitud_media": 0.179,
+            "magnitud_std": 0.547,
+            "salto_max_relativo": 0.373,
+            "pares": 9,
+            "metodo": "bloques_sad_pillow"
+          },
+          "identidad_facial": {
+            "ok": false,
+            "razon": "insightface_no_disponible"
+          },
           "similitud_keyframe": {
             "keyframe": "data/keyframes/kf01_soda_rome_1344.jpg",
             "diff_media": 21.69
@@ -916,6 +938,17 @@
           "movimiento": 9.14,
           "parpadeo_relativo": 0.0033,
           "color_divergencia": 0.0021,
+          "flujo_optico": {
+            "magnitud_media": 0.593,
+            "magnitud_std": 0.989,
+            "salto_max_relativo": 0.542,
+            "pares": 9,
+            "metodo": "bloques_sad_pillow"
+          },
+          "identidad_facial": {
+            "ok": false,
+            "razon": "insightface_no_disponible"
+          },
           "similitud_keyframe": {
             "keyframe": "data/keyframes/kf15_retrato_hiperreal_1344.jpg",
             "diff_media": 5.6
@@ -957,6 +990,17 @@
           "movimiento": 5.5,
           "parpadeo_relativo": 0.0221,
           "color_divergencia": 0.0399,
+          "flujo_optico": {
+            "magnitud_media": 0.144,
+            "magnitud_std": 0.504,
+            "salto_max_relativo": 0.294,
+            "pares": 9,
+            "metodo": "bloques_sad_pillow"
+          },
+          "identidad_facial": {
+            "ok": false,
+            "razon": "insightface_no_disponible"
+          },
           "similitud_keyframe": {
             "keyframe": "data/keyframes/kf15_retrato_hiperreal_1344.jpg",
             "diff_media": 13.07
@@ -1002,6 +1046,17 @@
           "movimiento": 20.23,
           "parpadeo_relativo": 0.0158,
           "color_divergencia": 0.0013,
+          "flujo_optico": {
+            "magnitud_media": 0.804,
+            "magnitud_std": 1.207,
+            "salto_max_relativo": 0.67,
+            "pares": 9,
+            "metodo": "bloques_sad_pillow"
+          },
+          "identidad_facial": {
+            "ok": false,
+            "razon": "insightface_no_disponible"
+          },
           "similitud_keyframe": {
             "keyframe": "data/keyframes/kf11_dona_maria_milf_1344.jpg",
             "diff_media": 10.55
@@ -1018,13 +1073,81 @@
       ]
     },
     "sugerencias": {
-      "generado": "2026-12-31T19:35:53.419Z",
+      "generado": "2026-12-31T19:42:48.207Z",
+      "thompson": {
+        "metodo": "Thompson Sampling Beta(α,β); limpio α++, fallo β++; se elige max muestra",
+        "brazos": {
+          "img_cfg_alto": {
+            "alpha": 3,
+            "beta": 6
+          },
+          "q8_pruned": {
+            "alpha": 3,
+            "beta": 1
+          },
+          "sin_tiling_vae": {
+            "alpha": 3,
+            "beta": 4
+          },
+          "pasos_35": {
+            "alpha": 3,
+            "beta": 1
+          },
+          "flow_shift_1": {
+            "alpha": 3,
+            "beta": 1
+          },
+          "res_864": {
+            "alpha": 3,
+            "beta": 1
+          },
+          "prompt_corto": {
+            "alpha": 1,
+            "beta": 3
+          },
+          "vae_fp32": {
+            "alpha": 1,
+            "beta": 1
+          }
+        },
+        "evidencia_contada": 5,
+        "siguiente": {
+          "brazo": "flow_shift_1",
+          "descripcion": "flow_shift=1",
+          "muestra": 0.8916
+        },
+        "ranking_top3": [
+          {
+            "brazo": "flow_shift_1",
+            "descripcion": "flow_shift=1",
+            "alpha": 3,
+            "beta": 1,
+            "esperado": 0.75,
+            "muestra": 0.8916
+          },
+          {
+            "brazo": "q8_pruned",
+            "descripcion": "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
+            "alpha": 3,
+            "beta": 1,
+            "esperado": 0.75,
+            "muestra": 0.8686
+          },
+          {
+            "brazo": "res_864",
+            "descripcion": "864x480 (receta oficial FL2VA, menos textura sintética)",
+            "alpha": 3,
+            "beta": 1,
+            "esperado": 0.75,
+            "muestra": 0.7698
+          }
+        ]
+      },
       "videos_analizados": 5,
       "videos_con_problemas": [
         "data/modal_real/shot_01.mp4",
         "data/demo/modal_kf01_anim.mp4",
-        "data/demo/ab_kf15_mejorado.mp4",
-        "data/demo/master_kf11_dona_maria.mp4"
+        "data/demo/ab_kf15_mejorado.mp4"
       ],
       "sugerencias": [
         {
@@ -1053,11 +1176,11 @@
           ]
         },
         {
-          "titulo": "Re-render de este plano con el preset curado",
-          "video": "data/demo/master_kf11_dona_maria.mp4",
+          "titulo": "Thompson Sampling: probar flow_shift_1",
+          "video": "flow_shift_1",
           "cambios": [
-            "864x480 + flow_shift=1 + img_cfg=2 + sin tiling (preset del A/B)",
-            "El primer frame no calca el keyframe: subir img_cfg, acortar el prompt a solo movimiento y verificar que init_image sea exactamente 1344x768."
+            "flow_shift=1",
+            "Top3: flow_shift_1 (μ=0.75, muestra=0.8916) · q8_pruned (μ=0.75, muestra=0.8686) · res_864 (μ=0.75, muestra=0.7698)"
           ]
         }
       ]

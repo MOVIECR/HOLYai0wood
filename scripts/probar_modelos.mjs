@@ -8,6 +8,7 @@
 // 4) Catálogo de plataformas externas (Agnes, fal.ai, Replicate…): con su
 //    key en el entorno quedan lista_para_probar; sin key, registradas.
 // Nunca rompe el bot: sin red escribe ok=false y sale 0.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,6 +21,19 @@ const EXTERNAS = [
   { nombre: 'MiniMax Hailuo API', tipo: 'API video', env_key: 'MINIMAX_API_KEY', nota: 'Fabricante de H3. Requiere key.' },
   { nombre: 'Runway / Pika / Luma', tipo: 'plataformas video', env_key: 'RUNWAY_API_KEY', nota: 'Comparativa comercial. Requiere key.' },
 ];
+const escribirAtomico = (ruta, contenido) => {
+  const tmp = `${ruta}.tmp.${process.pid}`;
+  const fd = fs.openSync(tmp, 'w');
+  try { fs.writeFileSync(fd, contenido); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+  fs.renameSync(tmp, ruta);
+};
+// Idempotencia criptográfica: SHA-256(URL de descarga + archivo .gguf).
+// El ledger tested_models.json es el espejo portable del Blackboard.
+const hashModelo = (url, archivo) => crypto.createHash('sha256').update(`${url}\0${archivo}`).digest('hex');
+const leerLedger = () => {
+  try { const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'produccion', 'tested_models.json'), 'utf8')); return Array.isArray(d) ? d : []; }
+  catch { return []; }
+};
 const leerPrevio = () => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'produccion', 'modelos_candidatos.json'), 'utf8')); } catch { return {}; }
 };
@@ -37,9 +51,11 @@ async function j(url, timeoutMs = 25000) {
 async function main() {
   const ahora = Date.now();
   const previo = leerPrevio();
+  const ledger = leerLedger();
   const salida = {
     generado: new Date().toISOString(), ok: true, evaluados: [], plan_de_pruebas: [], externas: [], errores: [],
     ultima_prueba: previo.ultima_prueba || null,
+    hashes_ya_probados: ledger.length,
   };
   try {
     const queries = [
@@ -76,7 +92,15 @@ async function main() {
         const detalle = await j(`https://huggingface.co/api/models/${top.id}`);
         const gguf = (detalle.siblings || []).map((s) => s.rfilename).filter((f) => f.endsWith('.gguf'));
         const fl2va = gguf.find((f) => /fl2va/i.test(f)) || gguf.find((f) => /h3/i.test(f)) || null;
-        if (fl2va) {
+        const urlDescarga = fl2va ? `https://huggingface.co/${top.id}/resolve/main/${fl2va}` : '';
+        const hashModeloTop = fl2va ? hashModelo(urlDescarga, fl2va) : null;
+        if (fl2va && ledger.some((x) => x.hash === hashModeloTop)) {
+          // Ya probado: abortar sin escribir guion ni gastar GPU (bloqueo por hash).
+          salida.plan_de_pruebas[0].accion = 'omitida_ya_probada';
+          salida.plan_de_pruebas[0].hash_modelo = hashModeloTop;
+          salida.plan_de_pruebas[0].modelo_forzado = fl2va;
+          salida.plan_de_pruebas[0].idempotencia = 'sha256_en_tested_models: abortada sin despachar';
+        } else if (fl2va) {
           const tag = top.id.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').toLowerCase();
           const guionNombre = `guion_auto_${tag}.json`;
           const guion = {
@@ -84,7 +108,7 @@ async function main() {
             telemetria_cerebro: { estado_sistema: 'optimo', herramientas_descubiertas: ['probar_modelos:2.0'], presupuesto_usado_usd: 0.0 },
             configuracion_hardware: {
               modelo_seleccionado: top.id, pasos_inferencia: 35, ancho: 864, alto: 480, semilla: 42,
-              flow_shift: 1, img_cfg: 3.0, txt_cfg: 1.0, sin_tiling_vae: true, modelo_forzado: fl2va,
+              flow_shift: 1, img_cfg: 3.0, txt_cfg: 1.0, sin_tiling_vae: true, modelo_forzado: fl2va, hash_modelo: hashModeloTop,
             },
             escenas: [{
               plano_id: 99, duracion_segundos: 2.33,
@@ -94,10 +118,12 @@ async function main() {
               imagen: 'data/keyframes/kf15_retrato_hiperreal_864.jpg',
             }],
           };
-          fs.writeFileSync(path.join(ROOT, guionNombre), JSON.stringify(guion, null, 2) + '\n');
+          escribirAtomico(path.join(ROOT, guionNombre), JSON.stringify(guion, null, 2) + '\n');
+          ledger.push({ hash: hashModeloTop, modelo_id: top.id, archivo: fl2va, url: urlDescarga, probado_en: new Date().toISOString(), resultado: 'guion_auto_generado', guion: guionNombre });
           salida.plan_de_pruebas[0].accion = 'despachar_modal';
           salida.plan_de_pruebas[0].guion = guionNombre;
           salida.plan_de_pruebas[0].modelo_forzado = fl2va;
+          salida.plan_de_pruebas[0].hash_modelo = hashModeloTop;
         }
       } catch (e) { salida.errores.push(`siblings:${String(e?.message || e).slice(0, 60)}`); }
     }
@@ -108,11 +134,15 @@ async function main() {
   salida.externas = EXTERNAS.map((x) => ({ ...x, estado: process.env[x.env_key] ? 'lista_para_probar' : 'registrada_sin_key' }));
   if (salida.evaluados.length === 0) salida.ok = false;
   fs.mkdirSync(path.join(ROOT, 'data', 'produccion'), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, 'data', 'produccion', 'modelos_candidatos.json'),
+  escribirAtomico(path.join(ROOT, 'data', 'produccion', 'modelos_candidatos.json'),
     JSON.stringify(salida, null, 2) + '\n');
+  salida.hashes_ya_probados = ledger.length;
+  escribirAtomico(path.join(ROOT, 'data', 'produccion', 'tested_models.json'),
+    JSON.stringify(ledger, null, 2) + '\n');
   console.log(JSON.stringify({
     ok: salida.ok, evaluados: salida.evaluados.length, top: salida.evaluados[0]?.id || null,
     guion_auto: salida.plan_de_pruebas[0]?.guion || null,
+    hashes_probados: ledger.length,
     externas_listas: salida.externas.filter((x) => x.estado === 'lista_para_probar').map((x) => x.nombre),
     errores: salida.errores.slice(0, 3),
   }));

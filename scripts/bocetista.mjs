@@ -4,7 +4,9 @@
 // escala, paleta de luz, notas de cámara) + prompts de imagen listos para
 // generar frames reales en Modal/fal/cuando haya motor. Arte automático
 // 24/7: cada tick produce bocetos nuevos desde el guion vigente.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { enriquecerGuion } from './cerebro_cine.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,6 +15,13 @@ const leer = (rel, fallback) => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); } catch { return fallback; }
 };
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const escribirAtomico = (ruta, contenido) => {
+  const tmp = `${ruta}.tmp`;
+  const fd = fs.openSync(tmp, 'w');
+  try { fs.writeFileSync(fd, contenido); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+  fs.renameSync(tmp, ruta);
+};
+const sha256 = (txt) => crypto.createHash('sha256').update(txt).digest('hex');
 
 function paleta(luz = '') {
   if (/3200K|tungsteno|cálida/i.test(luz)) return ['#3a2412', '#b06a2c', '#f2c078'];
@@ -83,16 +92,36 @@ function main() {
   </g>
 </svg>`;
   fs.mkdirSync(path.join(ROOT, 'data', 'produccion'), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, 'data', 'produccion', 'bocetos_hoy.svg'), svg + '\n');
+  escribirAtomico(path.join(ROOT, 'data', 'produccion', 'bocetos_hoy.svg'), svg + '\n');
   const prompts = idea.bocetos.map((b) => ({
     plano: b.plano, beat: b.beat,
     prompt_en: `Cinematic film still, ${b.dibujo}. Scene: ${(idea.beats[b.plano - 1]?.texto || '').slice(0, 220)}. Photorealistic, shallow depth of field, Costa Rica dawn light.`,
     negativo: 'cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text',
     audio: b.sonido,
   }));
-  fs.writeFileSync(path.join(ROOT, 'data', 'produccion', 'prompts_imagen.json'),
+  escribirAtomico(path.join(ROOT, 'data', 'produccion', 'prompts_imagen.json'),
     JSON.stringify({ generado: new Date().toISOString(), idea: idea.id, prompts }, null, 2) + '\n');
-  console.log(JSON.stringify({ ok: true, paneles: idea.bocetos.length, svg: 'data/produccion/bocetos_hoy.svg' }));
+  // Pre-Flight Contract (scene_spec.json): Bocetista + Orquesta Foto/Audio
+  // firman la spec por plano; validar_scene_spec.py la rechaza en CPU si la
+  // paleta no casa con los Kelvin ANTES de encender GPU. Hash por escena y
+  // del contrato completo (idempotencia FSM en blackboard.db).
+  const escenas = idea.bocetos.map((b, i) => {
+    const enr = enriquecerGuion(`${b.dibujo} ${b.beat}`, '');
+    const escena = {
+      id: `${idea.id}_plano${b.plano}`, plano: b.plano, beat: b.beat,
+      prompt_en: prompts[i].prompt_en, negativo: prompts[i].negativo,
+      foto: { ...enr.foto, paleta: paleta(enr.foto.luz) },
+      camara: b.camara,
+      audio: { voz: enr.audio.voz, ambiente: enr.audio.ambiente, mezcla: enr.audio.mezcla, loudnorm: enr.audio.mezcla.loudnorm },
+    };
+    escena.spec_hash = sha256(JSON.stringify(escena));
+    return escena;
+  });
+  const contrato = { generado: new Date().toISOString(), idea: idea.id, escenas };
+  contrato.hash_contrato = sha256(escenas.map((e) => e.spec_hash).join(''));
+  escribirAtomico(path.join(ROOT, 'data', 'produccion', 'scene_spec.json'),
+    JSON.stringify(contrato, null, 2) + '\n');
+  console.log(JSON.stringify({ ok: true, paneles: idea.bocetos.length, svg: 'data/produccion/bocetos_hoy.svg', scene_spec: 'data/produccion/scene_spec.json', hash_contrato: contrato.hash_contrato.slice(0, 12) }));
 }
 
 main();
