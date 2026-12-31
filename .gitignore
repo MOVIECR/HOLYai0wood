@@ -58,3 +58,4 @@ dist-sitio/
 !data/produccion/cerebro_gemini.json
 !data/produccion/investigacion.json
 !data/produccion/iteraciones.json
+!data/demo/ab2_kf15_fase2.mp4

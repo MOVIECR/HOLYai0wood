@@ -32,6 +32,7 @@ MAPA_KEYFRAME = {
     'modal_kf01_anim.mp4': 'data/keyframes/kf01_soda_rome_1344.jpg',
     'shot_01.mp4': 'data/keyframes/kf02_carretera_zombis_1344.jpg',
     'ab_kf15_mejorado.mp4': 'data/keyframes/kf15_retrato_hiperreal_1344.jpg',
+    'ab2_kf15_fase2.mp4': 'data/keyframes/kf15_retrato_hiperreal_1344.jpg',
 }
 
 RECOMENDACIONES = {

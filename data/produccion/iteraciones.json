@@ -7,5 +7,14 @@
       "data/demo/ab_kf15_mejorado.mp4"
     ],
     "primera_sugerencia": "Fase 2: FL2VA pruned Q8_0 (maximo del repo) + img_cfg=3 en Modal A100"
+  },
+  {
+    "generado": "2026-12-31T18:56:25.282Z",
+    "videos_con_problemas": [
+      "data/modal_real/shot_01.mp4",
+      "data/demo/modal_kf01_anim.mp4",
+      "data/demo/ab_kf15_mejorado.mp4"
+    ],
+    "primera_sugerencia": "Fase 2: FL2VA pruned Q8_0 (maximo del repo) + img_cfg=3 en Modal A100"
   }
 ]

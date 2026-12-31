@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-31T18:40:20.133Z",
+  "generado_en": "2026-12-31T18:56:26.805Z",
   "rama": "arena/d26a3883-holyai0wood",
   "obra": "Pura vida, maldita muerte",
   "lema": "Cine con corazón, escrito por humanos: Romero × Tarantino × Coppola × Kubrick. Gore a todo color, sin blanco y negro.",
@@ -9,13 +9,13 @@
         "tipo": "modal",
         "titulo": "Modal A100-80GB",
         "detalle": "i2v FL2VA · 1344×768 · 141 frames · 28 pasos",
-        "run_id": 53016188159,
+        "run_id": 53018805795,
         "estado": "completed",
-        "conclusion": "failure",
-        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53016188159",
-        "creado_en": "2026-12-31T18:22:06Z",
-        "actualizado_en": "2026-12-31T18:22:58Z",
-        "transcurrido_min": 18.2,
+        "conclusion": "success",
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53018805795",
+        "creado_en": "2026-12-31T18:40:39Z",
+        "actualizado_en": "2026-12-31T18:51:05Z",
+        "transcurrido_min": 15.8,
         "ventana_total_min": [
           18,
           40
@@ -25,19 +25,19 @@
           0
         ],
         "progreso_pct": null,
-        "costo_estimado_usd": 0.8157
+        "costo_estimado_usd": 0.7082
       },
       {
         "tipo": "modal",
         "titulo": "Modal A100-80GB",
         "detalle": "i2v FL2VA · 1344×768 · 141 frames · 28 pasos",
-        "run_id": 53015020829,
+        "run_id": 53018763922,
         "estado": "completed",
-        "conclusion": "success",
-        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53015020829",
-        "creado_en": "2026-12-31T18:14:05Z",
-        "actualizado_en": "2026-12-31T18:19:04Z",
-        "transcurrido_min": 26.3,
+        "conclusion": "cancelled",
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53018763922",
+        "creado_en": "2026-12-31T18:40:22Z",
+        "actualizado_en": "2026-12-31T18:45:38Z",
+        "transcurrido_min": 16.1,
         "ventana_total_min": [
           18,
           40
@@ -47,7 +47,7 @@
           0
         ],
         "progreso_pct": null,
-        "costo_estimado_usd": 1.1788
+        "costo_estimado_usd": 0.7216
       }
     ],
     "kaggle": [
@@ -55,20 +55,20 @@
         "tipo": "kaggle",
         "titulo": "Kaggle T4×2",
         "detalle": "i2v FL2VA · 768×448 · 56 frames · 28 pasos",
-        "run_id": 53016175587,
+        "run_id": 53019964636,
         "estado": "pending",
         "conclusion": null,
-        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53016175587",
-        "creado_en": "2026-12-31T18:22:01Z",
-        "actualizado_en": "2026-12-31T18:22:02Z",
-        "transcurrido_min": 18.3,
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53019964636",
+        "creado_en": "2026-12-31T18:48:59Z",
+        "actualizado_en": "2026-12-31T18:49:00Z",
+        "transcurrido_min": 7.5,
         "ventana_total_min": [
           45,
           150
         ],
         "eta_restante_min": [
-          27,
-          132
+          38,
+          143
         ],
         "progreso_pct": null,
         "costo_estimado_usd": 0
@@ -77,13 +77,13 @@
         "tipo": "kaggle",
         "titulo": "Kaggle T4×2",
         "detalle": "i2v FL2VA · 768×448 · 56 frames · 28 pasos",
-        "run_id": 53015669998,
+        "run_id": 53018794993,
         "estado": "completed",
         "conclusion": "cancelled",
-        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53015669998",
-        "creado_en": "2026-12-31T18:18:29Z",
-        "actualizado_en": "2026-12-31T18:22:02Z",
-        "transcurrido_min": 21.9,
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53018794993",
+        "creado_en": "2026-12-31T18:40:34Z",
+        "actualizado_en": "2026-12-31T18:49:01Z",
+        "transcurrido_min": 15.9,
         "ventana_total_min": [
           45,
           150
@@ -124,7 +124,7 @@
       "url": null,
       "existe": true,
       "bytes": 65412975,
-      "mtime": "2026-12-31T18:21:06.273Z"
+      "mtime": "2026-12-31T18:56:21.412Z"
     }
   ],
   "keyframes": {
@@ -923,7 +923,7 @@
       ]
     },
     "sugerencias": {
-      "generado": "2026-12-31T18:40:18.533Z",
+      "generado": "2026-12-31T18:56:25.282Z",
       "videos_analizados": 3,
       "videos_con_problemas": [
         "data/modal_real/shot_01.mp4",
