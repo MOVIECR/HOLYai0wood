@@ -179,6 +179,55 @@
       "recomendaciones": [
         "Probar flow_shift=1 + img_cfg>=2 (anclar al keyframe) y prompt visual mas corto; si persiste, VAE fp32 y/o cuantizacion Q8 en A100."
       ]
+    },
+    {
+      "archivo": "data/demo/master_kf11_dona_maria.mp4",
+      "duracion_s": 5.88,
+      "stream": "Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt470bg/bt709/iec61966-2-1, progressive), 1344x768 [SAR 1:1 DAR 7:4], 9860 kb/s, 24 fps, 24 tbr, 12288 tbn (",
+      "frames": [
+        {
+          "luminancia": 99.0,
+          "bordes": 21.88,
+          "ruido_residuo": 4.8,
+          "saturacion": 88.3
+        },
+        {
+          "luminancia": 96.5,
+          "bordes": 22.93,
+          "ruido_residuo": 5.02,
+          "saturacion": 82.7
+        },
+        {
+          "luminancia": 90.4,
+          "bordes": 24.68,
+          "ruido_residuo": 5.4,
+          "saturacion": 83.4
+        }
+      ],
+      "ruido_residuo_medio": 5.07,
+      "movimiento": 12.36,
+      "parpadeo_relativo": 0.0451,
+      "color_divergencia": 0.3684,
+      "similitud_keyframe": {
+        "keyframe": "data/keyframes/kf11_dona_maria_milf_1344.jpg",
+        "diff_media": 71.13
+      },
+      "keyframe_metricas": {
+        "luminancia": 50.2,
+        "bordes": 14.61,
+        "ruido_residuo": 3.94,
+        "saturacion": 157.9
+      },
+      "problemas": [
+        "no_respeta_keyframe",
+        "ruido_alto",
+        "color_deriva"
+      ],
+      "recomendaciones": [
+        "El primer frame no calca el keyframe: subir img_cfg, acortar el prompt a solo movimiento y verificar que init_image sea exactamente 1344x768.",
+        "Probar flow_shift=1 + img_cfg>=2 (anclar al keyframe) y prompt visual mas corto; si persiste, VAE fp32 y/o cuantizacion Q8 en A100.",
+        "La paleta se despega del keyframe: subir img_cfg, bajar txt_cfg a 1.0 y recortar el prompt a accion+camara (sin adjetivos de color nuevos)."
+      ]
     }
   ]
 }

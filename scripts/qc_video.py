@@ -33,6 +33,7 @@ MAPA_KEYFRAME = {
     'shot_01.mp4': 'data/keyframes/kf02_carretera_zombis_1344.jpg',
     'ab_kf15_mejorado.mp4': 'data/keyframes/kf15_retrato_hiperreal_1344.jpg',
     'ab2_kf15_fase2.mp4': 'data/keyframes/kf15_retrato_hiperreal_1344.jpg',
+    'master_kf11_dona_maria.mp4': 'data/keyframes/kf11_dona_maria_milf_1344.jpg',
 }
 
 RECOMENDACIONES = {
@@ -183,7 +184,7 @@ def main() -> None:
         videos = [pathlib.Path(a) for a in args]
     else:
         videos = []
-        for patron in ['data/modal_real/*.mp4', 'data/demo/modal_kf01_anim.mp4', 'data/demo/ab*.mp4']:
+        for patron in ['data/modal_real/*.mp4', 'data/demo/modal_kf01_anim.mp4', 'data/demo/ab*.mp4', 'data/demo/master_*.mp4']:
             videos.extend(sorted(ROOT.glob(patron)))
     with tempfile.TemporaryDirectory() as td:
         tmp = pathlib.Path(td)
