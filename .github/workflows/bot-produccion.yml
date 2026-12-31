@@ -31,6 +31,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: bot-produccion-${{ github.ref }}
@@ -66,7 +67,7 @@ jobs:
 
       - name: QC de video del cerebro (analiza cada MP4 nuevo)
         run: |
-          pip install -q pillow imageio imageio-ffmpeg || true
+          pip install -q pillow imageio imageio-ffmpeg opencv-python-headless ruptures || true
           python3 scripts/qc_video.py || true
 
       - name: Director itera (siguiente experimento segun QC)
@@ -140,12 +141,18 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node scripts/telegram_notificar.mjs --modo=informe
 
+      - name: Informe en GitHub (issue vivo, cero secretos extra)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/informe_github.mjs
+
       - name: Guardar estado y cola en la rama
         run: |
           set -euo pipefail
           git config user.name "holyai0wood-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/produccion/estado.json data/produccion/cola.json data/produccion/qc_video.json data/produccion/sugerencias.json data/produccion/cerebro_gemini.json data/produccion/investigacion.json data/produccion/iteraciones.json data/produccion/tendencias.json data/produccion/guiones_ideas.json data/produccion/guion_hoy.md data/produccion/modelos_candidatos.json data/produccion/meta_qa.json data/produccion/bocetos_hoy.svg data/produccion/prompts_imagen.json data/produccion/reporte_tecnico.md data/produccion/scene_spec.json data/produccion/scene_spec_validacion.json data/produccion/blackboard_resumen.json data/produccion/thompson_brazos.json data/produccion/tested_models.json data/produccion/tendencias_historial.json guion_auto_*.json data/produccion/telegram_offset.json || true
+          git add data/produccion/estado.json data/produccion/cola.json data/produccion/qc_video.json data/produccion/sugerencias.json data/produccion/cerebro_gemini.json data/produccion/investigacion.json data/produccion/iteraciones.json data/produccion/tendencias.json data/produccion/guiones_ideas.json data/produccion/guion_hoy.md data/produccion/modelos_candidatos.json data/produccion/meta_qa.json data/produccion/bocetos_hoy.svg data/produccion/prompts_imagen.json data/produccion/reporte_tecnico.md data/produccion/scene_spec.json data/produccion/scene_spec_validacion.json data/produccion/blackboard_resumen.json data/produccion/thompson_brazos.json data/produccion/tested_models.json data/produccion/tendencias_historial.json guion_auto_*.json data/produccion/informe_github.json data/produccion/telegram_offset.json || true
           if git diff --cached --quiet; then
             echo "sin cambios que commitear"
             exit 0
