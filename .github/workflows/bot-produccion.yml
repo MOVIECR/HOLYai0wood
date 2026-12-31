@@ -71,6 +71,14 @@ jobs:
           pip install -q pillow imageio imageio-ffmpeg || true
           python3 scripts/qc_video.py || true
 
+      - name: Cerebro Telegram (comandos acumulados del dueño)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          HOLY_BRANCH: ${{ github.ref_name }}
+        run: node scripts/telegram_brain.mjs --once
+
       - name: Avisar por Telegram (si hay credenciales)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -82,7 +90,7 @@ jobs:
           set -euo pipefail
           git config user.name "holyai0wood-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/produccion/estado.json data/produccion/cola.json data/produccion/qc_video.json || true
+          git add data/produccion/estado.json data/produccion/cola.json data/produccion/qc_video.json data/produccion/telegram_offset.json || true
           if git diff --cached --quiet; then
             echo "sin cambios que commitear"
             exit 0

@@ -21,6 +21,7 @@ import { ResearchWindow } from './research.js';
 import { CognitiveBrain } from './brain.js';
 import { FilmStudio } from './film.js';
 import { buildProduccionEstado } from './produccion.js';
+import { leerCredencialesTelegram, procesarUpdates, telegramApi } from './telegram.js';
 import { TakeStore } from './store.js';
 import { JobManager } from './jobs.js';
 
@@ -75,6 +76,64 @@ async function obtenerRunsWorkflow(workflow, branch) {
   if (!r.ok) return [];
   try { return JSON.parse(r.stdout); } catch { return []; }
 }
+// Cerebro Telegram en vivo: long-polling mientras el Studio corre.
+// Solo responde al chat autorizado; sin credenciales duerme sin molestar.
+let tgOffset = 0;
+let tgPollerIniciado = false;
+function leerJsonProd(rel) {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); } catch { return null; }
+}
+async function accionesTelegramServer() {
+  const branch = process.env.HOLY_BRANCH || 'arena/d26a3883-holyai0wood';
+  return {
+    refresh: async () => {
+      await execFileAsync('python3', ['scripts/qc_video.py']);
+      const e = await obtenerEstadoProduccion({ refresh: true });
+      const vs = e.director?.qcVideo?.videos || [];
+      return ['🔄 Refrescado: estado + QC.', ...vs.map((v) => `• ${v.archivo}: ${v.problemas?.length ? v.problemas.join(', ') : 'sin problemas'}`)].join('\n');
+    },
+    publicar: async () => {
+      const r = await execFileAsync('gh', ['workflow', 'run', 'publicar-sitio.yml', '--ref', branch, '-f', 'motivo=telegram']);
+      return r.ok ? '🌐 Publicación lanzada (GitHub Pages). Si es la primera vez, habilita Pages en Settings → Pages → GitHub Actions.' : `⚠️ No pude publicar: ${(r.stderr || 'gh sin acceso').split('\n')[0]}`;
+    },
+    despacharKaggle: async () => {
+      const r = await execFileAsync('gh', ['workflow', 'run', 'bot-produccion.yml', '--ref', branch, '-f', 'despachar_kaggle=true']);
+      return r.ok ? '🤖 Bot de producción lanzado: despachará Kaggle si hay slot libre y correrá el QC al cerrar.' : `⚠️ No pude lanzar el bot: ${(r.stderr || 'gh sin acceso').split('\n')[0]}`;
+    },
+  };
+}
+async function procesarPollerTelegram() {
+  const creds = leerCredencialesTelegram();
+  if (!creds.token || !creds.chatId) {
+    await new Promise((r) => setTimeout(r, 30000));
+    return;
+  }
+  const ctx = {
+    estado: () => obtenerEstadoProduccion({ refresh: true }),
+    qc: async () => leerJsonProd(path.join('data', 'produccion', 'qc_video.json')),
+    siguiente: async () => (await obtenerEstadoProduccion()).bot?.siguiente || null,
+    acciones: await accionesTelegramServer(),
+  };
+  const res = await telegramApi(creds.token, 'getUpdates', { offset: tgOffset, timeout: 25, allowed_updates: ['message'] });
+  const updates = res.result || [];
+  if (updates.length) {
+    tgOffset = await procesarUpdates(updates, {
+      chatIdAutorizado: creds.chatId,
+      responder: (chat, texto) => telegramApi(creds.token, 'sendMessage', { chat_id: chat, text: String(texto).slice(0, 4000) }),
+      ctx,
+    });
+  }
+}
+function iniciarPollerTelegram() {
+  if (tgPollerIniciado) return;
+  tgPollerIniciado = true;
+  (async () => {
+    for (;;) {
+      try { await procesarPollerTelegram(); } catch { await new Promise((r) => setTimeout(r, 5000)); }
+    }
+  })();
+}
+
 async function obtenerEstadoProduccion({ refresh = false } = {}) {
   const ahora = Date.now();
   if (!refresh && produccionCache.data && ahora - produccionCache.at < 30000) return produccionCache.data;
@@ -717,6 +776,7 @@ export function createServer(config = getConfig()) {
           return;
         }
         guardarTelegram(token, chatId);
+        iniciarPollerTelegram();
         json(res, 200, { guardadoLocal: true });
         return;
       }
@@ -1037,6 +1097,7 @@ export function createServer(config = getConfig()) {
 // Start directly when executed as the entry point.
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { server, config } = createServer();
+  iniciarPollerTelegram();
   server.listen(config.port, config.host, () => {
     console.log(`HOLYai0wood studio  →  http://localhost:${config.port}`);
     console.log(`sd-server target    →  ${config.sdServerUrl}`);

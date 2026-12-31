@@ -52,3 +52,4 @@ __pycache__/
 !data/produccion/estado.json
 dist-sitio/
 !data/produccion/qc_video.json
+!data/produccion/telegram_offset.json

@@ -54,6 +54,13 @@ npx vercel --prod dist-sitio
    **Si un token apareció en un chat o captura, rótalo con `/revoke` en
    BotFather antes de usarlo: ese token ya está quemado.**
 
+Comandos desde tu teléfono (solo responde a tu chat autorizado):
+`/estado`, `/qc`, `/siguiente`, `/refresh`, `/publicar`,
+`/despachar_kaggle`, `/ayuda`. Funcionan en vivo mientras el Studio corre
+(long-polling en el servidor) y en cada tick del bot en GitHub Actions
+(`scripts/telegram_brain.mjs --once`, con el offset guardado en
+`data/produccion/telegram_offset.json`).
+
 ## Presupuesto (cuentas claras)
 
 - **Hoy (pruebas, tope $5):** Modal L4/A100 en pruebas ≈ $1–2 de lista contra
