@@ -46,7 +46,7 @@ COMPONENTES = [
     "vae/minimax_h3_audio_vae_fp32.safetensors",
 ]
 # Precios de lista modal.com/pricing (USD/segundo, verificados dic 2026).
-GPU_PRECIO_S = {"T4": 0.000150, "L4": 0.000206}
+GPU_PRECIO_S = {"A100-80GB": 0.000747, "T4": 0.000150, "L4": 0.000206}
 CREDITOS_INCLUIDOS_USD = 30.0  # plan Starter, cómputo/mes
 RAM_PRECIO_GIB_S = 0.00000222    # $/GiB/s (16 GiB en las funciones de render)
 MS_FRAME_ESTIMADO = 202        # estimación previa (Colab v3.4); NO es calibración
@@ -375,11 +375,17 @@ def build_app():
         vol.commit()
         return regs
 
+    @app.function(volumes={VOL_PATH: vol}, timeout=21600, memory=16384, gpu="A100-80GB", serialized=True)
+    def renderizar_a100(guion: dict, max_usd: float = 0.0) -> list:
+        regs = renderizar_en_volumen(Path(VOL_PATH), guion, "A100-80GB", max_usd)
+        vol.commit()
+        return regs
+
     @app.function(volumes={VOL_PATH: vol}, timeout=300, serialized=True)
     def leer_salida(nombre: str) -> str:
         return base64.b64encode((Path(VOL_PATH) / "out" / nombre).read_bytes()).decode("ascii")
 
-    return app, preparar_pesos, {"L4": renderizar_l4, "T4": renderizar_t4}, leer_salida
+    return app, preparar_pesos, {"L4": renderizar_l4, "T4": renderizar_t4, "A100-80GB": renderizar_a100}, leer_salida
 
 
 def main(argv=None) -> int:

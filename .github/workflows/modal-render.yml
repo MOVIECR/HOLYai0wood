@@ -23,6 +23,7 @@ on:
         options:
           - L4
           - T4
+          - A100-80GB
       max_planos:
         description: 'Planos a renderizar (1 = experimento de costo; 0 = todos)'
         required: true

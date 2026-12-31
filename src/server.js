@@ -652,7 +652,7 @@ export function createServer(config = getConfig()) {
       }
 
       if ((pathname === '/api/pura-vida/video' || pathname === '/api/prueba/video') && (req.method === 'GET' || req.method === 'HEAD')) {
-        const video = path.join(ROOT, 'data', 'demo', pathname === '/api/prueba/video' ? 'modal_prueba_en.mp4' : 'pura_vida_corto.mp4');
+        const video = path.join(ROOT, 'data', 'demo', pathname === '/api/prueba/video' ? 'modal_kf01_anim.mp4' : 'pura_vida_corto.mp4');
         if (!fs.existsSync(video)) { json(res, 404, { error: 'Cortometraje aun no cosechado de Kaggle' }); return; }
         const size = fs.statSync(video).size;
         const range = req.headers.range;

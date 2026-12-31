@@ -108,6 +108,7 @@ class Escena(BaseModel):
     prompt_visual: str
     dialogo_audio: DialogoAudio
     estado_markov: EstadoMarkov
+    imagen: str | None = None
 
     @field_validator("duracion_segundos")
     @classmethod
@@ -524,6 +525,10 @@ async def render_via_sdcpp(client: httpx.AsyncClient, base_url: str, guion: Guio
     if is_video:
         payload["video_frames"] = frames
         payload["fps"] = 24
+    if getattr(escena, "imagen", None):
+        _ruta_img = Path(escena.imagen)
+        if _ruta_img.is_file():
+            payload["init_image"] = "data:image/jpeg;base64," + base64.b64encode(_ruta_img.read_bytes()).decode("ascii")
     res = await client.post(f"{base_url.rstrip('/')}/sdcpp/v1/{endpoint}", json=payload, timeout=30)
     res.raise_for_status()
     job = res.json()
