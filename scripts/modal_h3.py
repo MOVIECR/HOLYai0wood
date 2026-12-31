@@ -273,6 +273,8 @@ def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str, max_usd: floa
             _sched = (guion.get("configuracion_hardware") or {}).get("scheduler")
             if _sched:
                 payload["sample_params"]["scheduler"] = str(_sched)
+            if escena.get("imagen_b64"):
+                payload["init_image"] = escena["imagen_b64"]
             t0 = time.perf_counter()
             try:
                 resp = _post_json("http://127.0.0.1:8368/sdcpp/v1/vid_gen", payload)
@@ -418,6 +420,10 @@ def main(argv=None) -> int:
         _log("== Modal: preparar pesos (CPU -> Volumen) ==")
         print(json.dumps(preparar_pesos.remote(), ensure_ascii=False)[:800])
         _log(f"== Modal: render GPU {args.gpu} ==")
+        for _esc in guion.get("escenas") or []:
+            if _esc.get("imagen"):
+                _p = ROOT / _esc["imagen"]
+                _esc["imagen_b64"] = "data:image/jpeg;base64," + base64.b64encode(_p.read_bytes()).decode("ascii")
         registros = renderizar[args.gpu].remote(guion, args.max_usd)
         out = Path(args.out)
         out.mkdir(parents=True, exist_ok=True)
