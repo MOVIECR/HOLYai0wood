@@ -1,11 +1,9 @@
 {
-  "recibido_utc": "2026-12-31T20:03:39.538361+00:00",
+  "recibido_utc": "2026-12-31T22:46:07.578423+00:00",
   "fuentes": [
-    "data/kaggle_real",
-    "data/colab_real",
-    "guion_produccion.telemetria.jsonl"
+    "data/kaggle_real/guion_produccion.telemetria.jsonl"
   ],
-  "registros_leidos": 16,
+  "registros_leidos": 10,
   "registros_reales": 10,
   "calibracion": {
     "calibrado": true,
@@ -178,102 +176,6 @@
       },
       "sintetico": false,
       "concept_cpu": false
-    },
-    {
-      "plano_id": 1,
-      "status": "ok_cpu_concept",
-      "estimado": {
-        "vram_peak_mb": 3262,
-        "ram_peak_mb": 11403,
-        "ms_per_frame": 408
-      },
-      "medido": {
-        "vram_peak_mb": null,
-        "ram_peak_mb": null,
-        "ms_per_frame": 31
-      },
-      "sintetico": false,
-      "concept_cpu": true
-    },
-    {
-      "plano_id": 2,
-      "status": "ok_cpu_concept",
-      "estimado": {
-        "vram_peak_mb": 3262,
-        "ram_peak_mb": 11403,
-        "ms_per_frame": 408
-      },
-      "medido": {
-        "vram_peak_mb": null,
-        "ram_peak_mb": null,
-        "ms_per_frame": 31
-      },
-      "sintetico": false,
-      "concept_cpu": true
-    },
-    {
-      "plano_id": 3,
-      "status": "ok_cpu_concept",
-      "estimado": {
-        "vram_peak_mb": 3262,
-        "ram_peak_mb": 11403,
-        "ms_per_frame": 408
-      },
-      "medido": {
-        "vram_peak_mb": null,
-        "ram_peak_mb": null,
-        "ms_per_frame": 31
-      },
-      "sintetico": false,
-      "concept_cpu": true
-    },
-    {
-      "plano_id": 4,
-      "status": "ok_cpu_concept",
-      "estimado": {
-        "vram_peak_mb": 3262,
-        "ram_peak_mb": 11403,
-        "ms_per_frame": 408
-      },
-      "medido": {
-        "vram_peak_mb": null,
-        "ram_peak_mb": null,
-        "ms_per_frame": 31
-      },
-      "sintetico": false,
-      "concept_cpu": true
-    },
-    {
-      "plano_id": 5,
-      "status": "ok_cpu_concept",
-      "estimado": {
-        "vram_peak_mb": 3262,
-        "ram_peak_mb": 11403,
-        "ms_per_frame": 408
-      },
-      "medido": {
-        "vram_peak_mb": null,
-        "ram_peak_mb": null,
-        "ms_per_frame": 31
-      },
-      "sintetico": false,
-      "concept_cpu": true
-    },
-    {
-      "plano_id": 6,
-      "status": "ok_cpu_concept",
-      "estimado": {
-        "vram_peak_mb": 3262,
-        "ram_peak_mb": 11403,
-        "ms_per_frame": 408
-      },
-      "medido": {
-        "vram_peak_mb": null,
-        "ram_peak_mb": null,
-        "ms_per_frame": 31
-      },
-      "sintetico": false,
-      "concept_cpu": true
     }
   ],
   "presupuesto_usado_usd": 0.0
