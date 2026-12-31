@@ -1,0 +1,76 @@
+#!/usr/bin/env node
+// Bucle del Cerebro Director: lee el QC de video y propone la siguiente
+// iteración ejecutable (experimento) para curar el problema detectado.
+// Escribe data/produccion/sugerencias.json (lo muestra el Studio y lo
+// commitea el bot en cada tick). Uso: node scripts/director_iterar.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const leer = (rel, fallback) => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); } catch { return fallback; }
+};
+
+const qc = leer('data/produccion/qc_video.json', { videos: [] });
+const videos = qc.videos || [];
+const conProblemas = videos.filter((v) => (v.problemas || []).length > 0);
+const ab = videos.find((v) => v.archivo.includes('ab_'));
+const sugerencias = [];
+
+if (ab && !(ab.problemas || []).length) {
+  sugerencias.push({
+    titulo: 'Aplicar el ajuste ganador a los masters',
+    video: ab.archivo,
+    cambios: [
+      '864x480 + flow_shift=1 + img_cfg=2 + sin tiling como preset master',
+      'Generar guion_pura_vida con pasos=28 y esos parámetros',
+      'Re-renderizar masters en Modal A100 (kf11, kf13, kf14) y cola Kaggle $0',
+    ],
+  });
+} else if (ab && ab.problemas.includes('ruido_alto')) {
+  sugerencias.push({
+    titulo: 'Fase 2: VAE fp32 + FL2VA completo en Modal A100',
+    video: ab.archivo,
+    cambios: [
+      'vae_fp32=true en el guion (decode sin textura fp16)',
+      'Difusión FL2VA full Q4_K_M (no t2va, no pruned) en el Volumen',
+      'Mantener 864x480 + flow_shift=1 + img_cfg=2 + 28 pasos',
+      'Guion listo: guion_ab2_kf15_fase2.json',
+    ],
+  });
+} else if (ab) {
+  sugerencias.push({
+    titulo: 'Repetir el A/B cambiando una sola palanca segun el problema',
+    video: ab.archivo,
+    cambios: [`Problemas: ${ab.problemas.join(', ')}`, 'Ver recomendaciones en qc_video.json'],
+  });
+}
+
+for (const v of conProblemas) {
+  if (v.archivo.includes('ab_')) continue;
+  sugerencias.push({
+    titulo: 'Re-render de este plano con el preset curado',
+    video: v.archivo,
+    cambios: [
+      '864x480 + flow_shift=1 + img_cfg=2 + sin tiling (preset del A/B)',
+      ...(v.recomendaciones || []).slice(0, 1),
+    ],
+  });
+}
+
+const salida = {
+  generado: new Date().toISOString(),
+  videos_analizados: videos.length,
+  videos_con_problemas: conProblemas.map((v) => v.archivo),
+  sugerencias,
+};
+fs.mkdirSync(path.join(ROOT, 'data', 'produccion'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'data', 'produccion', 'sugerencias.json'),
+  JSON.stringify(salida, null, 2) + '\n');
+console.log(JSON.stringify({
+  ok: true,
+  videos_analizados: videos.length,
+  con_problemas: salida.videos_con_problemas,
+  primera_sugerencia: sugerencias[0]?.titulo || null,
+}));

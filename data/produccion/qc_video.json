@@ -89,6 +89,49 @@
         "El primer frame no calca el keyframe: subir img_cfg, acortar el prompt a solo movimiento y verificar que init_image sea exactamente 1344x768.",
         "Probar flow_shift=1 + img_cfg>=2 (anclar al keyframe) y prompt visual mas corto; si persiste, VAE fp32 y/o cuantizacion Q8 en A100."
       ]
+    },
+    {
+      "archivo": "data/demo/ab_kf15_mejorado.mp4",
+      "duracion_s": 2.33,
+      "stream": "Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt470bg/bt709/iec61966-2-1, progressive), 864x480 [SAR 1:1 DAR 9:5], 2627 kb/s, 24 fps, 24 tbr, 12288 tbn (d",
+      "frames": [
+        {
+          "luminancia": 66.8,
+          "bordes": 14.7,
+          "ruido_residuo": 3.31,
+          "saturacion": 119.9
+        },
+        {
+          "luminancia": 67.4,
+          "bordes": 15.88,
+          "ruido_residuo": 3.58,
+          "saturacion": 125.1
+        },
+        {
+          "luminancia": 69.8,
+          "bordes": 17.1,
+          "ruido_residuo": 3.92,
+          "saturacion": 125.3
+        }
+      ],
+      "ruido_residuo_medio": 3.6,
+      "movimiento": 5.5,
+      "similitud_keyframe": {
+        "keyframe": "data/keyframes/kf15_retrato_hiperreal_1344.jpg",
+        "diff_media": 13.07
+      },
+      "keyframe_metricas": {
+        "luminancia": 75.5,
+        "bordes": 10.4,
+        "ruido_residuo": 2.44,
+        "saturacion": 110.7
+      },
+      "problemas": [
+        "ruido_alto"
+      ],
+      "recomendaciones": [
+        "Probar flow_shift=1 + img_cfg>=2 (anclar al keyframe) y prompt visual mas corto; si persiste, VAE fp32 y/o cuantizacion Q8 en A100."
+      ]
     }
   ]
 }

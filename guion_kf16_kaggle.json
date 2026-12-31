@@ -1,0 +1,37 @@
+{
+  "proyecto_id": "guion_kf16_kaggle",
+  "telemetria_cerebro": {
+    "estado_sistema": "optimo",
+    "herramientas_descubiertas": [
+      "guionista_local:0.0"
+    ],
+    "presupuesto_usado_usd": 0.0
+  },
+  "configuracion_hardware": {
+    "perfil": "kaggle_t4",
+    "modelo_seleccionado": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
+    "pasos_inferencia": 28,
+    "usar_light_vae": true,
+    "flow_shift": 1,
+    "img_cfg": 2.0,
+    "txt_cfg": 1.0,
+    "sin_tiling_vae": true
+  },
+  "escenas": [
+    {
+      "plano_id": 14,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Wide shot at dawn in golden fog. The horde swarms a fallen silhouette in the middle of the wet road, hunched and feeding in the mist, seen from a distance. In the foreground doorway, Rome holds his machete lowered and the soda owner grips her knife, both unmoving. Slow push-in. Spoken dialogue in Costa Rican Spanish, dry male voice: \"No es una huelga ni un bloqueo. Es una plaga.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "No es una huelga ni un bloqueo. Es una plaga.",
+        "tono": "seco_filosofico"
+      },
+      "estado_markov": {
+        "iluminacion": "amanecer_dorado_con_niebla",
+        "continuidad_sujeto": "horda"
+      },
+      "imagen": "data/keyframes/kf07_horda_close_768.jpg"
+    }
+  ]
+}

@@ -119,6 +119,15 @@
       "imagen": "data/keyframes/kf06_maletin_768.jpg",
       "estado": "pendiente",
       "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+    },
+    {
+      "orden": 14,
+      "id": "kf16",
+      "titulo": "La alimentacion de la horda (piso 2: gore Romero a distancia)",
+      "guion": "guion_kf16_kaggle.json",
+      "imagen": "data/keyframes/kf07_horda_close_768.jpg",
+      "estado": "pendiente",
+      "nota": "Escena de horda alimentandose en la niebla; verbo fuerte solo en prompt de video local"
     }
   ]
 }

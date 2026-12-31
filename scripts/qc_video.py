@@ -31,6 +31,7 @@ OUT = ROOT / 'data' / 'produccion' / 'qc_video.json'
 MAPA_KEYFRAME = {
     'modal_kf01_anim.mp4': 'data/keyframes/kf01_soda_rome_1344.jpg',
     'shot_01.mp4': 'data/keyframes/kf02_carretera_zombis_1344.jpg',
+    'ab_kf15_mejorado.mp4': 'data/keyframes/kf15_retrato_hiperreal_1344.jpg',
 }
 
 RECOMENDACIONES = {
@@ -151,7 +152,7 @@ def main() -> None:
         videos = [pathlib.Path(a) for a in args]
     else:
         videos = []
-        for patron in ['data/modal_real/*.mp4', 'data/demo/modal_kf01_anim.mp4']:
+        for patron in ['data/modal_real/*.mp4', 'data/demo/modal_kf01_anim.mp4', 'data/demo/ab_*.mp4']:
             videos.extend(sorted(ROOT.glob(patron)))
     with tempfile.TemporaryDirectory() as td:
         tmp = pathlib.Path(td)

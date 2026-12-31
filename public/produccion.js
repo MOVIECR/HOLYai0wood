@@ -114,9 +114,11 @@ function render(data) {
     const videoTxt = vv.length
       ? vv.map((v) => `🎬 ${esc(v.archivo)}: ruido ${v.ruido_residuo_medio}, movimiento ${v.movimiento}, similitud keyframe ${v.similitud_keyframe?.diff_media ?? '—'} → ${v.problemas?.length ? v.problemas.join(', ') : 'sin problemas detectados'}`).join('<br>')
       : '🎬 QC de video: sin MP4 analizados aún (scripts/qc_video.py).';
+    const sug = d.sugerencias?.sugerencias?.[0];
+    const sugTxt = sug ? `🧪 Próxima iteración: ${sug.titulo} — ${sug.cambios.join('; ')}` : '🧪 Próxima iteración: sin sugerencias (corre scripts/director_iterar.mjs).';
     directorEl.innerHTML = `<strong>🧠 Cerebro Director — consistencia, hiperrealismo y anti-filtro:</strong>
       <ul style="margin:6px 0 0 18px">${(d.personajes || []).map((pj) => `<li><strong>${esc(pj.nombre)}</strong> → canónico ${esc((pj.canonico || '').split('/').pop())}</li>`).join('')}</ul>
-      ${esc(qcTxt)}<br>${videoTxt}<br><span style="opacity:.8">${esc((d.reglas || []).join(' '))}</span>`;
+      ${esc(qcTxt)}<br>${videoTxt}<br>${esc(sugTxt)}<br><span style="opacity:.8">${esc((d.reglas || []).join(' '))}</span>`;
   }
 
   const bot = $('prod-bot');

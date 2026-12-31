@@ -53,3 +53,5 @@ __pycache__/
 dist-sitio/
 !data/produccion/qc_video.json
 !data/produccion/telegram_offset.json
+!data/demo/ab_kf15_mejorado.mp4
+!data/produccion/sugerencias.json

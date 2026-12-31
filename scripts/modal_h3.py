@@ -223,11 +223,19 @@ def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str, max_usd: floa
         env["LD_LIBRARY_PATH"] = ":".join(libs + [env.get("LD_LIBRARY_PATH", "")])
     _marca = pesos / "_modelo_elegido.txt"
     _modelo = _marca.read_text(encoding="utf-8").strip() if _marca.is_file() else "minimax_h3_fl2va_pruned-Q2_K.gguf"
+    _hw = guion.get("configuracion_hardware") or {}
+    _forzado = _hw.get("modelo_forzado")
+    if _forzado:
+        from huggingface_hub import hf_hub_download as _dl
+        if not (pesos / Path(_forzado).name).is_file():
+            _dl(REPO_HF, _forzado, local_dir=str(pesos))
+        _modelo = _forzado
+        _log(f"[modelo] forzado por guion: {_modelo}")
     _log(f"[modelo] difusion={_modelo}")
     cmd = [str(srv_bin),
            "--diffusion-model", str(pesos / _modelo),
            "--llm", str(pesos / "qwen3vl_32b_minimax_h3-Q2_K_M.gguf"),
-           "--vae", str(pesos / "vae" / "minimax_h3_video_vae_fp16.safetensors"),
+           "--vae", str(pesos / "vae" / ("minimax_h3_video_vae_fp32.safetensors" if ((guion.get("configuracion_hardware") or {}).get("vae_fp32") and (pesos / "vae" / "minimax_h3_video_vae_fp32.safetensors").is_file()) else "minimax_h3_video_vae_fp16.safetensors")),
            "--audio-vae", str(pesos / "vae" / "minimax_h3_audio_vae_fp32.safetensors"),
            "--listen-ip", "127.0.0.1", "--listen-port", "8368",
            "--backend", "cuda0", "--params-backend", "disk", "--max-vram", "-1",

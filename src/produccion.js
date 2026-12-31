@@ -238,6 +238,7 @@ export function buildProduccionEstado({
       ...resumenDirector(),
       qc: leerJson(path.join(root, 'data', 'produccion', 'qc.json'), null),
       qcVideo: leerJson(path.join(root, 'data', 'produccion', 'qc_video.json'), null),
+      sugerencias: leerJson(path.join(root, 'data', 'produccion', 'sugerencias.json'), null),
     },
     audio: {
       genera_audio: true,
