@@ -12,8 +12,8 @@
     "modelo_seleccionado": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
     "pasos_inferencia": 28,
     "usar_light_vae": true,
-    "ancho": 1344,
-    "alto": 768,
+    "ancho": 864,
+    "alto": 480,
     "semilla": 42,
     "flow_shift": 1,
     "img_cfg": 2.0,
@@ -34,7 +34,7 @@
         "iluminacion": "neon_rojo_y_vapor",
         "continuidad_sujeto": "rome"
       },
-      "imagen": "data/keyframes/kf15_retrato_hiperreal_1344.jpg"
+      "imagen": "data/keyframes/kf15_retrato_hiperreal_864.jpg"
     }
   ]
 }

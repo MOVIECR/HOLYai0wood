@@ -1,10 +1,32 @@
 {
-  "generado_en": "2026-12-31T18:12:27.124Z",
+  "generado_en": "2026-12-31T18:13:51.092Z",
   "rama": "arena/d26a3883-holyai0wood",
   "obra": "Pura vida, maldita muerte",
   "lema": "Cine con corazón, escrito por humanos: Romero × Tarantino × Coppola × Kubrick. Gore a todo color, sin blanco y negro.",
   "runs": {
     "modal": [
+      {
+        "tipo": "modal",
+        "titulo": "Modal A100-80GB",
+        "detalle": "i2v FL2VA · 1344×768 · 141 frames · 28 pasos",
+        "run_id": 53014793649,
+        "estado": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53014793649",
+        "creado_en": "2026-12-31T18:12:29Z",
+        "actualizado_en": "2026-12-31T18:12:31Z",
+        "transcurrido_min": 1.4,
+        "ventana_total_min": [
+          18,
+          40
+        ],
+        "eta_restante_min": [
+          0,
+          0
+        ],
+        "progreso_pct": null,
+        "costo_estimado_usd": 0.0627
+      },
       {
         "tipo": "modal",
         "titulo": "Modal A100-80GB",
@@ -15,7 +37,7 @@
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53010579753",
         "creado_en": "2026-12-31T17:42:59Z",
         "actualizado_en": "2026-12-31T18:10:42Z",
-        "transcurrido_min": 29.5,
+        "transcurrido_min": 30.9,
         "ventana_total_min": [
           18,
           40
@@ -25,29 +47,7 @@
           0
         ],
         "progreso_pct": null,
-        "costo_estimado_usd": 1.3222
-      },
-      {
-        "tipo": "modal",
-        "titulo": "Modal A100-80GB",
-        "detalle": "i2v FL2VA · 1344×768 · 141 frames · 28 pasos",
-        "run_id": 53010402012,
-        "estado": "completed",
-        "conclusion": "failure",
-        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53010402012",
-        "creado_en": "2026-12-31T17:41:41Z",
-        "actualizado_en": "2026-12-31T17:42:00Z",
-        "transcurrido_min": 30.8,
-        "ventana_total_min": [
-          18,
-          40
-        ],
-        "eta_restante_min": [
-          0,
-          0
-        ],
-        "progreso_pct": null,
-        "costo_estimado_usd": 1.3805
+        "costo_estimado_usd": 1.3849
       }
     ],
     "kaggle": [
@@ -55,20 +55,20 @@
         "tipo": "kaggle",
         "titulo": "Kaggle T4×2",
         "detalle": "i2v FL2VA · 768×448 · 56 frames · 28 pasos",
-        "run_id": 53014082959,
+        "run_id": 53014793685,
         "estado": "pending",
         "conclusion": null,
-        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53014082959",
-        "creado_en": "2026-12-31T18:07:30Z",
-        "actualizado_en": "2026-12-31T18:07:31Z",
-        "transcurrido_min": 5,
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53014793685",
+        "creado_en": "2026-12-31T18:12:29Z",
+        "actualizado_en": "2026-12-31T18:12:30Z",
+        "transcurrido_min": 1.4,
         "ventana_total_min": [
           45,
           150
         ],
         "eta_restante_min": [
-          40,
-          145
+          44,
+          149
         ],
         "progreso_pct": null,
         "costo_estimado_usd": 0
@@ -77,13 +77,13 @@
         "tipo": "kaggle",
         "titulo": "Kaggle T4×2",
         "detalle": "i2v FL2VA · 768×448 · 56 frames · 28 pasos",
-        "run_id": 53013626658,
+        "run_id": 53014082959,
         "estado": "completed",
         "conclusion": "cancelled",
-        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53013626658",
-        "creado_en": "2026-12-31T18:04:25Z",
-        "actualizado_en": "2026-12-31T18:07:31Z",
-        "transcurrido_min": 8,
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53014082959",
+        "creado_en": "2026-12-31T18:07:30Z",
+        "actualizado_en": "2026-12-31T18:12:31Z",
+        "transcurrido_min": 6.4,
         "ventana_total_min": [
           45,
           150
@@ -123,8 +123,8 @@
       "etiqueta": "MP4 crudo del último render Modal",
       "url": null,
       "existe": true,
-      "bytes": 57569626,
-      "mtime": "2026-12-31T17:38:09.259Z"
+      "bytes": 65412975,
+      "mtime": "2026-12-31T18:13:35.875Z"
     }
   ],
   "keyframes": {
@@ -258,7 +258,7 @@
       "proyecto_id": "ab_kf15_mejorado_modal",
       "escenas": 1,
       "pasos": 28,
-      "imagen": "data/keyframes/kf15_retrato_hiperreal_1344.jpg"
+      "imagen": "data/keyframes/kf15_retrato_hiperreal_864.jpg"
     },
     {
       "archivo": "guion_anim_kf02_kaggle.json",
@@ -772,29 +772,29 @@
           "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 1344x768, SAR 1:1 DAR 7:4, 24 fps, 24 tbr, 1000k tbn (default)",
           "frames": [
             {
-              "luminancia": 76.3,
-              "bordes": 20.21,
-              "ruido_residuo": 4.7,
-              "saturacion": 115.5
+              "luminancia": 99,
+              "bordes": 22.5,
+              "ruido_residuo": 4.95,
+              "saturacion": 87.9
             },
             {
-              "luminancia": 84.3,
-              "bordes": 18.84,
-              "ruido_residuo": 4.39,
-              "saturacion": 112.1
+              "luminancia": 96.5,
+              "bordes": 23.4,
+              "ruido_residuo": 5.13,
+              "saturacion": 82
             },
             {
-              "luminancia": 85.4,
-              "bordes": 20.28,
-              "ruido_residuo": 4.68,
-              "saturacion": 112.4
+              "luminancia": 90.2,
+              "bordes": 25.48,
+              "ruido_residuo": 5.58,
+              "saturacion": 84.4
             }
           ],
-          "ruido_residuo_medio": 4.59,
-          "movimiento": 11.32,
+          "ruido_residuo_medio": 5.22,
+          "movimiento": 12.39,
           "similitud_keyframe": {
             "keyframe": "data/keyframes/kf02_carretera_zombis_1344.jpg",
-            "diff_media": 83.8
+            "diff_media": 24.86
           },
           "keyframe_metricas": {
             "luminancia": 113.4,
@@ -803,10 +803,12 @@
             "saturacion": 63.5
           },
           "problemas": [
-            "no_respeta_keyframe"
+            "no_respeta_keyframe",
+            "ruido_alto"
           ],
           "recomendaciones": [
-            "El primer frame no calca el keyframe: subir img_cfg, acortar el prompt a solo movimiento y verificar que init_image sea exactamente 1344x768."
+            "El primer frame no calca el keyframe: subir img_cfg, acortar el prompt a solo movimiento y verificar que init_image sea exactamente 1344x768.",
+            "Probar flow_shift=1 + img_cfg>=2 (anclar al keyframe) y prompt visual mas corto; si persiste, VAE fp32 y/o cuantizacion Q8 en A100."
           ]
         },
         {
