@@ -15,7 +15,8 @@ const leer = (rel, fallback) => {
 const qc = leer('data/produccion/qc_video.json', { videos: [] });
 const videos = qc.videos || [];
 const conProblemas = videos.filter((v) => (v.problemas || []).length > 0);
-const ab = videos.find((v) => v.archivo.includes('ab_'));
+const abes = videos.filter((v) => /\/ab\d*_/.test(v.archivo));
+const ab = abes.find((v) => !(v.problemas || []).length) || abes[0];
 const sugerencias = [];
 
 if (ab && !(ab.problemas || []).length) {
