@@ -1,0 +1,69 @@
+name: HOLYai0wood · Publicar sitio (snapshot en vivo)
+
+# Publica una foto web del estado de producción en GitHub Pages:
+# runs con ETA/costo, reparto, galería de keyframes y cola del bot.
+# El Studio completo sigue viviendo en el puerto 3000 (datos locales + gh);
+# esta página es el espejo público y siempre actualizado del proyecto.
+# El trigger push sobre este mismo archivo sirve para que GitHub registre
+# el workflow en la rama; el job solo corre en workflow_dispatch.
+
+on:
+  push:
+    branches: [arena/d26a3883-holyai0wood]
+    paths: [.github/workflows/publicar-sitio.yml]
+  workflow_dispatch:
+    inputs:
+      motivo:
+        description: 'Motivo de la publicación'
+        required: false
+        default: 'manual'
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publicar-sitio
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.desplegar.outputs.page_url }}
+    steps:
+      - name: Checkout de la rama
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Estado fresco + construir snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOLY_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          node scripts/produccion_estado.mjs --write
+          node scripts/publicar_snapshot.mjs --out=dist-sitio
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir artefacto del sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-sitio
+
+      - name: Desplegar en GitHub Pages
+        id: desplegar
+        uses: actions/deploy-pages@v4

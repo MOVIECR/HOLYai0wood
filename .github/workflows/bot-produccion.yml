@@ -16,6 +16,12 @@ on:
   schedule:
     - cron: '0 14-23 * * *'
     - cron: '0 0 * * *'
+  # Este push solo sirve para que GitHub registre el workflow en la rama
+  # (sin evento push, los workflows nuevos en ramas no-default no aparecen).
+  # El job de abajo se salta en eventos push.
+  push:
+    branches: [arena/d26a3883-holyai0wood]
+    paths: [.github/workflows/bot-produccion.yml]
   workflow_dispatch:
     inputs:
       despachar_kaggle:
@@ -34,6 +40,7 @@ concurrency:
 
 jobs:
   bot:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -58,6 +65,12 @@ jobs:
           else
             node scripts/produccion_estado.mjs --write
           fi
+
+      - name: Avisar por Telegram (si hay credenciales)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/telegram_notificar.mjs --foto=data/keyframes/kf11_dona_maria_milf_1344.jpg
 
       - name: Guardar estado y cola en la rama
         run: |

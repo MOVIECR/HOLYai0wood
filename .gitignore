@@ -50,3 +50,4 @@ __pycache__/
 !data/produccion/
 !data/produccion/cola.json
 !data/produccion/estado.json
+dist-sitio/
