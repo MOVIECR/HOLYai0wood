@@ -26,6 +26,11 @@ data/modal_real/*
 !data/modal_real/*.jsonl
 !data/demo/revision_calidad_contacto.jpg
 !data/demo/prueba28_modal_contacto.jpg
+!data/keyframes/
+!data/keyframes/*.jpg
+!data/referencias_rome/
+!data/referencias_rome/*.jpeg
+!data/referencias_rome/*.jpg
 models/
 output/
 vendor/
