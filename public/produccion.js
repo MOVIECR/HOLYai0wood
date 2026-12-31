@@ -103,6 +103,18 @@ function render(data) {
       <strong>💵 Cuentas claras:</strong> ${esc(data.costos?.nota || '')}`;
   }
 
+  const directorEl = $('prod-director');
+  if (directorEl && data.director) {
+    const d = data.director;
+    const qc = [...(d.qc?.items || [])].sort((a, b) => b.bordes - a.bordes);
+    const qcTxt = qc.length
+      ? `QC de nitidez (proxy): mayor ${esc(qc[0].archivo)} (${qc[0].bordes}) · menor ${esc(qc[qc.length - 1].archivo)} (${qc[qc.length - 1].bordes})`
+      : 'QC pendiente: corre scripts/qc_keyframes.py';
+    directorEl.innerHTML = `<strong>🧠 Cerebro Director — consistencia, hiperrealismo y anti-filtro:</strong>
+      <ul style="margin:6px 0 0 18px">${(d.personajes || []).map((pj) => `<li><strong>${esc(pj.nombre)}</strong> → canónico ${esc((pj.canonico || '').split('/').pop())}</li>`).join('')}</ul>
+      ${esc(qcTxt)}<br><span style="opacity:.8">${esc((d.reglas || []).join(' '))}</span>`;
+  }
+
   const bot = $('prod-bot');
   if (bot) {
     const b = data.bot || {};

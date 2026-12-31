@@ -14,6 +14,15 @@
     },
     {
       "orden": 2,
+      "id": "kf15",
+      "titulo": "Rome en primer plano hiperreal",
+      "guion": "guion_kf15_kaggle.json",
+      "imagen": "data/keyframes/kf15_retrato_hiperreal_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames a 768p, 28 pasos, i2v FL2VA piso 2"
+    },
+    {
+      "orden": 3,
       "id": "kf13",
       "titulo": "Rome y la dueña, espalda con espalda",
       "guion": "guion_kf13_kaggle.json",
@@ -22,7 +31,7 @@
       "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
     },
     {
-      "orden": 3,
+      "orden": 4,
       "id": "kf12",
       "titulo": "La zombi femenina en la carretera",
       "guion": "guion_kf12_kaggle.json",
@@ -31,7 +40,7 @@
       "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
     },
     {
-      "orden": 4,
+      "orden": 5,
       "id": "kf03",
       "titulo": "Retrato póster de Rome",
       "guion": "guion_kf03_kaggle.json",
@@ -40,7 +49,7 @@
       "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
     },
     {
-      "orden": 5,
+      "orden": 6,
       "id": "kf05",
       "titulo": "Rome y las góticas al amanecer",
       "guion": "guion_kf05_kaggle.json",
@@ -49,7 +58,7 @@
       "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
     },
     {
-      "orden": 6,
+      "orden": 7,
       "id": "kf08",
       "titulo": "La soda de noche con neón",
       "guion": "guion_kf08_kaggle.json",
@@ -58,7 +67,7 @@
       "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
     },
     {
-      "orden": 7,
+      "orden": 8,
       "id": "kf04",
       "titulo": "La barricada",
       "guion": "guion_kf04_kaggle.json",
@@ -67,7 +76,7 @@
       "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
     },
     {
-      "orden": 8,
+      "orden": 9,
       "id": "kf10",
       "titulo": "Amanecer final, todo el grupo",
       "guion": "guion_kf10_kaggle.json",
@@ -76,7 +85,16 @@
       "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
     },
     {
-      "orden": 9,
+      "orden": 10,
+      "id": "kf14",
+      "titulo": "La epica del amanecer (grupo vs horda)",
+      "guion": "guion_kf14_kaggle.json",
+      "imagen": "data/keyframes/kf14_epica_grupo_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames a 768p, 28 pasos, i2v FL2VA piso 2"
+    },
+    {
+      "orden": 11,
       "id": "kf09",
       "titulo": "La gótica zombi en el cafetal",
       "guion": "guion_kf09_kaggle.json",
@@ -85,7 +103,7 @@
       "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
     },
     {
-      "orden": 10,
+      "orden": 12,
       "id": "kf07",
       "titulo": "La horda en primer plano",
       "guion": "guion_kf07_kaggle.json",
@@ -94,7 +112,7 @@
       "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
     },
     {
-      "orden": 11,
+      "orden": 13,
       "id": "kf06",
       "titulo": "El maletín dorado",
       "guion": "guion_kf06_kaggle.json",

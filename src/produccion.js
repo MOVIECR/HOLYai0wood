@@ -4,6 +4,7 @@
 // y publica el casting + modelos en paralelo + estado del bot por turnos.
 import fs from 'node:fs';
 import path from 'node:path';
+import { resumenDirector } from './director.js';
 
 export const CAST_PURA_VIDA = [
   {
@@ -233,6 +234,7 @@ export function buildProduccionEstado({
     guiones,
     cast: CAST_PURA_VIDA,
     modelos: MODELOS_PARALELO,
+    director: { ...resumenDirector(), qc: leerJson(path.join(root, 'data', 'produccion', 'qc.json'), null) },
     audio: {
       genera_audio: true,
       evidencia: 'modal_kf01_anim.mp4 trae pista AAC estéreo 48 kHz con audio no silencioso (media −17,8 dB, pico −3,6 dB).',
