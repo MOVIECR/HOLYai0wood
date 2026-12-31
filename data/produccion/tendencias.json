@@ -1,0 +1,72 @@
+{
+  "generado": "2026-12-31T19:09:31Z",
+  "ok": true,
+  "metodo": "señal=log(hn)+log(github)+log(hf); z-score entre temas; P=logística(1.6z)",
+  "temas": {
+    "cine_zombie_horror": {
+      "senal_cruda": 5.846,
+      "hn_puntos": 0,
+      "github_estrellas_top": 345,
+      "hf_descargas_top": 0,
+      "hits_hn": 0,
+      "momentum_z": -0.371,
+      "prob_crecimiento_30d": 0.356
+    },
+    "video_ia_generativo": {
+      "senal_cruda": 11.662,
+      "hn_puntos": 0,
+      "github_estrellas_top": 116082,
+      "hf_descargas_top": 0,
+      "hits_hn": 0,
+      "momentum_z": 1.279,
+      "prob_crecimiento_30d": 0.886
+    },
+    "minimax_h3": {
+      "senal_cruda": 10.531,
+      "hn_puntos": 0,
+      "github_estrellas_top": 37448,
+      "hf_descargas_top": 0,
+      "hits_hn": 0,
+      "momentum_z": 0.958,
+      "prob_crecimiento_30d": 0.822
+    },
+    "cine_tico": {
+      "senal_cruda": 1.792,
+      "hn_puntos": 0,
+      "github_estrellas_top": 5,
+      "hf_descargas_top": 0,
+      "hits_hn": 0,
+      "momentum_z": -1.52,
+      "prob_crecimiento_30d": 0.081
+    },
+    "filosofia_oscura": {
+      "senal_cruda": 4.127,
+      "hn_puntos": 0,
+      "github_estrellas_top": 61,
+      "hf_descargas_top": 0,
+      "hits_hn": 0,
+      "momentum_z": -0.858,
+      "prob_crecimiento_30d": 0.202
+    },
+    "diffusion_modelos": {
+      "senal_cruda": 8.961,
+      "hn_puntos": 0,
+      "github_estrellas_top": 7794,
+      "hf_descargas_top": 0,
+      "hits_hn": 0,
+      "momentum_z": 0.513,
+      "prob_crecimiento_30d": 0.694
+    }
+  },
+  "top_tendencia": "video_ia_generativo",
+  "errores": [
+    "hn:zombie horror film:<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "hn:horror movie:<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "hf:cine_zombie_horror:<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "hn:AI video generation:<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "hn:text-to-video diffusion:<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "hf:video_ia_generativo:<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "hn:MiniMax H3:<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+    "hn:stable-diffusion.cpp minimax:<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+  ]
+}
