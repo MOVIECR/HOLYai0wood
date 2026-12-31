@@ -68,6 +68,15 @@ const salida = {
 fs.mkdirSync(path.join(ROOT, 'data', 'produccion'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'data', 'produccion', 'sugerencias.json'),
   JSON.stringify(salida, null, 2) + '\n');
+// Memoria persistente del bucle: cada iteración queda registrada.
+try {
+  const hist = leer('data/produccion/iteraciones.json', []);
+  if (Array.isArray(hist)) {
+    hist.push({ generado: salida.generado, videos_con_problemas: salida.videos_con_problemas, primera_sugerencia: sugerencias[0]?.titulo || null });
+    fs.writeFileSync(path.join(ROOT, 'data', 'produccion', 'iteraciones.json'), JSON.stringify(hist.slice(-300), null, 2) + '\n');
+  }
+} catch {}
+
 console.log(JSON.stringify({
   ok: true,
   videos_analizados: videos.length,

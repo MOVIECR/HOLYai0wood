@@ -27,7 +27,7 @@ if (!key) {
 const qc = leer('data/produccion/qc_video.json', { videos: [] });
 const sugerencias = leer('data/produccion/sugerencias.json', { sugerencias: [] });
 const cola = leer('data/produccion/cola.json', { items: [] });
-const modelo = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+const modelo = process.env.GEMINI_MODEL || 'gemini-flash-latest';
 
 const resumenVideos = (qc.videos || []).map((v) => ({
   archivo: v.archivo,

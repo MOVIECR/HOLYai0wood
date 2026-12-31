@@ -56,3 +56,5 @@ dist-sitio/
 !data/demo/ab_kf15_mejorado.mp4
 !data/produccion/sugerencias.json
 !data/produccion/cerebro_gemini.json
+!data/produccion/investigacion.json
+!data/produccion/iteraciones.json
