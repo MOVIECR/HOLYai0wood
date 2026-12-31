@@ -1,0 +1,133 @@
+{
+  "generado": "2026-12-31",
+  "ventana_bot_cr": "08:00-18:00 America/Costa_Rica (cron UTC 14-23,0; el cron horario de GitHub solo corre en la rama por defecto)",
+  "nota": "El bot de produccion despacha UN guion Kaggle a la vez cuando no hay otro run Kaggle activo. Modal A100 sigue siendo el master 1344p; Kaggle cubre la cola en paralelo a 768p. La generacion hiperreal de keyframes corre en el agente/GPU: en CPU de GitHub Actions solo se orquesta prompts, estado y cola.",
+  "items": [
+    {
+      "orden": 1,
+      "id": "kf11",
+      "titulo": "La dueña de la soda (retrato heroína)",
+      "guion": "guion_kf11_kaggle.json",
+      "imagen": "data/keyframes/kf11_dona_maria_milf_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+    },
+    {
+      "orden": 2,
+      "id": "kf15",
+      "titulo": "Rome en primer plano hiperreal",
+      "guion": "guion_kf15_kaggle.json",
+      "imagen": "data/keyframes/kf15_retrato_hiperreal_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames a 768p, 28 pasos, i2v FL2VA piso 2"
+    },
+    {
+      "orden": 3,
+      "id": "kf13",
+      "titulo": "Rome y la dueña, espalda con espalda",
+      "guion": "guion_kf13_kaggle.json",
+      "imagen": "data/keyframes/kf13_rome_dona_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+    },
+    {
+      "orden": 4,
+      "id": "kf12",
+      "titulo": "La zombi femenina en la carretera",
+      "guion": "guion_kf12_kaggle.json",
+      "imagen": "data/keyframes/kf12_zombi_femenina_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+    },
+    {
+      "orden": 5,
+      "id": "kf03",
+      "titulo": "Retrato póster de Rome",
+      "guion": "guion_kf03_kaggle.json",
+      "imagen": "data/keyframes/kf03_retrato_rome_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+    },
+    {
+      "orden": 6,
+      "id": "kf05",
+      "titulo": "Rome y las góticas al amanecer",
+      "guion": "guion_kf05_kaggle.json",
+      "imagen": "data/keyframes/kf05_goticas_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+    },
+    {
+      "orden": 7,
+      "id": "kf08",
+      "titulo": "La soda de noche con neón",
+      "guion": "guion_kf08_kaggle.json",
+      "imagen": "data/keyframes/kf08_soda_noche_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+    },
+    {
+      "orden": 8,
+      "id": "kf04",
+      "titulo": "La barricada",
+      "guion": "guion_kf04_kaggle.json",
+      "imagen": "data/keyframes/kf04_barricada_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+    },
+    {
+      "orden": 9,
+      "id": "kf10",
+      "titulo": "Amanecer final, todo el grupo",
+      "guion": "guion_kf10_kaggle.json",
+      "imagen": "data/keyframes/kf10_amanecer_final_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+    },
+    {
+      "orden": 10,
+      "id": "kf14",
+      "titulo": "La epica del amanecer (grupo vs horda)",
+      "guion": "guion_kf14_kaggle.json",
+      "imagen": "data/keyframes/kf14_epica_grupo_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames a 768p, 28 pasos, i2v FL2VA piso 2"
+    },
+    {
+      "orden": 11,
+      "id": "kf09",
+      "titulo": "La gótica zombi en el cafetal",
+      "guion": "guion_kf09_kaggle.json",
+      "imagen": "data/keyframes/kf09_gotica_zombie_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+    },
+    {
+      "orden": 12,
+      "id": "kf07",
+      "titulo": "La horda en primer plano",
+      "guion": "guion_kf07_kaggle.json",
+      "imagen": "data/keyframes/kf07_horda_close_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+    },
+    {
+      "orden": 13,
+      "id": "kf06",
+      "titulo": "El maletín dorado",
+      "guion": "guion_kf06_kaggle.json",
+      "imagen": "data/keyframes/kf06_maletin_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+    },
+    {
+      "orden": 14,
+      "id": "kf16",
+      "titulo": "La alimentacion de la horda (piso 2: gore Romero a distancia)",
+      "guion": "guion_kf16_kaggle.json",
+      "imagen": "data/keyframes/kf07_horda_close_768.jpg",
+      "estado": "pendiente",
+      "nota": "Escena de horda alimentandose en la niebla; verbo fuerte solo en prompt de video local"
+    }
+  ]
+}

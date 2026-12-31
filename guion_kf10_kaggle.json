@@ -1,0 +1,33 @@
+{
+  "proyecto_id": "bot_kf10_kaggle",
+  "telemetria_cerebro": {
+    "estado_sistema": "optimo",
+    "herramientas_descubiertas": [
+      "guionista_local:0.0"
+    ],
+    "presupuesto_usado_usd": 0.0
+  },
+  "configuracion_hardware": {
+    "perfil": "kaggle_t4",
+    "modelo_seleccionado": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
+    "pasos_inferencia": 28,
+    "usar_light_vae": true
+  },
+  "escenas": [
+    {
+      "plano_id": 7,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Wide slow push at dawn through lifting fog. The whole group lowers their weapons as sunlight breaks over the mountains. Coffee leaves drip in the golden light. Spoken dialogue in Costa Rican Spanish: \"Seguimos aquí.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Seguimos aquí.",
+        "tono": "contenido_emocional"
+      },
+      "estado_markov": {
+        "iluminacion": "cine_terror_a_color_contra_luz",
+        "continuidad_sujeto": "kf10"
+      },
+      "imagen": "data/keyframes/kf10_amanecer_final_768.jpg"
+    }
+  ]
+}

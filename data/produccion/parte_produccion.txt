@@ -1,0 +1,8 @@
+PURA VIDA, MALDITA MUERTE - Parte de produccion
+Fecha: 2026-12-31 (turno noche CR)
+Cerebro Director: biblia de consistencia activa (Rome kf15, Dona Maria kf11, zombis kf09/kf12).
+QC video: kf01 animado y kf02 carretera con ruido_alto + no_respeta_keyframe.
+A/B kf15 (864x480, flow_shift=1, img_cfg=2): similitud 13.1 (mejor que 21.7/24.9); rostro anclado, textura arenosa persiste -> Fase 2: VAE fp32 + FL2VA completo.
+Bot: cola Kaggle con 14 planos, siguiente kf11 (la duena de la soda). Kaggle kf02 sigue en kernel.
+Modal hoy: kf02 A100 ~$1.21 lista + A/B ~$0.18 contra credito Starter. Sin gasto de bolsillo.
+Telegram: comandos /estado /qc /refresh /publicar /despachar_kaggle listos; falta token nuevo rotado en el Studio.

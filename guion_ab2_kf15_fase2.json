@@ -1,0 +1,42 @@
+{
+  "proyecto_id": "guion_ab2_kf15_fase2",
+  "telemetria_cerebro": {
+    "estado_sistema": "optimo",
+    "herramientas_descubiertas": [
+      "guionista_local:0.0"
+    ],
+    "presupuesto_usado_usd": 0.0
+  },
+  "configuracion_hardware": {
+    "perfil": "kaggle_t4",
+    "modelo_seleccionado": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
+    "pasos_inferencia": 35,
+    "usar_light_vae": true,
+    "ancho": 864,
+    "alto": 480,
+    "semilla": 42,
+    "flow_shift": 1,
+    "img_cfg": 3.0,
+    "txt_cfg": 1.0,
+    "sin_tiling_vae": true,
+    "modelo_forzado": "minimax_h3_fl2va_pruned-Q8_0.gguf",
+    "vae_fp32": true
+  },
+  "escenas": [
+    {
+      "plano_id": 15,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Photorealistic extreme close-up on Rome face at the soda counter, dawn. Sweat beads, unshaven skin, red eyes holding steady, head barely moving, mouth opening slightly as he speaks. Behind out of focus, Dona Maria in red wipes the counter. Lamp light haze, shallow depth of field. Spoken dialogue in Costa Rican Spanish, dry male voice: \"El que no corre, se queda en la soda.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "El que no corre, se queda en la soda.",
+        "tono": "seco_filosofico"
+      },
+      "estado_markov": {
+        "iluminacion": "amanecer",
+        "continuidad_sujeto": "rome"
+      },
+      "imagen": "data/keyframes/kf15_retrato_hiperreal_864.jpg"
+    }
+  ]
+}

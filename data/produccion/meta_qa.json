@@ -1,0 +1,23 @@
+{
+  "generado": "2026-12-31T19:43:29Z",
+  "ok": true,
+  "score": 100,
+  "videos_auditados": 5,
+  "videos_en_disco": 5,
+  "hallazgos": [],
+  "canary": {
+    "ejecutado": true,
+    "ok": true,
+    "critico": false,
+    "residuo_antes": 2.17,
+    "residuo_despues": 13.14,
+    "sigma_inyectado": 18
+  },
+  "cusum": {
+    "puntos": 5,
+    "s_final": 0.0,
+    "alerta": false,
+    "fuente": "snapshot_qc_actual"
+  },
+  "bloqueo_entregas": false
+}

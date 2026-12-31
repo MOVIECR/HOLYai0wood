@@ -1,0 +1,41 @@
+{
+  "generado": "2026-12-31T19:42:39.601Z",
+  "idea": "idea_2026-12-31",
+  "prompts": [
+    {
+      "plano": 1,
+      "beat": "APERTURA",
+      "prompt_en": "Cinematic film still, primer plano extremo → medio · lente 85mm f/f/1.8 · ventana lateral amanecer 3200K, relleno cálido bajo. Scene: Amanecer en el mercado central entre toldos. Rome entra como quien ya perdió todo menos el respeto por el ritual.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
+      "negativo": "cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text",
+      "audio": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz filosófico y contenido"
+    },
+    {
+      "plano": 2,
+      "beat": "MUNDO",
+      "prompt_en": "Cinematic film still, plano medio cerrado · lente 50mm f/f/2.0 · luz de puerta + tungsteno interior, contraste dorado. Scene: Doña María gobierna el mostrador: café, pinto y reglas que nadie cuestiona… todavía.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
+      "negativo": "cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text",
+      "audio": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz autoridad con humor negro"
+    },
+    {
+      "plano": 3,
+      "beat": "AMENAZA",
+      "prompt_en": "Cinematic film still, plano general con siluetas · lente 35mm f/f/2.8 · amanecer frío tras niebla, siluetas rim. Scene: Afuera, el hambre que se hereda como deuda. La niebla trae el sonido antes que las siluetas.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
+      "negativo": "cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text",
+      "audio": "niebla sin viento, motor apagado, grava bajo botas, aves que callan · voz filosófico y contenido"
+    },
+    {
+      "plano": 4,
+      "beat": "PRUEBA",
+      "prompt_en": "Cinematic film still, plano medio a cuerpo entero · lente 28mm f/f/3.2 · exteriores alto contraste, relleno negativo. Scene: Rome carga un machete con el filo gastado y decide quedarse a defender un desayuno y una promesa.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
+      "negativo": "cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text",
+      "audio": "niebla sin viento, motor apagado, grava bajo botas, aves que callan · voz autoridad con humor negro"
+    },
+    {
+      "plano": 5,
+      "beat": "GIRO OSCURO",
+      "prompt_en": "Cinematic film still, plano medio cerrado · lente 50mm f/f/2.0 · luz de puerta + tungsteno interior, contraste dorado. Scene: La enseñanza se cobra su precio: El que no corre, se queda en la soda; el que corre sin mirar, tampoco vuelve.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
+      "negativo": "cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text",
+      "audio": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz filosófico y contenido"
+    }
+  ]
+}

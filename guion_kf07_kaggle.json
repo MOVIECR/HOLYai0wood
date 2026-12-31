@@ -1,0 +1,33 @@
+{
+  "proyecto_id": "bot_kf07_kaggle",
+  "telemetria_cerebro": {
+    "estado_sistema": "optimo",
+    "herramientas_descubiertas": [
+      "guionista_local:0.0"
+    ],
+    "presupuesto_usado_usd": 0.0
+  },
+  "configuracion_hardware": {
+    "perfil": "kaggle_t4",
+    "modelo_seleccionado": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
+    "pasos_inferencia": 28,
+    "usar_light_vae": true
+  },
+  "escenas": [
+    {
+      "plano_id": 9,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Slow push into the front of the crowd in cold rain. Faces turn toward camera through fog. Hands scrape slowly at the mist. Distant thunder rolls over the wet road. Spoken dialogue in Costa Rican Spanish: \"Siguen caminando. Como en presa un viernes.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Siguen caminando. Como en presa un viernes.",
+        "tono": "seco_fatalista"
+      },
+      "estado_markov": {
+        "iluminacion": "cine_terror_a_color_contra_luz",
+        "continuidad_sujeto": "kf07"
+      },
+      "imagen": "data/keyframes/kf07_horda_close_768.jpg"
+    }
+  ]
+}

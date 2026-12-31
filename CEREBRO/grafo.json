@@ -1,0 +1,38 @@
+{
+  "proyecto": "HOLYai0wood Studio",
+  "obra": "Romero en ruinas",
+  "guion_inicial": "guion_produccion.json",
+  "nodos": [
+    {
+      "id": "gpu",
+      "visitas": 1
+    },
+    {
+      "id": "calibracion_gpu_pendiente",
+      "visitas": 1
+    },
+    {
+      "id": "cpu",
+      "visitas": 1
+    },
+    {
+      "id": "benchmark_sin_inferencia_neuronal",
+      "visitas": 1
+    }
+  ],
+  "aristas": [
+    {
+      "from": "gpu",
+      "to": "calibracion_gpu_pendiente",
+      "peso": 10,
+      "timestamp": "2026-12-26T17:54:30.960Z"
+    },
+    {
+      "from": "cpu",
+      "to": "benchmark_sin_inferencia_neuronal",
+      "peso": 8,
+      "timestamp": "2026-12-26T17:54:30.960Z"
+    }
+  ],
+  "actualizado": "2026-12-26T17:59:49.975Z"
+}

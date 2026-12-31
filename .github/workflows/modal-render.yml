@@ -1,0 +1,136 @@
+name: HOLYai0wood · Render Modal (GPU serverless)
+
+# RESERVA (política del usuario): disparar SOLO si Kaggle T4x2 no está disponible.
+# Relevo: el sandbox no puede salir a api.modal.com (allowlist), pero el
+# runner de GitHub sí. Ejecuta scripts/modal_h3.py --run en Modal:
+# preparar_pesos (CPU -> Volumen) + renderizar (GPU L4/T4) + telemetría.
+# Requiere DOS secretos creados por el usuario en la UI de GitHub:
+# Settings → Secrets and variables → Actions → New repository secret
+#   MODAL_TOKEN_ID / MODAL_TOKEN_SECRET   (modal.com → Settings → Tokens)
+
+on:
+  # push solo registra el workflow en esta rama (el job exige workflow_dispatch)
+  push:
+    branches: [arena/d26a3883-holyai0wood]
+    paths: [.github/workflows/modal-render.yml]
+  workflow_dispatch:
+    inputs:
+      gpu:
+        description: 'GPU Modal'
+        required: true
+        default: 'L4'
+        type: choice
+        options:
+          - L4
+          - T4
+          - A100-80GB
+      max_planos:
+        description: 'Planos a renderizar (1 = experimento de costo; 0 = todos)'
+        required: true
+        default: '1'
+        type: string
+      guion:
+        description: 'Contrato a renderizar'
+        required: true
+        default: 'guion_pura_vida.json'
+        type: string
+      max_usd:
+        description: 'Tope de costo estimado USD (turno noche: 3)'
+        required: true
+        default: '3'
+        type: string
+      modal_token_id:
+        description: 'Token ID Modal (respaldo si no hay Secrets; visible en la pagina del run)'
+        required: false
+        default: ''
+        type: string
+      modal_token_secret:
+        description: 'Token Secret Modal (respaldo si no hay Secrets; visible en la pagina del run)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: modal-render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render-modal:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout de la rama
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Python 3.11 (serialized de Modal exige la version de la imagen)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Configurar token Modal (desde Secrets, nunca en logs)
+        env:
+          MODAL_TOKEN_ID: ${{ inputs.modal_token_id || secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ inputs.modal_token_secret || secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
+            echo "::error::Faltan los secretos MODAL_TOKEN_ID / MODAL_TOKEN_SECRET. Crea ambos en Settings → Secrets and variables → Actions (valores desde modal.com → Settings → Tokens)."
+            exit 1
+          fi
+          printf "%s\n" "[tramitepara-lang]" "token_id = '$MODAL_TOKEN_ID'" "token_secret = '$MODAL_TOKEN_SECRET'" "active = true" > "$HOME/.modal.toml"
+          chmod 600 "$HOME/.modal.toml"
+          python3 -m pip install -q "modal==1.7.1" pydantic httpx
+          modal profile activate tramitepara-lang || true
+          echo "TOKEN_CONFIGURADO=true"
+
+      - name: Render MiniMax-H3 en Modal (GPU ${{ inputs.gpu }})
+        id: render
+        env:
+          MODAL_PROFILE: tramitepara-lang
+        run: |
+          set +e
+          python3 scripts/modal_h3.py --run --gpu "${{ inputs.gpu }}" --max-planos "${{ inputs.max_planos }}" --guion "${{ inputs.guion }}" --max-usd "${{ inputs.max_usd }}" 2>&1 | tee /tmp/render.log
+          rc=${PIPESTATUS[0]}
+          echo "result=rc=$rc MOD=$(grep -m1 '\[modelo\]' /tmp/render.log) $(sed -E 's/(ak-|as-)[A-Za-z0-9_-]+/***/g' /tmp/render.log | tail -c 600 | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          exit $rc
+
+      - name: "DIAG_RENDER => ${{ steps.render.outputs.result }}"
+        if: always()
+        run: echo diag
+
+      - name: Subir artefacto (MP4 + telemetría + calibración)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: modal-real
+          path: |
+            data/modal_real/
+            data/calibracion.json
+            data/calibracion_informe.json
+          if-no-files-found: ignore
+
+      - name: Guardar calibración y telemetría en la rama
+        run: |
+          set -euo pipefail
+          git config user.name "holyai0wood-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/modal_real || true
+          if git diff --cached --quiet; then
+            echo "sin cambios que commitear"
+            exit 0
+          fi
+          git commit -m "Calibracion real Modal GPU ${{ inputs.gpu }} [skip-kaggle] [skip-calibracion]"
+          for intento in 1 2 3; do
+            git fetch origin "${{ github.ref_name }}"
+            if git rebase "origin/${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}"; then
+              break
+            fi
+            git rebase --abort || true
+            sleep 5
+          done

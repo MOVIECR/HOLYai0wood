@@ -1,0 +1,36 @@
+{
+  "proyecto_id": "prueba_nativa_1344_zombis_amanecer",
+  "telemetria_cerebro": {
+    "estado_sistema": "optimo",
+    "herramientas_descubiertas": [
+      "guionista_local:0.0"
+    ],
+    "presupuesto_usado_usd": 0.0
+  },
+  "configuracion_hardware": {
+    "perfil": "kaggle_t4",
+    "modelo_seleccionado": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
+    "pasos_inferencia": 28,
+    "usar_light_vae": true,
+    "scheduler": "discrete",
+    "semilla": 7,
+    "ancho": 1344,
+    "alto": 768
+  },
+  "escenas": [
+    {
+      "plano_id": 1,
+      "duracion_segundos": 1.0,
+      "prompt_visual": "Golden dawn breaking over a wet mountain road in Costa Rica, thick fog rolling over coffee plantations, dozens of zombies shuffling toward the camera through the mist, beautiful gothic women in black corsets and torn eyeliner among them, rain-slick asphalt reflecting the first sunlight, cinematic photorealistic epic wide shot, hyper detailed skin and wet clothing, 35mm film grain, ultra gore color accents, dramatic god rays through fog",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "¿Sabes qué es lo más loco de este país, Jules? Que le ponen salsa Lizano a absolutamente todo. Si un tipo se muere aquí, seguro lo embalsaman con esa mierda.",
+        "tono": "deadpan_ironico"
+      },
+      "estado_markov": {
+        "iluminacion": "vapor_de_cocina_calido_contra_ventanal_empañado_lluvia",
+        "continuidad_sujeto": "Vince_sicario_traje_negro_empapado+Jules_filosofo_calvo_cafe_chorreado+Marvin_esposado_maletin_plateado+DonaMaria_machete_delantal_floreado"
+      }
+    }
+  ]
+}

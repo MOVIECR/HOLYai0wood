@@ -1,0 +1,33 @@
+{
+  "proyecto_id": "bot_kf05_kaggle",
+  "telemetria_cerebro": {
+    "estado_sistema": "optimo",
+    "herramientas_descubiertas": [
+      "guionista_local:0.0"
+    ],
+    "presupuesto_usado_usd": 0.0
+  },
+  "configuracion_hardware": {
+    "perfil": "kaggle_t4",
+    "modelo_seleccionado": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
+    "pasos_inferencia": 28,
+    "usar_light_vae": true
+  },
+  "escenas": [
+    {
+      "plano_id": 4,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Slow dolly across the group at dawn. Fog drifts between the coffee plants. The gothic women raise their weapons as distant silhouettes emerge from the mist. God rays shift through the trees. Spoken dialogue in Costa Rican Spanish: \"Por la soda. Por los que quedan.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Por la soda. Por los que quedan.",
+        "tono": "ferviente"
+      },
+      "estado_markov": {
+        "iluminacion": "cine_terror_a_color_contra_luz",
+        "continuidad_sujeto": "kf05"
+      },
+      "imagen": "data/keyframes/kf05_goticas_768.jpg"
+    }
+  ]
+}

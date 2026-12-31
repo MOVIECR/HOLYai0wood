@@ -1,0 +1,111 @@
+[
+  {
+    "id": "idea_2026-12-31",
+    "generado": "2026-12-31T19:35:53.209Z",
+    "tendencia_apoyada": "video_ia_generativo",
+    "titulo_interno": "PURA VIDA, MALDITA MUERTE — EL MERCADO CENTRAL ENTRE TOLDOS",
+    "beats": [
+      {
+        "beat": "APERTURA",
+        "texto": "Amanecer en el mercado central entre toldos. Rome entra como quien ya perdió todo menos el respeto por el ritual."
+      },
+      {
+        "beat": "MUNDO",
+        "texto": "Doña María gobierna el mostrador: café, pinto y reglas que nadie cuestiona… todavía.",
+        "ancla": "el gallo pinto"
+      },
+      {
+        "beat": "AMENAZA",
+        "texto": "Afuera, el hambre que se hereda como deuda. La niebla trae el sonido antes que las siluetas."
+      },
+      {
+        "beat": "PRUEBA",
+        "texto": "Rome carga un machete con el filo gastado y decide quedarse a defender un desayuno y una promesa.",
+        "ancla": "la soda familiar"
+      },
+      {
+        "beat": "GIRO OSCURO",
+        "texto": "La enseñanza se cobra su precio: El que no corre, se queda en la soda; el que corre sin mirar, tampoco vuelve."
+      },
+      {
+        "beat": "CLÍMAX",
+        "texto": "La horda se alimenta a lo lejos; adentro, dos vivos eligen seguir siendo gente."
+      },
+      {
+        "beat": "PREGUNTA FINAL",
+        "texto": "¿Qué queda de un pueblo cuando el único lugar seguro es una soda?"
+      }
+    ],
+    "bocetos": [
+      {
+        "plano": 1,
+        "beat": "APERTURA",
+        "dibujo": "primer plano extremo → medio · lente 85mm f/f/1.8 · ventana lateral amanecer 3200K, relleno cálido bajo",
+        "camara": "empuje lento 5% en 2.3s, sin pan",
+        "sonido": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz filosófico y contenido"
+      },
+      {
+        "plano": 2,
+        "beat": "MUNDO",
+        "dibujo": "plano medio cerrado · lente 50mm f/f/2.0 · luz de puerta + tungsteno interior, contraste dorado",
+        "camara": "estático con micro-drift de 2px",
+        "sonido": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz autoridad con humor negro"
+      },
+      {
+        "plano": 3,
+        "beat": "AMENAZA",
+        "dibujo": "plano general con siluetas · lente 35mm f/f/2.8 · amanecer frío tras niebla, siluetas rim",
+        "camara": "travelling lento hacia el peligro",
+        "sonido": "niebla sin viento, motor apagado, grava bajo botas, aves que callan · voz filosófico y contenido"
+      },
+      {
+        "plano": 4,
+        "beat": "PRUEBA",
+        "dibujo": "plano medio a cuerpo entero · lente 28mm f/f/3.2 · exteriores alto contraste, relleno negativo",
+        "camara": "seguimiento estabilizado, whip-pan solo al golpe",
+        "sonido": "niebla sin viento, motor apagado, grava bajo botas, aves que callan · voz autoridad con humor negro"
+      },
+      {
+        "plano": 5,
+        "beat": "GIRO OSCURO",
+        "dibujo": "plano medio cerrado · lente 50mm f/f/2.0 · luz de puerta + tungsteno interior, contraste dorado",
+        "camara": "estático con micro-drift de 2px",
+        "sonido": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz filosófico y contenido"
+      }
+    ],
+    "anclas_realidad": [
+      {
+        "artefacto": "el gallo pinto",
+        "hecho": "el pinto (arroz y frijoles revueltos con culantro y Salsa Lizano) es EL desayuno tico; discutir si lleva huevo es un deporte nacional"
+      },
+      {
+        "artefacto": "la soda familiar",
+        "hecho": "la soda es el restaurante pequeño y familiar de pueblo: mostrador largo, cocina a la vista y la familia entera atendiendo (costumbre CR desde siempre)"
+      }
+    ],
+    "humor_oscuro": [
+      "El apocalipsis agarró a Rome un martes a las 5am. Ni el fin del mundo respeta la madrugona.",
+      "La horda no corre porque sabe que en Costa Rica todo se resuelve esperando… con café."
+    ],
+    "dialogo_rome": "No es una huelga ni un bloqueo. Es una plaga. Y a las plagas se les pone el pecho.",
+    "dialogo_dona_maria": "Aquí se come rico… y se sobrevive. Siéntese, mi viejo, que el pinto no se negocia.",
+    "seo": {
+      "titulo_google": "Pura Vida, Maldita Muerte | Cine zombie costarricense hecho con IA",
+      "descripcion": "Rome defiende una soda en Liberia mientras la horda despierta entre la niebla. Terror con pinto, machete y filosofía oscura: cine tico hecho con IA.",
+      "keywords": [
+        "cine zombie costarricense",
+        "terror hecho con IA",
+        "Rome soda Liberia",
+        "cine de autor IA",
+        "zombis Costa Rica",
+        "película pinto y machete"
+      ],
+      "hashtags": [
+        "#PuraVidaMalditaMuerte",
+        "#CineTico",
+        "#HorrorConIA"
+      ]
+    },
+    "enseñanza": "El que no corre, se queda en la soda; el que corre sin mirar, tampoco vuelve."
+  }
+]

@@ -1,0 +1,327 @@
+{
+  "generado": "2026-12-31T19:42:39.603Z",
+  "idea": "idea_2026-12-31",
+  "escenas": [
+    {
+      "id": "idea_2026-12-31_plano1",
+      "plano": 1,
+      "beat": "APERTURA",
+      "prompt_en": "Cinematic film still, primer plano extremo → medio · lente 85mm f/f/1.8 · ventana lateral amanecer 3200K, relleno cálido bajo. Scene: Amanecer en el mercado central entre toldos. Rome entra como quien ya perdió todo menos el respeto por el ritual.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
+      "negativo": "cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text",
+      "foto": {
+        "clave": "intimo_dos",
+        "encuadre": "dos personas, contraplano suave",
+        "lente_mm": 65,
+        "temp_k": 3000,
+        "apertura": "f/2.2",
+        "profundidad": "media-corta",
+        "luz": "winchester cálido, práctica de soda encendida",
+        "movimiento_camara": "estático, respiración de cámara",
+        "ratio": "16:9",
+        "paleta": [
+          "#333333",
+          "#777777",
+          "#dddddd"
+        ]
+      },
+      "camara": "empuje lento 5% en 2.3s, sin pan",
+      "audio": {
+        "voz": {
+          "voz": "masculina grave, seca, centroamericana",
+          "tono": "filosófico y contenido",
+          "lufs_objetivo": -16,
+          "espacio": "interior soda con eco corto"
+        },
+        "ambiente": {
+          "capas": [
+            "ventilador de techo",
+            "loza y tazas",
+            "calle lejana de pueblo",
+            "cafetalera al fondo"
+          ],
+          "lufs_objetivo": -20
+        },
+        "mezcla": {
+          "loudness_integrado": "-16 LUFS (web) / -23 LUFS (broadcast-safe)",
+          "pico_maximo": "-1.5 dBTP",
+          "rango_dinamico": "alto: diálogos bajos, golpes de horda con cuerpo",
+          "regla_oro": "el silencio antes del golpe vale más que el golpe",
+          "loudnorm": {
+            "objetivo": "I=-16:TP=-1.0:LRA=11",
+            "pasada1_medicion": "ffmpeg -i <entrada> -af loudnorm=I=-16:TP=-1.0:LRA=11:print_format=json -f null -",
+            "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
+          },
+          "sidechain": {
+            "origen": "pista de diálogo",
+            "destino": "ambiente bus/feria/soda",
+            "atenuacion_db": -6,
+            "filtro": "sidechaincompress=threshold=0.02:ratio=4:attack=10:release=250"
+          }
+        },
+        "loudnorm": {
+          "objetivo": "I=-16:TP=-1.0:LRA=11",
+          "pasada1_medicion": "ffmpeg -i <entrada> -af loudnorm=I=-16:TP=-1.0:LRA=11:print_format=json -f null -",
+          "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
+        }
+      },
+      "spec_hash": "d159d7a173d5b878cfee62cf63dd6e1f58267ad1dca6db6e9b40aa046197283f"
+    },
+    {
+      "id": "idea_2026-12-31_plano2",
+      "plano": 2,
+      "beat": "MUNDO",
+      "prompt_en": "Cinematic film still, plano medio cerrado · lente 50mm f/f/2.0 · luz de puerta + tungsteno interior, contraste dorado. Scene: Doña María gobierna el mostrador: café, pinto y reglas que nadie cuestiona… todavía.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
+      "negativo": "cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text",
+      "foto": {
+        "clave": "intimo_dos",
+        "encuadre": "dos personas, contraplano suave",
+        "lente_mm": 65,
+        "temp_k": 3000,
+        "apertura": "f/2.2",
+        "profundidad": "media-corta",
+        "luz": "winchester cálido, práctica de soda encendida",
+        "movimiento_camara": "estático, respiración de cámara",
+        "ratio": "16:9",
+        "paleta": [
+          "#333333",
+          "#777777",
+          "#dddddd"
+        ]
+      },
+      "camara": "estático con micro-drift de 2px",
+      "audio": {
+        "voz": {
+          "voz": "masculina grave, seca, centroamericana",
+          "tono": "filosófico y contenido",
+          "lufs_objetivo": -16,
+          "espacio": "interior soda con eco corto"
+        },
+        "ambiente": {
+          "capas": [
+            "ventilador de techo",
+            "loza y tazas",
+            "calle lejana de pueblo",
+            "cafetalera al fondo"
+          ],
+          "lufs_objetivo": -20
+        },
+        "mezcla": {
+          "loudness_integrado": "-16 LUFS (web) / -23 LUFS (broadcast-safe)",
+          "pico_maximo": "-1.5 dBTP",
+          "rango_dinamico": "alto: diálogos bajos, golpes de horda con cuerpo",
+          "regla_oro": "el silencio antes del golpe vale más que el golpe",
+          "loudnorm": {
+            "objetivo": "I=-16:TP=-1.0:LRA=11",
+            "pasada1_medicion": "ffmpeg -i <entrada> -af loudnorm=I=-16:TP=-1.0:LRA=11:print_format=json -f null -",
+            "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
+          },
+          "sidechain": {
+            "origen": "pista de diálogo",
+            "destino": "ambiente bus/feria/soda",
+            "atenuacion_db": -6,
+            "filtro": "sidechaincompress=threshold=0.02:ratio=4:attack=10:release=250"
+          }
+        },
+        "loudnorm": {
+          "objetivo": "I=-16:TP=-1.0:LRA=11",
+          "pasada1_medicion": "ffmpeg -i <entrada> -af loudnorm=I=-16:TP=-1.0:LRA=11:print_format=json -f null -",
+          "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
+        }
+      },
+      "spec_hash": "eabbdd3ca98a52a293cac74f90b635a5292305d9296304110fa4df08e9a97610"
+    },
+    {
+      "id": "idea_2026-12-31_plano3",
+      "plano": 3,
+      "beat": "AMENAZA",
+      "prompt_en": "Cinematic film still, plano general con siluetas · lente 35mm f/f/2.8 · amanecer frío tras niebla, siluetas rim. Scene: Afuera, el hambre que se hereda como deuda. La niebla trae el sonido antes que las siluetas.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
+      "negativo": "cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text",
+      "foto": {
+        "clave": "carretera_niebla",
+        "encuadre": "plano general con siluetas",
+        "lente_mm": 35,
+        "temp_k": 5600,
+        "apertura": "f/2.8",
+        "profundidad": "niebla por capas",
+        "luz": "amanecer frío tras niebla, siluetas rim",
+        "movimiento_camara": "travelling lento hacia el peligro",
+        "ratio": "16:9",
+        "paleta": [
+          "#2e3a42",
+          "#8fa3b0",
+          "#e8ece7"
+        ]
+      },
+      "camara": "travelling lento hacia el peligro",
+      "audio": {
+        "voz": {
+          "voz": "masculina grave, seca, centroamericana",
+          "tono": "filosófico y contenido",
+          "lufs_objetivo": -16,
+          "espacio": "interior soda con eco corto"
+        },
+        "ambiente": {
+          "capas": [
+            "niebla sin viento",
+            "motor apagado",
+            "grava bajo botas",
+            "aves que callan"
+          ],
+          "lufs_objetivo": -21
+        },
+        "mezcla": {
+          "loudness_integrado": "-16 LUFS (web) / -23 LUFS (broadcast-safe)",
+          "pico_maximo": "-1.5 dBTP",
+          "rango_dinamico": "alto: diálogos bajos, golpes de horda con cuerpo",
+          "regla_oro": "el silencio antes del golpe vale más que el golpe",
+          "loudnorm": {
+            "objetivo": "I=-16:TP=-1.0:LRA=11",
+            "pasada1_medicion": "ffmpeg -i <entrada> -af loudnorm=I=-16:TP=-1.0:LRA=11:print_format=json -f null -",
+            "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
+          },
+          "sidechain": {
+            "origen": "pista de diálogo",
+            "destino": "ambiente bus/feria/soda",
+            "atenuacion_db": -6,
+            "filtro": "sidechaincompress=threshold=0.02:ratio=4:attack=10:release=250"
+          }
+        },
+        "loudnorm": {
+          "objetivo": "I=-16:TP=-1.0:LRA=11",
+          "pasada1_medicion": "ffmpeg -i <entrada> -af loudnorm=I=-16:TP=-1.0:LRA=11:print_format=json -f null -",
+          "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
+        }
+      },
+      "spec_hash": "67357a4e093c17693688497599dc2a30e42e74670c9eeb7f1d93b12d7ce30c13"
+    },
+    {
+      "id": "idea_2026-12-31_plano4",
+      "plano": 4,
+      "beat": "PRUEBA",
+      "prompt_en": "Cinematic film still, plano medio a cuerpo entero · lente 28mm f/f/3.2 · exteriores alto contraste, relleno negativo. Scene: Rome carga un machete con el filo gastado y decide quedarse a defender un desayuno y una promesa.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
+      "negativo": "cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text",
+      "foto": {
+        "clave": "intimo_dos",
+        "encuadre": "dos personas, contraplano suave",
+        "lente_mm": 65,
+        "temp_k": 3000,
+        "apertura": "f/2.2",
+        "profundidad": "media-corta",
+        "luz": "winchester cálido, práctica de soda encendida",
+        "movimiento_camara": "estático, respiración de cámara",
+        "ratio": "16:9",
+        "paleta": [
+          "#333333",
+          "#777777",
+          "#dddddd"
+        ]
+      },
+      "camara": "seguimiento estabilizado, whip-pan solo al golpe",
+      "audio": {
+        "voz": {
+          "voz": "masculina grave, seca, centroamericana",
+          "tono": "filosófico y contenido",
+          "lufs_objetivo": -16,
+          "espacio": "interior soda con eco corto"
+        },
+        "ambiente": {
+          "capas": [
+            "ventilador de techo",
+            "loza y tazas",
+            "calle lejana de pueblo",
+            "cafetalera al fondo"
+          ],
+          "lufs_objetivo": -20
+        },
+        "mezcla": {
+          "loudness_integrado": "-16 LUFS (web) / -23 LUFS (broadcast-safe)",
+          "pico_maximo": "-1.5 dBTP",
+          "rango_dinamico": "alto: diálogos bajos, golpes de horda con cuerpo",
+          "regla_oro": "el silencio antes del golpe vale más que el golpe",
+          "loudnorm": {
+            "objetivo": "I=-16:TP=-1.0:LRA=11",
+            "pasada1_medicion": "ffmpeg -i <entrada> -af loudnorm=I=-16:TP=-1.0:LRA=11:print_format=json -f null -",
+            "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
+          },
+          "sidechain": {
+            "origen": "pista de diálogo",
+            "destino": "ambiente bus/feria/soda",
+            "atenuacion_db": -6,
+            "filtro": "sidechaincompress=threshold=0.02:ratio=4:attack=10:release=250"
+          }
+        },
+        "loudnorm": {
+          "objetivo": "I=-16:TP=-1.0:LRA=11",
+          "pasada1_medicion": "ffmpeg -i <entrada> -af loudnorm=I=-16:TP=-1.0:LRA=11:print_format=json -f null -",
+          "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
+        }
+      },
+      "spec_hash": "c23a48f938340e8028ba4407cb83bbac5c3284671281b2b921bfb9277b7e83a7"
+    },
+    {
+      "id": "idea_2026-12-31_plano5",
+      "plano": 5,
+      "beat": "GIRO OSCURO",
+      "prompt_en": "Cinematic film still, plano medio cerrado · lente 50mm f/f/2.0 · luz de puerta + tungsteno interior, contraste dorado. Scene: La enseñanza se cobra su precio: El que no corre, se queda en la soda; el que corre sin mirar, tampoco vuelve.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
+      "negativo": "cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text",
+      "foto": {
+        "clave": "intimo_dos",
+        "encuadre": "dos personas, contraplano suave",
+        "lente_mm": 65,
+        "temp_k": 3000,
+        "apertura": "f/2.2",
+        "profundidad": "media-corta",
+        "luz": "winchester cálido, práctica de soda encendida",
+        "movimiento_camara": "estático, respiración de cámara",
+        "ratio": "16:9",
+        "paleta": [
+          "#333333",
+          "#777777",
+          "#dddddd"
+        ]
+      },
+      "camara": "estático con micro-drift de 2px",
+      "audio": {
+        "voz": {
+          "voz": "masculina grave, seca, centroamericana",
+          "tono": "filosófico y contenido",
+          "lufs_objetivo": -16,
+          "espacio": "interior soda con eco corto"
+        },
+        "ambiente": {
+          "capas": [
+            "ventilador de techo",
+            "loza y tazas",
+            "calle lejana de pueblo",
+            "cafetalera al fondo"
+          ],
+          "lufs_objetivo": -20
+        },
+        "mezcla": {
+          "loudness_integrado": "-16 LUFS (web) / -23 LUFS (broadcast-safe)",
+          "pico_maximo": "-1.5 dBTP",
+          "rango_dinamico": "alto: diálogos bajos, golpes de horda con cuerpo",
+          "regla_oro": "el silencio antes del golpe vale más que el golpe",
+          "loudnorm": {
+            "objetivo": "I=-16:TP=-1.0:LRA=11",
+            "pasada1_medicion": "ffmpeg -i <entrada> -af loudnorm=I=-16:TP=-1.0:LRA=11:print_format=json -f null -",
+            "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
+          },
+          "sidechain": {
+            "origen": "pista de diálogo",
+            "destino": "ambiente bus/feria/soda",
+            "atenuacion_db": -6,
+            "filtro": "sidechaincompress=threshold=0.02:ratio=4:attack=10:release=250"
+          }
+        },
+        "loudnorm": {
+          "objetivo": "I=-16:TP=-1.0:LRA=11",
+          "pasada1_medicion": "ffmpeg -i <entrada> -af loudnorm=I=-16:TP=-1.0:LRA=11:print_format=json -f null -",
+          "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
+        }
+      },
+      "spec_hash": "aa9c90bb43c2ede614065b41718c3c18d825d30e409105fe870c98bba37c3fdc"
+    }
+  ],
+  "hash_contrato": "a540045b563cf508d0089747e7f0aa1f3fcb069e2349d94cfc978cc7ae2d60b4"
+}

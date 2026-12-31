@@ -1,0 +1,109 @@
+name: Recoger film Kaggle (MP4 a cortometraje)
+# Trae los MP4 de la ultima sesion del kernel con la CLI oficial de Kaggle,
+# ensambla el cortometraje completo con ffmpeg y lo deja en la rama.
+on:
+  push:
+    branches: [arena/d26a3883-holyai0wood]
+    paths: [.github/workflows/recoger-film.yml]
+  workflow_dispatch:
+    inputs:
+      kernel_ref:
+        description: 'Kernel de Kaggle'
+        required: true
+        default: 'andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2'
+        type: string
+      guardar_en_rama:
+        description: 'Meter el cortometraje ensamblado en la rama (false = solo artefacto, para pruebas)'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  recoger:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout de la rama
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Descargar outputs del kernel (CLI oficial Kaggle)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.kaggle"
+          printf '%s' "$KAGGLE_API_TOKEN" > "$HOME/.kaggle/access_token"
+          chmod 600 "$HOME/.kaggle/access_token"
+          python3 -m pip install -q kaggle
+          kaggle kernels output "${{ inputs.kernel_ref }}" -p film_raw || true
+          echo "== archivos descargados =="
+          find film_raw -type f | sort | head -40
+          echo "== mp4 =="
+          find film_raw -name '*.mp4' | sort
+
+      - name: Diagnostico de MP4 descargados
+        id: diagmp4
+        run: |
+          { find film_raw -type f | sort | head -30; echo ---; ffmpeg -version 2>&1 | head -1; } > /tmp/diag.txt 2>&1 || true
+          echo "result=$(head -c 900 /tmp/diag.txt | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: "DIAG_MP4 => ${{ steps.diagmp4.outputs.result }}"
+        run: echo diag
+
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Ensamblar el cortometraje (ffmpeg)
+        id: ensamblar
+        run: |
+          set -euo pipefail
+          mkdir -p data/demo
+          find "$PWD/film_raw" -maxdepth 1 -name '*.mp4' | sort > /tmp/planos.txt
+          if [ ! -s /tmp/planos.txt ]; then find "$PWD/film_raw" -path '*python_shots*' -name '*.mp4' | sort > /tmp/planos.txt; fi
+          test -s /tmp/planos.txt
+          sed "s/.*/file '&'/" /tmp/planos.txt > /tmp/concat.txt
+          cat /tmp/concat.txt
+          ffmpeg -y -f concat -safe 0 -i /tmp/concat.txt -c:v libx264 -crf 26 -preset medium -pix_fmt yuv420p -c:a aac -movflags +faststart data/demo/pura_vida_corto.mp4 > /tmp/ff.log 2>&1 || { echo "result=FFMPEG_FAIL $(tail -c 900 /tmp/ff.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"; tail -20 /tmp/ff.log; exit 1; }
+          echo "result=OK $(stat -c%s data/demo/pura_vida_corto.mp4) $(tail -c 300 /tmp/ff.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          SZ=$(stat -c%s data/demo/pura_vida_corto.mp4)
+          echo "CORTO_BYTES=$SZ"
+          if [ "$SZ" -gt 90000000 ]; then
+            ffmpeg -y -i data/demo/pura_vida_corto.mp4 -vf scale=640:-2 -c:v libx264 -crf 32 -preset fast -pix_fmt yuv420p -c:a aac -movflags +faststart data/demo/pura_vida_corto.mp4.tmp
+            mv data/demo/pura_vida_corto.mp4.tmp data/demo/pura_vida_corto.mp4
+          fi
+          ls -la data/demo/
+
+      - name: "DIAG_ENSAMBLE => ${{ steps.ensamblar.outputs.result }}"
+        if: always()
+        run: echo diag
+
+      - name: Subir artefacto (planos crudos + corto)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pura-vida-film
+          path: |
+            **/*.mp4
+            **/*.jsonl
+          if-no-files-found: ignore
+
+      - name: Guardar el cortometraje en la rama
+        if: ${{ inputs.guardar_en_rama }}
+        run: |
+          set -euo pipefail
+          git config user.name "holyai0wood-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/demo/pura_vida_corto.mp4 || true
+          if git diff --cached --quiet; then
+            echo "sin cambios que commitear"
+            exit 0
+          fi
+          git commit -m "Cortometraje PURA VIDA ensamblado desde Kaggle [skip-kaggle] [skip-calibracion]"
+          git pull --rebase origin "${{ github.ref_name }}" || true
+          git push origin "HEAD:${{ github.ref_name }}"

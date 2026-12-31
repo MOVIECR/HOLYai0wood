@@ -1,0 +1,42 @@
+{
+  "proyecto_id": "guion_kf11_modal_fase2",
+  "telemetria_cerebro": {
+    "estado_sistema": "optimo",
+    "herramientas_descubiertas": [
+      "guionista_local:0.0"
+    ],
+    "presupuesto_usado_usd": 0.0
+  },
+  "configuracion_hardware": {
+    "perfil": "modal_a100",
+    "modelo_seleccionado": "unsloth/MiniMax-H3-GGUF:Q8_0",
+    "pasos_inferencia": 35,
+    "usar_light_vae": true,
+    "ancho": 864,
+    "alto": 480,
+    "semilla": 42,
+    "flow_shift": 1,
+    "img_cfg": 3.0,
+    "txt_cfg": 1.0,
+    "sin_tiling_vae": true,
+    "modelo_forzado": "minimax_h3_fl2va_pruned-Q8_0.gguf",
+    "vae_fp32": true
+  },
+  "escenas": [
+    {
+      "plano_id": 11,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Slow cinematic push-in toward the soda owner behind the counter. Steam rises from the coffee cups and the casado plate. She smiles calmly and lowers her knife. Rain runs down the windows while shadowy figures shuffle outside in red neon fog. Spoken dialogue in Costa Rican Spanish: \"Aquí se come rico... y se sobrevive.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Aquí se come rico... y se sobrevive.",
+        "tono": "fuerte_caracter"
+      },
+      "estado_markov": {
+        "iluminacion": "amanecer_soda",
+        "continuidad_sujeto": "dona_maria"
+      },
+      "imagen": "data/keyframes/kf11_864.jpg"
+    }
+  ]
+}

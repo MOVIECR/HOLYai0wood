@@ -1,0 +1,144 @@
+{
+  "proyecto_id": "pura_vida_maldita_muerte",
+  "telemetria_cerebro": {
+    "estado_sistema": "optimo",
+    "herramientas_descubiertas": [
+      "guionista_local:0.0"
+    ],
+    "presupuesto_usado_usd": 0.0
+  },
+  "configuracion_hardware": {
+    "perfil": "kaggle_t4",
+    "modelo_seleccionado": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
+    "pasos_inferencia": 8,
+    "usar_light_vae": true
+  },
+  "escenas": [
+    {
+      "plano_id": 1,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "INT. SODA DE MONTAÑA EN EL ZURQUÍ, HEREDIA, MADRUGADA — plano secuencia Steadicam estilo Kubrick sin corte: la cámara parte de la cocina entre vapor donde se fríen plátanos maduros (DoñaMaria_machete_delantal_floreado al fondo con el sartén), avanza por el salón en simetría de un solo punto de fuga hasta una mesa de madera junto al ventanal empañado; Vince_sicario_traje_negro_empapado come un casado completo con gallo pinto mirando el plato con desconfianza, Jules_filosofo_calvo_cafe_chorreado bebe café negro, Marvin_esposado_maletin_plateado tiembla con la muñeca esposada al maletín plateado sobre la mesa; radio vieja con cumbia lenta entre estática, lluvia a cántaros fuera, zombis ultra gore a todo color al fondo de la neblina, paleta roja neón ámbar y verde café, hiperrealista fotorrealista con grano de película 35mm, Costa Rica auténtica del Zurquí, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "¿Sabes qué es lo más loco de este país, Jules? Que le ponen salsa Lizano a absolutamente todo. Si un tipo se muere aquí, seguro lo embalsaman con esa mierda.",
+        "tono": "deadpan_ironico"
+      },
+      "estado_markov": {
+        "iluminacion": "vapor_de_cocina_calido_contra_ventanal_empañado_lluvia",
+        "continuidad_sujeto": "Vince_sicario_traje_negro_empapado+Jules_filosofo_calvo_cafe_chorreado+Marvin_esposado_maletin_plateado+DonaMaria_machete_delantal_floreado"
+      }
+    },
+    {
+      "plano_id": 2,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "Primer plano íntimo banquete Coppola: Jules_filosofo_calvo_cafe_chorreado da un sorbo lento a su café negro chorreado humeante mirando a Vince fuera de foco, vapor subiendo entre la luz ámbar de la cocina y el rojo del neón del ventanal; sobre la mesa el casado completo con gallo pinto regado de salsa Lizano, gotas de lluvia escurriendo el vidrio empañado, ambiente de soda de montaña de madrugada, zombis ultra gore a todo color insinuados en la carretera oscura tras el vidrio, hiperrealista fotorrealista con grano de película 35mm, Costa Rica auténtica del Zurquí, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "No es salsa común, hermano. Es el elixir de los dioses ticos. Cállate y cómete el pinto antes de que se enfríe.",
+        "tono": "filosofico_sermon"
+      },
+      "estado_markov": {
+        "iluminacion": "ambar_de_cocina_con_rojo_neon_de_ventanal",
+        "continuidad_sujeto": "Jules_filosofo_calvo_cafe_chorreado+Vince_sicario_traje_negro_empapado"
+      }
+    },
+    {
+      "plano_id": 3,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "Plano medio en penumbra: Marvin_esposado_maletin_plateado tiembla mirando la carretera oscura a través del ventanal empañado abrazando el maletín plateado; de golpe las luces del local parpadean y se cortan, queda solo la luz roja del rótulo de cerveza afuera recortando las siluetas entre la neblina espesa, la cumbia de la radio muere en estática, gotas golpeando el techo de lata, zombis ultra gore a todo color avanzando apenas visibles en la oscuridad, hiperrealista fotorrealista con grano de película 35mm, Costa Rica auténtica del Zurquí, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Muchachos... en serio, tenemos que bajar hacia San José ya. En las noticias de la radio dijeron que hubo un desmadre en el hospital y la gente se está mordiendo en la calle.",
+        "tono": "panico_tartamudo"
+      },
+      "estado_markov": {
+        "iluminacion": "apagon_solo_neon_rojo_exterior_en_neblina",
+        "continuidad_sujeto": "Marvin_esposado_maletin_plateado"
+      }
+    },
+    {
+      "plano_id": 4,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "La puerta de malla metálica se azota abierta: OficialMora_chaleco_reflectivo_escopeta entra empapado en lodo respirando con dificultad, el chaleco reflectante fluorescente brillando en la penumbra del salón, agarrando su escopeta vieja; Vince y Jules se incorporan de la mesa llevándose las manos a las armas, Doña María aparece desde la cocina con el machete brillante alzado, Marvin se esconde bajo la mesa abrazando el maletín, fuera la neblina y la lluvia sobre los cafetales de Heredia, zombis ultra gore a todo color subiendo la cuesta al fondo, hiperrealista fotorrealista con grano de película 35mm, Costa Rica auténtica del Zurquí, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "¡Cierren los portones de hierro! ¡Ya vienen subiendo por la cuesta!",
+        "tono": "urgente_gritado"
+      },
+      "estado_markov": {
+        "iluminacion": "penumbra_roja_con_resplandor_reflectivo_fluorescente",
+        "continuidad_sujeto": "OficialMora_chaleco_reflectivo_escopeta+Vince_sicario_traje_negro_empapado+Jules_filosofo_calvo_cafe_chorreado+DonaMaria_machete_delantal_floreado+Marvin_esposado_maletin_plateado"
+      }
+    },
+    {
+      "plano_id": 5,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "EXT. CARRETERA DE MONTAÑA EN EL ZURQUÍ, NOCHE: decenas de zombis ticos avanzan arrastrando los pies sobre el pavimento mojado entre la neblina y los cafetales — campesino con impermeable amarillo roto y botas de hule, oficinista con corbata floja y maletín, turista varado en chanclas con mapa de Costa Rica, repartidor con casco quebrado y caja de pizza, y muchas góticas hermosas y sexys con corsé negro, eyeliner corrido y crucifijos rotos — piel gris verdosa, heridas abiertas, sangre oscura a todo color chorreando bajo la lluvia, faroles apagados, la soda iluminada roja al final de la cuesta, picado bajo imponente, hiperrealista fotorrealista con grano de película 35mm, Costa Rica auténtica del Zurquí, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "No es una huelga ni un bloqueo, señor. Es una plaga. Mírelos... siguen caminando como si fueran en presa un viernes por la tarde, sin saber ni para dónde van.",
+        "tono": "seco_fatalista"
+      },
+      "estado_markov": {
+        "iluminacion": "noche_de_neblina_con_faroles_apagados_y_neon_lejano",
+        "continuidad_sujeto": "horda_zombis_ticos_impermeables_rotos_y_botas_de_hule"
+      }
+    },
+    {
+      "plano_id": 6,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "DoñaMaria_machete_delantal_floreado, hermosísima y sexy con su blusa roja escotada, sale de la cocina con el machete largo y brillante alzado y bloquea el pasillo lanzando una olla de aceite caliente que chisporrotea sobre el umbral; los primeros zombis chocan contra el ventanal y el vidrio estalla en pedazos con manos pálidas arañando las mesas, OficialMora_chaleco_reflectivo_escopeta recarga su escopeta junto a la ventana, vapor de aceite y humo de café en la luz roja, ultra gore a todo color con sangre arterial salpicando el mostrador, hiperrealista fotorrealista con grano de película 35mm, Costa Rica auténtica del Zurquí, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "¡Ah, no! ¡A mí nadie me viene a quebrar los vidrios sin pagar el desayuno!",
+        "tono": "desafiante_gritado"
+      },
+      "estado_markov": {
+        "iluminacion": "roja_de_neon_con_chisporroteo_de_aceite_en_el_umbral",
+        "continuidad_sujeto": "DonaMaria_machete_delantal_floreado+OficialMora_chaleco_reflectivo_escopeta+horda_zombis_ticos"
+      }
+    },
+    {
+      "plano_id": 7,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "Contrapicado giratorio 360° estilo Kubrick en el centro del salón: Vince_sicario_traje_negro_empapado y Jules_filosofo_calvo_cafe_chorreado espalda con espalda disparan sus pistolas al ritmo de la cumbia de la radio, los fogonazos iluminan el humo del café y la lluvia de vidrios rotos, Marvin_esposado_maletin_plateado escondido bajo la mesa abrazando el maletín, manos pálidas de zombis entrando por el ventanal destrozado, sangre arterial y casquillos a todo color volando en cámara lenta, hiperrealista fotorrealista con grano de película 35mm, Costa Rica auténtica del Zurquí, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Genial. Hasta en el fin del mundo nos toca hacer fila. Jules, ¿qué dice tu libro sobre los muertos que interrumpen el café?",
+        "tono": "ironico_entre_disparos"
+      },
+      "estado_markov": {
+        "iluminacion": "fogonazos_a_ritmo_de_cumbia_en_humo_de_cafe",
+        "continuidad_sujeto": "Vince_sicario_traje_negro_empapado+Jules_filosofo_calvo_cafe_chorreado+Marvin_esposado_maletin_plateado"
+      }
+    },
+    {
+      "plano_id": 8,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "El salón en penumbra recuperando el aliento: la entrada bloqueada con mesas de madera y bancas apiladas, los golpes de los zombis contra las latas del techo suenan como un aguacero interminable, Jules_filosofo_calvo_cafe_chorreado se acerca a la mesa y abre el maletín plateado de Marvin cuyo resplandor dorado ilumina el vapor de la cocina y los rostros sudorosos de Vince y el Oficial Mora, Doña María vigila con el machete apoyado en el mostrador, ultra gore a todo color en cada sombra, hiperrealista fotorrealista con grano de película 35mm, Costa Rica auténtica del Zurquí, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "¿Sabes qué es lo más irónico de todo esto, Vince? Ellos allá afuera caminan en círculos, devorándose unos a otros sin detenerse a pensar... igual que todos nosotros antes de que empezara esta pesadilla.",
+        "tono": "sermon_final"
+      },
+      "estado_markov": {
+        "iluminacion": "penumbra_con_resplandor_dorado_del_maletin_en_el_vapor",
+        "continuidad_sujeto": "Jules_filosofo_calvo_cafe_chorreado+Vince_sicario_traje_negro_empapado+OficialMora_chaleco_reflectivo_escopeta+DonaMaria_machete_delantal_floreado"
+      }
+    },
+    {
+      "plano_id": 9,
+      "duracion_segundos": 9.42,
+      "prompt_visual": "Amanecer en el Zurquí: los primeros rayos del sol rompen la neblina sobre las montañas de Heredia revelando cientos de siluetas de zombis —muchas de ellas góticas hermosas con corsé negro— subiendo la carretera mojada hacia San José; dentro de la soda en penumbra, el grupo tras la barricada de mesas respira exhausto, DonaMaria_machete_delantal_floreado apoya el machete sobre el mostrador con los brazos cruzados mirando a cámara, Jules_filosofo_calvo_cafe_chorreado junto al maletín plateado abierto, Vince_sicario_traje_negro_empapado limpiando sus zapatos llenos de barro, plano final simétrico Kubrick y CORTE A NEGRO, ultra gore a todo color, hiperrealista fotorrealista con grano de película 35mm, Costa Rica auténtica del Zurquí, estilo Romero y Tarantino, SIN blanco y negro",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Muy bonito el sermón, muchacho. Pero aquí nadie sale vivo sin dejarme cinco mil colones por los casados.",
+        "tono": "seco_comico"
+      },
+      "estado_markov": {
+        "iluminacion": "amanecer_dorado_rompiendo_neblina_sobre_la_montana",
+        "continuidad_sujeto": "DonaMaria_machete_delantal_floreado+Jules_filosofo_calvo_cafe_chorreado+Vince_sicario_traje_negro_empapado+horda_zombis_ticos"
+      }
+    }
+  ]
+}

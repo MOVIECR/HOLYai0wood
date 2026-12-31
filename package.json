@@ -1,0 +1,25 @@
+{
+  "name": "holyai0wood",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HOLYai0wood — an AI cinema studio front end for leejet/stable-diffusion.cpp",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js",
+    "setup:engine": "bash scripts/setup.sh",
+    "engine": "bash scripts/start-engine.sh"
+  },
+  "keywords": [
+    "stable-diffusion.cpp",
+    "sd-server",
+    "ai-art",
+    "image-generation",
+    "video-generation"
+  ],
+  "license": "MIT"
+}

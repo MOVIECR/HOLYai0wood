@@ -1,0 +1,33 @@
+{
+  "proyecto_id": "bot_kf11_kaggle",
+  "telemetria_cerebro": {
+    "estado_sistema": "optimo",
+    "herramientas_descubiertas": [
+      "guionista_local:0.0"
+    ],
+    "presupuesto_usado_usd": 0.0
+  },
+  "configuracion_hardware": {
+    "perfil": "kaggle_t4",
+    "modelo_seleccionado": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
+    "pasos_inferencia": 28,
+    "usar_light_vae": true
+  },
+  "escenas": [
+    {
+      "plano_id": 1,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Slow cinematic push-in toward the soda owner behind the counter. Steam rises from the coffee cups and the casado plate. She smiles calmly and lowers her knife. Rain runs down the windows while shadowy figures shuffle outside in red neon fog. Spoken dialogue in Costa Rican Spanish: \"Aquí se come rico... y se sobrevive.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Aquí se come rico... y se sobrevive.",
+        "tono": "calido_fatalista"
+      },
+      "estado_markov": {
+        "iluminacion": "cine_terror_a_color_contra_luz",
+        "continuidad_sujeto": "kf11"
+      },
+      "imagen": "data/keyframes/kf11_dona_maria_milf_768.jpg"
+    }
+  ]
+}

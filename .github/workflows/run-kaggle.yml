@@ -1,0 +1,231 @@
+name: HOLYai0wood Studio · Puente Kaggle T4x2
+
+# 100% en la nube: GitHub ejecuta kaggle/ONE_CELL.py en Kaggle T4x2 y
+# devuelve el log + guion_produccion.telemetria.jsonl a esta misma rama.
+# Requiere UN secreto creado por ti en GitHub:
+# Settings → Secrets and variables → Actions → New repository secret → KAGGLE_API_TOKEN
+
+on:
+  push:
+    branches: [arena/d26a3883-holyai0wood]
+  workflow_dispatch:
+    inputs:
+      usuario_kaggle:
+        description: 'Usuario de Kaggle (opcional; se infiere del token)'
+        required: false
+      kernel_ref:
+        description: 'Reutilizar kernel existente usuario/slug (sin crear sesion GPU nueva)'
+        required: false
+        default: ''
+      guion:
+        description: 'Contrato a renderizar (vacio = guion_produccion.json)'
+        required: false
+        default: ''
+        type: string
+      max_planos:
+        description: 'HOLY_MAX_PLANOS (0 = corto completo; vacio = default celda 1)'
+        required: false
+        default: ''
+        type: string
+      timeout_s:
+        description: 'Timeout por job sd-server en segundos (vacio = 3600)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kaggle-bridge-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  puente-kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    if: "!contains(github.event.head_commit.message, '[skip-kaggle]')"
+    steps:
+      - name: Checkout de la rama
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Verificar secreto KAGGLE_API_TOKEN
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KAGGLE_API_TOKEN}" ]; then
+            echo "SECRETO_PRESENTE=false"
+            echo "::error::Falta el secreto KAGGLE_API_TOKEN (o KAGGLE_KEY). Crealo en Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          echo "SECRETO_PRESENTE=true LONGITUD=${#KAGGLE_API_TOKEN}"
+          mkdir -p "$HOME/.kaggle"
+          printf '%s' "$KAGGLE_API_TOKEN" > "$HOME/.kaggle/access_token"
+          chmod 600 "$HOME/.kaggle/access_token"
+          python -m pip install -q pydantic httpx
+
+      - name: Verificar conectividad con Kaggle API
+        id: who
+        continue-on-error: true
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: |
+          set +e
+          node scripts/kaggle_api.mjs whoami > /tmp/who.json 2>&1
+          RC=$?
+          echo "result=$(head -c 400 /tmp/who.json | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          cat /tmp/who.json
+          exit $RC
+
+      - name: "DIAG_KAGGLE_WHOAMI => ${{ steps.who.outputs.result }}"
+        run: |
+          if [ "${{ steps.who.outcome }}" = "failure" ]; then
+            echo "::error::Falló la verificación con Kaggle API"
+            exit 1
+          fi
+
+      - name: Registrar diagnostico de fallo en la rama
+        if: failure()
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: |
+          set +e
+          mkdir -p data/kaggle_real
+          node scripts/kaggle_api.mjs whoami > data/kaggle_real/diagnostico.json 2>&1
+          git config user.name "holyai0wood-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/kaggle_real || true
+          git commit -m "Diagnostico puente Kaggle [skip-kaggle]" || true
+          git pull --rebase origin "${{ github.ref_name }}" || true; git push origin "HEAD:${{ github.ref_name }}" || true
+
+      - name: Inspeccionar estado crudo del kernel
+        id: rawstatus
+        continue-on-error: true
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: |
+          OUT="$(node scripts/kaggle_api.mjs status andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2 2>&1 | head -c 500 | tr '\n' ' ')"
+          echo "result=$OUT" >> "$GITHUB_OUTPUT"
+
+      - name: "RAW_STATUS_KAGGLE => ${{ steps.rawstatus.outputs.result }}"
+        run: echo "estado crudo registrado"
+
+      - name: Inspeccionar GetKernel y outputs del kernel
+        id: rawkernel
+        continue-on-error: true
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: |
+          GET="$(node scripts/kaggle_api.mjs get andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2 2>&1 | head -c 600 | tr '\n' ' ')"
+          echo "get=$GET" >> "$GITHUB_OUTPUT"
+          OUTS="$(node scripts/kaggle_api.mjs output andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2 2>&1 | head -c 300 | tr '\n' ' ')"
+          echo "status=$OUTS" >> "$GITHUB_OUTPUT"
+
+      - name: "RAW_GET_KERNEL => ${{ steps.rawkernel.outputs.get }}"
+        run: echo "metadatos registrados"
+
+      - name: Inspeccionar cuota GPU Kaggle
+        id: rawquota
+        continue-on-error: true
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: |
+          Q="$(node scripts/kaggle_api.mjs quota 2>&1 | head -c 600 | tr '\n' ' ')"
+          echo "result=$Q" >> "$GITHUB_OUTPUT"
+
+      - name: "RAW_QUOTA_KAGGLE => ${{ steps.rawquota.outputs.result }}"
+        run: echo "cuota registrada"
+
+      - name: Push + ejecucion T4x2 + telemetria + calibracion (Kaggle API Tool)
+        id: runk
+        continue-on-error: true
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+          USUARIO_INPUT: ${{ github.event.inputs.usuario_kaggle || vars.KAGGLE_USERNAME || secrets.KAGGLE_USERNAME || '' }}
+          KERNEL_REF: ${{ github.event.inputs.kernel_ref || vars.KERNEL_REF || 'andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2' }}
+        run: |
+          set -euo pipefail
+          USER="${USUARIO_INPUT}"
+          if [ -z "$USER" ]; then
+            USER="$(node scripts/kaggle_api.mjs whoami | python3 -c 'import json,sys; print(json.load(sys.stdin).get("usuario") or "")')"
+          fi
+          echo "USUARIO_KAGGLE=$USER KERNEL_REF=$KERNEL_REF" >> "$GITHUB_ENV"
+          mkdir -p data/kaggle_real
+          if [ -n "${{ github.event.inputs.kernel_ref }}" ]; then
+            RUN_ARGS="--ref $KERNEL_REF"
+          elif [ -n "$KERNEL_REF" ]; then
+            RUN_ARGS="--update $KERNEL_REF"
+          else
+            if [ -z "$USER" ]; then
+              echo "::error::No se pudo inferir el usuario de Kaggle; indica el input usuario_kaggle."
+              exit 1
+            fi
+            RUN_ARGS="--user $USER"
+          fi
+          if [ -n "${{ github.event.inputs.guion }}" ]; then RUN_ARGS="$RUN_ARGS --guion ${{ github.event.inputs.guion }}"; fi
+          if [ -n "${{ github.event.inputs.max_planos }}" ]; then RUN_ARGS="$RUN_ARGS --max-planos ${{ github.event.inputs.max_planos }}"; fi
+          if [ -n "${{ github.event.inputs.timeout_s }}" ]; then RUN_ARGS="$RUN_ARGS --timeout-s ${{ github.event.inputs.timeout_s }}"; fi
+          bash -lc "node scripts/kaggle_api.mjs run $RUN_ARGS --wait-min 345 --slot-wait-min 115 --out data/kaggle_real" > /tmp/runk.log 2>&1 || {
+            echo "result=$(tail -c 600 /tmp/runk.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+            cat /tmp/runk.log
+            exit 1
+          }
+          tee kaggle_tool_result.json < /tmp/runk.log
+          ls -la data/kaggle_real
+
+      - name: "DIAG_KAGGLE_RUN => ${{ steps.runk.outputs.result }}"
+        run: |
+          if [ "${{ steps.runk.outcome }}" = "failure" ]; then
+            echo "::error::Falló la ejecución en Kaggle"
+            exit 1
+          fi
+
+      - name: Recoger log del kernel si fallo (output API)
+        if: failure()
+        continue-on-error: true
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: |
+          set +e
+          mkdir -p data/kaggle_real
+          node scripts/kaggle_api.mjs output andreyrojas/holyai0wood-studio-romero-en-ruinas-t4x2 --out data/kaggle_real > data/kaggle_real/output_cmd.json 2>&1 || true
+          head -c 1500 data/kaggle_real/output_cmd.json; echo
+          git config user.name "holyai0wood-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/kaggle_real || true
+          git commit -m "Log kernel Kaggle tras fallo [skip-kaggle]" || true
+          git pull --rebase origin "${{ github.ref_name }}" || true; git push origin "HEAD:${{ github.ref_name }}" || true
+
+      - name: Subir artifacto (aunque el commit no tenga permisos)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-telemetria
+          path: |
+            data/kaggle_real/
+            data/calibracion.json
+            data/calibracion_informe.json
+            kaggle_tool_result.json
+          if-no-files-found: ignore
+
+      - name: Guardar telemetria y calibracion real en la rama
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "holyai0wood-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if [ -f data/kaggle_real/guion_produccion.telemetria.jsonl ]; then
+            python3 scripts/receive_telemetry.py --inputs data/kaggle_real/guion_produccion.telemetria.jsonl || true
+          fi
+          git add data/kaggle_real || true
+          git add data/calibracion.json || true
+          git add data/calibracion_informe.json || true
+          if git diff --cached --quiet; then
+            echo "sin cambios que commitear"
+            exit 0
+          fi
+          git commit -m "Telemetria real Kaggle T4x2 [skip-kaggle]"
+          git pull --rebase origin "${{ github.ref_name }}" || true; git push origin "HEAD:${{ github.ref_name }}"

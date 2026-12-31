@@ -1,0 +1,68 @@
+{
+  "origen": "log_colab_kaggle_pasteado",
+  "parseado_en": "2026-12-27T17:25:06.302Z",
+  "lineas_totales": 4,
+  "hardware": {
+    "gpu_line": null,
+    "gpu_nombre": null,
+    "driver_version": null,
+    "vram_mb": null,
+    "ram_mb": null,
+    "ram_total": null,
+    "ram_available": null,
+    "disco_libre_mb": null,
+    "disco_linea": null,
+    "perfil_autodetectado": null
+  },
+  "contrato": {
+    "modelo_automatico": null,
+    "estimado_linea": null,
+    "vram_estimada_mb": null,
+    "vram_budget_mb": null,
+    "ram_estimada_mb": null,
+    "ram_budget_mb": null,
+    "ms_por_frame_estimado": null,
+    "estado_estimado": null,
+    "planos": null,
+    "frames": null,
+    "minutos_estimados": null,
+    "costo_usd": 0,
+    "frames_por_plano": null
+  },
+  "descarga": {
+    "repo": null,
+    "quant": null,
+    "archivos": null,
+    "pesos_locales": null,
+    "tamano_descargado": null,
+    "velocidad": null,
+    "hf_sin_token": false
+  },
+  "compilacion": {
+    "cmd": null,
+    "rc": null,
+    "cmake_error": null,
+    "source_dir_erroneo": null
+  },
+  "render": {
+    "sin_render_real": false,
+    "ligandos": false,
+    "por_plano": [],
+    "mediciones_reales": 0,
+    "inferencia_real": false
+  },
+  "errores": [
+    "Cannot connect to GPU backend",
+    "You cannot currently connect to a GPU due to usage limits in Colab."
+  ],
+  "diagnosticos": [
+    {
+      "id": "colab_cuota_gpu_agotada",
+      "impact_score": 10,
+      "aisle": "gpu",
+      "evidencia": "Cannot connect to GPU backend | You cannot currently connect to a GPU due to usage limits in Colab.",
+      "causa": "Cuota dinámica de Colab gratuito agotada: Google no garantiza GPU ni publica límites. No es un fallo del cuaderno.",
+      "accion": "No cambiar código: usar Kaggle T4x2 (cancelar 2 sesiones GPU activas en la UI para liberar slot), esperar a que Colab restaure cuota, o ejecutar el mismo cuaderno v4.0 en GPU propia vía local runtime. Colab Pro/Enterprise ofrece capacidad garantizada de pago."
+    }
+  ]
+}
