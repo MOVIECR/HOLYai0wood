@@ -1,4 +1,4 @@
-# Reporte técnico de la Orquesta — 2026-12-31 19:35:53 UTC
+# Reporte técnico de la Orquesta — 2026-12-31 19:36:21 UTC
 
 ## Foto en vivo
 - **Meta-QA score:** 100/100 (ok=true, hallazgos=0)
@@ -9,11 +9,11 @@
 - **Cola Kaggle:** 14 planos
 
 ### Veredictos QC por video
-- `data/modal_real/shot_01.mp4` — ruido 5.22 · sim 24.86 · parpadeo 0.0462 · color 0.037 → **no_respeta_keyframe, ruido_alto**
+- `data/modal_real/shot_01.mp4` — ruido 4.3 · sim 78.19 · parpadeo 0.0148 · color 0.4313 → **no_respeta_keyframe, color_deriva**
 - `data/demo/modal_kf01_anim.mp4` — ruido 4.42 · sim 21.69 · parpadeo 0.0555 · color 0.0351 → **no_respeta_keyframe, ruido_alto**
 - `data/demo/ab2_kf15_fase2.mp4` — ruido 2.12 · sim 5.6 · parpadeo 0.0033 · color 0.0021 → **LIMPIO**
 - `data/demo/ab_kf15_mejorado.mp4` — ruido 3.6 · sim 13.07 · parpadeo 0.0221 · color 0.0399 → **ruido_alto**
-- `data/demo/master_kf11_dona_maria.mp4` — ruido 5.07 · sim 71.13 · parpadeo 0.0451 · color 0.3684 → **no_respeta_keyframe, ruido_alto, color_deriva**
+- `data/demo/master_kf11_dona_maria.mp4` — ruido 4.1 · sim 10.55 · parpadeo 0.0158 · color 0.0013 → **LIMPIO**
 
 ## Especificación por cerebro
 | Cerebro | Archivo | Qué hace (algoritmos) | Entrada → Salida |
