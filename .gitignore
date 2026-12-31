@@ -14,6 +14,7 @@ data/colab_real/*
 data/demo/*
 !data/demo/romero_en_ruinas_demo.mp4
 !data/demo/pura_vida_corto.mp4
+!data/demo/modal_prueba_en.mp4
 !data/demo/telemetria_demo.json
 !data/kaggle_real/*.jsonl
 !data/kaggle_real/*.txt
