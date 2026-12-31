@@ -47,3 +47,6 @@ node_modules/
 .DS_Store
 __pycache__/
 *.pyc
+!data/produccion/
+!data/produccion/cola.json
+!data/produccion/estado.json

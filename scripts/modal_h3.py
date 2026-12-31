@@ -260,8 +260,12 @@ def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str, max_usd: floa
                 if costo_render_usd(segundos_gpu_acum + _est_s, gpu_nombre) > max_usd:
                     _log(f"[presupuesto] tope ${max_usd} USD alcanzado antes del plano {escena.get('plano_id')}: se entrega lo renderizado")
                     break
+            _prompt = escena.get("prompt_visual", "")
+            _dlg = str(((escena.get("dialogo_audio") or {}).get("texto") or "")).strip()
+            if _dlg:
+                _prompt += f' Spoken dialogue in Spanish: "{_dlg}"'
             payload = {
-                "prompt": escena.get("prompt_visual", ""),
+                "prompt": _prompt,
                 "width": int((guion.get("configuracion_hardware") or {}).get("ancho", ANCHO)), "height": int((guion.get("configuracion_hardware") or {}).get("alto", ALTO)), "seed": int((guion.get("configuracion_hardware") or {}).get("semilla", -1)),
                 "video_frames": frames, "fps": FPS,
                 "sample_params": {"sample_method": "euler", "sample_steps": int((guion.get("configuracion_hardware") or {}).get("pasos_inferencia", PASOS)),

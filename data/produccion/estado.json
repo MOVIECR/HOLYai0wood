@@ -1,0 +1,599 @@
+{
+  "generado_en": "2026-12-31T17:55:40.356Z",
+  "rama": "arena/d26a3883-holyai0wood",
+  "obra": "Pura vida, maldita muerte",
+  "lema": "Cine con corazón, escrito por humanos: Romero × Tarantino × Coppola × Kubrick. Gore a todo color, sin blanco y negro.",
+  "runs": {
+    "modal": [
+      {
+        "tipo": "modal",
+        "titulo": "Modal A100-80GB",
+        "detalle": "i2v FL2VA · 1344×768 · 141 frames · 28 pasos",
+        "run_id": 53010579753,
+        "estado": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53010579753",
+        "creado_en": "2026-12-31T17:42:59Z",
+        "actualizado_en": "2026-12-31T17:43:04Z",
+        "transcurrido_min": 12.7,
+        "ventana_total_min": [
+          18,
+          40
+        ],
+        "eta_restante_min": [
+          5,
+          27
+        ],
+        "progreso_pct": null,
+        "costo_estimado_usd": 0.5692
+      },
+      {
+        "tipo": "modal",
+        "titulo": "Modal A100-80GB",
+        "detalle": "i2v FL2VA · 1344×768 · 141 frames · 28 pasos",
+        "run_id": 53010402012,
+        "estado": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53010402012",
+        "creado_en": "2026-12-31T17:41:41Z",
+        "actualizado_en": "2026-12-31T17:42:00Z",
+        "transcurrido_min": 14,
+        "ventana_total_min": [
+          18,
+          40
+        ],
+        "eta_restante_min": [
+          0,
+          0
+        ],
+        "progreso_pct": null,
+        "costo_estimado_usd": 0.6275
+      }
+    ],
+    "kaggle": [
+      {
+        "tipo": "kaggle",
+        "titulo": "Kaggle T4×2",
+        "detalle": "i2v FL2VA · 768×448 · 56 frames · 28 pasos",
+        "run_id": 53010405571,
+        "estado": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53010405571",
+        "creado_en": "2026-12-31T17:41:43Z",
+        "actualizado_en": "2026-12-31T17:41:51Z",
+        "transcurrido_min": 14,
+        "ventana_total_min": [
+          45,
+          150
+        ],
+        "eta_restante_min": [
+          31,
+          136
+        ],
+        "progreso_pct": null,
+        "costo_estimado_usd": 0
+      },
+      {
+        "tipo": "kaggle",
+        "titulo": "Kaggle T4×2",
+        "detalle": "i2v FL2VA · 768×448 · 56 frames · 28 pasos",
+        "run_id": 53010393906,
+        "estado": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53010393906",
+        "creado_en": "2026-12-31T17:41:38Z",
+        "actualizado_en": "2026-12-31T17:41:39Z",
+        "transcurrido_min": 14,
+        "ventana_total_min": [
+          45,
+          150
+        ],
+        "eta_restante_min": [
+          0,
+          0
+        ],
+        "progreso_pct": null,
+        "costo_estimado_usd": 0
+      }
+    ]
+  },
+  "producciones": [
+    {
+      "etiqueta": "Animación i2v KF01 · la soda con Rome (141 frames)",
+      "url": "/api/prueba/video",
+      "existe": true,
+      "bytes": 4645362,
+      "mtime": "2026-12-31T17:38:18.631Z"
+    },
+    {
+      "etiqueta": "Corto Kaggle · 9 planos (prueba de pipeline)",
+      "url": "/api/pura-vida/video",
+      "existe": true,
+      "bytes": 21861858,
+      "mtime": "2026-12-30T14:08:14.583Z"
+    },
+    {
+      "etiqueta": "Demo «Romero en ruinas»",
+      "url": "/api/demo/video",
+      "existe": true,
+      "bytes": 8773814,
+      "mtime": "2026-12-26T18:26:51.897Z"
+    },
+    {
+      "etiqueta": "MP4 crudo del último render Modal",
+      "url": null,
+      "existe": true,
+      "bytes": 57569626,
+      "mtime": "2026-12-31T17:38:09.259Z"
+    }
+  ],
+  "keyframes": {
+    "total": 13,
+    "items": [
+      {
+        "nombre": "kf01_soda_rome_1344.jpg",
+        "bytes": 202804,
+        "mtime": "2026-12-31T16:19:45.775Z",
+        "id": "kf01_soda_rome",
+        "titulo": "kf01_soda_rome",
+        "url": "/api/produccion/keyframe/kf01_soda_rome_1344.jpg"
+      },
+      {
+        "nombre": "kf02_carretera_zombis_1344.jpg",
+        "bytes": 235315,
+        "mtime": "2026-12-31T16:19:45.791Z",
+        "id": "kf02_carretera_zombis",
+        "titulo": "kf02_carretera_zombis",
+        "url": "/api/produccion/keyframe/kf02_carretera_zombis_1344.jpg"
+      },
+      {
+        "nombre": "kf03_retrato_rome_1344.jpg",
+        "bytes": 222602,
+        "mtime": "2026-12-31T16:33:37.139Z",
+        "id": "kf03_retrato_rome",
+        "titulo": "Retrato póster de Rome",
+        "url": "/api/produccion/keyframe/kf03_retrato_rome_1344.jpg"
+      },
+      {
+        "nombre": "kf04_barricada_1344.jpg",
+        "bytes": 217099,
+        "mtime": "2026-12-31T16:33:37.151Z",
+        "id": "kf04_barricada",
+        "titulo": "La barricada",
+        "url": "/api/produccion/keyframe/kf04_barricada_1344.jpg"
+      },
+      {
+        "nombre": "kf05_goticas_1344.jpg",
+        "bytes": 229600,
+        "mtime": "2026-12-31T16:33:37.159Z",
+        "id": "kf05_goticas",
+        "titulo": "Rome y las góticas al amanecer",
+        "url": "/api/produccion/keyframe/kf05_goticas_1344.jpg"
+      },
+      {
+        "nombre": "kf06_maletin_1344.jpg",
+        "bytes": 184836,
+        "mtime": "2026-12-31T16:33:37.167Z",
+        "id": "kf06_maletin",
+        "titulo": "El maletín dorado",
+        "url": "/api/produccion/keyframe/kf06_maletin_1344.jpg"
+      },
+      {
+        "nombre": "kf07_horda_close_1344.jpg",
+        "bytes": 198307,
+        "mtime": "2026-12-31T17:38:18.763Z",
+        "id": "kf07_horda_close",
+        "titulo": "La horda en primer plano",
+        "url": "/api/produccion/keyframe/kf07_horda_close_1344.jpg"
+      },
+      {
+        "nombre": "kf08_soda_noche_1344.jpg",
+        "bytes": 258891,
+        "mtime": "2026-12-31T17:38:18.771Z",
+        "id": "kf08_soda_noche",
+        "titulo": "La soda de noche con neón",
+        "url": "/api/produccion/keyframe/kf08_soda_noche_1344.jpg"
+      },
+      {
+        "nombre": "kf09_gotica_zombie_1344.jpg",
+        "bytes": 336430,
+        "mtime": "2026-12-31T17:41:04.631Z",
+        "id": "kf09_gotica_zombie",
+        "titulo": "La gótica zombi en el cafetal",
+        "url": "/api/produccion/keyframe/kf09_gotica_zombie_1344.jpg"
+      },
+      {
+        "nombre": "kf10_amanecer_final_1344.jpg",
+        "bytes": 292357,
+        "mtime": "2026-12-31T17:38:18.787Z",
+        "id": "kf10_amanecer_final",
+        "titulo": "Amanecer final, todo el grupo",
+        "url": "/api/produccion/keyframe/kf10_amanecer_final_1344.jpg"
+      },
+      {
+        "nombre": "kf11_dona_maria_milf_1344.jpg",
+        "bytes": 302070,
+        "mtime": "2026-12-31T17:52:45.208Z",
+        "id": "kf11_dona_maria_milf",
+        "titulo": "La dueña de la soda (retrato heroína)",
+        "url": "/api/produccion/keyframe/kf11_dona_maria_milf_1344.jpg"
+      },
+      {
+        "nombre": "kf12_zombi_femenina_1344.jpg",
+        "bytes": 354562,
+        "mtime": "2026-12-31T17:54:18.017Z",
+        "id": "kf12_zombi_femenina",
+        "titulo": "La zombi femenina en la carretera",
+        "url": "/api/produccion/keyframe/kf12_zombi_femenina_1344.jpg"
+      },
+      {
+        "nombre": "kf13_rome_dona_1344.jpg",
+        "bytes": 213057,
+        "mtime": "2026-12-31T17:52:45.224Z",
+        "id": "kf13_rome_dona",
+        "titulo": "Rome y la dueña, espalda con espalda",
+        "url": "/api/produccion/keyframe/kf13_rome_dona_1344.jpg"
+      }
+    ]
+  },
+  "guiones": [
+    {
+      "archivo": "guion_anim_kf02_kaggle.json",
+      "proyecto_id": "anim_kf02_carretera_kaggle",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf02_768.jpg"
+    },
+    {
+      "archivo": "guion_anim_kf02_modal.json",
+      "proyecto_id": "anim_kf02_carretera_modal",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf02_carretera_zombis_1344.jpg"
+    },
+    {
+      "archivo": "guion_control_doc.json",
+      "proyecto_id": "control_prompt_oficial_doc",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": null
+    },
+    {
+      "archivo": "guion_kf03_kaggle.json",
+      "proyecto_id": "bot_kf03_kaggle",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf03_retrato_rome_768.jpg"
+    },
+    {
+      "archivo": "guion_kf04_kaggle.json",
+      "proyecto_id": "bot_kf04_kaggle",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf04_barricada_768.jpg"
+    },
+    {
+      "archivo": "guion_kf05_kaggle.json",
+      "proyecto_id": "bot_kf05_kaggle",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf05_goticas_768.jpg"
+    },
+    {
+      "archivo": "guion_kf06_kaggle.json",
+      "proyecto_id": "bot_kf06_kaggle",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf06_maletin_768.jpg"
+    },
+    {
+      "archivo": "guion_kf07_kaggle.json",
+      "proyecto_id": "bot_kf07_kaggle",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf07_horda_close_768.jpg"
+    },
+    {
+      "archivo": "guion_kf08_kaggle.json",
+      "proyecto_id": "bot_kf08_kaggle",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf08_soda_noche_768.jpg"
+    },
+    {
+      "archivo": "guion_kf09_kaggle.json",
+      "proyecto_id": "bot_kf09_kaggle",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf09_gotica_zombie_768.jpg"
+    },
+    {
+      "archivo": "guion_kf10_kaggle.json",
+      "proyecto_id": "bot_kf10_kaggle",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf10_amanecer_final_768.jpg"
+    },
+    {
+      "archivo": "guion_kf11_kaggle.json",
+      "proyecto_id": "bot_kf11_kaggle",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf11_dona_maria_milf_768.jpg"
+    },
+    {
+      "archivo": "guion_kf12_kaggle.json",
+      "proyecto_id": "bot_kf12_kaggle",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf12_zombi_femenina_768.jpg"
+    },
+    {
+      "archivo": "guion_kf13_kaggle.json",
+      "proyecto_id": "bot_kf13_kaggle",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf13_rome_dona_768.jpg"
+    },
+    {
+      "archivo": "guion_produccion.json",
+      "proyecto_id": "romero_en_ruinas",
+      "escenas": 6,
+      "pasos": 8,
+      "imagen": null
+    },
+    {
+      "archivo": "guion_prueba_28discrete.json",
+      "proyecto_id": "prueba_28_discrete_semilla42",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": null
+    },
+    {
+      "archivo": "guion_prueba_28pasos.json",
+      "proyecto_id": "prueba_diagnostica_28_pasos",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": null
+    },
+    {
+      "archivo": "guion_prueba_28shift12.json",
+      "proyecto_id": "prueba_diagnostica_28pasos_shift12",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": null
+    },
+    {
+      "archivo": "guion_prueba_50pasos.json",
+      "proyecto_id": "prueba_diagnostica_50_pasos",
+      "escenas": 1,
+      "pasos": 50,
+      "imagen": null
+    },
+    {
+      "archivo": "guion_prueba_i2v_kf01.json",
+      "proyecto_id": "prueba_i2v_kf01_soda",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": "data/keyframes/kf01_soda_rome_1344.jpg"
+    },
+    {
+      "archivo": "guion_prueba_nativa1344.json",
+      "proyecto_id": "prueba_nativa_1344_zombis_amanecer",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": null
+    },
+    {
+      "archivo": "guion_prueba_prompt_en.json",
+      "proyecto_id": "prueba_prompt_en_corto",
+      "escenas": 1,
+      "pasos": 28,
+      "imagen": null
+    },
+    {
+      "archivo": "guion_pura_vida.json",
+      "proyecto_id": "pura_vida_maldita_muerte",
+      "escenas": 9,
+      "pasos": 8,
+      "imagen": null
+    }
+  ],
+  "cast": [
+    {
+      "nombre": "Rome (el usuario)",
+      "rol": "Protagonista absoluto",
+      "nota": "Rostro real de sus fotos de referencia, abrigo gótico negro de cuero repujado y machete. Frío, seco, con corazón: el héroe que cobra la cuenta del fin del mundo."
+    },
+    {
+      "nombre": "Doña María, la dueña de la soda",
+      "rol": "MILF tica, reina de la cocina",
+      "nota": "Hermosa, cálida y mandona: blusa roja, aretes de oro y cuchillo de cocina junto al casado humeante. Ella decide quién come y quién sale corriendo."
+    },
+    {
+      "nombre": "Zombis femeninas",
+      "rol": "Sexy y podridas al mismo tiempo",
+      "nota": "Glamour roto bajo la lluvia: vestido negro hecho trizas, piel pálida y mojada, maquillaje de terror cinematográfico. Bellas hasta en la pudrición (kf09, kf12)."
+    },
+    {
+      "nombre": "Contingente gótico femenino",
+      "rol": "Hermosas y guerreras",
+      "nota": "Modelos ticas góticas con presencia de editorial: defienden la soda y el cafetal con Rome al amanecer (kf05)."
+    },
+    {
+      "nombre": "La horda",
+      "rol": "La presa eterna",
+      "nota": "Decenas caminando en círculos en la neblina como en presa un viernes: sin saber para dónde van. Gore a todo color, sin blanco y negro, al máximo que el sistema permita."
+    }
+  ],
+  "modelos": [
+    {
+      "nombre": "MiniMax-H3 GGUF Q4_K_M · sd.cpp 1352",
+      "donde": "Modal A100-80GB",
+      "resolucion": "1344×768 · 141 frames · 28 pasos",
+      "estado": "activo · master",
+      "nota": "FL2VA imagen→video desde keyframes. Máxima potencia por defecto; precio oficial $0.000747/s."
+    },
+    {
+      "nombre": "MiniMax-H3 GGUF Q4_K_M · sd.cpp",
+      "donde": "Kaggle T4×2",
+      "resolucion": "768×448 · 56 frames · 28 pasos",
+      "estado": "activo · paralelo",
+      "nota": "La cola del bot despacha un plano a la vez cuando hay slot GPU. $0 de bolsillo por cuota."
+    },
+    {
+      "nombre": "MiniMax-H3 GGUF Q2_K_M",
+      "donde": "Kaggle T4×2 (prueba)",
+      "resolucion": "768×448 · 56 frames",
+      "estado": "en cola de pruebas",
+      "nota": "Más liviano y rápido: candidato para cubrir muchos planos mientras el Q4_K_M hace los masters."
+    },
+    {
+      "nombre": "VAE fp16 completo, sin tiling",
+      "donde": "Modal A100-80GB (diagnóstico)",
+      "resolucion": "1344×768",
+      "estado": "diagnóstico A/B",
+      "nota": "Si la textura pictórica persiste, se prueba decode completo contra el tiled/light actual."
+    },
+    {
+      "nombre": "flow_shift FL2VA = 1 (euler/discrete, 28 pasos)",
+      "donde": "Modal A100-80GB (diagnóstico)",
+      "resolucion": "1344×768",
+      "estado": "diagnóstico A/B",
+      "nota": "El shift 12 es de texto→video; en imagen→video se compara contra shift 1 para respetar más el keyframe."
+    },
+    {
+      "nombre": "Fábrica de keyframes hiperrealistas",
+      "donde": "Agente de imagen + referencias de Rome",
+      "resolucion": "2048×1152 → 1344×768 / 768×448",
+      "estado": "activo",
+      "nota": "Prompts EN cortos cinematográficos: el keyframe manda y el motor solo lo anima con movimiento y diálogo."
+    }
+  ],
+  "audio": {
+    "genera_audio": true,
+    "evidencia": "modal_kf01_anim.mp4 trae pista AAC estéreo 48 kHz con audio no silencioso (media −17,8 dB, pico −3,6 dB).",
+    "nota": "MiniMax-H3 genera audio+video en conjunto. El JSON ya trae dialogo_audio y desde hoy pipeline.py/modal_h3.py lo inyectan al prompt como línea hablada en español; la dicción exacta se valida toma por toma."
+  },
+  "bot": {
+    "ventana_cr": "08:00-18:00 America/Costa_Rica (cron UTC 14-23,0; el cron horario de GitHub solo corre en la rama por defecto)",
+    "nota": "El bot de produccion despacha UN guion Kaggle a la vez cuando no hay otro run Kaggle activo. Modal A100 sigue siendo el master 1344p; Kaggle cubre la cola en paralelo a 768p. La generacion hiperreal de keyframes corre en el agente/GPU: en CPU de GitHub Actions solo se orquesta prompts, estado y cola.",
+    "pendientes": 11,
+    "siguiente": {
+      "orden": 1,
+      "id": "kf11",
+      "titulo": "La dueña de la soda (retrato heroína)",
+      "guion": "guion_kf11_kaggle.json",
+      "imagen": "data/keyframes/kf11_dona_maria_milf_768.jpg",
+      "estado": "pendiente",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+    },
+    "items": [
+      {
+        "orden": 1,
+        "id": "kf11",
+        "titulo": "La dueña de la soda (retrato heroína)",
+        "guion": "guion_kf11_kaggle.json",
+        "imagen": "data/keyframes/kf11_dona_maria_milf_768.jpg",
+        "estado": "pendiente",
+        "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      },
+      {
+        "orden": 2,
+        "id": "kf13",
+        "titulo": "Rome y la dueña, espalda con espalda",
+        "guion": "guion_kf13_kaggle.json",
+        "imagen": "data/keyframes/kf13_rome_dona_768.jpg",
+        "estado": "pendiente",
+        "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      },
+      {
+        "orden": 3,
+        "id": "kf12",
+        "titulo": "La zombi femenina en la carretera",
+        "guion": "guion_kf12_kaggle.json",
+        "imagen": "data/keyframes/kf12_zombi_femenina_768.jpg",
+        "estado": "pendiente",
+        "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      },
+      {
+        "orden": 4,
+        "id": "kf03",
+        "titulo": "Retrato póster de Rome",
+        "guion": "guion_kf03_kaggle.json",
+        "imagen": "data/keyframes/kf03_retrato_rome_768.jpg",
+        "estado": "pendiente",
+        "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      },
+      {
+        "orden": 5,
+        "id": "kf05",
+        "titulo": "Rome y las góticas al amanecer",
+        "guion": "guion_kf05_kaggle.json",
+        "imagen": "data/keyframes/kf05_goticas_768.jpg",
+        "estado": "pendiente",
+        "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      },
+      {
+        "orden": 6,
+        "id": "kf08",
+        "titulo": "La soda de noche con neón",
+        "guion": "guion_kf08_kaggle.json",
+        "imagen": "data/keyframes/kf08_soda_noche_768.jpg",
+        "estado": "pendiente",
+        "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      },
+      {
+        "orden": 7,
+        "id": "kf04",
+        "titulo": "La barricada",
+        "guion": "guion_kf04_kaggle.json",
+        "imagen": "data/keyframes/kf04_barricada_768.jpg",
+        "estado": "pendiente",
+        "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      },
+      {
+        "orden": 8,
+        "id": "kf10",
+        "titulo": "Amanecer final, todo el grupo",
+        "guion": "guion_kf10_kaggle.json",
+        "imagen": "data/keyframes/kf10_amanecer_final_768.jpg",
+        "estado": "pendiente",
+        "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      },
+      {
+        "orden": 9,
+        "id": "kf09",
+        "titulo": "La gótica zombi en el cafetal",
+        "guion": "guion_kf09_kaggle.json",
+        "imagen": "data/keyframes/kf09_gotica_zombie_768.jpg",
+        "estado": "pendiente",
+        "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      },
+      {
+        "orden": 10,
+        "id": "kf07",
+        "titulo": "La horda en primer plano",
+        "guion": "guion_kf07_kaggle.json",
+        "imagen": "data/keyframes/kf07_horda_close_768.jpg",
+        "estado": "pendiente",
+        "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      },
+      {
+        "orden": 11,
+        "id": "kf06",
+        "titulo": "El maletín dorado",
+        "guion": "guion_kf06_kaggle.json",
+        "imagen": "data/keyframes/kf06_maletin_768.jpg",
+        "estado": "pendiente",
+        "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      }
+    ]
+  },
+  "costos": {
+    "modal_a100_usd_s": 0.000747,
+    "starter_incluido_usd": 30,
+    "kaggle_usd": 0,
+    "nota": "Cuentas claras: Kaggle $0 por cuota; Modal se descuenta del crédito Starter ($30/mes) y el estimado de cada run va en su tarjeta."
+  }
+}

@@ -20,6 +20,7 @@ import { GroqScreenwriter, GROQ_MODELS } from './groq.js';
 import { ResearchWindow } from './research.js';
 import { CognitiveBrain } from './brain.js';
 import { FilmStudio } from './film.js';
+import { buildProduccionEstado } from './produccion.js';
 import { TakeStore } from './store.js';
 import { JobManager } from './jobs.js';
 
@@ -55,6 +56,27 @@ async function intentarGithubSecrets(tokenId, tokenSecret) {
   const b = await execFileAsync('gh', ['secret', 'set', 'MODAL_TOKEN_SECRET', '--body', tokenSecret]);
   if (!b.ok) return `rechazado por GitHub: ${b.stderr.split('\n')[0].slice(0, 160)}`;
   return 'creados';
+}
+
+// Producción en vivo: runs de GitHub (Modal/Kaggle) con caché de 30 s.
+// Best effort: si `gh` no está autenticado, el panel muestra inventario local.
+let produccionCache = { at: 0, data: null };
+async function obtenerRunsWorkflow(workflow, branch) {
+  const r = await execFileAsync('gh', ['run', 'list', '--workflow', workflow, '--branch', branch, '--limit', '2', '--json', 'databaseId,status,conclusion,createdAt,updatedAt,url']);
+  if (!r.ok) return [];
+  try { return JSON.parse(r.stdout); } catch { return []; }
+}
+async function obtenerEstadoProduccion({ refresh = false } = {}) {
+  const ahora = Date.now();
+  if (!refresh && produccionCache.data && ahora - produccionCache.at < 30000) return produccionCache.data;
+  const branch = process.env.HOLY_BRANCH || 'arena/d26a3883-holyai0wood';
+  const [runsModal, runsKaggle] = await Promise.all([
+    obtenerRunsWorkflow('modal-render.yml', branch),
+    obtenerRunsWorkflow('run-kaggle.yml', branch),
+  ]);
+  const data = buildProduccionEstado({ root: ROOT, runsModal, runsKaggle });
+  produccionCache = { at: ahora, data };
+  return data;
 }
 
 const MIME = {
@@ -623,6 +645,24 @@ export function createServer(config = getConfig()) {
           celda: compacta,
           celda_completa: completa,
         });
+        return;
+      }
+
+      if (pathname === '/api/produccion/estado' && req.method === 'GET') {
+        json(res, 200, await obtenerEstadoProduccion({ refresh: u.searchParams.get('refresh') === '1' }));
+        return;
+      }
+
+      if (pathname.startsWith('/api/produccion/keyframe/') && req.method === 'GET') {
+        const nombre = decodeURIComponent(pathname.slice('/api/produccion/keyframe/'.length));
+        if (!/^[\w.-]+\.jpg$/.test(nombre) || nombre.includes('..')) {
+          json(res, 400, { error: 'Nombre de keyframe inválido' });
+          return;
+        }
+        const full = path.join(ROOT, 'data', 'keyframes', nombre);
+        if (!fs.existsSync(full)) { json(res, 404, { error: 'Keyframe no encontrado' }); return; }
+        res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=3600' });
+        fs.createReadStream(full).pipe(res);
         return;
       }
 

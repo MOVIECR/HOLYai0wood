@@ -512,8 +512,12 @@ async def render_via_sdcpp(client: httpx.AsyncClient, base_url: str, guion: Guio
     endpoint = "vid_gen" if is_video else "img_gen"
     # Esquema nativo actual de sd.cpp (from_json_str): sample_params + video_frames,
     # no los campos heredados steps/cfg/n_frames/mode.
+    _prompt = escena.prompt_visual
+    _dlg = (getattr(escena.dialogo_audio, "texto", "") or "").strip()
+    if _dlg:
+        _prompt += f' Spoken dialogue in Spanish: "{_dlg}"'
     payload = {
-        "prompt": escena.prompt_visual,
+        "prompt": _prompt,
         "width": width, "height": height,
         "seed": -1,
         "sample_params": {
