@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Guionista en jefe: crea guiones cinematográficos persuasivos 24/7 con la
-// idea oscura (Romero/Coppola, toque LaVey) + una enseñanza tejida en el
-// drama, detalles costarricenses reales y pack SEO para posicionar en
-// Google. Consume las tendencias del Científico de Datos y enriquece cada
-// toma con la Orquesta (foto+audio). Determinista por fecha: si el bot
-// corre dos veces el mismo día, no duplica la idea del día.
+// Guionista en jefe v2: guiones cinematográficos persuasivos 24/7 con la
+// idea oscura (Romero/Coppola, toque LaVey), una enseñanza tejida en el
+// drama, **anclas de realidad costarricense** (ficción creíble: cada beat
+// se apoya en un hecho cultural real) y **humor oscuro** de soda. Pack SEO
+// para Google. Determinista por fecha (mulberry32): no duplica la idea del
+// día aunque el bot corra cada 5 minutos.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,7 +33,28 @@ const LECCIONES_OSCURAS = [
   'Todo imperio cae por la puerta de atrás: por el patio, por la cocina, por el hambre.',
   'El ritual protege mientras haya quien lo repita con respeto; sin respeto, es solo teatro.',
 ];
-// Semilla determinista por día (mulberry32)
+// Anclas de realidad: hechos culturales verificables de Costa Rica que le
+// dan credibilidad total a la ficción (el terror funciona porque el mundo
+// es real: la soda, el bus, el pinto, la feria).
+const ANCLAS_REALIDAD = [
+  { artefacto: 'la soda familiar', hecho: 'la soda es el restaurante pequeño y familiar de pueblo: mostrador largo, cocina a la vista y la familia entera atendiendo (costumbre CR desde siempre)' },
+  { artefacto: 'el gallo pinto', hecho: 'el pinto (arroz y frijoles revueltos con culantro y Salsa Lizano) es EL desayuno tico; discutir si lleva huevo es un deporte nacional' },
+  { artefacto: 'la Salsa Lizano', hecho: 'la salsa oscura que acompaña el pinto existe desde 1920 y falta en una mesa tica es casi un escándalo' },
+  { artefacto: 'el bus interurbano', hecho: 'los buses hacia provincia cumplen ruta toda la madrugada; el chofer conoce a cada pasajero por nombre' },
+  { artefacto: 'la feria del agricultor', hecho: 'la feria de madrugada: productores, toldos, y el café que se reparte antes de abrir la venta' },
+  { artefacto: 'la pulpería', hecho: 'la pulpería de barrio anota “fío” en una libreta: el crédito del pueblo es papel y confianza' },
+  { artefacto: 'Liberia y Guanacaste', hecho: 'Liberia, puerta de Guanacaste: calor, ventolero y amaneceres con olor a café recién chorreado' },
+  { artefacto: 'el machete', hecho: 'el machete es herramienta de trabajo del campo tico antes que arma: filo gastado de cortar zacate toda la vida' },
+];
+const HUMOR_OSCURO = [
+  'El zombie llegó a la soda en horas pico: ni modo, tocó hacer fila con un plato de pinto en la mano.',
+  'La horda no corre porque sabe que en Costa Rica todo se resuelve esperando… con café.',
+  'Doña María no le teme a los muertos: le teme a que no paguen la cuenta.',
+  'El apocalipsis agarró a Rome un martes a las 5am. Ni el fin del mundo respeta la madrugona.',
+  'Los zombies de Guanacaste no caminan lento por muertos: caminan lento por el sol.',
+  'Primero se acaba el café que la horda. Y eso ya es decir mucho.',
+];
+
 function rngDia(fecha) {
   let a = 0;
   for (const c of fecha) a = (a * 31 + c.charCodeAt(0)) >>> 0;
@@ -45,6 +66,11 @@ function rngDia(fecha) {
   };
 }
 const pick = (arr, r) => arr[Math.floor(r() * arr.length)];
+const pickN = (arr, n, r) => {
+  const copia = [...arr]; const out = [];
+  while (out.length < n && copia.length) out.push(copia.splice(Math.floor(r() * copia.length), 1)[0]);
+  return out;
+};
 
 function generarIdea(fecha, tendencias) {
   const r = rngDia(fecha);
@@ -52,12 +78,14 @@ function generarIdea(fecha, tendencias) {
   const amenaza = pick(AMENAZAS, r);
   const objeto = pick(OBJETOS, r);
   const leccion = pick(LECCIONES_OSCURAS, r);
+  const anclas = pickN(ANCLAS_REALIDAD, 2, r);
+  const humor = pickN(HUMOR_OSCURO, 2, r);
   const topTema = tendencias?.top_tendencia || 'cine_zombie_horror';
   const beats = [
     { beat: 'APERTURA', texto: `Amanecer en ${lugar}. Rome entra como quien ya perdió todo menos el respeto por el ritual.` },
-    { beat: 'MUNDO', texto: `Doña María gobierna el mostrador: café, pinto y reglas que nadie cuestiona… todavía.` },
+    { beat: 'MUNDO', texto: `Doña María gobierna el mostrador: café, pinto y reglas que nadie cuestiona… todavía.`, ancla: anclas[0].artefacto },
     { beat: 'AMENAZA', texto: `Afuera, ${amenaza}. La niebla trae el sonido antes que las siluetas.` },
-    { beat: 'PRUEBA', texto: `Rome carga ${objeto} y decide quedarse a defender un desayuno y una promesa.` },
+    { beat: 'PRUEBA', texto: `Rome carga ${objeto} y decide quedarse a defender un desayuno y una promesa.`, ancla: anclas[1].artefacto },
     { beat: 'GIRO OSCURO', texto: `La enseñanza se cobra su precio: ${leccion}` },
     { beat: 'CLÍMAX', texto: `La horda se alimenta a lo lejos; adentro, dos vivos eligen seguir siendo gente.` },
     { beat: 'PREGUNTA FINAL', texto: `¿Qué queda de un pueblo cuando el único lugar seguro es una soda?` },
@@ -78,6 +106,8 @@ function generarIdea(fecha, tendencias) {
     titulo_interno: `PURA VIDA, MALDITA MUERTE — ${lugar.split(' en ')[0].toUpperCase()}`,
     beats,
     bocetos,
+    anclas_realidad: anclas,
+    humor_oscuro: humor,
     dialogo_rome: 'No es una huelga ni un bloqueo. Es una plaga. Y a las plagas se les pone el pecho.',
     dialogo_dona_maria: 'Aquí se come rico… y se sobrevive. Siéntese, mi viejo, que el pinto no se negocia.',
     seo: {
@@ -106,10 +136,16 @@ function main() {
     `**Título interno:** ${idea.titulo_interno}`,
     `**Tendencia apoyada:** ${idea.tendencia_apoyada}`,
     '',
-    ...idea.beats.map((b) => `**${b.beat}:** ${b.texto}`),
+    ...idea.beats.map((b) => `**${b.beat}:** ${b.texto}${b.ancla ? ` _(ancla real: ${b.ancla})_` : ''}`),
     '',
     `**Rome:** “${idea.dialogo_rome}”`,
     `**Doña María:** “${idea.dialogo_dona_maria}”`,
+    '',
+    '## Anclas de realidad (credibilidad total de la ficción)',
+    ...idea.anclas_realidad.map((a) => `- **${a.artefacto}:** ${a.hecho}`),
+    '',
+    '## Humor oscuro (de soda, de pueblo)',
+    ...idea.humor_oscuro.map((h) => `- ${h}`),
     '',
     '## Bocetos (Orquesta de Fotografía + Audio)',
     ...idea.bocetos.map((b) => `- Plano ${b.plano} (${b.beat}): ${b.dibujo} · Cámara: ${b.camara} · Sonido: ${b.sonido}`),

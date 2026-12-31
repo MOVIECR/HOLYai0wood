@@ -64,3 +64,8 @@ dist-sitio/
 !data/produccion/guion_hoy.md
 !data/produccion/modelos_candidatos.json
 !data/demo/master_kf11_dona_maria.mp4
+!data/produccion/meta_qa.json
+!data/produccion/bocetos_hoy.svg
+!data/produccion/prompts_imagen.json
+!data/produccion/reporte_tecnico.md
+!guion_auto_*.json

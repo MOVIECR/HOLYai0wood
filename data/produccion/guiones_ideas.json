@@ -1,8 +1,8 @@
 [
   {
     "id": "idea_2026-12-31",
-    "generado": "2026-12-31T19:09:21.061Z",
-    "tendencia_apoyada": "cine_zombie_horror",
+    "generado": "2026-12-31T19:35:53.209Z",
+    "tendencia_apoyada": "video_ia_generativo",
     "titulo_interno": "PURA VIDA, MALDITA MUERTE — EL MERCADO CENTRAL ENTRE TOLDOS",
     "beats": [
       {
@@ -11,7 +11,8 @@
       },
       {
         "beat": "MUNDO",
-        "texto": "Doña María gobierna el mostrador: café, pinto y reglas que nadie cuestiona… todavía."
+        "texto": "Doña María gobierna el mostrador: café, pinto y reglas que nadie cuestiona… todavía.",
+        "ancla": "el gallo pinto"
       },
       {
         "beat": "AMENAZA",
@@ -19,7 +20,8 @@
       },
       {
         "beat": "PRUEBA",
-        "texto": "Rome carga un machete con el filo gastado y decide quedarse a defender un desayuno y una promesa."
+        "texto": "Rome carga un machete con el filo gastado y decide quedarse a defender un desayuno y una promesa.",
+        "ancla": "la soda familiar"
       },
       {
         "beat": "GIRO OSCURO",
@@ -70,6 +72,20 @@
         "camara": "estático con micro-drift de 2px",
         "sonido": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz filosófico y contenido"
       }
+    ],
+    "anclas_realidad": [
+      {
+        "artefacto": "el gallo pinto",
+        "hecho": "el pinto (arroz y frijoles revueltos con culantro y Salsa Lizano) es EL desayuno tico; discutir si lleva huevo es un deporte nacional"
+      },
+      {
+        "artefacto": "la soda familiar",
+        "hecho": "la soda es el restaurante pequeño y familiar de pueblo: mostrador largo, cocina a la vista y la familia entera atendiendo (costumbre CR desde siempre)"
+      }
+    ],
+    "humor_oscuro": [
+      "El apocalipsis agarró a Rome un martes a las 5am. Ni el fin del mundo respeta la madrugona.",
+      "La horda no corre porque sabe que en Costa Rica todo se resuelve esperando… con café."
     ],
     "dialogo_rome": "No es una huelga ni un bloqueo. Es una plaga. Y a las plagas se les pone el pecho.",
     "dialogo_dona_maria": "Aquí se come rico… y se sobrevive. Siéntese, mi viejo, que el pinto no se negocia.",

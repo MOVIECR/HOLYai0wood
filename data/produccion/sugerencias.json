@@ -1,10 +1,11 @@
 {
-  "generado": "2026-12-31T18:56:54.174Z",
-  "videos_analizados": 4,
+  "generado": "2026-12-31T19:35:53.419Z",
+  "videos_analizados": 5,
   "videos_con_problemas": [
     "data/modal_real/shot_01.mp4",
     "data/demo/modal_kf01_anim.mp4",
-    "data/demo/ab_kf15_mejorado.mp4"
+    "data/demo/ab_kf15_mejorado.mp4",
+    "data/demo/master_kf11_dona_maria.mp4"
   ],
   "sugerencias": [
     {
@@ -27,6 +28,14 @@
     {
       "titulo": "Re-render de este plano con el preset curado",
       "video": "data/demo/modal_kf01_anim.mp4",
+      "cambios": [
+        "864x480 + flow_shift=1 + img_cfg=2 + sin tiling (preset del A/B)",
+        "El primer frame no calca el keyframe: subir img_cfg, acortar el prompt a solo movimiento y verificar que init_image sea exactamente 1344x768."
+      ]
+    },
+    {
+      "titulo": "Re-render de este plano con el preset curado",
+      "video": "data/demo/master_kf11_dona_maria.mp4",
       "cambios": [
         "864x480 + flow_shift=1 + img_cfg=2 + sin tiling (preset del A/B)",
         "El primer frame no calca el keyframe: subir img_cfg, acortar el prompt a solo movimiento y verificar que init_image sea exactamente 1344x768."

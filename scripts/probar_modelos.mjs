@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// Probador de modelos autónomo (sin intervención humana):
+// Probador de modelos autónomo v2 (sin intervención humana):
 // 1) Descubre sistemas de generación nuevos en Hugging Face y GitHub.
-// 2) Los puntúa con criterio múltiple (recencia con decaimiento exponencial,
-//    descargas en log, relevancia de pipeline) — ciencia de datos ligera.
-// 3) Arma el plan de pruebas ejecutable (qué probar en Modal/Kaggle y cómo).
-// 4) Mantiene catálogo de plataformas externas (Agnes, fal.ai, Replicate…):
-//    si existe su API key en el entorno, quedan "listas_para_probar".
+// 2) Los puntúa (recencia exp-decay 90d + log descargas + relevancia).
+// 3) Revisa los siblings del #1: si trae un .gguf FL2VA, ESCRIBE el guion
+//    de prueba (guion_auto_*.json) con la receta ganadora → el bot lo
+//    despacha solo en Modal cuando exista el token (marca anti-duplicado).
+// 4) Catálogo de plataformas externas (Agnes, fal.ai, Replicate…): con su
+//    key en el entorno quedan lista_para_probar; sin key, registradas.
 // Nunca rompe el bot: sin red escribe ok=false y sale 0.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,18 +14,21 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EXTERNAS = [
-  { nombre: 'Agnes AI (video)', tipo: 'plataforma video', env_key: 'AGNES_API_KEY', nota: 'Detectada como sistema en línea; requiere key para probar en vivo.' },
+  { nombre: 'Agnes AI (video)', tipo: 'plataforma video', env_key: 'AGNES_API_KEY', nota: 'Sistema en línea detectado; requiere key para probar en vivo.' },
   { nombre: 'fal.ai MiniMax H3', tipo: 'API video', env_key: 'FAL_KEY', nota: 'H3 por API ($/s). Requiere key.' },
-  { nombre: 'Replicate', tipo: 'API video/imagen', env_key: 'REPLICATE_API_TOKEN', nota: 'Catálogo amplio de modelos. Requiere token.' },
+  { nombre: 'Replicate', tipo: 'API video/imagen', env_key: 'REPLICATE_API_TOKEN', nota: 'Catálogo amplio. Requiere token.' },
   { nombre: 'MiniMax Hailuo API', tipo: 'API video', env_key: 'MINIMAX_API_KEY', nota: 'Fabricante de H3. Requiere key.' },
   { nombre: 'Runway / Pika / Luma', tipo: 'plataformas video', env_key: 'RUNWAY_API_KEY', nota: 'Comparativa comercial. Requiere key.' },
 ];
+const leerPrevio = () => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'produccion', 'modelos_candidatos.json'), 'utf8')); } catch { return {}; }
+};
 
 async function j(url, timeoutMs = 25000) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const r = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'HOLYai0wood-Prober/1.0' } });
+    const r = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'HOLYai0wood-Prober/2.0' } });
     if (!r.ok) throw new Error(`${r.status}`);
     return await r.json();
   } finally { clearTimeout(t); }
@@ -32,7 +36,11 @@ async function j(url, timeoutMs = 25000) {
 
 async function main() {
   const ahora = Date.now();
-  const salida = { generado: new Date().toISOString(), ok: true, evaluados: [], plan_de_pruebas: [], externas: [], errores: [] };
+  const previo = leerPrevio();
+  const salida = {
+    generado: new Date().toISOString(), ok: true, evaluados: [], plan_de_pruebas: [], externas: [], errores: [],
+    ultima_prueba: previo.ultima_prueba || null,
+  };
   try {
     const queries = [
       'https://huggingface.co/api/models?search=MiniMax-H3&sort=lastModified&direction=-1&limit=12',
@@ -43,47 +51,68 @@ async function main() {
     for (const url of queries) {
       try {
         const d = await j(url);
-        for (const m of (Array.isArray(d) ? d : [])) {
-          if (!vistos.has(m.id)) vistos.set(m.id, m);
-        }
+        for (const m of (Array.isArray(d) ? d : [])) if (!vistos.has(m.id)) vistos.set(m.id, m);
       } catch (e) { salida.errores.push(`hf:${String(e?.message || e).slice(0, 60)}`); }
     }
     for (const m of vistos.values()) {
       const edadDias = m.lastModified ? (ahora - Date.parse(m.lastModified)) / 86400000 : 365;
       const recencia = Math.exp(-Math.max(0, edadDias) / 90);
       const traccion = Math.log10((m.downloads || 0) + 1) / 6;
-      const pipeline = m.pipeline_tag || '';
-      const relevancia = /(video|MiniMax|H3)/i.test(`${m.id} ${pipeline}`) ? 1 : 0.4;
-      const score = +(0.5 * recencia + 0.3 * traccion + 0.2 * relevancia).toFixed(3);
+      const relevancia = /(video|MiniMax|H3)/i.test(`${m.id} ${m.pipeline_tag || ''}`) ? 1 : 0.4;
       salida.evaluados.push({
-        id: m.id, pipeline, descargas: m.downloads ?? null, likes: m.likes ?? null,
-        actualizado: m.lastModified || null, score,
+        id: m.id, pipeline: m.pipeline_tag || '', descargas: m.downloads ?? null, likes: m.likes ?? null,
+        actualizado: m.lastModified || null, score: +(0.5 * recencia + 0.3 * traccion + 0.2 * relevancia).toFixed(3),
       });
     }
     salida.evaluados.sort((a, b) => b.score - a.score);
     salida.plan_de_pruebas = salida.evaluados.slice(0, 3).map((m, i) => ({
-      orden: i + 1,
-      accion: 'crear_guion_ab_y_probar_en_modal_a100',
-      modelo: m.id, score: m.score,
+      orden: i + 1, accion: 'probar_en_modal_a100', modelo: m.id, score: m.score,
       receta: '864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)',
-      nota: 'El Director toma este plan cuando haya token Modal en el entorno; sin token queda registrado.',
     }));
+    // El #1: ¿trae .gguf FL2VA descargable? Entonces escribe el guion de prueba.
+    const top = salida.evaluados[0];
+    if (top) {
+      try {
+        const detalle = await j(`https://huggingface.co/api/models/${top.id}`);
+        const gguf = (detalle.siblings || []).map((s) => s.rfilename).filter((f) => f.endsWith('.gguf'));
+        const fl2va = gguf.find((f) => /fl2va/i.test(f)) || gguf.find((f) => /h3/i.test(f)) || null;
+        if (fl2va) {
+          const tag = top.id.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').toLowerCase();
+          const guionNombre = `guion_auto_${tag}.json`;
+          const guion = {
+            proyecto_id: guionNombre.replace('.json', ''),
+            telemetria_cerebro: { estado_sistema: 'optimo', herramientas_descubiertas: ['probar_modelos:2.0'], presupuesto_usado_usd: 0.0 },
+            configuracion_hardware: {
+              modelo_seleccionado: top.id, pasos_inferencia: 35, ancho: 864, alto: 480, semilla: 42,
+              flow_shift: 1, img_cfg: 3.0, txt_cfg: 1.0, sin_tiling_vae: true, modelo_forzado: fl2va,
+            },
+            escenas: [{
+              plano_id: 99, duracion_segundos: 2.33,
+              prompt_visual: 'Photorealistic extreme close-up on Rome face at the soda counter, dawn. Sweat beads, unshaven skin, red eyes holding steady, head barely moving. Slow push-in. Spoken dialogue in Costa Rican Spanish, dry male voice: "El que no corre, se queda en la soda."',
+              dialogo_audio: { idioma: 'es', texto: 'El que no corre, se queda en la soda.', tono: 'seco_filosofico' },
+              estado_markov: { iluminacion: 'amanecer', continuidad_sujeto: 'rome' },
+              imagen: 'data/keyframes/kf15_retrato_hiperreal_864.jpg',
+            }],
+          };
+          fs.writeFileSync(path.join(ROOT, guionNombre), JSON.stringify(guion, null, 2) + '\n');
+          salida.plan_de_pruebas[0].accion = 'despachar_modal';
+          salida.plan_de_pruebas[0].guion = guionNombre;
+          salida.plan_de_pruebas[0].modelo_forzado = fl2va;
+        }
+      } catch (e) { salida.errores.push(`siblings:${String(e?.message || e).slice(0, 60)}`); }
+    }
   } catch (e) {
     salida.ok = false;
     salida.errores.push(String(e?.message || e).slice(0, 160));
   }
-  salida.externas = EXTERNAS.map((x) => ({
-    ...x,
-    estado: process.env[x.env_key] ? 'lista_para_probar' : 'registrada_sin_key',
-  }));
+  salida.externas = EXTERNAS.map((x) => ({ ...x, estado: process.env[x.env_key] ? 'lista_para_probar' : 'registrada_sin_key' }));
   if (salida.evaluados.length === 0) salida.ok = false;
   fs.mkdirSync(path.join(ROOT, 'data', 'produccion'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'data', 'produccion', 'modelos_candidatos.json'),
     JSON.stringify(salida, null, 2) + '\n');
   console.log(JSON.stringify({
-    ok: salida.ok,
-    evaluados: salida.evaluados.length,
-    top: salida.evaluados[0]?.id || null,
+    ok: salida.ok, evaluados: salida.evaluados.length, top: salida.evaluados[0]?.id || null,
+    guion_auto: salida.plan_de_pruebas[0]?.guion || null,
     externas_listas: salida.externas.filter((x) => x.estado === 'lista_para_probar').map((x) => x.nombre),
     errores: salida.errores.slice(0, 3),
   }));

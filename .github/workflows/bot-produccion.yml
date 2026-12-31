@@ -7,15 +7,13 @@ name: HOLYai0wood · Bot de producción (CPU, turnos CR)
 # La generación hiperreal de keyframes corre en el agente/GPU: en CPU pelada
 # de GitHub Actions no sale una foto de Rome creíble; aquí se orquesta la cola.
 #
-# OJO GitHub: el cron horario SOLO corre en la rama por defecto (main).
-# En esta rama de trabajo se dispara manual con workflow_dispatch; al mergear
-# a main queda el turno 08:00-18:00 hora de Costa Rica activo solo.
-# Cron UTC 14-23,0 == 08:00-18:00 en Costa Rica (UTC-6 todo el año).
+# El cerebro piensa cada 5 minutos, 24/7 (GitHub puede retrasar runs bajo carga).
+# OJO GitHub: el cron SOLO corre desde la rama por defecto (main); en esta rama
+# el pulso sigue por push/dispatch hasta el merge, y queda cada 5 min al mergear.
 
 on:
   schedule:
-    - cron: '0 14-23 * * *'
-    - cron: '0 0 * * *'
+    - cron: '*/5 * * * *'
   # Este push solo sirve para que GitHub registre el workflow en la rama
   # (sin evento push, los workflows nuevos en ramas no-default no aparecen).
   # El job de abajo se salta en eventos push.
@@ -86,7 +84,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/investigar.mjs
 
-      - name: Tendencias (ciencia de datos: momentum + probabilidad)
+      - name: Tendencias (ciencia de datos, momentum + probabilidad)
         continue-on-error: true
         run: python3 scripts/tendencias.py
 
@@ -97,6 +95,31 @@ jobs:
       - name: Probador de modelos (descubre y puntua sistemas nuevos)
         continue-on-error: true
         run: node scripts/probar_modelos.mjs
+
+      - name: Meta-QA (audita al propio QA)
+        continue-on-error: true
+        run: python3 scripts/meta_qa.py
+
+      - name: Bocetista (storyboard SVG + prompts de imagen)
+        continue-on-error: true
+        run: node scripts/bocetista.mjs
+
+      - name: El cerebro ordena pruebas (Modal si hay token y guion_auto nuevo)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          G=$(node -e "const d=JSON.parse(require('fs').readFileSync('data/produccion/modelos_candidatos.json','utf8')); const p=(d.plan_de_pruebas||[]).find(p=>p.guion); console.log(p&&p.guion&&d.ultima_prueba!==p.guion?p.guion:'')" 2>/dev/null || true)
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$G" ]; then echo "sin token Modal o sin guion_auto nuevo, el plan queda registrado"; exit 0; fi
+          gh workflow run modal-render.yml --ref "${{ github.ref_name }}" -f gpu=A100-80GB -f guion="$G" -f max_usd=5
+          node -e "const fs=require('fs');const f='data/produccion/modelos_candidatos.json';const d=JSON.parse(fs.readFileSync(f,'utf8'));d.ultima_prueba='$G';fs.writeFileSync(f,JSON.stringify(d,null,2)+'\n')" || true
+          echo "prueba ordenada por el cerebro: $G"
+
+      - name: Reporte tecnico vivo de la orquesta
+        continue-on-error: true
+        run: node scripts/reporte.mjs
 
       - name: Cerebro Telegram (comandos acumulados del dueño)
         env:
@@ -127,7 +150,7 @@ jobs:
           set -euo pipefail
           git config user.name "holyai0wood-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/produccion/estado.json data/produccion/cola.json data/produccion/qc_video.json data/produccion/sugerencias.json data/produccion/cerebro_gemini.json data/produccion/investigacion.json data/produccion/iteraciones.json data/produccion/tendencias.json data/produccion/guiones_ideas.json data/produccion/guion_hoy.md data/produccion/modelos_candidatos.json data/produccion/telegram_offset.json || true
+          git add data/produccion/estado.json data/produccion/cola.json data/produccion/qc_video.json data/produccion/sugerencias.json data/produccion/cerebro_gemini.json data/produccion/investigacion.json data/produccion/iteraciones.json data/produccion/tendencias.json data/produccion/guiones_ideas.json data/produccion/guion_hoy.md data/produccion/modelos_candidatos.json data/produccion/meta_qa.json data/produccion/bocetos_hoy.svg data/produccion/prompts_imagen.json data/produccion/reporte_tecnico.md guion_auto_*.json data/produccion/telegram_offset.json || true
           if git diff --cached --quiet; then
             echo "sin cambios que commitear"
             exit 0

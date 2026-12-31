@@ -1,17 +1,25 @@
 # Guion del día — 2026-12-31
 **Título interno:** PURA VIDA, MALDITA MUERTE — EL MERCADO CENTRAL ENTRE TOLDOS
-**Tendencia apoyada:** cine_zombie_horror
+**Tendencia apoyada:** video_ia_generativo
 
 **APERTURA:** Amanecer en el mercado central entre toldos. Rome entra como quien ya perdió todo menos el respeto por el ritual.
-**MUNDO:** Doña María gobierna el mostrador: café, pinto y reglas que nadie cuestiona… todavía.
+**MUNDO:** Doña María gobierna el mostrador: café, pinto y reglas que nadie cuestiona… todavía. _(ancla real: el gallo pinto)_
 **AMENAZA:** Afuera, el hambre que se hereda como deuda. La niebla trae el sonido antes que las siluetas.
-**PRUEBA:** Rome carga un machete con el filo gastado y decide quedarse a defender un desayuno y una promesa.
+**PRUEBA:** Rome carga un machete con el filo gastado y decide quedarse a defender un desayuno y una promesa. _(ancla real: la soda familiar)_
 **GIRO OSCURO:** La enseñanza se cobra su precio: El que no corre, se queda en la soda; el que corre sin mirar, tampoco vuelve.
 **CLÍMAX:** La horda se alimenta a lo lejos; adentro, dos vivos eligen seguir siendo gente.
 **PREGUNTA FINAL:** ¿Qué queda de un pueblo cuando el único lugar seguro es una soda?
 
 **Rome:** “No es una huelga ni un bloqueo. Es una plaga. Y a las plagas se les pone el pecho.”
 **Doña María:** “Aquí se come rico… y se sobrevive. Siéntese, mi viejo, que el pinto no se negocia.”
+
+## Anclas de realidad (credibilidad total de la ficción)
+- **el gallo pinto:** el pinto (arroz y frijoles revueltos con culantro y Salsa Lizano) es EL desayuno tico; discutir si lleva huevo es un deporte nacional
+- **la soda familiar:** la soda es el restaurante pequeño y familiar de pueblo: mostrador largo, cocina a la vista y la familia entera atendiendo (costumbre CR desde siempre)
+
+## Humor oscuro (de soda, de pueblo)
+- El apocalipsis agarró a Rome un martes a las 5am. Ni el fin del mundo respeta la madrugona.
+- La horda no corre porque sabe que en Costa Rica todo se resuelve esperando… con café.
 
 ## Bocetos (Orquesta de Fotografía + Audio)
 - Plano 1 (APERTURA): primer plano extremo → medio · lente 85mm f/f/1.8 · ventana lateral amanecer 3200K, relleno cálido bajo · Cámara: empuje lento 5% en 2.3s, sin pan · Sonido: ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz filosófico y contenido
