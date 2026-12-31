@@ -134,21 +134,11 @@ jobs:
           HOLY_BRANCH: ${{ github.ref_name }}
         run: node scripts/telegram_brain.mjs --once
 
-      - name: Enviar ultimo video por Telegram (si hay credenciales)
+      - name: Informe tecnico + itinerario + video por Telegram (anti-spam por hash)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          V=""
-          if [ -f data/demo/ab_kf15_mejorado.mp4 ]; then V=data/demo/ab_kf15_mejorado.mp4;
-          elif [ -f data/modal_real/shot_01.mp4 ] && [ "$(stat -c%s data/modal_real/shot_01.mp4)" -lt 50000000 ]; then V=data/modal_real/shot_01.mp4; fi
-          if [ -n "$V" ]; then node scripts/telegram_notificar.mjs --video="$V" --texto="🎬 Ultimo render — veredicto del cerebro con /qc"; fi
-
-      - name: Avisar por Telegram (si hay credenciales)
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: node scripts/telegram_notificar.mjs --foto=data/keyframes/kf11_dona_maria_milf_1344.jpg
+        run: node scripts/telegram_notificar.mjs --modo=informe
 
       - name: Guardar estado y cola en la rama
         run: |

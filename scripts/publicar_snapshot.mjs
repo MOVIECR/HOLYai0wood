@@ -45,6 +45,13 @@ for (const kf of estado.keyframes.items) {
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(OUT, 'keyframes', kf.nombre));
 }
 fs.writeFileSync(path.join(OUT, 'estado.json'), JSON.stringify(estado, null, 2) + '\n');
+// Último video limpio reproducible en la propia página (master kf11 > AB2).
+const VIDEO_PUB = ['data/demo/master_kf11_dona_maria.mp4', 'data/demo/ab2_kf15_fase2.mp4']
+  .find((f) => fs.existsSync(path.join(ROOT, f)));
+if (VIDEO_PUB) {
+  fs.mkdirSync(path.join(OUT, 'video'), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, VIDEO_PUB), path.join(OUT, 'video', path.basename(VIDEO_PUB)));
+}
 
 function tarjetaRun(run) {
   const eta = run.estado === 'completed'
@@ -73,6 +80,7 @@ const html = `<!doctype html>
 <p class="muted">Snapshot público · actualizado ${esc(estado.generado_en)} · rama ${esc(branch)} · El Studio completo vive en HOLYai0wood Studio (puerto 3000).</p>
 <h2>Producción en vivo</h2>
 ${[...estado.runs.modal, ...estado.runs.kaggle].map(tarjetaRun).join('') || '<p>Sin runs recientes.</p>'}
+${VIDEO_PUB ? `<h2>🎬 Último video</h2><p><video controls preload="metadata" width="100%" style="max-width:960px;border-radius:12px;background:#000" src="video/${esc(path.basename(VIDEO_PUB))}"></video><br><span class="muted">${esc(VIDEO_PUB)}</span></p>` : ''}
 <h2>Reparto</h2>
 <ul>${estado.cast.map((p) => `<li><strong>${esc(p.nombre)}</strong> (${esc(p.rol)}): ${esc(p.nota)}</li>`).join('')}</ul>
 <h2>Frames clave (${estado.keyframes.total})</h2>
@@ -88,4 +96,4 @@ ${estado.keyframes.items.map((k) => `<figure><img loading="lazy" src="keyframes/
 `;
 
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
-console.log(JSON.stringify({ ok: true, out: path.relative(ROOT, OUT), keyframes: estado.keyframes.items.length, generado_en: estado.generado_en }));
+console.log(JSON.stringify({ ok: true, out: path.relative(ROOT, OUT), keyframes: estado.keyframes.items.length, video: VIDEO_PUB, generado_en: estado.generado_en }));
