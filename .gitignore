@@ -59,3 +59,7 @@ dist-sitio/
 !data/produccion/investigacion.json
 !data/produccion/iteraciones.json
 !data/demo/ab2_kf15_fase2.mp4
+!data/produccion/tendencias.json
+!data/produccion/guiones_ideas.json
+!data/produccion/guion_hoy.md
+!data/produccion/modelos_candidatos.json

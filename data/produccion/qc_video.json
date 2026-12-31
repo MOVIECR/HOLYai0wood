@@ -26,6 +26,8 @@
       ],
       "ruido_residuo_medio": 5.22,
       "movimiento": 12.39,
+      "parpadeo_relativo": 0.0462,
+      "color_divergencia": 0.037,
       "similitud_keyframe": {
         "keyframe": "data/keyframes/kf02_carretera_zombis_1344.jpg",
         "diff_media": 24.86
@@ -71,6 +73,8 @@
       ],
       "ruido_residuo_medio": 4.42,
       "movimiento": 11.38,
+      "parpadeo_relativo": 0.0555,
+      "color_divergencia": 0.0351,
       "similitud_keyframe": {
         "keyframe": "data/keyframes/kf01_soda_rome_1344.jpg",
         "diff_media": 21.69
@@ -116,6 +120,8 @@
       ],
       "ruido_residuo_medio": 2.12,
       "movimiento": 9.14,
+      "parpadeo_relativo": 0.0033,
+      "color_divergencia": 0.0021,
       "similitud_keyframe": {
         "keyframe": "data/keyframes/kf15_retrato_hiperreal_1344.jpg",
         "diff_media": 5.6
@@ -155,6 +161,8 @@
       ],
       "ruido_residuo_medio": 3.6,
       "movimiento": 5.5,
+      "parpadeo_relativo": 0.0221,
+      "color_divergencia": 0.0399,
       "similitud_keyframe": {
         "keyframe": "data/keyframes/kf15_retrato_hiperreal_1344.jpg",
         "diff_media": 13.07

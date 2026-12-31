@@ -40,6 +40,8 @@ RECOMENDACIONES = {
     'no_respeta_keyframe': 'El primer frame no calca el keyframe: subir img_cfg, acortar el prompt a solo movimiento y verificar que init_image sea exactamente 1344x768.',
     'detalle_bajo': 'Detalle perdido: bajar resolucion interna a 864x480 de prueba (receta oficial FL2VA) o subir pasos a 28 con euler por defecto (sin scheduler discrete).',
     'movimiento_bajo': 'Casi estatico: prompt de movimiento mas explicito (push-in + accion secundaria) o mas frames (141).',
+    'color_deriva': 'La paleta se despega del keyframe: subir img_cfg, bajar txt_cfg a 1.0 y recortar el prompt a accion+camara (sin adjetivos de color nuevos).',
+    'parpadeo': 'Flicker de luminancia entre frames: bajar movimiento de camara, subir pasos a 35 en Q8_0 y evitar tiling VAE temporal (sin_tiling_vae=true).',
 }
 
 
@@ -96,6 +98,22 @@ def similitud_keyframe(frame: pathlib.Path, keyframe: pathlib.Path) -> float | N
     return round(ImageStat.Stat(ImageChops.difference(ia, ib)).mean[0], 2)
 
 
+def histograma_color(ruta: pathlib.Path):
+    im = Image.open(ruta).convert('RGB').resize((80, 45))
+    hist = [0] * 64
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b = px[x, y]
+            hist[(r >> 6) * 16 + (g >> 6) * 4 + (b >> 6)] += 1
+    total = sum(hist) or 1
+    return [h / total for h in hist]
+
+
+def divergencia_hist(a, b):
+    return round(sum((x - y) ** 2 / (x + y + 1e-9) for x, y in zip(a, b)) / 2, 4)
+
+
 def analizar(ffmpeg: str, video: pathlib.Path, keyframe_nom: str | None, tmp: pathlib.Path) -> dict:
     dur, stream = duracion_y_stream(ffmpeg, video)
     fracciones = [0.05, 0.5, 0.95]
@@ -111,6 +129,12 @@ def analizar(ffmpeg: str, video: pathlib.Path, keyframe_nom: str | None, tmp: pa
     kf_rel = keyframe_nom or MAPA_KEYFRAME.get(video.name)
     sim = similitud_keyframe(rutas[0], ROOT / kf_rel) if kf_rel else None
     kf_metricas = metricas_frame(ROOT / kf_rel) if kf_rel and (ROOT / kf_rel).exists() else None
+    hist_div = None
+    if kf_rel and (ROOT / kf_rel).exists():
+        hist_div = divergencia_hist(histograma_color(rutas[0]), histograma_color(ROOT / kf_rel))
+    lums = [f['luminancia'] for f in frames]
+    lum_media = (sum(lums) / len(lums)) or 1
+    flicker = round((abs(lums[0] - lums[1]) + abs(lums[1] - lums[2])) / 2 / lum_media, 4)
     ruido_medio = round(sum(f['ruido_residuo'] for f in frames) / len(frames), 2)
     problemas = []
     if ruido_medio > 14 or (kf_metricas and ruido_medio > max(6.0, kf_metricas['ruido_residuo'] * 2.2)):
@@ -126,6 +150,10 @@ def analizar(ffmpeg: str, video: pathlib.Path, keyframe_nom: str | None, tmp: pa
         problemas.append('ruido_alto')
     if movimiento < 1.5:
         problemas.append('movimiento_bajo')
+    if hist_div is not None and hist_div > 0.30:
+        problemas.append('color_deriva')
+    if flicker > 0.18:
+        problemas.append('parpadeo')
     return {
         'archivo': str(video.relative_to(ROOT)) if video.is_relative_to(ROOT) else video.name,
         'duracion_s': round(dur, 2) if dur else None,
@@ -133,6 +161,8 @@ def analizar(ffmpeg: str, video: pathlib.Path, keyframe_nom: str | None, tmp: pa
         'frames': frames,
         'ruido_residuo_medio': ruido_medio,
         'movimiento': movimiento,
+        'parpadeo_relativo': flicker,
+        'color_divergencia': hist_div,
         'similitud_keyframe': {'keyframe': kf_rel, 'diff_media': sim},
         'keyframe_metricas': kf_metricas,
         'problemas': problemas,
