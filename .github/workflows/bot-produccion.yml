@@ -14,7 +14,8 @@ name: HOLYai0wood · Bot de producción (CPU, turnos CR)
 
 on:
   schedule:
-    - cron: '0 14-23,0 * * *'
+    - cron: '0 14-23 * * *'
+    - cron: '0 0 * * *'
   workflow_dispatch:
     inputs:
       despachar_kaggle:
