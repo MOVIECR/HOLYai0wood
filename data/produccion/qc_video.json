@@ -91,6 +91,45 @@
       ]
     },
     {
+      "archivo": "data/demo/ab2_kf15_fase2.mp4",
+      "duracion_s": 2.33,
+      "stream": "Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt470bg/bt709/iec61966-2-1, progressive), 864x480 [SAR 1:1 DAR 9:5], 1666 kb/s, 24 fps, 24 tbr, 12288 tbn (d",
+      "frames": [
+        {
+          "luminancia": 75.8,
+          "bordes": 9.57,
+          "ruido_residuo": 2.24,
+          "saturacion": 110.9
+        },
+        {
+          "luminancia": 75.6,
+          "bordes": 8.58,
+          "ruido_residuo": 2.06,
+          "saturacion": 110.2
+        },
+        {
+          "luminancia": 75.9,
+          "bordes": 8.59,
+          "ruido_residuo": 2.07,
+          "saturacion": 109.6
+        }
+      ],
+      "ruido_residuo_medio": 2.12,
+      "movimiento": 9.14,
+      "similitud_keyframe": {
+        "keyframe": "data/keyframes/kf15_retrato_hiperreal_1344.jpg",
+        "diff_media": 5.6
+      },
+      "keyframe_metricas": {
+        "luminancia": 75.5,
+        "bordes": 10.4,
+        "ruido_residuo": 2.44,
+        "saturacion": 110.7
+      },
+      "problemas": [],
+      "recomendaciones": []
+    },
+    {
       "archivo": "data/demo/ab_kf15_mejorado.mp4",
       "duracion_s": 2.33,
       "stream": "Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt470bg/bt709/iec61966-2-1, progressive), 864x480 [SAR 1:1 DAR 9:5], 2627 kb/s, 24 fps, 24 tbr, 12288 tbn (d",

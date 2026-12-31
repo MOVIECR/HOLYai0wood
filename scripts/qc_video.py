@@ -153,7 +153,7 @@ def main() -> None:
         videos = [pathlib.Path(a) for a in args]
     else:
         videos = []
-        for patron in ['data/modal_real/*.mp4', 'data/demo/modal_kf01_anim.mp4', 'data/demo/ab_*.mp4']:
+        for patron in ['data/modal_real/*.mp4', 'data/demo/modal_kf01_anim.mp4', 'data/demo/ab*.mp4']:
             videos.extend(sorted(ROOT.glob(patron)))
     with tempfile.TemporaryDirectory() as td:
         tmp = pathlib.Path(td)

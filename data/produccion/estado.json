@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-31T18:56:26.805Z",
+  "generado_en": "2026-12-31T18:56:39.679Z",
   "rama": "arena/d26a3883-holyai0wood",
   "obra": "Pura vida, maldita muerte",
   "lema": "Cine con corazón, escrito por humanos: Romero × Tarantino × Coppola × Kubrick. Gore a todo color, sin blanco y negro.",
@@ -15,7 +15,7 @@
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53018805795",
         "creado_en": "2026-12-31T18:40:39Z",
         "actualizado_en": "2026-12-31T18:51:05Z",
-        "transcurrido_min": 15.8,
+        "transcurrido_min": 16,
         "ventana_total_min": [
           18,
           40
@@ -25,7 +25,7 @@
           0
         ],
         "progreso_pct": null,
-        "costo_estimado_usd": 0.7082
+        "costo_estimado_usd": 0.7171
       },
       {
         "tipo": "modal",
@@ -37,7 +37,7 @@
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53018763922",
         "creado_en": "2026-12-31T18:40:22Z",
         "actualizado_en": "2026-12-31T18:45:38Z",
-        "transcurrido_min": 16.1,
+        "transcurrido_min": 16.3,
         "ventana_total_min": [
           18,
           40
@@ -47,7 +47,7 @@
           0
         ],
         "progreso_pct": null,
-        "costo_estimado_usd": 0.7216
+        "costo_estimado_usd": 0.7306
       }
     ],
     "kaggle": [
@@ -56,19 +56,19 @@
         "titulo": "Kaggle T4×2",
         "detalle": "i2v FL2VA · 768×448 · 56 frames · 28 pasos",
         "run_id": 53019964636,
-        "estado": "pending",
-        "conclusion": null,
+        "estado": "completed",
+        "conclusion": "cancelled",
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53019964636",
         "creado_en": "2026-12-31T18:48:59Z",
-        "actualizado_en": "2026-12-31T18:49:00Z",
-        "transcurrido_min": 7.5,
+        "actualizado_en": "2026-12-31T18:56:35Z",
+        "transcurrido_min": 7.7,
         "ventana_total_min": [
           45,
           150
         ],
         "eta_restante_min": [
-          38,
-          143
+          0,
+          0
         ],
         "progreso_pct": null,
         "costo_estimado_usd": 0
@@ -83,7 +83,7 @@
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53018794993",
         "creado_en": "2026-12-31T18:40:34Z",
         "actualizado_en": "2026-12-31T18:49:01Z",
-        "transcurrido_min": 15.9,
+        "transcurrido_min": 16.1,
         "ventana_total_min": [
           45,
           150
@@ -878,6 +878,45 @@
           ]
         },
         {
+          "archivo": "data/demo/ab2_kf15_fase2.mp4",
+          "duracion_s": 2.33,
+          "stream": "Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt470bg/bt709/iec61966-2-1, progressive), 864x480 [SAR 1:1 DAR 9:5], 1666 kb/s, 24 fps, 24 tbr, 12288 tbn (d",
+          "frames": [
+            {
+              "luminancia": 75.8,
+              "bordes": 9.57,
+              "ruido_residuo": 2.24,
+              "saturacion": 110.9
+            },
+            {
+              "luminancia": 75.6,
+              "bordes": 8.58,
+              "ruido_residuo": 2.06,
+              "saturacion": 110.2
+            },
+            {
+              "luminancia": 75.9,
+              "bordes": 8.59,
+              "ruido_residuo": 2.07,
+              "saturacion": 109.6
+            }
+          ],
+          "ruido_residuo_medio": 2.12,
+          "movimiento": 9.14,
+          "similitud_keyframe": {
+            "keyframe": "data/keyframes/kf15_retrato_hiperreal_1344.jpg",
+            "diff_media": 5.6
+          },
+          "keyframe_metricas": {
+            "luminancia": 75.5,
+            "bordes": 10.4,
+            "ruido_residuo": 2.44,
+            "saturacion": 110.7
+          },
+          "problemas": [],
+          "recomendaciones": []
+        },
+        {
           "archivo": "data/demo/ab_kf15_mejorado.mp4",
           "duracion_s": 2.33,
           "stream": "Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt470bg/bt709/iec61966-2-1, progressive), 864x480 [SAR 1:1 DAR 9:5], 2627 kb/s, 24 fps, 24 tbr, 12288 tbn (d",
@@ -923,8 +962,8 @@
       ]
     },
     "sugerencias": {
-      "generado": "2026-12-31T18:56:25.282Z",
-      "videos_analizados": 3,
+      "generado": "2026-12-31T18:56:38.128Z",
+      "videos_analizados": 4,
       "videos_con_problemas": [
         "data/modal_real/shot_01.mp4",
         "data/demo/modal_kf01_anim.mp4",
