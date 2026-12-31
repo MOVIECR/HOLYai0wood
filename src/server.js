@@ -43,6 +43,15 @@ function guardarModalToml(tokenId, tokenSecret) {
   fs.writeFileSync(archivo, contenido, { encoding: 'utf8', mode: 0o600 });
   try { fs.chmodSync(archivo, 0o600); } catch { /* best effort */ }
 }
+function rutaTelegramJson() { return path.join(os.homedir(), '.holyai0wood-telegram.json'); }
+function leerTelegram() {
+  try { return JSON.parse(fs.readFileSync(rutaTelegramJson(), 'utf8')); } catch { return {}; }
+}
+function guardarTelegram(token, chatId) {
+  const archivo = rutaTelegramJson();
+  fs.writeFileSync(archivo, JSON.stringify({ token, chat_id: String(chatId) }), { encoding: 'utf8', mode: 0o600 });
+  try { fs.chmodSync(archivo, 0o600); } catch { /* best effort */ }
+}
 function execFileAsync(cmd, args) {
   return new Promise((resolve) => {
     execFile(cmd, args, { cwd: ROOT, timeout: 30000 }, (error, stdout, stderr) => {
@@ -688,6 +697,27 @@ export function createServer(config = getConfig()) {
           ? 'omitido (entorno de prueba)'
           : await intentarGithubSecrets(tokenId, tokenSecret);
         json(res, 200, { guardadoLocal: true, perfil: MODAL_PERFIL, githubSecrets });
+        return;
+      }
+
+      if (pathname === '/api/telegram/status' && req.method === 'GET') {
+        const t = leerTelegram();
+        json(res, 200, { configurado: Boolean(t.token && t.chat_id), chat_id: t.chat_id || null,
+          fuente: 'servidor local (~/.holyai0wood-telegram.json, fuera del repo)' });
+        return;
+      }
+
+      if (pathname === '/api/telegram/credentials' && req.method === 'POST') {
+        let body = {};
+        try { body = JSON.parse(await readRawBody(req)); } catch { json(res, 400, { error: 'JSON invalido' }); return; }
+        const token = String(body.token || '').trim();
+        const chatId = String(body.chatId || '').trim();
+        if (!/^\d+:[A-Za-z0-9_-]{10,}$/.test(token) || !chatId) {
+          json(res, 400, { error: 'Formato invalido: pega el token NUEVO de BotFather y tu chat_id' });
+          return;
+        }
+        guardarTelegram(token, chatId);
+        json(res, 200, { guardadoLocal: true });
         return;
       }
 

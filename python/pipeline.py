@@ -75,6 +75,11 @@ class ConfiguracionHardware(BaseModel):
     modelo_seleccionado: str = "unsloth/MiniMax-H3-GGUF:Q4_K_M"
     pasos_inferencia: int = 8
     usar_light_vae: bool = True
+    flow_shift: float | None = None
+    scheduler: str | None = None
+    img_cfg: float | None = None
+    txt_cfg: float | None = None
+    sin_tiling_vae: bool = False
 
     @field_validator("perfil")
     @classmethod
@@ -529,6 +534,17 @@ async def render_via_sdcpp(client: httpx.AsyncClient, base_url: str, guion: Guio
     if is_video:
         payload["video_frames"] = frames
         payload["fps"] = 24
+    if getattr(hw, "flow_shift", None) is not None:
+        payload["sample_params"]["flow_shift"] = float(hw.flow_shift)
+    if getattr(hw, "scheduler", None):
+        payload["sample_params"]["scheduler"] = str(hw.scheduler)
+    _guid = payload["sample_params"].setdefault("guidance", {})
+    if getattr(hw, "img_cfg", None) is not None:
+        _guid["img_cfg"] = float(hw.img_cfg)
+    if getattr(hw, "txt_cfg", None) is not None:
+        _guid["txt_cfg"] = float(hw.txt_cfg)
+    if getattr(hw, "sin_tiling_vae", False):
+        payload["vae_tiling_params"] = {"enabled": False}
     if getattr(escena, "imagen", None):
         _ruta_img = Path(escena.imagen)
         if _ruta_img.is_file():

@@ -1,0 +1,92 @@
+{
+  "videos": [
+    {
+      "archivo": "data/modal_real/shot_01.mp4",
+      "duracion_s": 5.88,
+      "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 1344x768, SAR 1:1 DAR 7:4, 24 fps, 24 tbr, 1000k tbn (default)",
+      "frames": [
+        {
+          "luminancia": 76.3,
+          "bordes": 20.21,
+          "ruido_residuo": 4.7,
+          "saturacion": 115.5
+        },
+        {
+          "luminancia": 84.3,
+          "bordes": 18.84,
+          "ruido_residuo": 4.39,
+          "saturacion": 112.1
+        },
+        {
+          "luminancia": 85.4,
+          "bordes": 20.28,
+          "ruido_residuo": 4.68,
+          "saturacion": 112.4
+        }
+      ],
+      "ruido_residuo_medio": 4.59,
+      "movimiento": 11.32,
+      "similitud_keyframe": {
+        "keyframe": "data/keyframes/kf02_carretera_zombis_1344.jpg",
+        "diff_media": 83.8
+      },
+      "keyframe_metricas": {
+        "luminancia": 113.4,
+        "bordes": 15.31,
+        "ruido_residuo": 3.94,
+        "saturacion": 63.5
+      },
+      "problemas": [
+        "no_respeta_keyframe"
+      ],
+      "recomendaciones": [
+        "El primer frame no calca el keyframe: subir img_cfg, acortar el prompt a solo movimiento y verificar que init_image sea exactamente 1344x768."
+      ]
+    },
+    {
+      "archivo": "data/demo/modal_kf01_anim.mp4",
+      "duracion_s": 5.88,
+      "stream": "Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt470bg/bt709/iec61966-2-1, progressive), 1344x768 [SAR 1:1 DAR 7:4], 6190 kb/s, 24 fps, 24 tbr, 12288 tbn (",
+      "frames": [
+        {
+          "luminancia": 76.2,
+          "bordes": 19.2,
+          "ruido_residuo": 4.47,
+          "saturacion": 114.2
+        },
+        {
+          "luminancia": 84.3,
+          "bordes": 18.43,
+          "ruido_residuo": 4.31,
+          "saturacion": 112.1
+        },
+        {
+          "luminancia": 85.3,
+          "bordes": 19.34,
+          "ruido_residuo": 4.48,
+          "saturacion": 112.0
+        }
+      ],
+      "ruido_residuo_medio": 4.42,
+      "movimiento": 11.38,
+      "similitud_keyframe": {
+        "keyframe": "data/keyframes/kf01_soda_rome_1344.jpg",
+        "diff_media": 21.69
+      },
+      "keyframe_metricas": {
+        "luminancia": 71.3,
+        "bordes": 13.19,
+        "ruido_residuo": 3.46,
+        "saturacion": 104.7
+      },
+      "problemas": [
+        "no_respeta_keyframe",
+        "ruido_alto"
+      ],
+      "recomendaciones": [
+        "El primer frame no calca el keyframe: subir img_cfg, acortar el prompt a solo movimiento y verificar que init_image sea exactamente 1344x768.",
+        "Probar flow_shift=1 + img_cfg>=2 (anclar al keyframe) y prompt visual mas corto; si persiste, VAE fp32 y/o cuantizacion Q8 en A100."
+      ]
+    }
+  ]
+}

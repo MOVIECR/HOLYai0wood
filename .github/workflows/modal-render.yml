@@ -126,5 +126,11 @@ jobs:
             exit 0
           fi
           git commit -m "Calibracion real Modal GPU ${{ inputs.gpu }} [skip-kaggle] [skip-calibracion]"
-          git pull --rebase origin "${{ github.ref_name }}" || true
-          git push origin "HEAD:${{ github.ref_name }}"
+          for intento in 1 2 3; do
+            git fetch origin "${{ github.ref_name }}"
+            if git rebase "origin/${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}"; then
+              break
+            fi
+            git rebase --abort || true
+            sleep 5
+          done

@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Cerebro QA de video: analiza cada MP4 que sale de Modal/Kaggle.
+
+Extrae frames al 5%/50%/95% y mide luminancia, energía de bordes (detalle),
+residuo de ruido (frame - versión suavizada: alto = grano pictórico tipo
+pincelada), saturación, movimiento entre frames y similitud del primer
+frame contra su keyframe. Emite veredicto + recomendaciones de corrección
+para la siguiente iteración y escribe data/produccion/qc_video.json.
+
+Uso: python3 scripts/qc_video.py [video.mp4 ...] [--keyframe=ruta]
+Requiere Pillow y un ffmpeg (PATH, FFMPEG_BIN o imageio-ffmpeg). Sin
+dependencias degrada a {error: ...} sin romper el bot.
+"""
+import json
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+try:
+    from PIL import Image, ImageChops, ImageFilter, ImageStat
+except Exception:  # pragma: no cover - el bot sigue sin Pillow
+    print(json.dumps({'error': 'sin_pillow'}))
+    sys.exit(0)
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / 'data' / 'produccion' / 'qc_video.json'
+
+MAPA_KEYFRAME = {
+    'modal_kf01_anim.mp4': 'data/keyframes/kf01_soda_rome_1344.jpg',
+    'shot_01.mp4': 'data/keyframes/kf02_carretera_zombis_1344.jpg',
+}
+
+RECOMENDACIONES = {
+    'ruido_alto': 'Probar flow_shift=1 + img_cfg>=2 (anclar al keyframe) y prompt visual mas corto; si persiste, VAE fp32 y/o cuantizacion Q8 en A100.',
+    'no_respeta_keyframe': 'El primer frame no calca el keyframe: subir img_cfg, acortar el prompt a solo movimiento y verificar que init_image sea exactamente 1344x768.',
+    'detalle_bajo': 'Detalle perdido: bajar resolucion interna a 864x480 de prueba (receta oficial FL2VA) o subir pasos a 28 con euler por defecto (sin scheduler discrete).',
+    'movimiento_bajo': 'Casi estatico: prompt de movimiento mas explicito (push-in + accion secundaria) o mas frames (141).',
+}
+
+
+def buscar_ffmpeg() -> str | None:
+    for cand in [shutil.which('ffmpeg'), '/tmp/pydeps/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2']:
+        if cand and pathlib.Path(cand).exists():
+            return cand
+    ruta = pathlib.Path('/tmp/pydeps/imageio_ffmpeg/binaries')
+    if ruta.exists():
+        found = sorted(ruta.glob('ffmpeg-*'))
+        if found:
+            return str(found[0])
+    try:
+        import imageio_ffmpeg  # type: ignore
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return None
+
+
+def duracion_y_stream(ffmpeg: str, video: pathlib.Path):
+    r = subprocess.run([ffmpeg, '-hide_banner', '-i', str(video)], capture_output=True, text=True)
+    txt = r.stderr or ''
+    m = re.search(r'Duration: (\d+):(\d+):([\d.]+)', txt)
+    dur = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else None
+    stream = re.search(r'Video:.*', txt)
+    return dur, (stream.group(0).strip()[:160] if stream else None)
+
+
+def metricas_frame(ruta: pathlib.Path) -> dict:
+    im = Image.open(ruta).convert('RGB')
+    gris = im.convert('L')
+    suave = gris.filter(ImageFilter.GaussianBlur(1.2))
+    residuo = ImageChops.difference(gris, suave)
+    sat = im.convert('HSV')
+    return {
+        'luminancia': round(ImageStat.Stat(gris).mean[0], 1),
+        'bordes': round(ImageStat.Stat(gris.filter(ImageFilter.FIND_EDGES)).mean[0], 2),
+        'ruido_residuo': round(ImageStat.Stat(residuo).mean[0], 2),
+        'saturacion': round(ImageStat.Stat(sat).mean[1], 1),
+    }
+
+
+def diff_entre(a: pathlib.Path, b: pathlib.Path) -> float:
+    ia = Image.open(a).convert('L').resize((160, 90))
+    ib = Image.open(b).convert('L').resize((160, 90))
+    return round(ImageStat.Stat(ImageChops.difference(ia, ib)).mean[0], 2)
+
+
+def similitud_keyframe(frame: pathlib.Path, keyframe: pathlib.Path) -> float | None:
+    if not keyframe.exists():
+        return None
+    ia = Image.open(frame).convert('L').resize((160, 90))
+    ib = Image.open(keyframe).convert('L').resize((160, 90))
+    return round(ImageStat.Stat(ImageChops.difference(ia, ib)).mean[0], 2)
+
+
+def analizar(ffmpeg: str, video: pathlib.Path, keyframe_nom: str | None, tmp: pathlib.Path) -> dict:
+    dur, stream = duracion_y_stream(ffmpeg, video)
+    fracciones = [0.05, 0.5, 0.95]
+    rutas = []
+    for i, frac in enumerate(fracciones):
+        t = max(0.1, (dur or 5) * frac)
+        out = tmp / f'{video.stem}_{i}.jpg'
+        subprocess.run([ffmpeg, '-y', '-ss', f'{t:.2f}', '-i', str(video), '-frames:v', '1', '-q:v', '3', str(out)],
+                       capture_output=True)
+        rutas.append(out)
+    frames = [metricas_frame(r) for r in rutas]
+    movimiento = round((diff_entre(rutas[0], rutas[1]) + diff_entre(rutas[1], rutas[2])) / 2, 2)
+    kf_rel = keyframe_nom or MAPA_KEYFRAME.get(video.name)
+    sim = similitud_keyframe(rutas[0], ROOT / kf_rel) if kf_rel else None
+    kf_metricas = metricas_frame(ROOT / kf_rel) if kf_rel and (ROOT / kf_rel).exists() else None
+    ruido_medio = round(sum(f['ruido_residuo'] for f in frames) / len(frames), 2)
+    problemas = []
+    if ruido_medio > 14 or (kf_metricas and ruido_medio > max(6.0, kf_metricas['ruido_residuo'] * 2.2)):
+        problemas.append('ruido_alto')
+    if sim is not None and sim > 18:
+        problemas.append('no_respeta_keyframe')
+    bordes_medios = sum(f['bordes'] for f in frames) / len(frames)
+    if bordes_medios < 6 or (kf_metricas and bordes_medios < kf_metricas['bordes'] * 0.6):
+        problemas.append('detalle_bajo')
+    # Textura pictorica: el video tiene MUCHAS mas aristas que la foto y aun
+    # asi no se parece a ella (pincelada de bordes sinteticos, no detalle real).
+    if kf_metricas and bordes_medios > kf_metricas['bordes'] * 1.35 and 'ruido_alto' not in problemas:
+        problemas.append('ruido_alto')
+    if movimiento < 1.5:
+        problemas.append('movimiento_bajo')
+    return {
+        'archivo': str(video.relative_to(ROOT)) if video.is_relative_to(ROOT) else video.name,
+        'duracion_s': round(dur, 2) if dur else None,
+        'stream': stream,
+        'frames': frames,
+        'ruido_residuo_medio': ruido_medio,
+        'movimiento': movimiento,
+        'similitud_keyframe': {'keyframe': kf_rel, 'diff_media': sim},
+        'keyframe_metricas': kf_metricas,
+        'problemas': problemas,
+        'recomendaciones': [RECOMENDACIONES[p] for p in problemas],
+    }
+
+
+def main() -> None:
+    ffmpeg = buscar_ffmpeg()
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    kf_arg = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--keyframe=')), None)
+    if not ffmpeg:
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        OUT.write_text(json.dumps({'error': 'sin_ffmpeg', 'videos': []}, ensure_ascii=False, indent=2) + '\n')
+        print('QC video: sin ffmpeg, omitido')
+        return
+    if args:
+        videos = [pathlib.Path(a) for a in args]
+    else:
+        videos = []
+        for patron in ['data/modal_real/*.mp4', 'data/demo/modal_kf01_anim.mp4']:
+            videos.extend(sorted(ROOT.glob(patron)))
+    with tempfile.TemporaryDirectory() as td:
+        tmp = pathlib.Path(td)
+        resultados = [analizar(ffmpeg, v, kf_arg, tmp) for v in videos if v.exists()]
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps({'videos': resultados}, ensure_ascii=False, indent=2) + '\n')
+    for r in resultados:
+        print(f"{r['archivo']}: ruido={r['ruido_residuo_medio']} mov={r['movimiento']} sim={r['similitud_keyframe']['diff_media']} problemas={r['problemas'] or 'ninguno'}")
+
+
+if __name__ == '__main__':
+    main()

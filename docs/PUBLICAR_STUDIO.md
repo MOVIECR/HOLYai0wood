@@ -49,6 +49,10 @@ npx vercel --prod dist-sitio
 4. El paso «Avisar por Telegram» del bot de producción enviará el parte con
    foto del keyframe de la dueña; sin credenciales el script no hace nada y
    no rompe el workflow (`scripts/telegram_notificar.mjs`).
+   Alternativa sin GitHub: pega el token **nuevo** en el panel «Telegram del
+   cerebro» del Studio (se guarda solo en el servidor, modo 600).
+   **Si un token apareció en un chat o captura, rótalo con `/revoke` en
+   BotFather antes de usarlo: ese token ya está quemado.**
 
 ## Presupuesto (cuentas claras)
 

@@ -193,6 +193,16 @@ Seguimos aquí.</textarea>
             <div id="m-out" class="research-summary">El token se guarda solo en este servidor (~/.modal.toml, permisos 600), nunca en el repo, nunca en los logs. Al guardar intenta además crear los Secrets de GitHub automáticamente.</div>
           </details>
           <details class="research-out">
+            <summary>Telegram del cerebro · bot @HolyaiwoodAiestudio_bot</summary>
+            <div class="brain-actions" style="flex-wrap:wrap;gap:6px">
+              <input id="tg-token" type="password" autocomplete="off" placeholder="Token NUEVO de BotFather (nunca en chats)" style="flex:1;min-width:220px">
+              <input id="tg-chat" type="text" autocomplete="off" placeholder="chat_id (tu numero/id)" style="flex:1;min-width:170px">
+              <button id="tg-save" class="btn btn-primary btn-sm" type="button">Guardar Telegram</button>
+              <button id="tg-status-btn" class="btn btn-ghost btn-sm" type="button">Estado</button>
+            </div>
+            <div id="tg-out" class="research-summary">El token vive solo en este servidor (~/.holyai0wood-telegram.json, 600), nunca en el repo ni en logs. Si lo compartiste en un chat, rótalo con /revoke en BotFather antes de pegarlo aquí.</div>
+          </details>
+          <details class="research-out">
             <summary>Herramienta Kaggle API · push T4×2 y recepción de telemetría</summary>
             <div class="brain-actions" style="flex-wrap:wrap;gap:6px">
               <input id="k-user" type="text" placeholder="tu_usuario_de_kaggle" style="flex:1;min-width:170px">

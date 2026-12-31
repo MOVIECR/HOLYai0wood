@@ -277,6 +277,15 @@ def renderizar_en_volumen(vol: Path, guion: dict, gpu_nombre: str, max_usd: floa
             _sched = (guion.get("configuracion_hardware") or {}).get("scheduler")
             if _sched:
                 payload["sample_params"]["scheduler"] = str(_sched)
+            _guid = payload["sample_params"].setdefault("guidance", {})
+            _imgcfg = (guion.get("configuracion_hardware") or {}).get("img_cfg")
+            if _imgcfg is not None:
+                _guid["img_cfg"] = float(_imgcfg)
+            _txtcfg = (guion.get("configuracion_hardware") or {}).get("txt_cfg")
+            if _txtcfg is not None:
+                _guid["txt_cfg"] = float(_txtcfg)
+            if (guion.get("configuracion_hardware") or {}).get("sin_tiling_vae"):
+                payload["vae_tiling_params"] = {"enabled": False}
             if escena.get("imagen_b64"):
                 payload["init_image"] = escena["imagen_b64"]
             t0 = time.perf_counter()

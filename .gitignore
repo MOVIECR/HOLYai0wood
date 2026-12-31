@@ -51,3 +51,4 @@ __pycache__/
 !data/produccion/cola.json
 !data/produccion/estado.json
 dist-sitio/
+!data/produccion/qc_video.json

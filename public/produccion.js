@@ -110,9 +110,13 @@ function render(data) {
     const qcTxt = qc.length
       ? `QC de nitidez (proxy): mayor ${esc(qc[0].archivo)} (${qc[0].bordes}) · menor ${esc(qc[qc.length - 1].archivo)} (${qc[qc.length - 1].bordes})`
       : 'QC pendiente: corre scripts/qc_keyframes.py';
+    const vv = [...(d.qcVideo?.videos || [])];
+    const videoTxt = vv.length
+      ? vv.map((v) => `🎬 ${esc(v.archivo)}: ruido ${v.ruido_residuo_medio}, movimiento ${v.movimiento}, similitud keyframe ${v.similitud_keyframe?.diff_media ?? '—'} → ${v.problemas?.length ? v.problemas.join(', ') : 'sin problemas detectados'}`).join('<br>')
+      : '🎬 QC de video: sin MP4 analizados aún (scripts/qc_video.py).';
     directorEl.innerHTML = `<strong>🧠 Cerebro Director — consistencia, hiperrealismo y anti-filtro:</strong>
       <ul style="margin:6px 0 0 18px">${(d.personajes || []).map((pj) => `<li><strong>${esc(pj.nombre)}</strong> → canónico ${esc((pj.canonico || '').split('/').pop())}</li>`).join('')}</ul>
-      ${esc(qcTxt)}<br><span style="opacity:.8">${esc((d.reglas || []).join(' '))}</span>`;
+      ${esc(qcTxt)}<br>${videoTxt}<br><span style="opacity:.8">${esc((d.reglas || []).join(' '))}</span>`;
   }
 
   const bot = $('prod-bot');
@@ -138,5 +142,34 @@ async function refrescarProduccion() {
   }
 }
 
+async function estadoTelegram() {
+  const out = $('tg-out');
+  try {
+    const r = await fetch('/api/telegram/status');
+    const d = await r.json();
+    if (out) out.textContent = d.configurado
+      ? `Telegram configurado en este servidor (chat ${d.chat_id}). El token nunca sale del servidor.`
+      : 'Telegram sin configurar: pega el token NUEVO de BotFather y tu chat_id. Si el anterior apareció en un chat, rótalo con /revoke primero.';
+  } catch { /* sin servidor local */ }
+}
+const tgSaveBtn = $('tg-save');
+if (tgSaveBtn) {
+  tgSaveBtn.addEventListener('click', async () => {
+    const out = $('tg-out');
+    const token = $('tg-token')?.value || '';
+    const chatId = $('tg-chat')?.value || '';
+    try {
+      const r = await fetch('/api/telegram/credentials', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, chatId }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (out) out.textContent = r.ok ? 'Telegram guardado solo en este servidor (600).' : `No guardado: ${d.error || 'error'}`;
+      const campo = $('tg-token'); if (campo) campo.value = '';
+    } catch (err) { if (out) out.textContent = `No guardado: ${err.message}`; }
+  });
+  $('tg-status-btn')?.addEventListener('click', estadoTelegram);
+  estadoTelegram();
+}
 refrescarProduccion();
 setInterval(refrescarProduccion, 20000);

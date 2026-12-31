@@ -6,10 +6,18 @@
 // el workflow del bot siga sin enterarse.
 // Uso: node scripts/telegram_notificar.mjs [--texto="..."] [--foto=ruta.jpg] [--video=ruta.mp4]
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
-const token = process.env.TELEGRAM_BOT_TOKEN || '';
-const chatId = process.env.TELEGRAM_CHAT_ID || '';
+let token = process.env.TELEGRAM_BOT_TOKEN || '';
+let chatId = process.env.TELEGRAM_CHAT_ID || '';
+if (!token) {
+  try {
+    const local = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.holyai0wood-telegram.json'), 'utf8'));
+    token = local.token || '';
+    chatId = chatId || local.chat_id || '';
+  } catch { /* sin credenciales locales */ }
+}
 if (!token || !chatId) {
   console.log(JSON.stringify({ ok: false, motivo: 'sin_credenciales_telegram' }));
   process.exit(0);

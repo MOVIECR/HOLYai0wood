@@ -1,0 +1,54 @@
+name: HOLYai0wood · Rescate de artefacto (MP4 Modal a la rama)
+
+# Cuando el paso de guardado del workflow Modal falla a pesar de que el
+# render salió bien, este rescate descarga el artefacto `modal-real` del run
+# indicado y commitea el MP4 en data/modal_real para poder analizarlo (QC).
+# Se dispara manual con el run_id del render.
+
+on:
+  push:
+    branches: [arena/d26a3883-holyai0wood]
+    paths: [.github/workflows/rescate-artifacto.yml]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Run de Modal cuyo artefacto modal-real rescatar'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  rescatar:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout de la rama
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Descargar artefacto del run
+        uses: actions/download-artifact@v4
+        with:
+          name: modal-real
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: rescate
+
+      - name: Copiar MP4 a data/modal_real y commitear
+        run: |
+          set -euo pipefail
+          mkdir -p data/modal_real
+          MP4=$(find rescate -name '*.mp4' | head -1)
+          test -n "$MP4"
+          cp "$MP4" data/modal_real/shot_01.mp4
+          git config user.name "holyai0wood-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/modal_real/shot_01.mp4
+          git commit -m "Rescate MP4 Modal run ${{ inputs.run_id }} [skip-kaggle] [skip-calibracion]"
+          git pull --rebase origin "${{ github.ref_name }}" || git pull --ff-only origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"

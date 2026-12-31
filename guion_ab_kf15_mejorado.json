@@ -1,0 +1,40 @@
+{
+  "proyecto_id": "ab_kf15_mejorado_modal",
+  "telemetria_cerebro": {
+    "estado_sistema": "optimo",
+    "herramientas_descubiertas": [
+      "guionista_local:0.0"
+    ],
+    "presupuesto_usado_usd": 0.0
+  },
+  "configuracion_hardware": {
+    "perfil": "kaggle_t4",
+    "modelo_seleccionado": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
+    "pasos_inferencia": 28,
+    "usar_light_vae": true,
+    "ancho": 1344,
+    "alto": 768,
+    "semilla": 42,
+    "flow_shift": 1,
+    "img_cfg": 2.0,
+    "txt_cfg": 1.0,
+    "sin_tiling_vae": true
+  },
+  "escenas": [
+    {
+      "plano_id": 1,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Slow push-in on his face. Rain droplets run down his skin. Red neon flickers in his eyes. Blurred figures shuffle behind the foggy glass.",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "La muerte camina en circulos. Nosotros hacemos presa. Pero esta soda no se cierra.",
+        "tono": "seco_filosofico"
+      },
+      "estado_markov": {
+        "iluminacion": "neon_rojo_y_vapor",
+        "continuidad_sujeto": "rome"
+      },
+      "imagen": "data/keyframes/kf15_retrato_hiperreal_1344.jpg"
+    }
+  ]
+}
