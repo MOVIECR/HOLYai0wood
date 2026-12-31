@@ -51,4 +51,5 @@ jobs:
           git add data/modal_real/shot_01.mp4
           git commit -m "Rescate MP4 Modal run ${{ inputs.run_id }} [skip-kaggle] [skip-calibracion]"
           git pull --rebase origin "${{ github.ref_name }}" || git pull --ff-only origin "${{ github.ref_name }}"
+          git pull --rebase origin "${{ github.ref_name }}" || true
           git push origin "HEAD:${{ github.ref_name }}"
