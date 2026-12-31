@@ -1,10 +1,32 @@
 {
-  "generado_en": "2026-12-31T18:21:33.590Z",
+  "generado_en": "2026-12-31T18:40:20.133Z",
   "rama": "arena/d26a3883-holyai0wood",
   "obra": "Pura vida, maldita muerte",
   "lema": "Cine con corazón, escrito por humanos: Romero × Tarantino × Coppola × Kubrick. Gore a todo color, sin blanco y negro.",
   "runs": {
     "modal": [
+      {
+        "tipo": "modal",
+        "titulo": "Modal A100-80GB",
+        "detalle": "i2v FL2VA · 1344×768 · 141 frames · 28 pasos",
+        "run_id": 53016188159,
+        "estado": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53016188159",
+        "creado_en": "2026-12-31T18:22:06Z",
+        "actualizado_en": "2026-12-31T18:22:58Z",
+        "transcurrido_min": 18.2,
+        "ventana_total_min": [
+          18,
+          40
+        ],
+        "eta_restante_min": [
+          0,
+          0
+        ],
+        "progreso_pct": null,
+        "costo_estimado_usd": 0.8157
+      },
       {
         "tipo": "modal",
         "titulo": "Modal A100-80GB",
@@ -15,7 +37,7 @@
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53015020829",
         "creado_en": "2026-12-31T18:14:05Z",
         "actualizado_en": "2026-12-31T18:19:04Z",
-        "transcurrido_min": 7.5,
+        "transcurrido_min": 26.3,
         "ventana_total_min": [
           18,
           40
@@ -25,29 +47,7 @@
           0
         ],
         "progreso_pct": null,
-        "costo_estimado_usd": 0.3362
-      },
-      {
-        "tipo": "modal",
-        "titulo": "Modal A100-80GB",
-        "detalle": "i2v FL2VA · 1344×768 · 141 frames · 28 pasos",
-        "run_id": 53014793649,
-        "estado": "completed",
-        "conclusion": "skipped",
-        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53014793649",
-        "creado_en": "2026-12-31T18:12:29Z",
-        "actualizado_en": "2026-12-31T18:12:31Z",
-        "transcurrido_min": 9.1,
-        "ventana_total_min": [
-          18,
-          40
-        ],
-        "eta_restante_min": [
-          0,
-          0
-        ],
-        "progreso_pct": null,
-        "costo_estimado_usd": 0.4079
+        "costo_estimado_usd": 1.1788
       }
     ],
     "kaggle": [
@@ -55,20 +55,20 @@
         "tipo": "kaggle",
         "titulo": "Kaggle T4×2",
         "detalle": "i2v FL2VA · 768×448 · 56 frames · 28 pasos",
-        "run_id": 53015669998,
+        "run_id": 53016175587,
         "estado": "pending",
         "conclusion": null,
-        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53015669998",
-        "creado_en": "2026-12-31T18:18:29Z",
-        "actualizado_en": "2026-12-31T18:18:30Z",
-        "transcurrido_min": 3.1,
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53016175587",
+        "creado_en": "2026-12-31T18:22:01Z",
+        "actualizado_en": "2026-12-31T18:22:02Z",
+        "transcurrido_min": 18.3,
         "ventana_total_min": [
           45,
           150
         ],
         "eta_restante_min": [
-          42,
-          147
+          27,
+          132
         ],
         "progreso_pct": null,
         "costo_estimado_usd": 0
@@ -77,13 +77,13 @@
         "tipo": "kaggle",
         "titulo": "Kaggle T4×2",
         "detalle": "i2v FL2VA · 768×448 · 56 frames · 28 pasos",
-        "run_id": 53014995898,
+        "run_id": 53015669998,
         "estado": "completed",
         "conclusion": "cancelled",
-        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53014995898",
-        "creado_en": "2026-12-31T18:13:54Z",
-        "actualizado_en": "2026-12-31T18:18:30Z",
-        "transcurrido_min": 7.7,
+        "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53015669998",
+        "creado_en": "2026-12-31T18:18:29Z",
+        "actualizado_en": "2026-12-31T18:22:02Z",
+        "transcurrido_min": 21.9,
         "ventana_total_min": [
           45,
           150
@@ -253,6 +253,13 @@
     ]
   },
   "guiones": [
+    {
+      "archivo": "guion_ab2_kf15_fase2.json",
+      "proyecto_id": "guion_ab2_kf15_fase2",
+      "escenas": 1,
+      "pasos": 35,
+      "imagen": "data/keyframes/kf15_retrato_hiperreal_864.jpg"
+    },
     {
       "archivo": "guion_ab_kf15_mejorado.json",
       "proyecto_id": "ab_kf15_mejorado_modal",
@@ -916,7 +923,7 @@
       ]
     },
     "sugerencias": {
-      "generado": "2026-12-31T18:21:32.067Z",
+      "generado": "2026-12-31T18:40:18.533Z",
       "videos_analizados": 3,
       "videos_con_problemas": [
         "data/modal_real/shot_01.mp4",
@@ -925,11 +932,11 @@
       ],
       "sugerencias": [
         {
-          "titulo": "Fase 2: VAE fp32 + FL2VA completo en Modal A100",
+          "titulo": "Fase 2: FL2VA pruned Q8_0 (maximo del repo) + img_cfg=3 en Modal A100",
           "video": "data/demo/ab_kf15_mejorado.mp4",
           "cambios": [
             "vae_fp32=true en el guion (decode sin textura fp16)",
-            "Difusión FL2VA full Q4_K_M (no t2va, no pruned) en el Volumen",
+            "Difusión FL2VA pruned Q8_0 en el Volumen (verificado: el repo unsloth no publica FL2VA full; 404 en run 53016188159)",
             "Mantener 864x480 + flow_shift=1 + img_cfg=2 + 28 pasos",
             "Guion listo: guion_ab2_kf15_fase2.json"
           ]

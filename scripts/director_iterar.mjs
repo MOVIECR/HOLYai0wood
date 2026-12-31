@@ -30,11 +30,11 @@ if (ab && !(ab.problemas || []).length) {
   });
 } else if (ab && ab.problemas.includes('ruido_alto')) {
   sugerencias.push({
-    titulo: 'Fase 2: VAE fp32 + FL2VA completo en Modal A100',
+    titulo: 'Fase 2: FL2VA pruned Q8_0 (maximo del repo) + img_cfg=3 en Modal A100',
     video: ab.archivo,
     cambios: [
       'vae_fp32=true en el guion (decode sin textura fp16)',
-      'Difusión FL2VA full Q4_K_M (no t2va, no pruned) en el Volumen',
+      'Difusión FL2VA pruned Q8_0 en el Volumen (verificado: el repo unsloth no publica FL2VA full; 404 en run 53016188159)',
       'Mantener 864x480 + flow_shift=1 + img_cfg=2 + 28 pasos',
       'Guion listo: guion_ab2_kf15_fase2.json',
     ],

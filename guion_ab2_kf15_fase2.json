@@ -19,7 +19,7 @@
     "img_cfg": 3.0,
     "txt_cfg": 1.0,
     "sin_tiling_vae": true,
-    "modelo_forzado": "minimax_h3_fl2va-Q4_K_M.gguf",
+    "modelo_forzado": "minimax_h3_fl2va_pruned-Q8_0.gguf",
     "vae_fp32": true
   },
   "escenas": [

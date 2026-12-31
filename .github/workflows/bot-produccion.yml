@@ -74,6 +74,12 @@ jobs:
       - name: Director itera (siguiente experimento segun QC)
         run: node scripts/director_iterar.mjs
 
+      - name: Cerebro Gemini (diagnostico QC, si hay API key en Secrets)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/cerebro_gemini.mjs
+
       - name: Cerebro Telegram (comandos acumulados del dueño)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -103,7 +109,7 @@ jobs:
           set -euo pipefail
           git config user.name "holyai0wood-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/produccion/estado.json data/produccion/cola.json data/produccion/qc_video.json data/produccion/sugerencias.json data/produccion/telegram_offset.json || true
+          git add data/produccion/estado.json data/produccion/cola.json data/produccion/qc_video.json data/produccion/sugerencias.json data/produccion/cerebro_gemini.json data/produccion/telegram_offset.json || true
           if git diff --cached --quiet; then
             echo "sin cambios que commitear"
             exit 0
