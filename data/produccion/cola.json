@@ -20,8 +20,10 @@
       "titulo": "Rome en primer plano hiperreal",
       "guion": "guion_kf15_kaggle.json",
       "imagen": "data/keyframes/kf15_retrato_hiperreal_768.jpg",
-      "estado": "pendiente",
-      "nota": "56 frames a 768p, 28 pasos, i2v FL2VA piso 2"
+      "estado": "despachado",
+      "nota": "56 frames a 768p, 28 pasos, i2v FL2VA piso 2",
+      "despachado_at": "2027-01-01T17:55:42.822Z",
+      "nota_despacho": "Despachado por el bot de produccion (slot Kaggle libre)."
     },
     {
       "orden": 3,

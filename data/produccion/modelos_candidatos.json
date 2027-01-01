@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T17:20:57.090Z",
+  "generado": "2027-01-01T17:57:02.742Z",
   "ok": true,
   "evaluados": [
     {
@@ -48,7 +48,7 @@
       "descargas": 2876,
       "likes": 0,
       "actualizado": "2027-01-01T07:06:19.000Z",
-      "score": 0.871
+      "score": 0.87
     },
     {
       "id": "ibyteohdear/Sulphur-3-twin-turbo_VBVR_FUSED",
@@ -83,20 +83,20 @@
       "score": 0.865
     },
     {
-      "id": "MATLOWAI/MiniMax-H3-Variable-Clock",
-      "pipeline": "text-to-video",
-      "descargas": 2052,
-      "likes": 12,
-      "actualizado": "2026-12-31T23:35:24.000Z",
-      "score": 0.862
-    },
-    {
       "id": "ibyteohdear/Sulphur-3-quad-turbo_216-S-16-raw",
       "pipeline": "image-to-video",
       "descargas": 1917,
       "likes": 0,
       "actualizado": "2027-01-01T07:06:28.000Z",
       "score": 0.862
+    },
+    {
+      "id": "MATLOWAI/MiniMax-H3-Variable-Clock",
+      "pipeline": "text-to-video",
+      "descargas": 2052,
+      "likes": 12,
+      "actualizado": "2026-12-31T23:35:24.000Z",
+      "score": 0.861
     },
     {
       "id": "PotatoForge/minimax-h3-mini-turbo-loras",
@@ -176,7 +176,7 @@
       "descargas": 0,
       "likes": 9,
       "actualizado": "2027-01-01T06:54:15.000Z",
-      "score": 0.698
+      "score": 0.697
     },
     {
       "id": "AmaLS367/MiniMax-H3-Text-Encoder-AmaFloat",
@@ -184,7 +184,7 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T06:54:02.000Z",
-      "score": 0.698
+      "score": 0.697
     },
     {
       "id": "farmu/FrameCast-MiniMax-H3-Character-Swap-LoRA",
@@ -192,7 +192,7 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2026-12-31T22:04:52.000Z",
-      "score": 0.696
+      "score": 0.695
     },
     {
       "id": "QuantStack/Wan2.2-TI2V-5B-GGUF",
