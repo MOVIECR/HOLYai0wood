@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-31T19:42:48.207Z",
+  "generado": "2027-01-01T15:47:44.612Z",
   "thompson": {
     "metodo": "Thompson Sampling Beta(α,β); limpio α++, fallo β++; se elige max muestra",
     "brazos": {
@@ -40,7 +40,7 @@
     "siguiente": {
       "brazo": "flow_shift_1",
       "descripcion": "flow_shift=1",
-      "muestra": 0.8916
+      "muestra": 0.9939
     },
     "ranking_top3": [
       {
@@ -49,7 +49,7 @@
         "alpha": 3,
         "beta": 1,
         "esperado": 0.75,
-        "muestra": 0.8916
+        "muestra": 0.9939
       },
       {
         "brazo": "q8_pruned",
@@ -57,15 +57,15 @@
         "alpha": 3,
         "beta": 1,
         "esperado": 0.75,
-        "muestra": 0.8686
+        "muestra": 0.894
       },
       {
-        "brazo": "res_864",
-        "descripcion": "864x480 (receta oficial FL2VA, menos textura sintética)",
+        "brazo": "pasos_35",
+        "descripcion": "35 pasos euler (menos morphing y flicker)",
         "alpha": 3,
         "beta": 1,
         "esperado": 0.75,
-        "muestra": 0.7698
+        "muestra": 0.8564
       }
     ]
   },
@@ -106,7 +106,7 @@
       "video": "flow_shift_1",
       "cambios": [
         "flow_shift=1",
-        "Top3: flow_shift_1 (μ=0.75, muestra=0.8916) · q8_pruned (μ=0.75, muestra=0.8686) · res_864 (μ=0.75, muestra=0.7698)"
+        "Top3: flow_shift_1 (μ=0.75, muestra=0.9939) · q8_pruned (μ=0.75, muestra=0.894) · pasos_35 (μ=0.75, muestra=0.8564)"
       ]
     }
   ]

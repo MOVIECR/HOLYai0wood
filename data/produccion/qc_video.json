@@ -29,11 +29,11 @@
       "parpadeo_relativo": 0.0462,
       "color_divergencia": 0.037,
       "flujo_optico": {
-        "magnitud_media": 0.574,
-        "magnitud_std": 1.037,
-        "salto_max_relativo": 0.627,
+        "magnitud_media": 0.559,
+        "magnitud_std": 1.067,
+        "salto_max_relativo": 0.514,
         "pares": 9,
-        "metodo": "bloques_sad_pillow"
+        "metodo": "farneback_opencv"
       },
       "identidad_facial": {
         "ok": false,
@@ -87,11 +87,11 @@
       "parpadeo_relativo": 0.0555,
       "color_divergencia": 0.0351,
       "flujo_optico": {
-        "magnitud_media": 0.179,
-        "magnitud_std": 0.547,
-        "salto_max_relativo": 0.373,
+        "magnitud_media": 0.263,
+        "magnitud_std": 0.372,
+        "salto_max_relativo": 0.313,
         "pares": 9,
-        "metodo": "bloques_sad_pillow"
+        "metodo": "farneback_opencv"
       },
       "identidad_facial": {
         "ok": false,
@@ -145,11 +145,11 @@
       "parpadeo_relativo": 0.0033,
       "color_divergencia": 0.0021,
       "flujo_optico": {
-        "magnitud_media": 0.593,
-        "magnitud_std": 0.989,
-        "salto_max_relativo": 0.542,
+        "magnitud_media": 1.236,
+        "magnitud_std": 2.001,
+        "salto_max_relativo": 0.592,
         "pares": 9,
-        "metodo": "bloques_sad_pillow"
+        "metodo": "farneback_opencv"
       },
       "identidad_facial": {
         "ok": false,
@@ -197,11 +197,11 @@
       "parpadeo_relativo": 0.0221,
       "color_divergencia": 0.0399,
       "flujo_optico": {
-        "magnitud_media": 0.144,
-        "magnitud_std": 0.504,
-        "salto_max_relativo": 0.294,
+        "magnitud_media": 0.426,
+        "magnitud_std": 0.543,
+        "salto_max_relativo": 0.221,
         "pares": 9,
-        "metodo": "bloques_sad_pillow"
+        "metodo": "farneback_opencv"
       },
       "identidad_facial": {
         "ok": false,
@@ -253,11 +253,11 @@
       "parpadeo_relativo": 0.0158,
       "color_divergencia": 0.0013,
       "flujo_optico": {
-        "magnitud_media": 0.804,
-        "magnitud_std": 1.207,
-        "salto_max_relativo": 0.67,
+        "magnitud_media": 2.074,
+        "magnitud_std": 3.091,
+        "salto_max_relativo": 0.734,
         "pares": 9,
-        "metodo": "bloques_sad_pillow"
+        "metodo": "farneback_opencv"
       },
       "identidad_facial": {
         "ok": false,

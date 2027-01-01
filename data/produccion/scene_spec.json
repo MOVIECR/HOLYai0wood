@@ -1,12 +1,12 @@
 {
-  "generado": "2026-12-31T19:42:39.603Z",
-  "idea": "idea_2026-12-31",
+  "generado": "2027-01-01T15:49:23.341Z",
+  "idea": "idea_2027-01-01",
   "escenas": [
     {
-      "id": "idea_2026-12-31_plano1",
+      "id": "idea_2027-01-01_plano1",
       "plano": 1,
       "beat": "APERTURA",
-      "prompt_en": "Cinematic film still, primer plano extremo → medio · lente 85mm f/f/1.8 · ventana lateral amanecer 3200K, relleno cálido bajo. Scene: Amanecer en el mercado central entre toldos. Rome entra como quien ya perdió todo menos el respeto por el ritual.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
+      "prompt_en": "Cinematic film still, primer plano extremo → medio · lente 85mm f/f/1.8 · ventana lateral amanecer 3200K, relleno cálido bajo. Scene: Amanecer en la feria del agricultor al amanecer. Rome entra como quien ya perdió todo menos el respeto por el ritual.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
       "negativo": "cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text",
       "foto": {
         "clave": "intimo_dos",
@@ -64,10 +64,10 @@
           "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
         }
       },
-      "spec_hash": "d159d7a173d5b878cfee62cf63dd6e1f58267ad1dca6db6e9b40aa046197283f"
+      "spec_hash": "31548075d7dfa39b275baf74ccecd555cfb3ff34a468ffa7d163eb6edb8e26b7"
     },
     {
-      "id": "idea_2026-12-31_plano2",
+      "id": "idea_2027-01-01_plano2",
       "plano": 2,
       "beat": "MUNDO",
       "prompt_en": "Cinematic film still, plano medio cerrado · lente 50mm f/f/2.0 · luz de puerta + tungsteno interior, contraste dorado. Scene: Doña María gobierna el mostrador: café, pinto y reglas que nadie cuestiona… todavía.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
@@ -128,13 +128,13 @@
           "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
         }
       },
-      "spec_hash": "eabbdd3ca98a52a293cac74f90b635a5292305d9296304110fa4df08e9a97610"
+      "spec_hash": "c40f3926410e350881b68dd89729894421295da635550713b46f0f348cdb1667"
     },
     {
-      "id": "idea_2026-12-31_plano3",
+      "id": "idea_2027-01-01_plano3",
       "plano": 3,
       "beat": "AMENAZA",
-      "prompt_en": "Cinematic film still, plano general con siluetas · lente 35mm f/f/2.8 · amanecer frío tras niebla, siluetas rim. Scene: Afuera, el hambre que se hereda como deuda. La niebla trae el sonido antes que las siluetas.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
+      "prompt_en": "Cinematic film still, plano general con siluetas · lente 35mm f/f/2.8 · amanecer frío tras niebla, siluetas rim. Scene: Afuera, el silencio que llega antes que el ataque. La niebla trae el sonido antes que las siluetas.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
       "negativo": "cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text",
       "foto": {
         "clave": "carretera_niebla",
@@ -192,13 +192,13 @@
           "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
         }
       },
-      "spec_hash": "67357a4e093c17693688497599dc2a30e42e74670c9eeb7f1d93b12d7ce30c13"
+      "spec_hash": "208862bada9e92a779d38e7a9b71e1435c0a36099b23b1a14e30ac87bbc77218"
     },
     {
-      "id": "idea_2026-12-31_plano4",
+      "id": "idea_2027-01-01_plano4",
       "plano": 4,
       "beat": "PRUEBA",
-      "prompt_en": "Cinematic film still, plano medio a cuerpo entero · lente 28mm f/f/3.2 · exteriores alto contraste, relleno negativo. Scene: Rome carga un machete con el filo gastado y decide quedarse a defender un desayuno y una promesa.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
+      "prompt_en": "Cinematic film still, primer plano extremo → medio · lente 85mm f/f/1.8 · ventana lateral amanecer 3200K, relleno cálido bajo. Scene: Rome carga una foto familiar que nadie recuerda y decide quedarse a defender un desayuno y una promesa.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
       "negativo": "cartoon, CGI game look, deformed hands, extra fingers, blurry, watermark, text",
       "foto": {
         "clave": "intimo_dos",
@@ -216,7 +216,7 @@
           "#dddddd"
         ]
       },
-      "camara": "seguimiento estabilizado, whip-pan solo al golpe",
+      "camara": "empuje lento 5% en 2.3s, sin pan",
       "audio": {
         "voz": {
           "voz": "masculina grave, seca, centroamericana",
@@ -256,10 +256,10 @@
           "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
         }
       },
-      "spec_hash": "c23a48f938340e8028ba4407cb83bbac5c3284671281b2b921bfb9277b7e83a7"
+      "spec_hash": "4bba7638d6bebbc34beff03af217c8f84c9556329d52dc052566ee38cfe9c84b"
     },
     {
-      "id": "idea_2026-12-31_plano5",
+      "id": "idea_2027-01-01_plano5",
       "plano": 5,
       "beat": "GIRO OSCURO",
       "prompt_en": "Cinematic film still, plano medio cerrado · lente 50mm f/f/2.0 · luz de puerta + tungsteno interior, contraste dorado. Scene: La enseñanza se cobra su precio: El que no corre, se queda en la soda; el que corre sin mirar, tampoco vuelve.. Photorealistic, shallow depth of field, Costa Rica dawn light.",
@@ -320,8 +320,8 @@
           "pasada2_plantilla": "loudnorm=I=-16:TP=-1.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true"
         }
       },
-      "spec_hash": "aa9c90bb43c2ede614065b41718c3c18d825d30e409105fe870c98bba37c3fdc"
+      "spec_hash": "7248685467925481392dde0f40d8dbdc98c1e5a8da09a299227384b272499f5b"
     }
   ],
-  "hash_contrato": "a540045b563cf508d0089747e7f0aa1f3fcb069e2349d94cfc978cc7ae2d60b4"
+  "hash_contrato": "fee993f0cb4ca51c923bfec97ca41fb27fdf9a3d2fdabeb1f773b2a880b5736d"
 }

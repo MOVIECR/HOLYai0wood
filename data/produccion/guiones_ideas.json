@@ -107,5 +107,114 @@
       ]
     },
     "enseñanza": "El que no corre, se queda en la soda; el que corre sin mirar, tampoco vuelve."
+  },
+  {
+    "id": "idea_2027-01-01",
+    "generado": "2027-01-01T15:49:22.853Z",
+    "tendencia_apoyada": "minimax_h3",
+    "titulo_interno": "PURA VIDA, MALDITA MUERTE — LA FERIA DEL AGRICULTOR AL AMANECER",
+    "beats": [
+      {
+        "beat": "APERTURA",
+        "texto": "Amanecer en la feria del agricultor al amanecer. Rome entra como quien ya perdió todo menos el respeto por el ritual."
+      },
+      {
+        "beat": "MUNDO",
+        "texto": "Doña María gobierna el mostrador: café, pinto y reglas que nadie cuestiona… todavía.",
+        "ancla": "la soda familiar"
+      },
+      {
+        "beat": "AMENAZA",
+        "texto": "Afuera, el silencio que llega antes que el ataque. La niebla trae el sonido antes que las siluetas."
+      },
+      {
+        "beat": "PRUEBA",
+        "texto": "Rome carga una foto familiar que nadie recuerda y decide quedarse a defender un desayuno y una promesa.",
+        "ancla": "el bus interurbano"
+      },
+      {
+        "beat": "GIRO OSCURO",
+        "texto": "La enseñanza se cobra su precio: El que no corre, se queda en la soda; el que corre sin mirar, tampoco vuelve."
+      },
+      {
+        "beat": "CLÍMAX",
+        "texto": "La horda se alimenta a lo lejos; adentro, dos vivos eligen seguir siendo gente."
+      },
+      {
+        "beat": "PREGUNTA FINAL",
+        "texto": "¿Qué queda de un pueblo cuando el único lugar seguro es una soda?"
+      }
+    ],
+    "bocetos": [
+      {
+        "plano": 1,
+        "beat": "APERTURA",
+        "dibujo": "primer plano extremo → medio · lente 85mm f/f/1.8 · ventana lateral amanecer 3200K, relleno cálido bajo",
+        "camara": "empuje lento 5% en 2.3s, sin pan",
+        "sonido": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz filosófico y contenido"
+      },
+      {
+        "plano": 2,
+        "beat": "MUNDO",
+        "dibujo": "plano medio cerrado · lente 50mm f/f/2.0 · luz de puerta + tungsteno interior, contraste dorado",
+        "camara": "estático con micro-drift de 2px",
+        "sonido": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz autoridad con humor negro"
+      },
+      {
+        "plano": 3,
+        "beat": "AMENAZA",
+        "dibujo": "plano general con siluetas · lente 35mm f/f/2.8 · amanecer frío tras niebla, siluetas rim",
+        "camara": "travelling lento hacia el peligro",
+        "sonido": "niebla sin viento, motor apagado, grava bajo botas, aves que callan · voz filosófico y contenido"
+      },
+      {
+        "plano": 4,
+        "beat": "PRUEBA",
+        "dibujo": "primer plano extremo → medio · lente 85mm f/f/1.8 · ventana lateral amanecer 3200K, relleno cálido bajo",
+        "camara": "empuje lento 5% en 2.3s, sin pan",
+        "sonido": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz autoridad con humor negro"
+      },
+      {
+        "plano": 5,
+        "beat": "GIRO OSCURO",
+        "dibujo": "plano medio cerrado · lente 50mm f/f/2.0 · luz de puerta + tungsteno interior, contraste dorado",
+        "camara": "estático con micro-drift de 2px",
+        "sonido": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz filosófico y contenido"
+      }
+    ],
+    "anclas_realidad": [
+      {
+        "artefacto": "la soda familiar",
+        "hecho": "la soda es el restaurante pequeño y familiar de pueblo: mostrador largo, cocina a la vista y la familia entera atendiendo (costumbre CR desde siempre)"
+      },
+      {
+        "artefacto": "el bus interurbano",
+        "hecho": "los buses hacia provincia cumplen ruta toda la madrugada; el chofer conoce a cada pasajero por nombre"
+      }
+    ],
+    "humor_oscuro": [
+      "El zombie llegó a la soda en horas pico: ni modo, tocó hacer fila con un plato de pinto en la mano.",
+      "La horda no corre porque sabe que en Costa Rica todo se resuelve esperando… con café."
+    ],
+    "dialogo_rome": "No es una huelga ni un bloqueo. Es una plaga. Y a las plagas se les pone el pecho.",
+    "dialogo_dona_maria": "Aquí se come rico… y se sobrevive. Siéntese, mi viejo, que el pinto no se negocia.",
+    "seo": {
+      "titulo_google": "Pura Vida, Maldita Muerte | Cine zombie costarricense hecho con IA",
+      "descripcion": "Rome defiende una soda en Liberia mientras la horda despierta entre la niebla. Terror con pinto, machete y filosofía oscura: cine tico hecho con IA.",
+      "keywords": [
+        "cine zombie costarricense",
+        "terror hecho con IA",
+        "Rome soda Liberia",
+        "cine de autor IA",
+        "zombis Costa Rica",
+        "película pinto y machete"
+      ],
+      "hashtags": [
+        "#PuraVidaMalditaMuerte",
+        "#CineTico",
+        "#HorrorConIA"
+      ]
+    },
+    "enseñanza": "El que no corre, se queda en la soda; el que corre sin mirar, tampoco vuelve."
   }
 ]

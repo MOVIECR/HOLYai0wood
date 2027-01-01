@@ -1,17 +1,20 @@
 {
-  "generado": "2026-12-31T19:43:29Z",
+  "generado": "2027-01-01T15:49:23Z",
   "ok": true,
-  "score": 100,
+  "score": 92,
   "videos_auditados": 5,
   "videos_en_disco": 5,
-  "hallazgos": [],
+  "hallazgos": [
+    {
+      "nivel": "aviso",
+      "detalle": "CANARY no ejecutable: sin_ffmpeg (revisar ffmpeg/Pillow en el tick)"
+    }
+  ],
   "canary": {
-    "ejecutado": true,
-    "ok": true,
+    "ejecutado": false,
+    "ok": null,
     "critico": false,
-    "residuo_antes": 2.17,
-    "residuo_despues": 13.14,
-    "sigma_inyectado": 18
+    "razon": "sin_ffmpeg"
   },
   "cusum": {
     "puntos": 5,

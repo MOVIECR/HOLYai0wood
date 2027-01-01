@@ -1,0 +1,357 @@
+{
+  "generado": "2027-01-01T15:49:22.900Z",
+  "ok": true,
+  "evaluados": [
+    {
+      "id": "Hearmeman/minimax-h3-loras",
+      "pipeline": "text-to-video",
+      "descargas": 146534,
+      "likes": 216,
+      "actualizado": "2027-01-01T10:28:23.000Z",
+      "score": 0.957
+    },
+    {
+      "id": "AXERA-TECH/MiniMax-H3-AX8860",
+      "pipeline": "text-to-video",
+      "descargas": 29916,
+      "likes": 3,
+      "actualizado": "2027-01-01T12:55:55.000Z",
+      "score": 0.923
+    },
+    {
+      "id": "ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused",
+      "pipeline": "image-to-video",
+      "descargas": 4370,
+      "likes": 1,
+      "actualizado": "2027-01-01T07:05:06.000Z",
+      "score": 0.88
+    },
+    {
+      "id": "ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused",
+      "pipeline": "image-to-video",
+      "descargas": 2988,
+      "likes": 2,
+      "actualizado": "2027-01-01T07:05:58.000Z",
+      "score": 0.872
+    },
+    {
+      "id": "unNyx/MiniMax-H3-Image-Uncensored-GGUF.MLX",
+      "pipeline": "text-to-image",
+      "descargas": 3200,
+      "likes": 3,
+      "actualizado": "2026-12-31T21:42:08.000Z",
+      "score": 0.871
+    },
+    {
+      "id": "ibyteohdear/Sulphur-3-tri-turbo_216-S-16-raw",
+      "pipeline": "image-to-video",
+      "descargas": 2876,
+      "likes": 0,
+      "actualizado": "2027-01-01T07:06:19.000Z",
+      "score": 0.871
+    },
+    {
+      "id": "ibyteohdear/Sulphur-3-I-fuse-mike-t-v2",
+      "pipeline": "image-to-video",
+      "descargas": 2609,
+      "likes": 0,
+      "actualizado": "2027-01-01T07:06:23.000Z",
+      "score": 0.869
+    },
+    {
+      "id": "ibyteohdear/Sulphur-3-twin-turbo_VBVR_FUSED",
+      "pipeline": "image-to-video",
+      "descargas": 2670,
+      "likes": 0,
+      "actualizado": "2027-01-01T07:06:06.000Z",
+      "score": 0.869
+    },
+    {
+      "id": "ibyteohdear/Sulphur-3-I-fuse-twin-turbo-raw",
+      "pipeline": "image-to-video",
+      "descargas": 2374,
+      "likes": 0,
+      "actualizado": "2027-01-01T07:06:15.000Z",
+      "score": 0.867
+    },
+    {
+      "id": "ibyteohdear/Sulphur-3-tri-turbo_216-S-16",
+      "pipeline": "image-to-video",
+      "descargas": 2266,
+      "likes": 0,
+      "actualizado": "2027-01-01T07:06:10.000Z",
+      "score": 0.866
+    },
+    {
+      "id": "MATLOWAI/MiniMax-H3-Variable-Clock",
+      "pipeline": "text-to-video",
+      "descargas": 2052,
+      "likes": 12,
+      "actualizado": "2026-12-31T23:35:24.000Z",
+      "score": 0.862
+    },
+    {
+      "id": "ibyteohdear/Sulphur-3-quad-turbo_216-S-16-raw",
+      "pipeline": "image-to-video",
+      "descargas": 1917,
+      "likes": 0,
+      "actualizado": "2027-01-01T07:06:28.000Z",
+      "score": 0.862
+    },
+    {
+      "id": "PotatoForge/minimax-h3-mini-turbo-loras",
+      "pipeline": "",
+      "descargas": 1620,
+      "likes": 14,
+      "actualizado": "2027-01-01T14:35:42.000Z",
+      "score": 0.86
+    },
+    {
+      "id": "AXERA-TECH/MiniMax-H3-Image-AX8860",
+      "pipeline": "",
+      "descargas": 367,
+      "likes": 1,
+      "actualizado": "2027-01-01T07:08:21.000Z",
+      "score": 0.826
+    },
+    {
+      "id": "Jugan1996/Wan2.2-I2V-A14B-WarpBit-4b-GGUF",
+      "pipeline": "image-to-video",
+      "descargas": 179,
+      "likes": 1,
+      "actualizado": "2027-01-01T14:38:12.000Z",
+      "score": 0.812
+    },
+    {
+      "id": "Zaokaa/minimax-h3-singularity-v3-ref2va-tela-nvfp4",
+      "pipeline": "",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-01T15:19:27.000Z",
+      "score": 0.7
+    },
+    {
+      "id": "Blackfrost-Research/MAGI-2-FITQ2-3.0bpw",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-01T15:00:14.000Z",
+      "score": 0.7
+    },
+    {
+      "id": "Blackfrost-Research/MAGI-2-FITQ2-2.5bpw",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-01T14:55:46.000Z",
+      "score": 0.7
+    },
+    {
+      "id": "bravikron/Bravikron-H3-Director",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-01T14:31:40.000Z",
+      "score": 0.7
+    },
+    {
+      "id": "zabr/Matrix-Game-4.0-W8A8-Ascend",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 1,
+      "actualizado": "2027-01-01T13:37:47.000Z",
+      "score": 0.699
+    },
+    {
+      "id": "yutongwang1012/VDOTpp",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-01T12:05:13.000Z",
+      "score": 0.699
+    },
+    {
+      "id": "AmaLS367/MiniMax-H3-Pruned-AmaFloat",
+      "pipeline": "text-to-video",
+      "descargas": 0,
+      "likes": 9,
+      "actualizado": "2027-01-01T06:54:15.000Z",
+      "score": 0.698
+    },
+    {
+      "id": "AmaLS367/MiniMax-H3-Text-Encoder-AmaFloat",
+      "pipeline": "",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-01T06:54:02.000Z",
+      "score": 0.698
+    },
+    {
+      "id": "farmu/FrameCast-MiniMax-H3-Character-Swap-LoRA",
+      "pipeline": "",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2026-12-31T22:04:52.000Z",
+      "score": 0.696
+    },
+    {
+      "id": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+      "pipeline": "text-to-video",
+      "descargas": 1235533,
+      "likes": 317,
+      "actualizado": null,
+      "score": 0.513
+    },
+    {
+      "id": "unsloth/Wan2.2-TI2V-5B-GGUF",
+      "pipeline": "text-to-video",
+      "descargas": 676622,
+      "likes": 49,
+      "actualizado": null,
+      "score": 0.5
+    },
+    {
+      "id": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "pipeline": "text-to-video",
+      "descargas": 435258,
+      "likes": 187,
+      "actualizado": null,
+      "score": 0.491
+    },
+    {
+      "id": "ChrisColeTech/LTX-2.5-uncensored-v1.1-FP8",
+      "pipeline": "text-to-video",
+      "descargas": 379691,
+      "likes": 377,
+      "actualizado": null,
+      "score": 0.488
+    },
+    {
+      "id": "unsloth/LTX-2.5-FP8",
+      "pipeline": "text-to-video",
+      "descargas": 356670,
+      "likes": 6,
+      "actualizado": null,
+      "score": 0.486
+    },
+    {
+      "id": "QuantStack/Wan2.2-T2V-A14B-GGUF",
+      "pipeline": "text-to-video",
+      "descargas": 353511,
+      "likes": 337,
+      "actualizado": null,
+      "score": 0.486
+    },
+    {
+      "id": "Comfy-Org/PAN2",
+      "pipeline": "text-to-video",
+      "descargas": 340846,
+      "likes": 61,
+      "actualizado": null,
+      "score": 0.485
+    },
+    {
+      "id": "t8star/Vdn-Minimax-H3-Comfy",
+      "pipeline": "text-to-video",
+      "descargas": 333346,
+      "likes": 29,
+      "actualizado": null,
+      "score": 0.485
+    },
+    {
+      "id": "calcuis/wan-1.3b-gguf",
+      "pipeline": "text-to-video",
+      "descargas": 311306,
+      "likes": 50,
+      "actualizado": null,
+      "score": 0.483
+    },
+    {
+      "id": "drbaph/MiniMax-H3-Turbo-Lora-ComfyUI",
+      "pipeline": "text-to-video",
+      "descargas": 283789,
+      "likes": 537,
+      "actualizado": null,
+      "score": 0.481
+    },
+    {
+      "id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "pipeline": "text-to-video",
+      "descargas": 231169,
+      "likes": 186,
+      "actualizado": null,
+      "score": 0.477
+    },
+    {
+      "id": "Comfy-Org/Bernini-R",
+      "pipeline": "text-to-video",
+      "descargas": 225410,
+      "likes": 84,
+      "actualizado": null,
+      "score": 0.476
+    }
+  ],
+  "plan_de_pruebas": [
+    {
+      "orden": 1,
+      "accion": "probar_en_modal_a100",
+      "modelo": "Hearmeman/minimax-h3-loras",
+      "score": 0.957,
+      "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
+    },
+    {
+      "orden": 2,
+      "accion": "probar_en_modal_a100",
+      "modelo": "AXERA-TECH/MiniMax-H3-AX8860",
+      "score": 0.923,
+      "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
+    },
+    {
+      "orden": 3,
+      "accion": "probar_en_modal_a100",
+      "modelo": "ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused",
+      "score": 0.88,
+      "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
+    }
+  ],
+  "externas": [
+    {
+      "nombre": "Agnes AI (video)",
+      "tipo": "plataforma video",
+      "env_key": "AGNES_API_KEY",
+      "nota": "Sistema en línea detectado; requiere key para probar en vivo.",
+      "estado": "registrada_sin_key"
+    },
+    {
+      "nombre": "fal.ai MiniMax H3",
+      "tipo": "API video",
+      "env_key": "FAL_KEY",
+      "nota": "H3 por API ($/s). Requiere key.",
+      "estado": "registrada_sin_key"
+    },
+    {
+      "nombre": "Replicate",
+      "tipo": "API video/imagen",
+      "env_key": "REPLICATE_API_TOKEN",
+      "nota": "Catálogo amplio. Requiere token.",
+      "estado": "registrada_sin_key"
+    },
+    {
+      "nombre": "MiniMax Hailuo API",
+      "tipo": "API video",
+      "env_key": "MINIMAX_API_KEY",
+      "nota": "Fabricante de H3. Requiere key.",
+      "estado": "registrada_sin_key"
+    },
+    {
+      "nombre": "Runway / Pika / Luma",
+      "tipo": "plataformas video",
+      "env_key": "RUNWAY_API_KEY",
+      "nota": "Comparativa comercial. Requiere key.",
+      "estado": "registrada_sin_key"
+    }
+  ],
+  "errores": [],
+  "ultima_prueba": null,
+  "hashes_ya_probados": 0
+}
