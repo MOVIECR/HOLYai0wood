@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T15:51:30.914Z",
+  "generado": "2027-01-01T16:31:05.773Z",
   "ok": true,
   "evaluados": [
     {
@@ -33,14 +33,6 @@
       "likes": 2,
       "actualizado": "2027-01-01T07:05:58.000Z",
       "score": 0.872
-    },
-    {
-      "id": "unNyx/MiniMax-H3-Image-Uncensored-GGUF.MLX",
-      "pipeline": "text-to-image",
-      "descargas": 3200,
-      "likes": 3,
-      "actualizado": "2026-12-31T21:42:08.000Z",
-      "score": 0.871
     },
     {
       "id": "ibyteohdear/Sulphur-3-tri-turbo_216-S-16-raw",
@@ -123,6 +115,14 @@
       "score": 0.812
     },
     {
+      "id": "metalteca-tech/vdn-minimax-h3-edge",
+      "pipeline": "text-to-video",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-01T15:58:15.000Z",
+      "score": 0.7
+    },
+    {
       "id": "Zaokaa/minimax-h3-singularity-v3-ref2va-tela-nvfp4",
       "pipeline": "",
       "descargas": 0,
@@ -142,7 +142,7 @@
       "id": "Blackfrost-Research/MAGI-2-FITQ2-2.5bpw",
       "pipeline": "image-to-video",
       "descargas": 0,
-      "likes": 0,
+      "likes": 1,
       "actualizado": "2027-01-01T14:55:46.000Z",
       "score": 0.7
     },

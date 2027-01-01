@@ -1,12 +1,12 @@
 {
-  "generado": "2027-01-01T15:51:23.311Z",
+  "generado": "2027-01-01T16:30:14.319Z",
   "ok": true,
   "github": [
     {
       "tipo": "repo",
       "titulo": "sfumato-ai/tela",
       "url": "https://github.com/sfumato-ai/tela",
-      "actualizado": "2027-01-01T14:25:38Z",
+      "actualizado": "2027-01-01T16:21:41Z",
       "nota": "Bare-metal C++20/CUDA inference engine for MiniMax-H3 — +81% faster than ComfyUI, 3 GB VRAM streaming, native 4–16 MP stills, FL2VA & decoder-free pi-H3 1.5"
     },
     {
@@ -27,7 +27,7 @@
       "tipo": "repo",
       "titulo": "leejet/stable-diffusion.cpp",
       "url": "https://github.com/leejet/stable-diffusion.cpp",
-      "actualizado": "2027-01-01T15:51:20Z",
+      "actualizado": "2027-01-01T15:51:33Z",
       "nota": "Fast diffusion model inference in pure C/C++, on any GPU, even with 4 GB VRAM or less. SD, FLUX, Wan, Qwen-Image, Z-Image, MiniMax-H3 and more."
     },
     {
@@ -77,6 +77,11 @@
   ],
   "huggingface": [
     {
+      "id": "metalteca-tech/vdn-minimax-h3-edge",
+      "actualizado": "2027-01-01T15:58:15.000Z",
+      "descargas": 0
+    },
+    {
       "id": "Zaokaa/minimax-h3-singularity-v3-ref2va-tela-nvfp4",
       "actualizado": "2027-01-01T15:19:27.000Z",
       "descargas": 0
@@ -110,11 +115,6 @@
       "id": "ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused",
       "actualizado": "2027-01-01T07:05:06.000Z",
       "descargas": 4370
-    },
-    {
-      "id": "AmaLS367/MiniMax-H3-Pruned-AmaFloat",
-      "actualizado": "2027-01-01T06:54:15.000Z",
-      "descargas": 0
     }
   ],
   "releases": [
