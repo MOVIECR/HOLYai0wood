@@ -41,16 +41,17 @@ jobs:
           printf '%s' "$KAGGLE_API_TOKEN" > "$HOME/.kaggle/access_token"
           chmod 600 "$HOME/.kaggle/access_token"
           python3 -m pip install -q kaggle
-          kaggle kernels output "${{ inputs.kernel_ref }}" -p film_raw || true
-          echo "== archivos descargados =="
-          find film_raw -type f | sort | head -40
-          echo "== mp4 =="
-          find film_raw -name '*.mp4' | sort
+          { echo "STATUS: $(kaggle kernels status "${{ inputs.kernel_ref }}" 2>&1 | tail -2 | tr '\n' ' ')"; } > /tmp/diagcli.txt 2>&1 || echo "STATUS: (fallo status)" >> /tmp/diagcli.txt
+          kaggle kernels output "${{ inputs.kernel_ref }}" -p film_raw >> /tmp/diagcli.txt 2>&1 || echo "OUTPUT_EXIT:$?" >> /tmp/diagcli.txt
+          mkdir -p film_raw
+          echo "== archivos descargados ==" >> /tmp/diagcli.txt
+          find film_raw -type f | sort | head -40 >> /tmp/diagcli.txt 2>&1 || true
+          echo "== diagcli listo ==" 
 
       - name: Diagnostico de MP4 descargados
         id: diagmp4
         run: |
-          { find film_raw -type f | sort | head -30; echo ---; ffmpeg -version 2>&1 | head -1; } > /tmp/diag.txt 2>&1 || true
+          { cat /tmp/diagcli.txt 2>/dev/null; echo ---; find film_raw -type f 2>/dev/null | sort | head -30; } > /tmp/diag.txt 2>&1 || true
           echo "result=$(head -c 900 /tmp/diag.txt | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
 
       - name: "DIAG_MP4 => ${{ steps.diagmp4.outputs.result }}"
@@ -66,6 +67,7 @@ jobs:
           mkdir -p data/demo
           find "$PWD/film_raw" -maxdepth 1 -name '*.mp4' | sort > /tmp/planos.txt
           if [ ! -s /tmp/planos.txt ]; then find "$PWD/film_raw" -path '*python_shots*' -name '*.mp4' | sort > /tmp/planos.txt; fi
+          if [ ! -s /tmp/planos.txt ]; then find "$PWD/film_raw" -name '*.mp4' | sort > /tmp/planos.txt; fi
           test -s /tmp/planos.txt
           sed "s/.*/file '&'/" /tmp/planos.txt > /tmp/concat.txt
           cat /tmp/concat.txt
