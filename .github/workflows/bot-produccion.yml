@@ -136,16 +136,37 @@ jobs:
         run: node scripts/telegram_brain.mjs --once
 
       - name: Informe tecnico + itinerario + video por Telegram (anti-spam por hash)
+        id: telegram_informe
+        continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: node scripts/telegram_notificar.mjs --modo=informe
+        run: |
+          node scripts/telegram_notificar.mjs --modo=informe > /tmp/tg.txt 2>&1 || true
+          echo "result=$(head -c 900 /tmp/tg.txt | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: "DIAG_TELEGRAM => ${{ steps.telegram_informe.outputs.result }}"
+        if: always()
+        run: echo diag
 
       - name: Informe en GitHub (issue vivo, cero secretos extra)
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/informe_github.mjs
+
+      - name: Rescate automatico de video (kernel terminado => recoger-film)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ACTIVO=$(gh run list --workflow recoger-film.yml --branch main --status in_progress --limit 1 --json databaseId --jq 'length' 2>/dev/null || echo 0)
+          if [ "${ACTIVO:-0}" = "0" ]; then
+            gh workflow run recoger-film.yml --ref main -f guardar_en_rama=true || true
+            echo "rescate despachado"
+          else
+            echo "rescate ya en curso"
+          fi
 
       - name: Guardar estado y cola en la rama
         run: |
