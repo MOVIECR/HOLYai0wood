@@ -39,7 +39,7 @@ if (!reporte) {
   console.log(JSON.stringify({ ok: false, motivo: 'sin_reporte' }));
   process.exit(0);
 }
-const videoRel = ['data/demo/master_kf11_dona_maria.mp4', 'data/demo/pura_vida_cotika.mp4', 'data/demo/ab2_kf15_fase2.mp4']
+const videoRel = ['data/demo/master_kf11_dona_maria.mp4', 'data/demo/pura_vida_corto.mp4', 'data/demo/ab2_kf15_fase2.mp4']
   .filter((f) => fs.existsSync(path.join(ROOT, f)))
   .sort((a, b) => fs.statSync(path.join(ROOT, a)).mtimeMs - fs.statSync(path.join(ROOT, b)).mtimeMs)[0];
 const hash = crypto.createHash('sha256')
