@@ -133,7 +133,8 @@ Token: ${maskToken(token) || 'AUSENTE (~/.kaggle/access_token)'}`);
     const dir = path.resolve(opts.out || path.join(ROOT, 'data', 'kaggle_real'));
     const env = {};
     if (opts.guion) env.HOLY_GUION = String(opts.guion);
-    if (opts['max-planos']) env.HOLY_MAX_PLANOS = String(opts['max-planos']);
+    const maxPlanosOpt = opts['max-planos'];
+    env.HOLY_MAX_PLANOS = (maxPlanosOpt === undefined || maxPlanosOpt === true || maxPlanosOpt === '') ? '1' : String(maxPlanosOpt);
     if (opts['timeout-s']) env.HOLY_SDCPP_TIMEOUT_S = String(opts['timeout-s']);
     const res = await client.runAndCollect({
       slug: opts.user ? `${opts.user}/${slug}` : '', title, notebookPath: notebook, outDir: dir,

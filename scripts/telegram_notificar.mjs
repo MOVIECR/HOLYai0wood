@@ -62,7 +62,9 @@ const leerJson = (rel, fallback) => {
 if (argDe('--modo') === 'informe') {
   const reporteRel = 'data/produccion/reporte_tecnico.md';
   const reporte = fs.existsSync(reporteRel) ? fs.readFileSync(reporteRel, 'utf8') : '';
-  const videoRel = ['data/demo/master_kf11_dona_maria.mp4', 'data/demo/ab2_kf15_fase2.mp4'].find((f) => fs.existsSync(f));
+  const videoRel = ['data/demo/master_kf11_dona_maria.mp4', 'data/demo/pura_vida_corto.mp4', 'data/demo/ab2_kf15_fase2.mp4']
+    .filter((f) => fs.existsSync(f))
+    .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs)[0];
   // Hash sin la línea de título (lleva la fecha: cambiaría en cada tick).
   const hash = crypto.createHash('sha256')
     .update(reporte.split('\n').slice(1).join('\n')).update(videoRel || '').digest('hex');

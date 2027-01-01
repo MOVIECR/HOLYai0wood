@@ -152,7 +152,8 @@ jobs:
           set -euo pipefail
           git config user.name "holyai0wood-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/produccion/estado.json data/produccion/cola.json data/produccion/qc_video.json data/produccion/sugerencias.json data/produccion/cerebro_gemini.json data/produccion/investigacion.json data/produccion/iteraciones.json data/produccion/tendencias.json data/produccion/guiones_ideas.json data/produccion/guion_hoy.md data/produccion/modelos_candidatos.json data/produccion/meta_qa.json data/produccion/bocetos_hoy.svg data/produccion/prompts_imagen.json data/produccion/reporte_tecnico.md data/produccion/scene_spec.json data/produccion/scene_spec_validacion.json data/produccion/blackboard_resumen.json data/produccion/thompson_brazos.json data/produccion/tested_models.json data/produccion/tendencias_historial.json guion_auto_*.json data/produccion/informe_github.json data/produccion/telegram_offset.json || true
+          git add data/produccion
+          git add -- 'guion_auto_*.json' 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "sin cambios que commitear"
             exit 0

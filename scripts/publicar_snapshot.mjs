@@ -46,8 +46,9 @@ for (const kf of estado.keyframes.items) {
 }
 fs.writeFileSync(path.join(OUT, 'estado.json'), JSON.stringify(estado, null, 2) + '\n');
 // Último video limpio reproducible en la propia página (master kf11 > AB2).
-const VIDEO_PUB = ['data/demo/master_kf11_dona_maria.mp4', 'data/demo/ab2_kf15_fase2.mp4']
-  .find((f) => fs.existsSync(path.join(ROOT, f)));
+const VIDEO_PUB = ['data/demo/master_kf11_dona_maria.mp4', 'data/demo/pura_vida_corto.mp4', 'data/demo/ab2_kf15_fase2.mp4']
+  .filter((f) => fs.existsSync(path.join(ROOT, f)))
+  .sort((a, b) => fs.statSync(path.join(ROOT, a)).mtimeMs - fs.statSync(path.join(ROOT, b)).mtimeMs)[0];
 if (VIDEO_PUB) {
   fs.mkdirSync(path.join(OUT, 'video'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, VIDEO_PUB), path.join(OUT, 'video', path.basename(VIDEO_PUB)));
