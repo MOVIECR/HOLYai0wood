@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T15:49:14.753Z",
+  "generado": "2027-01-01T15:51:23.311Z",
   "ok": true,
   "github": [
     {
@@ -27,7 +27,7 @@
       "tipo": "repo",
       "titulo": "leejet/stable-diffusion.cpp",
       "url": "https://github.com/leejet/stable-diffusion.cpp",
-      "actualizado": "2027-01-01T15:09:19Z",
+      "actualizado": "2027-01-01T15:51:20Z",
       "nota": "Fast diffusion model inference in pure C/C++, on any GPU, even with 4 GB VRAM or less. SD, FLUX, Wan, Qwen-Image, Z-Image, MiniMax-H3 and more."
     },
     {
