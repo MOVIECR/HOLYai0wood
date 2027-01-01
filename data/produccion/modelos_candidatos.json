@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T20:17:59.287Z",
+  "generado": "2027-01-01T21:03:09.807Z",
   "ok": true,
   "evaluados": [
     {
@@ -24,7 +24,7 @@
       "descargas": 3916,
       "likes": 0,
       "actualizado": "2027-01-01T19:40:08.000Z",
-      "score": 0.88
+      "score": 0.879
     },
     {
       "id": "ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused",
@@ -160,7 +160,7 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T14:31:40.000Z",
-      "score": 0.699
+      "score": 0.698
     },
     {
       "id": "zabr/Matrix-Game-4.0-W8A8-Ascend",
@@ -310,7 +310,7 @@
       "orden": 3,
       "accion": "probar_en_modal_a100",
       "modelo": "kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF",
-      "score": 0.88,
+      "score": 0.879,
       "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
     }
   ],

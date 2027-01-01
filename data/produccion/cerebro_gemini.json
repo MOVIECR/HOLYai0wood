@@ -1,8 +1,6 @@
 {
-  "ok": true,
-  "generado": "2027-01-01T20:17:49.018Z",
+  "ok": false,
+  "generado": "2027-01-01T21:01:19.088Z",
   "modelo": "gemini-flash-latest",
-  "diagnostico": "{\"diagnostico\":\"El tiling activo y un flow_shift desajustado estaban fragmentando los latentes, generando la textura arenosa y la deriva del",
-  "siguiente_experimento": null,
-  "riesgo": null
+  "motivo": "This operation was aborted"
 }
