@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T21:38:29Z",
+  "generado": "2027-01-01T22:17:57Z",
   "ok": true,
   "metodo": "señal=log(hn)+log(github)+log(hf); z-score entre temas; P=logística(1.6z)",
   "temas": {
@@ -9,26 +9,26 @@
       "github_estrellas_top": 345,
       "hf_descargas_top": 14,
       "hits_hn": 6,
-      "momentum_z": -0.065,
-      "prob_crecimiento_30d": 0.474
+      "momentum_z": 0.059,
+      "prob_crecimiento_30d": 0.524
     },
     "video_ia_generativo": {
       "senal_cruda": 23.961,
       "hn_puntos": 467,
-      "github_estrellas_top": 116358,
+      "github_estrellas_top": 116371,
       "hf_descargas_top": 0,
       "hits_hn": 10,
-      "momentum_z": 0.292,
-      "prob_crecimiento_30d": 0.615
+      "momentum_z": 0.399,
+      "prob_crecimiento_30d": 0.654
     },
     "minimax_h3": {
       "senal_cruda": 41.692,
       "hn_puntos": 797,
-      "github_estrellas_top": 37514,
+      "github_estrellas_top": 37515,
       "hf_descargas_top": 53496924,
       "hits_hn": 6,
-      "momentum_z": 1.801,
-      "prob_crecimiento_30d": 0.947
+      "momentum_z": 1.835,
+      "prob_crecimiento_30d": 0.95
     },
     "cine_tico": {
       "senal_cruda": 1.792,
@@ -36,8 +36,8 @@
       "github_estrellas_top": 5,
       "hf_descargas_top": 0,
       "hits_hn": 0,
-      "momentum_z": -1.594,
-      "prob_crecimiento_30d": 0.072
+      "momentum_z": -1.396,
+      "prob_crecimiento_30d": 0.097
     },
     "filosofia_oscura": {
       "senal_cruda": 16.466,
@@ -45,28 +45,31 @@
       "github_estrellas_top": 61,
       "hf_descargas_top": 0,
       "hits_hn": 5,
-      "momentum_z": -0.345,
-      "prob_crecimiento_30d": 0.365
+      "momentum_z": -0.208,
+      "prob_crecimiento_30d": 0.418
     },
     "diffusion_modelos": {
-      "senal_cruda": 19.483,
+      "senal_cruda": 10.515,
       "hn_puntos": 191,
-      "github_estrellas_top": 7848,
+      "github_estrellas_top": 0,
       "hf_descargas_top": 0,
       "hits_hn": 5,
-      "momentum_z": -0.089,
-      "prob_crecimiento_30d": 0.465
+      "momentum_z": -0.69,
+      "prob_crecimiento_30d": 0.249
     }
   },
   "top_tendencia": "minimax_h3",
-  "errores": [],
+  "errores": [
+    "gh:image-to-video FL2VA:HTTP Error 403: rate limit exceeded",
+    "gh:flow matching video:HTTP Error 403: rate limit exceeded"
+  ],
   "ruptura_pelt": {
     "metodo": "fallback_ventanas",
-    "puntos": 11,
+    "puntos": 12,
     "rupturas": [],
     "cambio_estructural": true,
-    "media_base": 33.525,
+    "media_base": 34.886,
     "media_final": 41.692
   },
-  "historial_puntos": 11
+  "historial_puntos": 12
 }

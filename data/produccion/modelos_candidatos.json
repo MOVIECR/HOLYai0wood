@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T21:38:39.406Z",
+  "generado": "2027-01-01T22:18:09.322Z",
   "ok": true,
   "evaluados": [
     {
@@ -48,7 +48,7 @@
       "descargas": 2876,
       "likes": 0,
       "actualizado": "2027-01-01T07:06:19.000Z",
-      "score": 0.87
+      "score": 0.869
     },
     {
       "id": "ibyteohdear/Sulphur-3-I-fuse-mike-t-v2",
@@ -57,30 +57,6 @@
       "likes": 0,
       "actualizado": "2027-01-01T07:06:23.000Z",
       "score": 0.867
-    },
-    {
-      "id": "ibyteohdear/Sulphur-3-I-fuse-twin-turbo-raw",
-      "pipeline": "image-to-video",
-      "descargas": 2374,
-      "likes": 0,
-      "actualizado": "2027-01-01T07:06:15.000Z",
-      "score": 0.865
-    },
-    {
-      "id": "ibyteohdear/Sulphur-3-tri-turbo_216-S-16",
-      "pipeline": "image-to-video",
-      "descargas": 2266,
-      "likes": 0,
-      "actualizado": "2027-01-01T07:06:10.000Z",
-      "score": 0.864
-    },
-    {
-      "id": "MATLOWAI/MiniMax-H3-Variable-Clock",
-      "pipeline": "text-to-video",
-      "descargas": 2052,
-      "likes": 12,
-      "actualizado": "2026-12-31T23:35:24.000Z",
-      "score": 0.861
     },
     {
       "id": "ibyteohdear/Sulphur-3-quad-turbo_216-S-16-raw",
@@ -94,9 +70,17 @@
       "id": "PotatoForge/minimax-h3-mini-turbo-loras",
       "pipeline": "",
       "descargas": 1620,
-      "likes": 15,
+      "likes": 16,
       "actualizado": "2027-01-01T14:35:42.000Z",
       "score": 0.859
+    },
+    {
+      "id": "sandpies/ComfyUI-Hand-Tie-Clips",
+      "pipeline": "image-to-video",
+      "descargas": 1107,
+      "likes": 18,
+      "actualizado": "2027-01-01T22:01:41.000Z",
+      "score": 0.852
     },
     {
       "id": "AXERA-TECH/MiniMax-H3-Image-AX8860",
@@ -107,6 +91,14 @@
       "score": 0.825
     },
     {
+      "id": "digitalartdynamics/facadelab-minimax-h3-mirror",
+      "pipeline": "",
+      "descargas": 198,
+      "likes": 1,
+      "actualizado": "2027-01-01T22:16:09.000Z",
+      "score": 0.815
+    },
+    {
       "id": "Jugan1996/Wan2.2-I2V-A14B-WarpBit-4b-GGUF",
       "pipeline": "image-to-video",
       "descargas": 179,
@@ -115,20 +107,28 @@
       "score": 0.811
     },
     {
-      "id": "RunningHubAI/rh-90sinkcelanime-minimaxh3-lora",
-      "pipeline": "",
+      "id": "FrugalSDCPP/Wan2.2-TI2V-5B-INT8-INT4",
+      "pipeline": "image-to-video",
       "descargas": 0,
-      "likes": 0,
-      "actualizado": "2027-01-01T19:36:01.000Z",
+      "likes": 2,
+      "actualizado": "2027-01-01T22:17:28.000Z",
       "score": 0.7
     },
     {
       "id": "nvidia/ASTER",
       "pipeline": "image-to-video",
       "descargas": 0,
-      "likes": 11,
+      "likes": 12,
       "actualizado": "2027-01-01T21:33:53.000Z",
       "score": 0.7
+    },
+    {
+      "id": "RunningHubAI/rh-90sinkcelanime-minimaxh3-lora",
+      "pipeline": "",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-01T19:36:01.000Z",
+      "score": 0.699
     },
     {
       "id": "metalteca-tech/vdn-minimax-h3-edge",
@@ -184,7 +184,7 @@
       "descargas": 0,
       "likes": 9,
       "actualizado": "2027-01-01T06:54:15.000Z",
-      "score": 0.697
+      "score": 0.696
     },
     {
       "id": "AmaLS367/MiniMax-H3-Text-Encoder-AmaFloat",
@@ -192,7 +192,7 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T06:54:02.000Z",
-      "score": 0.697
+      "score": 0.696
     },
     {
       "id": "QuantStack/Wan2.2-TI2V-5B-GGUF",
