@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "generado": "2027-01-01T22:58:15.812Z",
+  "generado": "2027-01-01T23:35:18.253Z",
   "modelo": "gemini-flash-latest",
-  "diagnostico": "{\"diagnostico\":\"El tiling fragmenta la coherencia del latente generando grano arenoso en pieles y micro-artefactos, mientras que img",
+  "diagnostico": "{\"diagnostico\":\"El ruido arenoso y la pérdida de keyframe ocurren por tiling forzado en latentes y desajuste entre flow_shift y cfg. La victoria",
   "siguiente_experimento": null,
   "riesgo": null
 }

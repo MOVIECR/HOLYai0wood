@@ -31,8 +31,10 @@
       "titulo": "Rome y la dueña, espalda con espalda",
       "guion": "guion_kf13_kaggle.json",
       "imagen": "data/keyframes/kf13_rome_dona_768.jpg",
-      "estado": "pendiente",
-      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      "estado": "despachado",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA",
+      "despachado_at": "2027-01-01T23:33:40.556Z",
+      "nota_despacho": "Despachado por el bot de produccion (slot Kaggle libre)."
     },
     {
       "orden": 4,

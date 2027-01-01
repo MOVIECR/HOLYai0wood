@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T22:58:24.687Z",
+  "generado": "2027-01-01T23:35:25.722Z",
   "ok": true,
   "evaluados": [
     {
@@ -48,7 +48,7 @@
       "descargas": 1620,
       "likes": 16,
       "actualizado": "2027-01-01T14:35:42.000Z",
-      "score": 0.859
+      "score": 0.858
     },
     {
       "id": "sandpies/ComfyUI-Hand-Tie-Clips",
@@ -63,7 +63,7 @@
       "pipeline": "image-to-video",
       "descargas": 929,
       "likes": 18,
-      "actualizado": "2027-01-01T22:34:39.000Z",
+      "actualizado": "2027-01-01T23:31:36.000Z",
       "score": 0.848
     },
     {
@@ -72,7 +72,7 @@
       "descargas": 367,
       "likes": 1,
       "actualizado": "2027-01-01T07:08:21.000Z",
-      "score": 0.825
+      "score": 0.824
     },
     {
       "id": "digitalartdynamics/facadelab-minimax-h3-mirror",
@@ -91,11 +91,19 @@
       "score": 0.811
     },
     {
+      "id": "FrugalSDCPP/Wan2.2-TI2V-5B-INT8-INT4",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 2,
+      "actualizado": "2027-01-01T23:30:51.000Z",
+      "score": 0.7
+    },
+    {
       "id": "FrugalSDCPP/Wan2.2-14B-INT8-INT4",
       "pipeline": "image-to-video",
       "descargas": 0,
       "likes": 0,
-      "actualizado": "2027-01-01T22:57:13.000Z",
+      "actualizado": "2027-01-01T23:30:40.000Z",
       "score": 0.7
     },
     {
@@ -103,22 +111,14 @@
       "pipeline": "image-to-video",
       "descargas": 0,
       "likes": 0,
-      "actualizado": "2027-01-01T22:57:01.000Z",
-      "score": 0.7
-    },
-    {
-      "id": "FrugalSDCPP/Wan2.2-TI2V-5B-INT8-INT4",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 2,
-      "actualizado": "2027-01-01T22:33:35.000Z",
+      "actualizado": "2027-01-01T23:30:36.000Z",
       "score": 0.7
     },
     {
       "id": "nvidia/ASTER",
       "pipeline": "image-to-video",
       "descargas": 0,
-      "likes": 16,
+      "likes": 17,
       "actualizado": "2027-01-01T21:33:53.000Z",
       "score": 0.7
     },
@@ -198,7 +198,7 @@
       "id": "QuantStack/Wan2.2-TI2V-5B-GGUF",
       "pipeline": "text-to-video",
       "descargas": 1235533,
-      "likes": 317,
+      "likes": 318,
       "actualizado": null,
       "score": 0.513
     },
