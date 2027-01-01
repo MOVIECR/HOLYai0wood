@@ -1,12 +1,12 @@
 {
-  "generado": "2027-01-01T19:31:16.636Z",
+  "generado": "2027-01-01T20:17:49.115Z",
   "ok": true,
   "github": [
     {
       "tipo": "repo",
       "titulo": "sfumato-ai/tela",
       "url": "https://github.com/sfumato-ai/tela",
-      "actualizado": "2027-01-01T19:02:38Z",
+      "actualizado": "2027-01-01T20:06:45Z",
       "nota": "Bare-metal C++20/CUDA inference engine for MiniMax-H3 — +81% faster than ComfyUI, 3 GB VRAM streaming, native 4–16 MP stills, FL2VA & decoder-free pi-H3 1.5"
     },
     {
@@ -77,6 +77,16 @@
   ],
   "huggingface": [
     {
+      "id": "kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF",
+      "actualizado": "2027-01-01T19:40:08.000Z",
+      "descargas": 3916
+    },
+    {
+      "id": "RunningHubAI/rh-90sinkcelanime-minimaxh3-lora",
+      "actualizado": "2027-01-01T19:36:01.000Z",
+      "descargas": 0
+    },
+    {
       "id": "metalteca-tech/vdn-minimax-h3-edge",
       "actualizado": "2027-01-01T15:58:15.000Z",
       "descargas": 0
@@ -105,16 +115,6 @@
       "id": "ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused",
       "actualizado": "2027-01-01T07:05:58.000Z",
       "descargas": 2988
-    },
-    {
-      "id": "ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused",
-      "actualizado": "2027-01-01T07:05:06.000Z",
-      "descargas": 4370
-    },
-    {
-      "id": "AmaLS367/MiniMax-H3-Pruned-AmaFloat",
-      "actualizado": "2027-01-01T06:54:15.000Z",
-      "descargas": 0
     }
   ],
   "releases": [

@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T19:32:07.034Z",
+  "generado": "2027-01-01T20:17:59.287Z",
   "ok": true,
   "evaluados": [
     {
@@ -19,6 +19,14 @@
       "score": 0.922
     },
     {
+      "id": "kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF",
+      "pipeline": "text-to-image",
+      "descargas": 3916,
+      "likes": 0,
+      "actualizado": "2027-01-01T19:40:08.000Z",
+      "score": 0.88
+    },
+    {
       "id": "ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused",
       "pipeline": "image-to-video",
       "descargas": 4370,
@@ -33,14 +41,6 @@
       "likes": 2,
       "actualizado": "2027-01-01T07:05:58.000Z",
       "score": 0.871
-    },
-    {
-      "id": "unNyx/MiniMax-H3-Image-Uncensored-GGUF.MLX",
-      "pipeline": "text-to-image",
-      "descargas": 3200,
-      "likes": 3,
-      "actualizado": "2026-12-31T21:42:08.000Z",
-      "score": 0.87
     },
     {
       "id": "ibyteohdear/Sulphur-3-tri-turbo_216-S-16-raw",
@@ -120,7 +120,15 @@
       "descargas": 179,
       "likes": 1,
       "actualizado": "2027-01-01T14:38:12.000Z",
-      "score": 0.812
+      "score": 0.811
+    },
+    {
+      "id": "RunningHubAI/rh-90sinkcelanime-minimaxh3-lora",
+      "pipeline": "",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-01T19:36:01.000Z",
+      "score": 0.7
     },
     {
       "id": "metalteca-tech/vdn-minimax-h3-edge",
@@ -160,7 +168,7 @@
       "descargas": 0,
       "likes": 1,
       "actualizado": "2027-01-01T13:37:47.000Z",
-      "score": 0.699
+      "score": 0.698
     },
     {
       "id": "yutongwang1012/VDOTpp",
@@ -185,14 +193,6 @@
       "likes": 0,
       "actualizado": "2027-01-01T06:54:02.000Z",
       "score": 0.697
-    },
-    {
-      "id": "farmu/FrameCast-MiniMax-H3-Character-Swap-LoRA",
-      "pipeline": "",
-      "descargas": 0,
-      "likes": 0,
-      "actualizado": "2026-12-31T22:04:52.000Z",
-      "score": 0.695
     },
     {
       "id": "QuantStack/Wan2.2-TI2V-5B-GGUF",
@@ -309,8 +309,8 @@
     {
       "orden": 3,
       "accion": "probar_en_modal_a100",
-      "modelo": "ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused",
-      "score": 0.879,
+      "modelo": "kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF",
+      "score": 0.88,
       "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
     }
   ],
