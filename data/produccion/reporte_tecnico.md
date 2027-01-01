@@ -1,9 +1,9 @@
-# Reporte técnico de la Orquesta — 2027-01-01 21:03:10 UTC
+# Reporte técnico de la Orquesta — 2027-01-01 21:38:40 UTC
 
 ## Foto en vivo
 - **Meta-QA score:** 92/100 (ok=true, hallazgos=1)
-- **Tendencia top:** minimax_h3 (P=0.97)
-- **Iteraciones registradas:** 15
+- **Tendencia top:** minimax_h3 (P=0.947)
+- **Iteraciones registradas:** 16
 - **Modelo candidato #1:** Hearmeman/minimax-h3-loras (score 0.956) · Plataformas externas listas: ninguna (sin keys)
 - **Guion vigente:** idea_2027-01-01 — PURA VIDA, MALDITA MUERTE — LA FERIA DEL AGRICULTOR AL AMANECER
 - **Cola Kaggle:** 14 planos

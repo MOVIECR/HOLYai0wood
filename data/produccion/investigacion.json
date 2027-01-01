@@ -1,12 +1,12 @@
 {
-  "generado": "2027-01-01T21:01:19.152Z",
+  "generado": "2027-01-01T21:38:27.560Z",
   "ok": true,
   "github": [
     {
       "tipo": "repo",
       "titulo": "sfumato-ai/tela",
       "url": "https://github.com/sfumato-ai/tela",
-      "actualizado": "2027-01-01T20:18:30Z",
+      "actualizado": "2027-01-01T21:14:45Z",
       "nota": "Bare-metal C++20/CUDA inference engine for MiniMax-H3 — +81% faster than ComfyUI, 3 GB VRAM streaming, native 4–16 MP stills, FL2VA & decoder-free pi-H3 1.5"
     },
     {
@@ -27,7 +27,7 @@
       "tipo": "repo",
       "titulo": "leejet/stable-diffusion.cpp",
       "url": "https://github.com/leejet/stable-diffusion.cpp",
-      "actualizado": "2027-01-01T19:24:15Z",
+      "actualizado": "2027-01-01T21:19:23Z",
       "nota": "Fast diffusion model inference in pure C/C++, on any GPU, even with 4 GB VRAM or less. SD, FLUX, Wan, Qwen-Image, Z-Image, MiniMax-H3 and more."
     },
     {
