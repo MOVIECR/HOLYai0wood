@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T18:46:01.793Z",
+  "generado": "2027-01-01T19:32:07.034Z",
   "ok": true,
   "evaluados": [
     {
@@ -51,19 +51,19 @@
       "score": 0.87
     },
     {
-      "id": "ibyteohdear/Sulphur-3-twin-turbo_VBVR_FUSED",
-      "pipeline": "image-to-video",
-      "descargas": 2670,
-      "likes": 0,
-      "actualizado": "2027-01-01T07:06:06.000Z",
-      "score": 0.869
-    },
-    {
       "id": "ibyteohdear/Sulphur-3-I-fuse-mike-t-v2",
       "pipeline": "image-to-video",
       "descargas": 2609,
       "likes": 0,
       "actualizado": "2027-01-01T07:06:23.000Z",
+      "score": 0.868
+    },
+    {
+      "id": "ibyteohdear/Sulphur-3-twin-turbo_VBVR_FUSED",
+      "pipeline": "image-to-video",
+      "descargas": 2670,
+      "likes": 0,
+      "actualizado": "2027-01-01T07:06:06.000Z",
       "score": 0.868
     },
     {
@@ -104,7 +104,7 @@
       "descargas": 1620,
       "likes": 15,
       "actualizado": "2027-01-01T14:35:42.000Z",
-      "score": 0.86
+      "score": 0.859
     },
     {
       "id": "AXERA-TECH/MiniMax-H3-Image-AX8860",
@@ -112,7 +112,7 @@
       "descargas": 367,
       "likes": 1,
       "actualizado": "2027-01-01T07:08:21.000Z",
-      "score": 0.826
+      "score": 0.825
     },
     {
       "id": "Jugan1996/Wan2.2-I2V-A14B-WarpBit-4b-GGUF",
@@ -134,7 +134,7 @@
       "id": "Blackfrost-Research/MAGI-2-FITQ2-3.0bpw",
       "pipeline": "image-to-video",
       "descargas": 0,
-      "likes": 0,
+      "likes": 1,
       "actualizado": "2027-01-01T15:00:14.000Z",
       "score": 0.699
     },

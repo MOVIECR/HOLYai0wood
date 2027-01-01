@@ -1,6 +1,8 @@
 {
-  "ok": false,
-  "generado": "2027-01-01T18:45:49.911Z",
+  "ok": true,
+  "generado": "2027-01-01T19:31:16.552Z",
   "modelo": "gemini-flash-latest",
-  "motivo": "This operation was aborted"
+  "diagnostico": "{\"diagnostico\":\"El grano en piel y la pérdida de keyframe provienen del tiling agresivo en el decode del VAE sumado a sobre-estimulación por text-prompt redundante. La fórmula ganadora de ab2_kf15_fase2 (flow_shift=1, img_",
+  "siguiente_experimento": null,
+  "riesgo": null
 }

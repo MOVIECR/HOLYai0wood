@@ -1,34 +1,34 @@
 {
-  "generado": "2027-01-01T18:45:51Z",
+  "generado": "2027-01-01T19:31:18Z",
   "ok": true,
   "metodo": "señal=log(hn)+log(github)+log(hf); z-score entre temas; P=logística(1.6z)",
   "temas": {
     "cine_zombie_horror": {
-      "senal_cruda": 19.766,
-      "hn_puntos": 271,
+      "senal_cruda": 19.759,
+      "hn_puntos": 270,
       "github_estrellas_top": 345,
       "hf_descargas_top": 14,
-      "hits_hn": 6,
-      "momentum_z": 0.059,
-      "prob_crecimiento_30d": 0.524
+      "hits_hn": 5,
+      "momentum_z": -0.055,
+      "prob_crecimiento_30d": 0.478
     },
     "video_ia_generativo": {
       "senal_cruda": 23.961,
       "hn_puntos": 467,
-      "github_estrellas_top": 116313,
+      "github_estrellas_top": 116328,
       "hf_descargas_top": 0,
       "hits_hn": 10,
-      "momentum_z": 0.399,
-      "prob_crecimiento_30d": 0.654
+      "momentum_z": 0.302,
+      "prob_crecimiento_30d": 0.618
     },
     "minimax_h3": {
       "senal_cruda": 41.692,
       "hn_puntos": 797,
-      "github_estrellas_top": 37506,
+      "github_estrellas_top": 37510,
       "hf_descargas_top": 53496924,
       "hits_hn": 6,
-      "momentum_z": 1.835,
-      "prob_crecimiento_30d": 0.95
+      "momentum_z": 1.809,
+      "prob_crecimiento_30d": 0.948
     },
     "cine_tico": {
       "senal_cruda": 1.792,
@@ -36,8 +36,8 @@
       "github_estrellas_top": 5,
       "hf_descargas_top": 0,
       "hits_hn": 0,
-      "momentum_z": -1.396,
-      "prob_crecimiento_30d": 0.097
+      "momentum_z": -1.582,
+      "prob_crecimiento_30d": 0.074
     },
     "filosofia_oscura": {
       "senal_cruda": 16.466,
@@ -45,29 +45,31 @@
       "github_estrellas_top": 61,
       "hf_descargas_top": 0,
       "hits_hn": 5,
-      "momentum_z": -0.208,
-      "prob_crecimiento_30d": 0.418
+      "momentum_z": -0.335,
+      "prob_crecimiento_30d": 0.369
     },
     "diffusion_modelos": {
-      "senal_cruda": 10.515,
+      "senal_cruda": 18.799,
       "hn_puntos": 191,
-      "github_estrellas_top": 0,
+      "github_estrellas_top": 3961,
       "hf_descargas_top": 0,
       "hits_hn": 5,
-      "momentum_z": -0.69,
-      "prob_crecimiento_30d": 0.249
+      "momentum_z": -0.137,
+      "prob_crecimiento_30d": 0.445
     }
   },
   "top_tendencia": "minimax_h3",
   "errores": [
-    "gh:image-to-video FL2VA:HTTP Error 403: rate limit exceeded",
+    "hn:zombie horror film:The read operation timed out",
     "gh:flow matching video:HTTP Error 403: rate limit exceeded"
   ],
   "ruptura_pelt": {
-    "metodo": "historial_insuficiente",
-    "puntos": 7,
+    "metodo": "fallback_ventanas",
+    "puntos": 8,
     "rupturas": [],
-    "cambio_estructural": null
+    "cambio_estructural": true,
+    "media_base": 31.483,
+    "media_final": 41.692
   },
-  "historial_puntos": 7
+  "historial_puntos": 8
 }
