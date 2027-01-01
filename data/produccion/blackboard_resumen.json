@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T16:31:06Z",
+  "generado": "2027-01-01T17:20:57Z",
   "modo": "SQLite WAL",
   "tareas_por_estado": {
     "DRAFTED": 5
@@ -61,7 +61,7 @@
     "gemini": "fallo"
   },
   "scene_spec_validacion": {
-    "generado": "2027-01-01T16:31:06.166Z",
+    "generado": "2027-01-01T17:20:57.428Z",
     "ok": true,
     "escenas": 5,
     "hash_contrato": "fee993f0cb4ca51c923bfec97ca41fb27fdf9a3d2fdabeb1f773b2a880b5736d",

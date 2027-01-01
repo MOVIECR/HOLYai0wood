@@ -9,8 +9,10 @@
       "titulo": "La dueña de la soda (retrato heroína)",
       "guion": "guion_kf11_kaggle.json",
       "imagen": "data/keyframes/kf11_dona_maria_milf_768.jpg",
-      "estado": "pendiente",
-      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      "estado": "despachado",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA",
+      "despachado_at": "2027-01-01T17:18:35.484Z",
+      "nota_despacho": "Despachado por el bot de produccion (slot Kaggle libre)."
     },
     {
       "orden": 2,

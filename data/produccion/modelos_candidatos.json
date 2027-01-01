@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T16:31:05.773Z",
+  "generado": "2027-01-01T17:20:57.090Z",
   "ok": true,
   "evaluados": [
     {
@@ -32,7 +32,15 @@
       "descargas": 2988,
       "likes": 2,
       "actualizado": "2027-01-01T07:05:58.000Z",
-      "score": 0.872
+      "score": 0.871
+    },
+    {
+      "id": "unNyx/MiniMax-H3-Image-Uncensored-GGUF.MLX",
+      "pipeline": "text-to-image",
+      "descargas": 3200,
+      "likes": 3,
+      "actualizado": "2026-12-31T21:42:08.000Z",
+      "score": 0.871
     },
     {
       "id": "ibyteohdear/Sulphur-3-tri-turbo_216-S-16-raw",
@@ -43,14 +51,6 @@
       "score": 0.871
     },
     {
-      "id": "ibyteohdear/Sulphur-3-I-fuse-mike-t-v2",
-      "pipeline": "image-to-video",
-      "descargas": 2609,
-      "likes": 0,
-      "actualizado": "2027-01-01T07:06:23.000Z",
-      "score": 0.869
-    },
-    {
       "id": "ibyteohdear/Sulphur-3-twin-turbo_VBVR_FUSED",
       "pipeline": "image-to-video",
       "descargas": 2670,
@@ -59,12 +59,20 @@
       "score": 0.869
     },
     {
+      "id": "ibyteohdear/Sulphur-3-I-fuse-mike-t-v2",
+      "pipeline": "image-to-video",
+      "descargas": 2609,
+      "likes": 0,
+      "actualizado": "2027-01-01T07:06:23.000Z",
+      "score": 0.868
+    },
+    {
       "id": "ibyteohdear/Sulphur-3-I-fuse-twin-turbo-raw",
       "pipeline": "image-to-video",
       "descargas": 2374,
       "likes": 0,
       "actualizado": "2027-01-01T07:06:15.000Z",
-      "score": 0.867
+      "score": 0.866
     },
     {
       "id": "ibyteohdear/Sulphur-3-tri-turbo_216-S-16",
@@ -72,7 +80,7 @@
       "descargas": 2266,
       "likes": 0,
       "actualizado": "2027-01-01T07:06:10.000Z",
-      "score": 0.866
+      "score": 0.865
     },
     {
       "id": "MATLOWAI/MiniMax-H3-Variable-Clock",
@@ -94,7 +102,7 @@
       "id": "PotatoForge/minimax-h3-mini-turbo-loras",
       "pipeline": "",
       "descargas": 1620,
-      "likes": 14,
+      "likes": 15,
       "actualizado": "2027-01-01T14:35:42.000Z",
       "score": 0.86
     },
@@ -123,20 +131,12 @@
       "score": 0.7
     },
     {
-      "id": "Zaokaa/minimax-h3-singularity-v3-ref2va-tela-nvfp4",
-      "pipeline": "",
-      "descargas": 0,
-      "likes": 0,
-      "actualizado": "2027-01-01T15:19:27.000Z",
-      "score": 0.7
-    },
-    {
       "id": "Blackfrost-Research/MAGI-2-FITQ2-3.0bpw",
       "pipeline": "image-to-video",
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T15:00:14.000Z",
-      "score": 0.7
+      "score": 0.699
     },
     {
       "id": "Blackfrost-Research/MAGI-2-FITQ2-2.5bpw",
@@ -144,7 +144,7 @@
       "descargas": 0,
       "likes": 1,
       "actualizado": "2027-01-01T14:55:46.000Z",
-      "score": 0.7
+      "score": 0.699
     },
     {
       "id": "bravikron/Bravikron-H3-Director",
@@ -152,7 +152,7 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T14:31:40.000Z",
-      "score": 0.7
+      "score": 0.699
     },
     {
       "id": "zabr/Matrix-Game-4.0-W8A8-Ascend",
