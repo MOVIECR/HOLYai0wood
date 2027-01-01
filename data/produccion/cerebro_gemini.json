@@ -1,8 +1,6 @@
 {
-  "ok": true,
-  "generado": "2027-01-01T17:56:53.564Z",
+  "ok": false,
+  "generado": "2027-01-01T18:45:49.911Z",
   "modelo": "gemini-flash-latest",
-  "diagnostico": "{\n  \"diagnostico\": \"El éxito rotundo en ab2_kf15 y kf11 demuestra que el ruido arenoso era generado",
-  "siguiente_experimento": null,
-  "riesgo": null
+  "motivo": "This operation was aborted"
 }

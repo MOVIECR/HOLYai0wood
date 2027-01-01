@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T17:57:02.742Z",
+  "generado": "2027-01-01T18:46:01.793Z",
   "ok": true,
   "evaluados": [
     {
@@ -8,7 +8,7 @@
       "descargas": 146534,
       "likes": 216,
       "actualizado": "2027-01-01T10:28:23.000Z",
-      "score": 0.957
+      "score": 0.956
     },
     {
       "id": "AXERA-TECH/MiniMax-H3-AX8860",
@@ -16,7 +16,7 @@
       "descargas": 29916,
       "likes": 3,
       "actualizado": "2027-01-01T12:55:55.000Z",
-      "score": 0.923
+      "score": 0.922
     },
     {
       "id": "ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused",
@@ -24,7 +24,7 @@
       "descargas": 4370,
       "likes": 1,
       "actualizado": "2027-01-01T07:05:06.000Z",
-      "score": 0.88
+      "score": 0.879
     },
     {
       "id": "ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused",
@@ -40,7 +40,7 @@
       "descargas": 3200,
       "likes": 3,
       "actualizado": "2026-12-31T21:42:08.000Z",
-      "score": 0.871
+      "score": 0.87
     },
     {
       "id": "ibyteohdear/Sulphur-3-tri-turbo_216-S-16-raw",
@@ -83,19 +83,19 @@
       "score": 0.865
     },
     {
-      "id": "ibyteohdear/Sulphur-3-quad-turbo_216-S-16-raw",
-      "pipeline": "image-to-video",
-      "descargas": 1917,
-      "likes": 0,
-      "actualizado": "2027-01-01T07:06:28.000Z",
-      "score": 0.862
-    },
-    {
       "id": "MATLOWAI/MiniMax-H3-Variable-Clock",
       "pipeline": "text-to-video",
       "descargas": 2052,
       "likes": 12,
       "actualizado": "2026-12-31T23:35:24.000Z",
+      "score": 0.861
+    },
+    {
+      "id": "ibyteohdear/Sulphur-3-quad-turbo_216-S-16-raw",
+      "pipeline": "image-to-video",
+      "descargas": 1917,
+      "likes": 0,
+      "actualizado": "2027-01-01T07:06:28.000Z",
       "score": 0.861
     },
     {
@@ -128,7 +128,7 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T15:58:15.000Z",
-      "score": 0.7
+      "score": 0.699
     },
     {
       "id": "Blackfrost-Research/MAGI-2-FITQ2-3.0bpw",
@@ -168,7 +168,7 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T12:05:13.000Z",
-      "score": 0.699
+      "score": 0.698
     },
     {
       "id": "AmaLS367/MiniMax-H3-Pruned-AmaFloat",
@@ -206,7 +206,7 @@
       "id": "unsloth/Wan2.2-TI2V-5B-GGUF",
       "pipeline": "text-to-video",
       "descargas": 676622,
-      "likes": 49,
+      "likes": 50,
       "actualizado": null,
       "score": 0.5
     },
@@ -296,21 +296,21 @@
       "orden": 1,
       "accion": "probar_en_modal_a100",
       "modelo": "Hearmeman/minimax-h3-loras",
-      "score": 0.957,
+      "score": 0.956,
       "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
     },
     {
       "orden": 2,
       "accion": "probar_en_modal_a100",
       "modelo": "AXERA-TECH/MiniMax-H3-AX8860",
-      "score": 0.923,
+      "score": 0.922,
       "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
     },
     {
       "orden": 3,
       "accion": "probar_en_modal_a100",
       "modelo": "ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused",
-      "score": 0.88,
+      "score": 0.879,
       "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
     }
   ],

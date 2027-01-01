@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T17:56:55Z",
+  "generado": "2027-01-01T18:45:51Z",
   "ok": true,
   "metodo": "señal=log(hn)+log(github)+log(hf); z-score entre temas; P=logística(1.6z)",
   "temas": {
@@ -15,7 +15,7 @@
     "video_ia_generativo": {
       "senal_cruda": 23.961,
       "hn_puntos": 467,
-      "github_estrellas_top": 116306,
+      "github_estrellas_top": 116313,
       "hf_descargas_top": 0,
       "hits_hn": 10,
       "momentum_z": 0.399,
@@ -24,7 +24,7 @@
     "minimax_h3": {
       "senal_cruda": 41.692,
       "hn_puntos": 797,
-      "github_estrellas_top": 37504,
+      "github_estrellas_top": 37506,
       "hf_descargas_top": 53496924,
       "hits_hn": 6,
       "momentum_z": 1.835,
@@ -65,9 +65,9 @@
   ],
   "ruptura_pelt": {
     "metodo": "historial_insuficiente",
-    "puntos": 6,
+    "puntos": 7,
     "rupturas": [],
     "cambio_estructural": null
   },
-  "historial_puntos": 6
+  "historial_puntos": 7
 }
