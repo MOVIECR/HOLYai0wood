@@ -48,7 +48,7 @@ WORK = Path("/kaggle/working") if Path("/kaggle/working").exists() else (
        Path("/content") if Path("/content").exists() else Path.cwd())
 ROOT = WORK / "HOLYai0wood"
 if not ROOT.exists():
-    r = sh(["git", "clone", "--branch", "arena/d26a3883-holyai0wood", "--single-branch",
+    r = sh(["git", "clone", "--branch", "main", "--single-branch",
             "https://github.com/MOVIECR/HOLYai0wood.git", str(ROOT)])
     if r.returncode: raise RuntimeError(r.stderr)
 os.chdir(ROOT)
