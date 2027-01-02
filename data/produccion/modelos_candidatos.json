@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T02:14:42.881Z",
+  "generado": "2027-01-02T03:04:24.654Z",
   "ok": true,
   "evaluados": [
     {
@@ -8,7 +8,7 @@
       "descargas": 146534,
       "likes": 216,
       "actualizado": "2027-01-01T10:28:23.000Z",
-      "score": 0.955
+      "score": 0.954
     },
     {
       "id": "AXERA-TECH/MiniMax-H3-AX8860",
@@ -17,6 +17,14 @@
       "likes": 3,
       "actualizado": "2027-01-01T12:55:55.000Z",
       "score": 0.921
+    },
+    {
+      "id": "ibyteohdear/Lightricks-LTX-2",
+      "pipeline": "image-to-video",
+      "descargas": 4085,
+      "likes": 7,
+      "actualizado": "2027-01-02T02:21:59.000Z",
+      "score": 0.88
     },
     {
       "id": "kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF",
@@ -32,7 +40,7 @@
       "descargas": 4370,
       "likes": 1,
       "actualizado": "2027-01-01T07:05:06.000Z",
-      "score": 0.878
+      "score": 0.877
     },
     {
       "id": "ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused",
@@ -62,7 +70,7 @@
       "id": "TenStrip/LTX2.5-10Eros",
       "pipeline": "image-to-video",
       "descargas": 929,
-      "likes": 18,
+      "likes": 19,
       "actualizado": "2027-01-01T23:31:36.000Z",
       "score": 0.848
     },
@@ -88,7 +96,7 @@
       "descargas": 179,
       "likes": 1,
       "actualizado": "2027-01-02T01:07:51.000Z",
-      "score": 0.813
+      "score": 0.812
     },
     {
       "id": "HardGravy2/Minimax_H3_FLF_HardGravy_6_Step_Turbo_Merge",
@@ -96,6 +104,22 @@
       "descargas": 0,
       "likes": 14,
       "actualizado": "2027-01-02T02:11:39.000Z",
+      "score": 0.7
+    },
+    {
+      "id": "Blackfrost-Research/MAGI-2-FITQ2-2.5bpw",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 3,
+      "actualizado": "2027-01-02T02:44:07.000Z",
+      "score": 0.7
+    },
+    {
+      "id": "Blackfrost-Research/MAGI-2-FITQ2-3.0bpw",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 2,
+      "actualizado": "2027-01-02T02:44:04.000Z",
       "score": 0.7
     },
     {
@@ -152,22 +176,6 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T15:58:15.000Z",
-      "score": 0.698
-    },
-    {
-      "id": "Blackfrost-Research/MAGI-2-FITQ2-3.0bpw",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 2,
-      "actualizado": "2027-01-01T15:00:14.000Z",
-      "score": 0.697
-    },
-    {
-      "id": "Blackfrost-Research/MAGI-2-FITQ2-2.5bpw",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 3,
-      "actualizado": "2027-01-01T14:55:46.000Z",
       "score": 0.697
     },
     {
@@ -179,20 +187,12 @@
       "score": 0.697
     },
     {
-      "id": "zabr/Matrix-Game-4.0-W8A8-Ascend",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 1,
-      "actualizado": "2027-01-01T13:37:47.000Z",
-      "score": 0.697
-    },
-    {
       "id": "AmaLS367/MiniMax-H3-Pruned-AmaFloat",
       "pipeline": "text-to-video",
       "descargas": 0,
       "likes": 9,
       "actualizado": "2027-01-01T06:54:15.000Z",
-      "score": 0.696
+      "score": 0.695
     },
     {
       "id": "QuantStack/Wan2.2-TI2V-5B-GGUF",
@@ -296,7 +296,7 @@
       "orden": 1,
       "accion": "probar_en_modal_a100",
       "modelo": "Hearmeman/minimax-h3-loras",
-      "score": 0.955,
+      "score": 0.954,
       "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
     },
     {
@@ -309,8 +309,8 @@
     {
       "orden": 3,
       "accion": "probar_en_modal_a100",
-      "modelo": "kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF",
-      "score": 0.878,
+      "modelo": "ibyteohdear/Lightricks-LTX-2",
+      "score": 0.88,
       "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
     }
   ],

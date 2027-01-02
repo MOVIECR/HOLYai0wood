@@ -197,5 +197,14 @@
       "data/demo/ab_kf15_mejorado.mp4"
     ],
     "primera_sugerencia": "Aplicar el ajuste ganador a los masters"
+  },
+  {
+    "generado": "2027-01-02T03:04:04.752Z",
+    "videos_con_problemas": [
+      "data/modal_real/shot_01.mp4",
+      "data/demo/modal_kf01_anim.mp4",
+      "data/demo/ab_kf15_mejorado.mp4"
+    ],
+    "primera_sugerencia": "Aplicar el ajuste ganador a los masters"
   }
 ]

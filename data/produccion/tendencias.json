@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T02:14:36Z",
+  "generado": "2027-01-02T03:04:11Z",
   "ok": true,
   "metodo": "señal=log(hn)+log(github)+log(hf); z-score entre temas; P=logística(1.6z)",
   "temas": {
@@ -15,7 +15,7 @@
     "video_ia_generativo": {
       "senal_cruda": 23.962,
       "hn_puntos": 467,
-      "github_estrellas_top": 116421,
+      "github_estrellas_top": 116435,
       "hf_descargas_top": 0,
       "hits_hn": 10,
       "momentum_z": 0.399,
@@ -24,7 +24,7 @@
     "minimax_h3": {
       "senal_cruda": 41.692,
       "hn_puntos": 797,
-      "github_estrellas_top": 37529,
+      "github_estrellas_top": 37535,
       "hf_descargas_top": 53496924,
       "hits_hn": 6,
       "momentum_z": 1.835,
@@ -60,17 +60,16 @@
   },
   "top_tendencia": "minimax_h3",
   "errores": [
-    "gh:occult cinema:HTTP Error 403: rate limit exceeded",
     "gh:image-to-video FL2VA:HTTP Error 403: rate limit exceeded",
     "gh:flow matching video:HTTP Error 403: rate limit exceeded"
   ],
   "ruptura_pelt": {
     "metodo": "fallback_ventanas",
-    "puntos": 17,
+    "puntos": 18,
     "rupturas": [],
     "cambio_estructural": true,
-    "media_base": 36.587,
+    "media_base": 37.155,
     "media_final": 41.692
   },
-  "historial_puntos": 17
+  "historial_puntos": 18
 }
