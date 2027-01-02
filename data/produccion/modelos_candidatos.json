@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T06:13:24.584Z",
+  "generado": "2027-01-02T07:22:20.853Z",
   "ok": true,
   "evaluados": [
     {
@@ -8,7 +8,7 @@
       "descargas": 146534,
       "likes": 216,
       "actualizado": "2027-01-01T10:28:23.000Z",
-      "score": 0.954
+      "score": 0.953
     },
     {
       "id": "AXERA-TECH/MiniMax-H3-AX8860",
@@ -24,7 +24,7 @@
       "descargas": 4085,
       "likes": 7,
       "actualizado": "2027-01-02T02:21:59.000Z",
-      "score": 0.88
+      "score": 0.879
     },
     {
       "id": "kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF",
@@ -40,7 +40,7 @@
       "descargas": 4370,
       "likes": 1,
       "actualizado": "2027-01-01T07:05:06.000Z",
-      "score": 0.877
+      "score": 0.876
     },
     {
       "id": "ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused",
@@ -59,14 +59,6 @@
       "score": 0.857
     },
     {
-      "id": "sandpies/ComfyUI-Hand-Tie-Clips",
-      "pipeline": "image-to-video",
-      "descargas": 1107,
-      "likes": 18,
-      "actualizado": "2027-01-01T22:01:41.000Z",
-      "score": 0.85
-    },
-    {
       "id": "TenStrip/LTX2.5-10Eros",
       "pipeline": "image-to-video",
       "descargas": 929,
@@ -76,11 +68,11 @@
     },
     {
       "id": "AXERA-TECH/MiniMax-H3-Image-AX8860",
-      "pipeline": "",
+      "pipeline": "text-to-image",
       "descargas": 367,
       "likes": 1,
-      "actualizado": "2027-01-01T07:08:21.000Z",
-      "score": 0.823
+      "actualizado": "2027-01-02T07:02:57.000Z",
+      "score": 0.828
     },
     {
       "id": "digitalartdynamics/facadelab-minimax-h3-mirror",
@@ -96,7 +88,7 @@
       "descargas": 179,
       "likes": 1,
       "actualizado": "2027-01-02T06:00:33.000Z",
-      "score": 0.813
+      "score": 0.812
     },
     {
       "id": "tensorkelechi/minimax-h3-image-finch-int8",
@@ -107,11 +99,35 @@
       "score": 0.7
     },
     {
-      "id": "tolo-one/tolo-wm-baselines",
+      "id": "Apostate-Research/Wan2.2-I2V-A14B-4step-w4a8-ComfyUI",
       "pipeline": "image-to-video",
       "descargas": 0,
       "likes": 0,
-      "actualizado": "2027-01-02T04:13:42.000Z",
+      "actualizado": "2027-01-02T07:06:44.000Z",
+      "score": 0.7
+    },
+    {
+      "id": "ibyteohdear/Sulphur-3-I-fuse-mike-t-raw-v3",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-02T06:58:58.000Z",
+      "score": 0.7
+    },
+    {
+      "id": "zabr/Matrix-Game-4.0-W8A8-Ascend",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 1,
+      "actualizado": "2027-01-02T06:43:48.000Z",
+      "score": 0.7
+    },
+    {
+      "id": "ibyteohdear/Sulphur-3-I-fuse-mike-t-v3",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-02T06:42:46.000Z",
       "score": 0.7
     },
     {
@@ -120,6 +136,14 @@
       "descargas": 0,
       "likes": 14,
       "actualizado": "2027-01-02T02:11:39.000Z",
+      "score": 0.699
+    },
+    {
+      "id": "tolo-one/tolo-wm-baselines",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-02T04:13:42.000Z",
       "score": 0.699
     },
     {
@@ -147,22 +171,6 @@
       "score": 0.699
     },
     {
-      "id": "Apostate-Research/Wan2.2-I2V-A14B-4step-w4a8-ComfyUI",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 0,
-      "actualizado": "2027-01-02T01:18:05.000Z",
-      "score": 0.699
-    },
-    {
-      "id": "RunningHubAI/rh-90sinkcelanime-minimaxh3-lora",
-      "pipeline": "",
-      "descargas": 0,
-      "likes": 0,
-      "actualizado": "2027-01-01T19:36:01.000Z",
-      "score": 0.698
-    },
-    {
       "id": "FrugalSDCPP/LTX-2.5-Distilled-INT8-INT4",
       "pipeline": "image-to-video",
       "descargas": 0,
@@ -171,20 +179,12 @@
       "score": 0.698
     },
     {
-      "id": "FrugalSDCPP/Wan2.2-TI2V-5B-INT8-INT4",
-      "pipeline": "image-to-video",
+      "id": "RunningHubAI/rh-90sinkcelanime-minimaxh3-lora",
+      "pipeline": "",
       "descargas": 0,
-      "likes": 2,
-      "actualizado": "2027-01-01T23:30:51.000Z",
-      "score": 0.698
-    },
-    {
-      "id": "nvidia/ASTER",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 23,
-      "actualizado": "2027-01-01T21:33:53.000Z",
-      "score": 0.698
+      "likes": 0,
+      "actualizado": "2027-01-01T19:36:01.000Z",
+      "score": 0.697
     },
     {
       "id": "metalteca-tech/vdn-minimax-h3-edge",
@@ -192,7 +192,7 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T15:58:15.000Z",
-      "score": 0.697
+      "score": 0.696
     },
     {
       "id": "QuantStack/Wan2.2-TI2V-5B-GGUF",
@@ -222,7 +222,7 @@
       "id": "ChrisColeTech/LTX-2.5-uncensored-v1.1-FP8",
       "pipeline": "text-to-video",
       "descargas": 379691,
-      "likes": 378,
+      "likes": 379,
       "actualizado": null,
       "score": 0.488
     },
@@ -296,7 +296,7 @@
       "orden": 1,
       "accion": "probar_en_modal_a100",
       "modelo": "Hearmeman/minimax-h3-loras",
-      "score": 0.954,
+      "score": 0.953,
       "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
     },
     {
@@ -310,7 +310,7 @@
       "orden": 3,
       "accion": "probar_en_modal_a100",
       "modelo": "ibyteohdear/Lightricks-LTX-2",
-      "score": 0.88,
+      "score": 0.879,
       "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "generado_en": "2027-01-02T06:12:42.262Z",
+  "generado_en": "2027-01-02T07:21:39.304Z",
   "rama": "main",
   "obra": "Pura vida, maldita muerte",
   "lema": "Cine con corazón, escrito por humanos: Romero × Tarantino × Coppola × Kubrick. Gore a todo color, sin blanco y negro.",
@@ -15,7 +15,7 @@
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53256613577",
         "creado_en": "2027-01-02T05:52:37Z",
         "actualizado_en": "2027-01-02T05:54:11Z",
-        "transcurrido_min": 20.1,
+        "transcurrido_min": 89,
         "ventana_total_min": [
           18,
           40
@@ -25,7 +25,7 @@
           0
         ],
         "progreso_pct": null,
-        "costo_estimado_usd": 0.9009
+        "costo_estimado_usd": 3.989
       },
       {
         "tipo": "modal",
@@ -37,7 +37,7 @@
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53252475498",
         "creado_en": "2027-01-02T05:10:55Z",
         "actualizado_en": "2027-01-02T05:50:06Z",
-        "transcurrido_min": 61.8,
+        "transcurrido_min": 130.7,
         "ventana_total_min": [
           18,
           40
@@ -47,7 +47,7 @@
           0
         ],
         "progreso_pct": null,
-        "costo_estimado_usd": 2.7699
+        "costo_estimado_usd": 5.858
       }
     ],
     "kaggle": [
@@ -61,14 +61,14 @@
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53252479285",
         "creado_en": "2027-01-02T05:10:57Z",
         "actualizado_en": "2027-01-02T05:11:03Z",
-        "transcurrido_min": 61.8,
+        "transcurrido_min": 130.7,
         "ventana_total_min": [
           45,
           150
         ],
         "eta_restante_min": [
           0,
-          88
+          19
         ],
         "progreso_pct": null,
         "costo_estimado_usd": 0
@@ -83,7 +83,7 @@
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53249240114",
         "creado_en": "2027-01-02T04:38:19Z",
         "actualizado_en": "2027-01-02T04:58:51Z",
-        "transcurrido_min": 94.4,
+        "transcurrido_min": 163.3,
         "ventana_total_min": [
           45,
           150
@@ -103,28 +103,28 @@
       "url": "/api/prueba/video",
       "existe": true,
       "bytes": 4645362,
-      "mtime": "2027-01-02T06:12:37.492Z"
+      "mtime": "2027-01-02T07:21:32.929Z"
     },
     {
       "etiqueta": "Corto Kaggle · 9 planos (prueba de pipeline)",
       "url": "/api/pura-vida/video",
       "existe": true,
       "bytes": 21861858,
-      "mtime": "2027-01-02T06:12:37.529Z"
+      "mtime": "2027-01-02T07:21:32.961Z"
     },
     {
       "etiqueta": "Demo «Romero en ruinas»",
       "url": "/api/demo/video",
       "existe": true,
       "bytes": 8773814,
-      "mtime": "2027-01-02T06:12:37.541Z"
+      "mtime": "2027-01-02T07:21:32.970Z"
     },
     {
       "etiqueta": "MP4 crudo del último render Modal",
       "url": null,
       "existe": true,
       "bytes": 8477388,
-      "mtime": "2027-01-02T06:12:37.566Z"
+      "mtime": "2027-01-02T07:21:32.992Z"
     }
   ],
   "keyframes": {
@@ -133,7 +133,7 @@
       {
         "nombre": "kf01_soda_rome_1344.jpg",
         "bytes": 202804,
-        "mtime": "2027-01-02T06:12:37.543Z",
+        "mtime": "2027-01-02T07:21:32.972Z",
         "id": "kf01_soda_rome",
         "titulo": "kf01_soda_rome",
         "url": "/api/produccion/keyframe/kf01_soda_rome_1344.jpg"
@@ -141,7 +141,7 @@
       {
         "nombre": "kf02_carretera_zombis_1344.jpg",
         "bytes": 235315,
-        "mtime": "2027-01-02T06:12:37.543Z",
+        "mtime": "2027-01-02T07:21:32.973Z",
         "id": "kf02_carretera_zombis",
         "titulo": "kf02_carretera_zombis",
         "url": "/api/produccion/keyframe/kf02_carretera_zombis_1344.jpg"
@@ -149,7 +149,7 @@
       {
         "nombre": "kf03_retrato_rome_1344.jpg",
         "bytes": 222602,
-        "mtime": "2027-01-02T06:12:37.545Z",
+        "mtime": "2027-01-02T07:21:32.974Z",
         "id": "kf03_retrato_rome",
         "titulo": "Retrato póster de Rome",
         "url": "/api/produccion/keyframe/kf03_retrato_rome_1344.jpg"
@@ -157,7 +157,7 @@
       {
         "nombre": "kf04_barricada_1344.jpg",
         "bytes": 217099,
-        "mtime": "2027-01-02T06:12:37.546Z",
+        "mtime": "2027-01-02T07:21:32.975Z",
         "id": "kf04_barricada",
         "titulo": "La barricada",
         "url": "/api/produccion/keyframe/kf04_barricada_1344.jpg"
@@ -165,7 +165,7 @@
       {
         "nombre": "kf05_goticas_1344.jpg",
         "bytes": 229600,
-        "mtime": "2027-01-02T06:12:37.547Z",
+        "mtime": "2027-01-02T07:21:32.976Z",
         "id": "kf05_goticas",
         "titulo": "Rome y las góticas al amanecer",
         "url": "/api/produccion/keyframe/kf05_goticas_1344.jpg"
@@ -173,7 +173,7 @@
       {
         "nombre": "kf06_maletin_1344.jpg",
         "bytes": 184836,
-        "mtime": "2027-01-02T06:12:37.548Z",
+        "mtime": "2027-01-02T07:21:32.977Z",
         "id": "kf06_maletin",
         "titulo": "El maletín dorado",
         "url": "/api/produccion/keyframe/kf06_maletin_1344.jpg"
@@ -181,7 +181,7 @@
       {
         "nombre": "kf07_horda_close_1344.jpg",
         "bytes": 198307,
-        "mtime": "2027-01-02T06:12:37.549Z",
+        "mtime": "2027-01-02T07:21:32.977Z",
         "id": "kf07_horda_close",
         "titulo": "La horda en primer plano",
         "url": "/api/produccion/keyframe/kf07_horda_close_1344.jpg"
@@ -189,7 +189,7 @@
       {
         "nombre": "kf08_soda_noche_1344.jpg",
         "bytes": 258891,
-        "mtime": "2027-01-02T06:12:37.551Z",
+        "mtime": "2027-01-02T07:21:32.979Z",
         "id": "kf08_soda_noche",
         "titulo": "La soda de noche con neón",
         "url": "/api/produccion/keyframe/kf08_soda_noche_1344.jpg"
@@ -197,7 +197,7 @@
       {
         "nombre": "kf09_gotica_zombie_1344.jpg",
         "bytes": 336430,
-        "mtime": "2027-01-02T06:12:37.552Z",
+        "mtime": "2027-01-02T07:21:32.980Z",
         "id": "kf09_gotica_zombie",
         "titulo": "La gótica zombi en el cafetal",
         "url": "/api/produccion/keyframe/kf09_gotica_zombie_1344.jpg"
@@ -205,7 +205,7 @@
       {
         "nombre": "kf10_amanecer_final_1344.jpg",
         "bytes": 292357,
-        "mtime": "2027-01-02T06:12:37.553Z",
+        "mtime": "2027-01-02T07:21:32.981Z",
         "id": "kf10_amanecer_final",
         "titulo": "Amanecer final, todo el grupo",
         "url": "/api/produccion/keyframe/kf10_amanecer_final_1344.jpg"
@@ -213,7 +213,7 @@
       {
         "nombre": "kf11_dona_maria_milf_1344.jpg",
         "bytes": 302070,
-        "mtime": "2027-01-02T06:12:37.554Z",
+        "mtime": "2027-01-02T07:21:32.982Z",
         "id": "kf11_dona_maria_milf",
         "titulo": "La dueña de la soda (retrato heroína)",
         "url": "/api/produccion/keyframe/kf11_dona_maria_milf_1344.jpg"
@@ -221,7 +221,7 @@
       {
         "nombre": "kf12_zombi_femenina_1344.jpg",
         "bytes": 354562,
-        "mtime": "2027-01-02T06:12:37.555Z",
+        "mtime": "2027-01-02T07:21:32.983Z",
         "id": "kf12_zombi_femenina",
         "titulo": "La zombi femenina en la carretera",
         "url": "/api/produccion/keyframe/kf12_zombi_femenina_1344.jpg"
@@ -229,7 +229,7 @@
       {
         "nombre": "kf13_rome_dona_1344.jpg",
         "bytes": 213057,
-        "mtime": "2027-01-02T06:12:37.556Z",
+        "mtime": "2027-01-02T07:21:32.984Z",
         "id": "kf13_rome_dona",
         "titulo": "Rome y la dueña, espalda con espalda",
         "url": "/api/produccion/keyframe/kf13_rome_dona_1344.jpg"
@@ -237,7 +237,7 @@
       {
         "nombre": "kf14_epica_grupo_1344.jpg",
         "bytes": 239087,
-        "mtime": "2027-01-02T06:12:37.558Z",
+        "mtime": "2027-01-02T07:21:32.985Z",
         "id": "kf14_epica_grupo",
         "titulo": "La epica del amanecer (grupo vs horda)",
         "url": "/api/produccion/keyframe/kf14_epica_grupo_1344.jpg"
@@ -245,7 +245,7 @@
       {
         "nombre": "kf15_retrato_hiperreal_1344.jpg",
         "bytes": 210117,
-        "mtime": "2027-01-02T06:12:37.559Z",
+        "mtime": "2027-01-02T07:21:32.986Z",
         "id": "kf15_retrato_hiperreal",
         "titulo": "Rome en primer plano hiperreal",
         "url": "/api/produccion/keyframe/kf15_retrato_hiperreal_1344.jpg"
@@ -810,36 +810,36 @@
       "videos": [
         {
           "archivo": "data/modal_real/shot_01.mp4",
-          "duracion_s": 5.88,
-          "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 1344x768, SAR 1:1 DAR 7:4, 24 fps, 24 tbr, 1000k tbn (default)",
+          "duracion_s": 2.33,
+          "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 768x448, SAR 1:1 DAR 12:7, 24 fps, 24 tbr, 1000k tbn (default)",
           "frames": [
             {
-              "luminancia": 99,
-              "bordes": 22.5,
-              "ruido_residuo": 4.95,
-              "saturacion": 87.9
+              "luminancia": 51,
+              "bordes": 16.15,
+              "ruido_residuo": 3.86,
+              "saturacion": 131.1
             },
             {
-              "luminancia": 96.5,
-              "bordes": 23.4,
-              "ruido_residuo": 5.13,
-              "saturacion": 82
+              "luminancia": 52.2,
+              "bordes": 17.05,
+              "ruido_residuo": 4.07,
+              "saturacion": 132.6
             },
             {
-              "luminancia": 90.2,
-              "bordes": 25.48,
-              "ruido_residuo": 5.58,
-              "saturacion": 84.4
+              "luminancia": 52,
+              "bordes": 17.62,
+              "ruido_residuo": 4.24,
+              "saturacion": 134.3
             }
           ],
-          "ruido_residuo_medio": 5.22,
-          "movimiento": 12.39,
-          "parpadeo_relativo": 0.0462,
-          "color_divergencia": 0.037,
+          "ruido_residuo_medio": 4.06,
+          "movimiento": 5.7,
+          "parpadeo_relativo": 0.0135,
+          "color_divergencia": 0.327,
           "flujo_optico": {
-            "magnitud_media": 0.559,
-            "magnitud_std": 1.067,
-            "salto_max_relativo": 0.514,
+            "magnitud_media": 0.351,
+            "magnitud_std": 0.518,
+            "salto_max_relativo": 0.377,
             "pares": 9,
             "metodo": "farneback_opencv"
           },
@@ -849,7 +849,7 @@
           },
           "similitud_keyframe": {
             "keyframe": "data/keyframes/kf02_carretera_zombis_1344.jpg",
-            "diff_media": 24.86
+            "diff_media": 84.23
           },
           "keyframe_metricas": {
             "luminancia": 113.4,
@@ -859,12 +859,496 @@
           },
           "problemas": [
             "no_respeta_keyframe",
-            "ruido_alto"
+            "color_deriva"
           ],
           "recomendaciones": [
             "El primer frame no calca el keyframe: subir img_cfg, acortar el prompt a solo movimiento y verificar que init_image sea exactamente 1344x768.",
-            "Probar flow_shift=1 + img_cfg>=2 (anclar al keyframe) y prompt visual mas corto; si persiste, VAE fp32 y/o cuantizacion Q8 en A100."
+            "La paleta se despega del keyframe: subir img_cfg, bajar txt_cfg a 1.0 y recortar el prompt a accion+camara (sin adjetivos de color nuevos)."
           ]
+        },
+        {
+          "archivo": "data/modal_real/shot_02.mp4",
+          "duracion_s": 2.33,
+          "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 768x448, SAR 1:1 DAR 12:7, 24 fps, 24 tbr, 1000k tbn (default)",
+          "frames": [
+            {
+              "luminancia": 84.2,
+              "bordes": 27.24,
+              "ruido_residuo": 6.2,
+              "saturacion": 122.1
+            },
+            {
+              "luminancia": 89.6,
+              "bordes": 30.05,
+              "ruido_residuo": 6.85,
+              "saturacion": 123.5
+            },
+            {
+              "luminancia": 90.1,
+              "bordes": 32.07,
+              "ruido_residuo": 7.34,
+              "saturacion": 122.4
+            }
+          ],
+          "ruido_residuo_medio": 6.8,
+          "movimiento": 4.81,
+          "parpadeo_relativo": 0.0335,
+          "color_divergencia": null,
+          "flujo_optico": {
+            "magnitud_media": 0.322,
+            "magnitud_std": 0.253,
+            "salto_max_relativo": 0.213,
+            "pares": 9,
+            "metodo": "farneback_opencv"
+          },
+          "identidad_facial": null,
+          "similitud_keyframe": {
+            "keyframe": null,
+            "diff_media": null
+          },
+          "keyframe_metricas": null,
+          "problemas": [],
+          "recomendaciones": []
+        },
+        {
+          "archivo": "data/modal_real/shot_03.mp4",
+          "duracion_s": 2.33,
+          "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 768x448, SAR 1:1 DAR 12:7, 24 fps, 24 tbr, 1000k tbn (default)",
+          "frames": [
+            {
+              "luminancia": 104.8,
+              "bordes": 18.26,
+              "ruido_residuo": 4.18,
+              "saturacion": 108
+            },
+            {
+              "luminancia": 104.1,
+              "bordes": 18.36,
+              "ruido_residuo": 4.2,
+              "saturacion": 108.8
+            },
+            {
+              "luminancia": 103.3,
+              "bordes": 18.97,
+              "ruido_residuo": 4.37,
+              "saturacion": 108.8
+            }
+          ],
+          "ruido_residuo_medio": 4.25,
+          "movimiento": 5.24,
+          "parpadeo_relativo": 0.0072,
+          "color_divergencia": null,
+          "flujo_optico": {
+            "magnitud_media": 0.384,
+            "magnitud_std": 0.543,
+            "salto_max_relativo": 0.316,
+            "pares": 9,
+            "metodo": "farneback_opencv"
+          },
+          "identidad_facial": null,
+          "similitud_keyframe": {
+            "keyframe": null,
+            "diff_media": null
+          },
+          "keyframe_metricas": null,
+          "problemas": [],
+          "recomendaciones": []
+        },
+        {
+          "archivo": "data/modal_real/shot_04.mp4",
+          "duracion_s": 2.33,
+          "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 768x448, SAR 1:1 DAR 12:7, 24 fps, 24 tbr, 1000k tbn (default)",
+          "frames": [
+            {
+              "luminancia": 133.2,
+              "bordes": 19.92,
+              "ruido_residuo": 4.68,
+              "saturacion": 102
+            },
+            {
+              "luminancia": 130.7,
+              "bordes": 20.04,
+              "ruido_residuo": 4.63,
+              "saturacion": 97.9
+            },
+            {
+              "luminancia": 132.8,
+              "bordes": 21.56,
+              "ruido_residuo": 5.01,
+              "saturacion": 94.5
+            }
+          ],
+          "ruido_residuo_medio": 4.77,
+          "movimiento": 5.35,
+          "parpadeo_relativo": 0.0174,
+          "color_divergencia": null,
+          "flujo_optico": {
+            "magnitud_media": 0.37,
+            "magnitud_std": 0.397,
+            "salto_max_relativo": 0.234,
+            "pares": 9,
+            "metodo": "farneback_opencv"
+          },
+          "identidad_facial": null,
+          "similitud_keyframe": {
+            "keyframe": null,
+            "diff_media": null
+          },
+          "keyframe_metricas": null,
+          "problemas": [],
+          "recomendaciones": []
+        },
+        {
+          "archivo": "data/modal_real/shot_05.mp4",
+          "duracion_s": 2.33,
+          "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 768x448, SAR 1:1 DAR 12:7, 24 fps, 24 tbr, 1000k tbn (default)",
+          "frames": [
+            {
+              "luminancia": 55.6,
+              "bordes": 33.06,
+              "ruido_residuo": 7.19,
+              "saturacion": 140.7
+            },
+            {
+              "luminancia": 59.8,
+              "bordes": 42.25,
+              "ruido_residuo": 8.99,
+              "saturacion": 142.7
+            },
+            {
+              "luminancia": 56.9,
+              "bordes": 47.22,
+              "ruido_residuo": 10.12,
+              "saturacion": 145.8
+            }
+          ],
+          "ruido_residuo_medio": 8.77,
+          "movimiento": 7.44,
+          "parpadeo_relativo": 0.0618,
+          "color_divergencia": null,
+          "flujo_optico": {
+            "magnitud_media": 0.348,
+            "magnitud_std": 0.439,
+            "salto_max_relativo": 0.22,
+            "pares": 9,
+            "metodo": "farneback_opencv"
+          },
+          "identidad_facial": null,
+          "similitud_keyframe": {
+            "keyframe": null,
+            "diff_media": null
+          },
+          "keyframe_metricas": null,
+          "problemas": [],
+          "recomendaciones": []
+        },
+        {
+          "archivo": "data/modal_real/shot_06.mp4",
+          "duracion_s": 2.33,
+          "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 768x448, SAR 1:1 DAR 12:7, 24 fps, 24 tbr, 1000k tbn (default)",
+          "frames": [
+            {
+              "luminancia": 57.5,
+              "bordes": 22.93,
+              "ruido_residuo": 5.72,
+              "saturacion": 156.6
+            },
+            {
+              "luminancia": 66.9,
+              "bordes": 29.58,
+              "ruido_residuo": 7.52,
+              "saturacion": 146.9
+            },
+            {
+              "luminancia": 66.8,
+              "bordes": 31.05,
+              "ruido_residuo": 7.9,
+              "saturacion": 145.8
+            }
+          ],
+          "ruido_residuo_medio": 7.05,
+          "movimiento": 10.66,
+          "parpadeo_relativo": 0.0745,
+          "color_divergencia": null,
+          "flujo_optico": {
+            "magnitud_media": 0.408,
+            "magnitud_std": 0.535,
+            "salto_max_relativo": 0.434,
+            "pares": 9,
+            "metodo": "farneback_opencv"
+          },
+          "identidad_facial": null,
+          "similitud_keyframe": {
+            "keyframe": null,
+            "diff_media": null
+          },
+          "keyframe_metricas": null,
+          "problemas": [],
+          "recomendaciones": []
+        },
+        {
+          "archivo": "data/modal_real/shot_07.mp4",
+          "duracion_s": 2.33,
+          "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 768x448, SAR 1:1 DAR 12:7, 24 fps, 24 tbr, 1000k tbn (default)",
+          "frames": [
+            {
+              "luminancia": 122.2,
+              "bordes": 27.86,
+              "ruido_residuo": 6.67,
+              "saturacion": 118.2
+            },
+            {
+              "luminancia": 125.4,
+              "bordes": 29.14,
+              "ruido_residuo": 6.93,
+              "saturacion": 118.5
+            },
+            {
+              "luminancia": 125.7,
+              "bordes": 30.5,
+              "ruido_residuo": 7.27,
+              "saturacion": 118.5
+            }
+          ],
+          "ruido_residuo_medio": 6.96,
+          "movimiento": 7.14,
+          "parpadeo_relativo": 0.0141,
+          "color_divergencia": null,
+          "flujo_optico": {
+            "magnitud_media": 0.4,
+            "magnitud_std": 0.471,
+            "salto_max_relativo": 0.243,
+            "pares": 9,
+            "metodo": "farneback_opencv"
+          },
+          "identidad_facial": null,
+          "similitud_keyframe": {
+            "keyframe": null,
+            "diff_media": null
+          },
+          "keyframe_metricas": null,
+          "problemas": [],
+          "recomendaciones": []
+        },
+        {
+          "archivo": "data/modal_real/shot_08.mp4",
+          "duracion_s": 2.33,
+          "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 768x448, SAR 1:1 DAR 12:7, 24 fps, 24 tbr, 1000k tbn (default)",
+          "frames": [
+            {
+              "luminancia": 96.5,
+              "bordes": 23.29,
+              "ruido_residuo": 6.08,
+              "saturacion": 114.3
+            },
+            {
+              "luminancia": 97.2,
+              "bordes": 23.29,
+              "ruido_residuo": 5.96,
+              "saturacion": 113
+            },
+            {
+              "luminancia": 96.5,
+              "bordes": 24.6,
+              "ruido_residuo": 6.34,
+              "saturacion": 113
+            }
+          ],
+          "ruido_residuo_medio": 6.13,
+          "movimiento": 5.23,
+          "parpadeo_relativo": 0.0072,
+          "color_divergencia": null,
+          "flujo_optico": {
+            "magnitud_media": 0.273,
+            "magnitud_std": 0.574,
+            "salto_max_relativo": 0.19,
+            "pares": 9,
+            "metodo": "farneback_opencv"
+          },
+          "identidad_facial": null,
+          "similitud_keyframe": {
+            "keyframe": null,
+            "diff_media": null
+          },
+          "keyframe_metricas": null,
+          "problemas": [],
+          "recomendaciones": []
+        },
+        {
+          "archivo": "data/modal_real/shot_09.mp4",
+          "duracion_s": 2.33,
+          "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 768x448, SAR 1:1 DAR 12:7, 24 fps, 24 tbr, 1000k tbn (default)",
+          "frames": [
+            {
+              "luminancia": 78.2,
+              "bordes": 25.69,
+              "ruido_residuo": 6.01,
+              "saturacion": 100.9
+            },
+            {
+              "luminancia": 78.1,
+              "bordes": 25.59,
+              "ruido_residuo": 5.86,
+              "saturacion": 99.6
+            },
+            {
+              "luminancia": 80.2,
+              "bordes": 27.83,
+              "ruido_residuo": 6.42,
+              "saturacion": 99.7
+            }
+          ],
+          "ruido_residuo_medio": 6.1,
+          "movimiento": 6.15,
+          "parpadeo_relativo": 0.014,
+          "color_divergencia": null,
+          "flujo_optico": {
+            "magnitud_media": 0.406,
+            "magnitud_std": 0.557,
+            "salto_max_relativo": 0.475,
+            "pares": 9,
+            "metodo": "farneback_opencv"
+          },
+          "identidad_facial": null,
+          "similitud_keyframe": {
+            "keyframe": null,
+            "diff_media": null
+          },
+          "keyframe_metricas": null,
+          "problemas": [],
+          "recomendaciones": []
+        },
+        {
+          "archivo": "data/modal_real/shot_10.mp4",
+          "duracion_s": 2.33,
+          "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 768x448, SAR 1:1 DAR 12:7, 24 fps, 24 tbr, 1000k tbn (default)",
+          "frames": [
+            {
+              "luminancia": 79.3,
+              "bordes": 25.18,
+              "ruido_residuo": 6.23,
+              "saturacion": 121.4
+            },
+            {
+              "luminancia": 85.4,
+              "bordes": 28.33,
+              "ruido_residuo": 7,
+              "saturacion": 114.6
+            },
+            {
+              "luminancia": 88,
+              "bordes": 29.82,
+              "ruido_residuo": 7.4,
+              "saturacion": 114.8
+            }
+          ],
+          "ruido_residuo_medio": 6.88,
+          "movimiento": 6.39,
+          "parpadeo_relativo": 0.0516,
+          "color_divergencia": null,
+          "flujo_optico": {
+            "magnitud_media": 0.244,
+            "magnitud_std": 0.198,
+            "salto_max_relativo": 0.12,
+            "pares": 9,
+            "metodo": "farneback_opencv"
+          },
+          "identidad_facial": null,
+          "similitud_keyframe": {
+            "keyframe": null,
+            "diff_media": null
+          },
+          "keyframe_metricas": null,
+          "problemas": [],
+          "recomendaciones": []
+        },
+        {
+          "archivo": "data/modal_real/shot_11.mp4",
+          "duracion_s": 2.33,
+          "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 768x448, SAR 1:1 DAR 12:7, 24 fps, 24 tbr, 1000k tbn (default)",
+          "frames": [
+            {
+              "luminancia": 67.2,
+              "bordes": 16.04,
+              "ruido_residuo": 3.7,
+              "saturacion": 138.2
+            },
+            {
+              "luminancia": 84.9,
+              "bordes": 26.02,
+              "ruido_residuo": 6.06,
+              "saturacion": 121.7
+            },
+            {
+              "luminancia": 83.1,
+              "bordes": 28.06,
+              "ruido_residuo": 6.55,
+              "saturacion": 122.3
+            }
+          ],
+          "ruido_residuo_medio": 5.44,
+          "movimiento": 18.43,
+          "parpadeo_relativo": 0.1244,
+          "color_divergencia": null,
+          "flujo_optico": {
+            "magnitud_media": 1.344,
+            "magnitud_std": 2.086,
+            "salto_max_relativo": 0.689,
+            "pares": 9,
+            "metodo": "farneback_opencv"
+          },
+          "identidad_facial": null,
+          "similitud_keyframe": {
+            "keyframe": null,
+            "diff_media": null
+          },
+          "keyframe_metricas": null,
+          "problemas": [],
+          "recomendaciones": []
+        },
+        {
+          "archivo": "data/modal_real/shot_12.mp4",
+          "duracion_s": 2.33,
+          "stream": "Video: vp8, yuv420p(tv, smpte170m/bt709/iec61966-2-1, progressive), 768x448, SAR 1:1 DAR 12:7, 24 fps, 24 tbr, 1000k tbn (default)",
+          "frames": [
+            {
+              "luminancia": 82.1,
+              "bordes": 24.27,
+              "ruido_residuo": 6.02,
+              "saturacion": 115
+            },
+            {
+              "luminancia": 82.8,
+              "bordes": 26.6,
+              "ruido_residuo": 6.63,
+              "saturacion": 108.7
+            },
+            {
+              "luminancia": 83.7,
+              "bordes": 28.43,
+              "ruido_residuo": 7.13,
+              "saturacion": 108.2
+            }
+          ],
+          "ruido_residuo_medio": 6.59,
+          "movimiento": 4.96,
+          "parpadeo_relativo": 0.0097,
+          "color_divergencia": null,
+          "flujo_optico": {
+            "magnitud_media": 0.297,
+            "magnitud_std": 0.205,
+            "salto_max_relativo": 0.187,
+            "pares": 9,
+            "metodo": "farneback_opencv"
+          },
+          "identidad_facial": null,
+          "similitud_keyframe": {
+            "keyframe": null,
+            "diff_media": null
+          },
+          "keyframe_metricas": null,
+          "problemas": [],
+          "recomendaciones": []
         },
         {
           "archivo": "data/demo/modal_kf01_anim.mp4",
@@ -1087,77 +1571,77 @@
       ]
     },
     "sugerencias": {
-      "generado": "2027-01-02T05:27:00.267Z",
+      "generado": "2027-01-02T06:13:17.236Z",
       "thompson": {
         "metodo": "Thompson Sampling Beta(α,β); limpio α++, fallo β++; se elige max muestra",
         "brazos": {
           "img_cfg_alto": {
-            "alpha": 3,
-            "beta": 6
+            "alpha": 14,
+            "beta": 8
           },
           "q8_pruned": {
-            "alpha": 3,
+            "alpha": 14,
             "beta": 1
           },
           "sin_tiling_vae": {
-            "alpha": 3,
+            "alpha": 14,
             "beta": 4
           },
           "pasos_35": {
-            "alpha": 3,
+            "alpha": 14,
             "beta": 1
           },
           "flow_shift_1": {
-            "alpha": 3,
+            "alpha": 14,
             "beta": 1
           },
           "res_864": {
-            "alpha": 3,
+            "alpha": 14,
             "beta": 1
           },
           "prompt_corto": {
             "alpha": 1,
-            "beta": 3
+            "beta": 5
           },
           "vae_fp32": {
             "alpha": 1,
             "beta": 1
           }
         },
-        "evidencia_contada": 5,
+        "evidencia_contada": 17,
         "siguiente": {
-          "brazo": "q8_pruned",
-          "descripcion": "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
-          "muestra": 0.9333
+          "brazo": "pasos_35",
+          "descripcion": "35 pasos euler (menos morphing y flicker)",
+          "muestra": 0.9696
         },
         "ranking_top3": [
           {
-            "brazo": "q8_pruned",
-            "descripcion": "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
-            "alpha": 3,
+            "brazo": "pasos_35",
+            "descripcion": "35 pasos euler (menos morphing y flicker)",
+            "alpha": 14,
             "beta": 1,
-            "esperado": 0.75,
-            "muestra": 0.9333
+            "esperado": 0.933,
+            "muestra": 0.9696
           },
           {
             "brazo": "res_864",
             "descripcion": "864x480 (receta oficial FL2VA, menos textura sintética)",
-            "alpha": 3,
+            "alpha": 14,
             "beta": 1,
-            "esperado": 0.75,
-            "muestra": 0.8645
+            "esperado": 0.933,
+            "muestra": 0.9672
           },
           {
-            "brazo": "pasos_35",
-            "descripcion": "35 pasos euler (menos morphing y flicker)",
-            "alpha": 3,
+            "brazo": "flow_shift_1",
+            "descripcion": "flow_shift=1",
+            "alpha": 14,
             "beta": 1,
-            "esperado": 0.75,
-            "muestra": 0.8268
+            "esperado": 0.933,
+            "muestra": 0.9352
           }
         ]
       },
-      "videos_analizados": 5,
+      "videos_analizados": 16,
       "videos_con_problemas": [
         "data/modal_real/shot_01.mp4",
         "data/demo/modal_kf01_anim.mp4",
@@ -1190,11 +1674,11 @@
           ]
         },
         {
-          "titulo": "Thompson Sampling: probar q8_pruned",
-          "video": "q8_pruned",
+          "titulo": "Thompson Sampling: probar pasos_35",
+          "video": "pasos_35",
           "cambios": [
-            "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
-            "Top3: q8_pruned (μ=0.75, muestra=0.9333) · res_864 (μ=0.75, muestra=0.8645) · pasos_35 (μ=0.75, muestra=0.8268)"
+            "35 pasos euler (menos morphing y flicker)",
+            "Top3: pasos_35 (μ=0.933, muestra=0.9696) · res_864 (μ=0.933, muestra=0.9672) · flow_shift_1 (μ=0.933, muestra=0.9352)"
           ]
         }
       ]
