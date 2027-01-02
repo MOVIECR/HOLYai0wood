@@ -1,7 +1,14 @@
 {
-  "generado": "2027-01-02T04:38:59.615Z",
+  "generado": "2027-01-02T05:27:00.647Z",
   "ok": true,
   "github": [
+    {
+      "tipo": "repo",
+      "titulo": "pong159/Tela-Studio-Pro-Portable",
+      "url": "https://github.com/pong159/Tela-Studio-Pro-Portable",
+      "actualizado": "2026-12-30T04:04:33Z",
+      "nota": "Tela Studio Pro | Minimax H3 (Portable Edition) — Web UI ภาษาไทยสำหรับสร้างวิดีโอพูดได้ (Ref2VA / FL2VA / Storyboard / FaceFix) และภาพนิ่ง 16.8 MP (Modified by "
+    },
     {
       "tipo": "repo",
       "titulo": "sfumato-ai/tela",
@@ -18,16 +25,9 @@
     },
     {
       "tipo": "repo",
-      "titulo": "pong159/Tela-Studio-Pro-Portable",
-      "url": "https://github.com/pong159/Tela-Studio-Pro-Portable",
-      "actualizado": "2026-12-30T04:04:33Z",
-      "nota": "Tela Studio Pro | Minimax H3 (Portable Edition) — Web UI ภาษาไทยสำหรับสร้างวิดีโอพูดได้ (Ref2VA / FL2VA / Storyboard / FaceFix) และภาพนิ่ง 16.8 MP (Modified by "
-    },
-    {
-      "tipo": "repo",
       "titulo": "leejet/stable-diffusion.cpp",
       "url": "https://github.com/leejet/stable-diffusion.cpp",
-      "actualizado": "2027-01-02T04:24:01Z",
+      "actualizado": "2027-01-02T05:00:00Z",
       "nota": "Fast diffusion model inference in pure C/C++, on any GPU, even with 4 GB VRAM or less. SD, FLUX, Wan, Qwen-Image, Z-Image, MiniMax-H3 and more."
     },
     {
