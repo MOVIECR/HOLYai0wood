@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T23:34:16.604Z",
+  "generado": "2027-01-02T00:10:58.287Z",
   "thompson": {
     "metodo": "Thompson Sampling Beta(α,β); limpio α++, fallo β++; se elige max muestra",
     "brazos": {
@@ -38,26 +38,26 @@
     },
     "evidencia_contada": 5,
     "siguiente": {
-      "brazo": "flow_shift_1",
-      "descripcion": "flow_shift=1",
-      "muestra": 0.9939
+      "brazo": "q8_pruned",
+      "descripcion": "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
+      "muestra": 0.9333
     },
     "ranking_top3": [
-      {
-        "brazo": "flow_shift_1",
-        "descripcion": "flow_shift=1",
-        "alpha": 3,
-        "beta": 1,
-        "esperado": 0.75,
-        "muestra": 0.9939
-      },
       {
         "brazo": "q8_pruned",
         "descripcion": "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
         "alpha": 3,
         "beta": 1,
         "esperado": 0.75,
-        "muestra": 0.894
+        "muestra": 0.9333
+      },
+      {
+        "brazo": "res_864",
+        "descripcion": "864x480 (receta oficial FL2VA, menos textura sintética)",
+        "alpha": 3,
+        "beta": 1,
+        "esperado": 0.75,
+        "muestra": 0.8645
       },
       {
         "brazo": "pasos_35",
@@ -65,7 +65,7 @@
         "alpha": 3,
         "beta": 1,
         "esperado": 0.75,
-        "muestra": 0.8564
+        "muestra": 0.8268
       }
     ]
   },
@@ -102,11 +102,11 @@
       ]
     },
     {
-      "titulo": "Thompson Sampling: probar flow_shift_1",
-      "video": "flow_shift_1",
+      "titulo": "Thompson Sampling: probar q8_pruned",
+      "video": "q8_pruned",
       "cambios": [
-        "flow_shift=1",
-        "Top3: flow_shift_1 (μ=0.75, muestra=0.9939) · q8_pruned (μ=0.75, muestra=0.894) · pasos_35 (μ=0.75, muestra=0.8564)"
+        "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
+        "Top3: q8_pruned (μ=0.75, muestra=0.9333) · res_864 (μ=0.75, muestra=0.8645) · pasos_35 (μ=0.75, muestra=0.8268)"
       ]
     }
   ]

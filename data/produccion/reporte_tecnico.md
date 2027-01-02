@@ -1,14 +1,14 @@
-# Reporte técnico de la Orquesta — 2027-01-01 23:35:26 UTC
+# Reporte técnico de la Orquesta — 2027-01-02 00:11:46 UTC
 
 ## Foto en vivo
 - **Meta-QA score:** 92/100 (ok=true, hallazgos=1)
-- **Tendencia top:** minimax_h3 (P=0.948)
-- **Iteraciones registradas:** 19
+- **Tendencia top:** minimax_h3 (P=0.95)
+- **Iteraciones registradas:** 20
 - **Modelo candidato #1:** Hearmeman/minimax-h3-loras (score 0.955) · Plataformas externas listas: ninguna (sin keys)
-- **Guion vigente:** idea_2027-01-01 — PURA VIDA, MALDITA MUERTE — LA FERIA DEL AGRICULTOR AL AMANECER
+- **Guion vigente:** idea_2027-01-02 — PURA VIDA, MALDITA MUERTE — LA INTERAMERICANA ENTRE NIEBLA
 - **Cola Kaggle:** 14 planos
 - **Meta-QA canary/CUSUM:** canary ejecutado=false ok=null (residuo undefined→undefined) · CUSUM alerta=false (S=0, snapshot_qc_actual) · bloqueo_entregas=false
-- **Thompson Sampling:** siguiente brazo = flow_shift_1 (muestra 0.9939)
+- **Thompson Sampling:** siguiente brazo = q8_pruned (muestra 0.9333)
 - **Blackboard (SQLite WAL):** tareas {"DRAFTED":5} · modelos probados por hash=0 · circuitos abiertos=ninguno
 - **Pre-Flight scene_spec:** ok=true (5 escenas, errores 0)
 

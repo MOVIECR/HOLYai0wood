@@ -216,5 +216,114 @@
       ]
     },
     "enseñanza": "El que no corre, se queda en la soda; el que corre sin mirar, tampoco vuelve."
+  },
+  {
+    "id": "idea_2027-01-02",
+    "generado": "2027-01-02T00:11:45.775Z",
+    "tendencia_apoyada": "minimax_h3",
+    "titulo_interno": "PURA VIDA, MALDITA MUERTE — LA INTERAMERICANA ENTRE NIEBLA",
+    "beats": [
+      {
+        "beat": "APERTURA",
+        "texto": "Amanecer en la Interamericana entre niebla. Rome entra como quien ya perdió todo menos el respeto por el ritual."
+      },
+      {
+        "beat": "MUNDO",
+        "texto": "Doña María gobierna el mostrador: café, pinto y reglas que nadie cuestiona… todavía.",
+        "ancla": "la Salsa Lizano"
+      },
+      {
+        "beat": "AMENAZA",
+        "texto": "Afuera, el hambre que se hereda como deuda. La niebla trae el sonido antes que las siluetas."
+      },
+      {
+        "beat": "PRUEBA",
+        "texto": "Rome carga una olla de pinto que nunca se enfría y decide quedarse a defender un desayuno y una promesa.",
+        "ancla": "la pulpería"
+      },
+      {
+        "beat": "GIRO OSCURO",
+        "texto": "La enseñanza se cobra su precio: La muerte no avisa: cobra. Y cobra en silencio, como la deuda más vieja del pueblo."
+      },
+      {
+        "beat": "CLÍMAX",
+        "texto": "La horda se alimenta a lo lejos; adentro, dos vivos eligen seguir siendo gente."
+      },
+      {
+        "beat": "PREGUNTA FINAL",
+        "texto": "¿Qué queda de un pueblo cuando el único lugar seguro es una soda?"
+      }
+    ],
+    "bocetos": [
+      {
+        "plano": 1,
+        "beat": "APERTURA",
+        "dibujo": "plano general con siluetas · lente 35mm f/f/2.8 · amanecer frío tras niebla, siluetas rim",
+        "camara": "travelling lento hacia el peligro",
+        "sonido": "niebla sin viento, motor apagado, grava bajo botas, aves que callan · voz filosófico y contenido"
+      },
+      {
+        "plano": 2,
+        "beat": "MUNDO",
+        "dibujo": "plano medio cerrado · lente 50mm f/f/2.0 · luz de puerta + tungsteno interior, contraste dorado",
+        "camara": "estático con micro-drift de 2px",
+        "sonido": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz autoridad con humor negro"
+      },
+      {
+        "plano": 3,
+        "beat": "AMENAZA",
+        "dibujo": "plano general con siluetas · lente 35mm f/f/2.8 · amanecer frío tras niebla, siluetas rim",
+        "camara": "travelling lento hacia el peligro",
+        "sonido": "niebla sin viento, motor apagado, grava bajo botas, aves que callan · voz filosófico y contenido"
+      },
+      {
+        "plano": 4,
+        "beat": "PRUEBA",
+        "dibujo": "primer plano extremo → medio · lente 85mm f/f/1.8 · ventana lateral amanecer 3200K, relleno cálido bajo",
+        "camara": "empuje lento 5% en 2.3s, sin pan",
+        "sonido": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz autoridad con humor negro"
+      },
+      {
+        "plano": 5,
+        "beat": "GIRO OSCURO",
+        "dibujo": "primer plano extremo → medio · lente 85mm f/f/1.8 · ventana lateral amanecer 3200K, relleno cálido bajo",
+        "camara": "empuje lento 5% en 2.3s, sin pan",
+        "sonido": "ventilador de techo, loza y tazas, calle lejana de pueblo, cafetalera al fondo · voz filosófico y contenido"
+      }
+    ],
+    "anclas_realidad": [
+      {
+        "artefacto": "la Salsa Lizano",
+        "hecho": "la salsa oscura que acompaña el pinto existe desde 1920 y falta en una mesa tica es casi un escándalo"
+      },
+      {
+        "artefacto": "la pulpería",
+        "hecho": "la pulpería de barrio anota “fío” en una libreta: el crédito del pueblo es papel y confianza"
+      }
+    ],
+    "humor_oscuro": [
+      "Los zombies de Guanacaste no caminan lento por muertos: caminan lento por el sol.",
+      "El zombie llegó a la soda en horas pico: ni modo, tocó hacer fila con un plato de pinto en la mano."
+    ],
+    "dialogo_rome": "No es una huelga ni un bloqueo. Es una plaga. Y a las plagas se les pone el pecho.",
+    "dialogo_dona_maria": "Aquí se come rico… y se sobrevive. Siéntese, mi viejo, que el pinto no se negocia.",
+    "seo": {
+      "titulo_google": "Pura Vida, Maldita Muerte | Cine zombie costarricense hecho con IA",
+      "descripcion": "Rome defiende una soda en Liberia mientras la horda despierta entre la niebla. Terror con pinto, machete y filosofía oscura: cine tico hecho con IA.",
+      "keywords": [
+        "cine zombie costarricense",
+        "terror hecho con IA",
+        "Rome soda Liberia",
+        "cine de autor IA",
+        "zombis Costa Rica",
+        "película pinto y machete"
+      ],
+      "hashtags": [
+        "#PuraVidaMalditaMuerte",
+        "#CineTico",
+        "#HorrorConIA"
+      ]
+    },
+    "enseñanza": "La muerte no avisa: cobra. Y cobra en silencio, como la deuda más vieja del pueblo."
   }
 ]
