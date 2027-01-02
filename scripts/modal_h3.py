@@ -417,6 +417,7 @@ def main(argv=None) -> int:
     p.add_argument("--max-planos", type=int, default=0,
                    help="Renderizar solo los primeros N planos (0 = todos; 1 = experimento de costo)")
     p.add_argument("--gpu", default="L4", choices=sorted(GPU_PRECIO_S))
+    p.add_argument("--solo-descargar", action="store_true", help="solo baja los shot_XX.mp4 ya renderizados en el volumen ($0 GPU)")
     p.add_argument("--dry-run", action="store_true", help="imprime el plan; no gasta nada")
     p.add_argument("--run", action="store_true", help="ejecución real (requiere token Modal)")
     p.add_argument("--out", default=str(ROOT / "data" / "modal_real"))
@@ -441,6 +442,28 @@ def main(argv=None) -> int:
     except ImportError:
         print("Falta el paquete: python3 -m pip install modal", file=sys.stderr)
         return 2
+
+    if args.solo_descargar:
+        _app, preparar_pesos, renderizar, leer_salida = build_app()
+        out = Path(args.out)
+        out.mkdir(parents=True, exist_ok=True)
+        registros = []
+        with _app.run():
+            for _esc in guion.get("escenas") or []:
+                _pid = int(_esc.get("plano_id", 0))
+                _nombre = f"shot_{_pid:02d}.mp4"
+                try:
+                    _data = leer_salida.remote(_nombre)
+                except Exception as _exc:
+                    print(f"FALTA {_nombre} en el volumen: {_exc}")
+                    continue
+                (out / _nombre).write_bytes(base64.b64decode(_data))
+                registros.append({"plano_id": _pid, "status": "ok", "inferencia_real": True, "preview": False, "backend": "modal", "gpu": "descarga", "frames": 56, "estimado": {"vram_peak_mb": None, "ram_peak_mb": None, "ms_per_frame": MS_FRAME_ESTIMADO}, "medido": {"vram_peak_mb": None, "ram_peak_mb": None, "ms_per_frame": None}, "presupuesto_usado_usd": 0.0})
+                print(f"descargado {_nombre} ({(out / _nombre).stat().st_size} bytes)")
+        tel = out / "telemetria.jsonl"
+        tel.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in registros), encoding="utf-8")
+        _log(f"DESCARGA_LISTA {len(registros)} planos en {out}")
+        return 0 if registros else 3
 
     _app, preparar_pesos, renderizar, leer_salida = build_app()
     with _app.run():
