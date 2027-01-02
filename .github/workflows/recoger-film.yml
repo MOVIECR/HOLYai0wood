@@ -71,13 +71,13 @@ jobs:
           test -s /tmp/planos.txt
           sed "s/.*/file '&'/" /tmp/planos.txt > /tmp/concat.txt
           cat /tmp/concat.txt
-          ffmpeg -y -f concat -safe 0 -i /tmp/concat.txt -c:v libx264 -crf 26 -preset medium -pix_fmt yuv420p -c:a aac -movflags +faststart data/demo/pura_vida_corto.mp4 > /tmp/ff.log 2>&1 || { echo "result=FFMPEG_FAIL $(tail -c 900 /tmp/ff.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"; tail -20 /tmp/ff.log; exit 1; }
-          echo "result=OK $(stat -c%s data/demo/pura_vida_corto.mp4) $(tail -c 300 /tmp/ff.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
-          SZ=$(stat -c%s data/demo/pura_vida_corto.mp4)
+          ffmpeg -y -f concat -safe 0 -i /tmp/concat.txt -c:v libx264 -crf 26 -preset medium -pix_fmt yuv420p -c:a aac -movflags +faststart data/demo/pelicula_v2.mp4 > /tmp/ff.log 2>&1 || { echo "result=FFMPEG_FAIL $(tail -c 900 /tmp/ff.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"; tail -20 /tmp/ff.log; exit 1; }
+          echo "result=OK $(stat -c%s data/demo/pelicula_v2.mp4) $(tail -c 300 /tmp/ff.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          SZ=$(stat -c%s data/demo/pelicula_v2.mp4)
           echo "CORTO_BYTES=$SZ"
           if [ "$SZ" -gt 90000000 ]; then
-            ffmpeg -y -i data/demo/pura_vida_corto.mp4 -vf scale=640:-2 -c:v libx264 -crf 32 -preset fast -pix_fmt yuv420p -c:a aac -movflags +faststart data/demo/pura_vida_corto.mp4.tmp
-            mv data/demo/pura_vida_corto.mp4.tmp data/demo/pura_vida_corto.mp4
+            ffmpeg -y -i data/demo/pelicula_v2.mp4 -vf scale=640:-2 -c:v libx264 -crf 32 -preset fast -pix_fmt yuv420p -c:a aac -movflags +faststart data/demo/pelicula_v2.mp4.tmp
+            mv data/demo/pelicula_v2.mp4.tmp data/demo/pelicula_v2.mp4
           fi
           ls -la data/demo/
 
@@ -101,11 +101,11 @@ jobs:
           set -euo pipefail
           git config user.name "holyai0wood-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/demo/pura_vida_corto.mp4 || true
+          git add data/demo/pelicula_v2.mp4 || true
           if git diff --cached --quiet; then
             echo "sin cambios que commitear"
             exit 0
           fi
-          git commit -m "Cortometraje PURA VIDA ensamblado desde Kaggle [skip-kaggle] [skip-calibracion]"
+          git commit -m "Pelicula v2 ensamblada desde Kaggle (pendientes kf) [skip-kaggle] [skip-calibracion]"
           git pull --rebase origin "${{ github.ref_name }}" || true
           git push origin "HEAD:${{ github.ref_name }}"
