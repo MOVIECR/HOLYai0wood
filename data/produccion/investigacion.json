@@ -1,12 +1,12 @@
 {
-  "generado": "2027-01-02T10:20:38.480Z",
+  "generado": "2027-01-02T10:58:30.814Z",
   "ok": true,
   "github": [
     {
       "tipo": "repo",
       "titulo": "sfumato-ai/tela",
       "url": "https://github.com/sfumato-ai/tela",
-      "actualizado": "2027-01-02T10:17:16Z",
+      "actualizado": "2027-01-02T10:52:22Z",
       "nota": "Bare-metal C++20/CUDA inference engine for MiniMax-H3 — +81% faster than ComfyUI, 3 GB VRAM streaming, native 4–16 MP stills, FL2VA & decoder-free pi-H3 1.5"
     },
     {
@@ -77,6 +77,11 @@
   ],
   "huggingface": [
     {
+      "id": "AXERA-TECH/MiniMax-H3-Image-AX8860-sd.cpp",
+      "actualizado": "2027-01-02T10:32:27.000Z",
+      "descargas": 367
+    },
+    {
       "id": "makisekurisu-jp/MiniMax-H3-Singularity-v3-w6a8-w4a8",
       "actualizado": "2027-01-02T09:24:23.000Z",
       "descargas": 0
@@ -85,11 +90,6 @@
       "id": "AtomicChat/MiniMax-H3-Image-GGUF",
       "actualizado": "2027-01-02T08:40:40.000Z",
       "descargas": 61919
-    },
-    {
-      "id": "AXERA-TECH/MiniMax-H3-Image-AX8860",
-      "actualizado": "2027-01-02T07:02:57.000Z",
-      "descargas": 367
     },
     {
       "id": "tensorkelechi/minimax-h3-image-finch-int8",
@@ -119,14 +119,14 @@
   ],
   "releases": [
     {
+      "tag": "master-1358-a3c8aa4",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1358-a3c8aa4",
+      "fecha": "2027-01-02T10:24:05Z"
+    },
+    {
       "tag": "master-1354-2fc9109",
       "url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1354-2fc9109",
       "fecha": "2027-01-02T10:11:49Z"
-    },
-    {
-      "tag": "master-1353-ec7ae4c",
-      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1353-ec7ae4c",
-      "fecha": "2027-01-02T10:11:34Z"
     }
   ]
 }

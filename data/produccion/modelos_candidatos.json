@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T10:20:51.170Z",
+  "generado": "2027-01-02T10:58:53.425Z",
   "ok": true,
   "evaluados": [
     {
@@ -51,11 +51,11 @@
       "score": 0.856
     },
     {
-      "id": "AXERA-TECH/MiniMax-H3-Image-AX8860",
+      "id": "AXERA-TECH/MiniMax-H3-Image-AX8860-sd.cpp",
       "pipeline": "text-to-image",
       "descargas": 367,
       "likes": 1,
-      "actualizado": "2027-01-02T07:02:57.000Z",
+      "actualizado": "2027-01-02T10:32:27.000Z",
       "score": 0.828
     },
     {
@@ -131,19 +131,19 @@
       "score": 0.699
     },
     {
-      "id": "tolo-one/tolo-wm-baselines",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 0,
-      "actualizado": "2027-01-02T04:13:42.000Z",
-      "score": 0.699
-    },
-    {
       "id": "HardGravy2/Minimax_H3_FLF_HardGravy_6_Step_Turbo_Merge",
       "pipeline": "",
       "descargas": 0,
       "likes": 14,
       "actualizado": "2027-01-02T02:11:39.000Z",
+      "score": 0.698
+    },
+    {
+      "id": "tolo-one/tolo-wm-baselines",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-02T04:13:42.000Z",
       "score": 0.698
     },
     {
@@ -176,7 +176,7 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T23:39:07.000Z",
-      "score": 0.698
+      "score": 0.697
     },
     {
       "id": "RunningHubAI/rh-90sinkcelanime-minimaxh3-lora",
@@ -184,7 +184,7 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T19:36:01.000Z",
-      "score": 0.697
+      "score": 0.696
     },
     {
       "id": "metalteca-tech/vdn-minimax-h3-edge",
