@@ -1,7 +1,14 @@
 {
-  "generado": "2027-01-02T09:41:23.349Z",
+  "generado": "2027-01-02T10:20:38.480Z",
   "ok": true,
   "github": [
+    {
+      "tipo": "repo",
+      "titulo": "sfumato-ai/tela",
+      "url": "https://github.com/sfumato-ai/tela",
+      "actualizado": "2027-01-02T10:17:16Z",
+      "nota": "Bare-metal C++20/CUDA inference engine for MiniMax-H3 — +81% faster than ComfyUI, 3 GB VRAM streaming, native 4–16 MP stills, FL2VA & decoder-free pi-H3 1.5"
+    },
     {
       "tipo": "repo",
       "titulo": "MieMieeeee/ComfyUI-Mie-Tela",
@@ -15,13 +22,6 @@
       "url": "https://github.com/pong159/Tela-Studio-Pro-Portable",
       "actualizado": "2026-12-30T04:04:33Z",
       "nota": "Tela Studio Pro | Minimax H3 (Portable Edition) — Web UI ภาษาไทยสำหรับสร้างวิดีโอพูดได้ (Ref2VA / FL2VA / Storyboard / FaceFix) และภาพนิ่ง 16.8 MP (Modified by "
-    },
-    {
-      "tipo": "repo",
-      "titulo": "sfumato-ai/tela",
-      "url": "https://github.com/sfumato-ai/tela",
-      "actualizado": "2027-01-02T09:32:24Z",
-      "nota": "Bare-metal C++20/CUDA inference engine for MiniMax-H3 — +81% faster than ComfyUI, 3 GB VRAM streaming, native 4–16 MP stills, FL2VA & decoder-free pi-H3 1.5"
     },
     {
       "tipo": "repo",
@@ -119,14 +119,14 @@
   ],
   "releases": [
     {
-      "tag": "master-1352-400a530",
-      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1352-400a530",
-      "fecha": "2026-12-27T17:04:22Z"
+      "tag": "master-1354-2fc9109",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1354-2fc9109",
+      "fecha": "2027-01-02T10:11:49Z"
     },
     {
-      "tag": "master-1351-c86b7ed",
-      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1351-c86b7ed",
-      "fecha": "2026-12-27T16:22:35Z"
+      "tag": "master-1353-ec7ae4c",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1353-ec7ae4c",
+      "fecha": "2027-01-02T10:11:34Z"
     }
   ]
 }

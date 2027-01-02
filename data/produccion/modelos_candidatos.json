@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T09:41:31.139Z",
+  "generado": "2027-01-02T10:20:51.170Z",
   "ok": true,
   "evaluados": [
     {
@@ -79,7 +79,7 @@
       "pipeline": "image-to-video",
       "descargas": 111,
       "likes": 8,
-      "actualizado": "2027-01-02T09:41:25.000Z",
+      "actualizado": "2027-01-02T10:11:46.000Z",
       "score": 0.802
     },
     {
@@ -197,10 +197,10 @@
     {
       "id": "QuantStack/Wan2.2-TI2V-5B-GGUF",
       "pipeline": "text-to-video",
-      "descargas": 1235533,
+      "descargas": 1257993,
       "likes": 318,
       "actualizado": null,
-      "score": 0.513
+      "score": 0.514
     },
     {
       "id": "unsloth/Wan2.2-TI2V-5B-GGUF",
@@ -227,18 +227,18 @@
       "score": 0.488
     },
     {
+      "id": "QuantStack/Wan2.2-T2V-A14B-GGUF",
+      "pipeline": "text-to-video",
+      "descargas": 363500,
+      "likes": 337,
+      "actualizado": null,
+      "score": 0.487
+    },
+    {
       "id": "unsloth/LTX-2.5-FP8",
       "pipeline": "text-to-video",
       "descargas": 356670,
       "likes": 6,
-      "actualizado": null,
-      "score": 0.486
-    },
-    {
-      "id": "QuantStack/Wan2.2-T2V-A14B-GGUF",
-      "pipeline": "text-to-video",
-      "descargas": 353511,
-      "likes": 337,
       "actualizado": null,
       "score": 0.486
     },
@@ -277,7 +277,7 @@
     {
       "id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
       "pipeline": "text-to-video",
-      "descargas": 231169,
+      "descargas": 232734,
       "likes": 186,
       "actualizado": null,
       "score": 0.477

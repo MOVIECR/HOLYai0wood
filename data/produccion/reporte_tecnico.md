@@ -1,9 +1,9 @@
-# Reporte técnico de la Orquesta — 2027-01-02 09:41:31 UTC
+# Reporte técnico de la Orquesta — 2027-01-02 10:20:51 UTC
 
 ## Foto en vivo
 - **Meta-QA score:** 92/100 (ok=true, hallazgos=1)
-- **Tendencia top:** minimax_h3 (P=0.95)
-- **Iteraciones registradas:** 31
+- **Tendencia top:** minimax_h3 (P=0.948)
+- **Iteraciones registradas:** 32
 - **Modelo candidato #1:** Hearmeman/minimax-h3-loras (score 0.953) · Plataformas externas listas: ninguna (sin keys)
 - **Guion vigente:** idea_2027-01-02 — PURA VIDA, MALDITA MUERTE — LA INTERAMERICANA ENTRE NIEBLA
 - **Cola Kaggle:** 14 planos
