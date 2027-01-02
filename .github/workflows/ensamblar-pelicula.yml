@@ -1,0 +1,104 @@
+name: Ensamblar pelicula v2 (14 planos kf)
+# Concatena los planos buenos en orden de cola -> data/demo/pelicula_v2.mp4
+# Orden: kf11 (master), kf15 (ab2), luego shots Modal 01..12 =
+# kf13,kf12,kf03,kf05,kf08,kf04,kf10,kf14,kf09,kf07,kf06,kf16.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ensamblar:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout de la rama
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Ensamblar los 14 planos en orden de cola
+        id: ensamblar
+        run: |
+          set +e
+          (
+            FILES=(
+              data/demo/master_kf11_dona_maria.mp4
+              data/demo/ab2_kf15_fase2.mp4
+              data/modal_real/shot_01.mp4
+              data/modal_real/shot_02.mp4
+              data/modal_real/shot_03.mp4
+              data/modal_real/shot_04.mp4
+              data/modal_real/shot_05.mp4
+              data/modal_real/shot_06.mp4
+              data/modal_real/shot_07.mp4
+              data/modal_real/shot_08.mp4
+              data/modal_real/shot_09.mp4
+              data/modal_real/shot_10.mp4
+              data/modal_real/shot_11.mp4
+              data/modal_real/shot_12.mp4
+            )
+            mkdir -p /tmp/segs data/demo
+            : > /tmp/concat.txt
+            i=0
+            for f in "${FILES[@]}"; do
+              if [ ! -s "$f" ]; then echo "FALTA $f"; exit 1; fi
+              dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+              hasa=$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$f" | head -1)
+              if [ -n "$hasa" ]; then
+                ffmpeg -y -i "$f" -vf "scale=768:448,fps=24,setsar=1" -af "aformat=sample_fmts=fltp:channel_layouts=stereo:sample_rates=48000,apad" -t "$dur" -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 "/tmp/segs/seg_$i.ts" > /tmp/segs/ff_$i.log 2>&1 || { echo "FF_FALLO $f"; tail -3 /tmp/segs/ff_$i.log; exit 1; }
+              else
+                ffmpeg -y -i "$f" -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v -map 1:a -vf "scale=768:448,fps=24,setsar=1" -t "$dur" -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 "/tmp/segs/seg_$i.ts" > /tmp/segs/ff_$i.log 2>&1 || { echo "FF_FALLO $f"; tail -3 /tmp/segs/ff_$i.log; exit 1; }
+              fi
+              echo "file '/tmp/segs/seg_$i.ts'" >> /tmp/concat.txt
+              echo "seg $i ok ($f ${dur}s audio=$([ -n "$hasa" ] && echo si || echo no))"
+              i=$((i+1))
+            done
+            ffmpeg -y -f concat -safe 0 -i /tmp/concat.txt -c copy -movflags +faststart data/demo/pelicula_v2.mp4 > /tmp/ff_final.log 2>&1 || { echo "CONCAT_FALLO"; tail -5 /tmp/ff_final.log; exit 1; }
+            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 data/demo/pelicula_v2.mp4)
+            echo "PELICULA_OK dur=${D}s bytes=$(stat -c%s data/demo/pelicula_v2.mp4) segmentos=$i"
+          ) > /tmp/ens.log 2>&1
+          rc=$?
+          echo "result=rc=$rc $(tail -c 850 /tmp/ens.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          exit $rc
+
+      - name: "DIAG_ENSAMBLE => ${{ steps.ensamblar.outputs.result }}"
+        if: always()
+        run: echo diag
+
+      - name: Guardar la pelicula en la rama
+        id: guardar
+        if: success()
+        run: |
+          set +e
+          (
+            git config user.name "holyai0wood-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add -f data/demo/pelicula_v2.mp4 || true
+            if git diff --cached --quiet; then echo "SIN_CAMBIOS"; exit 0; fi
+            git commit -m "Pelicula v2 ensamblada (14 planos kf, orden de cola) [skip-kaggle]" || exit 1
+            ok=0
+            for intento in 1 2 3 4 5; do
+              git fetch -q origin "+refs/heads/${{ github.ref_name }}:refs/remotes/origin/${{ github.ref_name }}" || true
+              if git rebase "origin/${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}"; then ok=1; break; fi
+              git rebase --abort || true
+              sleep 5
+            done
+            REMOTO=$(git ls-remote origin "refs/heads/${{ github.ref_name }}" | cut -f1)
+            LOCAL=$(git rev-parse HEAD)
+            echo "push_ok=$ok verificado=$([ "$REMOTO" = "$LOCAL" ] && echo si || echo no)"
+            if [ "$REMOTO" != "$LOCAL" ]; then echo "PUSH_NO_VERIFICADO"; exit 1; fi
+            echo "GUARDADO_OK $(git log --oneline -1)"
+          ) > /tmp/save.log 2>&1
+          rc=$?
+          echo "result=rc=$rc $(tail -c 800 /tmp/save.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          exit $rc
+
+      - name: "DIAG_SAVE => ${{ steps.guardar.outputs.result }}"
+        if: always()
+        run: echo diag
