@@ -1,8 +1,6 @@
 {
-  "ok": true,
-  "generado": "2027-01-02T01:19:45.456Z",
+  "ok": false,
+  "generado": "2027-01-02T02:14:34.468Z",
   "modelo": "gemini-flash-latest",
-  "diagnostico": "{\n  \"diagnostico\": \"El tiling del VAE y un img_cfg bajo fracturan la coherencia latente, generando ruido arenoso en piel y",
-  "siguiente_experimento": null,
-  "riesgo": null
+  "motivo": "This operation was aborted"
 }

@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T01:19:57.796Z",
+  "generado": "2027-01-02T02:14:42.881Z",
   "ok": true,
   "evaluados": [
     {
@@ -40,7 +40,7 @@
       "descargas": 2988,
       "likes": 2,
       "actualizado": "2027-01-01T07:05:58.000Z",
-      "score": 0.87
+      "score": 0.869
     },
     {
       "id": "PotatoForge/minimax-h3-mini-turbo-loras",
@@ -95,7 +95,15 @@
       "pipeline": "",
       "descargas": 0,
       "likes": 14,
-      "actualizado": "2027-01-02T00:26:35.000Z",
+      "actualizado": "2027-01-02T02:11:39.000Z",
+      "score": 0.7
+    },
+    {
+      "id": "FrugalSDCPP/Wan2.2-14B-INT8-INT4",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-02T01:55:29.000Z",
       "score": 0.7
     },
     {
@@ -107,20 +115,12 @@
       "score": 0.7
     },
     {
-      "id": "FrugalSDCPP/Wan2.2-14B-INT8-INT4",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 0,
-      "actualizado": "2027-01-02T01:03:57.000Z",
-      "score": 0.7
-    },
-    {
       "id": "FrugalSDCPP/LTX-2.5-Distilled-INT8-INT4",
       "pipeline": "image-to-video",
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T23:39:07.000Z",
-      "score": 0.7
+      "score": 0.699
     },
     {
       "id": "FrugalSDCPP/Wan2.2-TI2V-5B-INT8-INT4",
@@ -128,7 +128,15 @@
       "descargas": 0,
       "likes": 2,
       "actualizado": "2027-01-01T23:30:51.000Z",
-      "score": 0.7
+      "score": 0.699
+    },
+    {
+      "id": "nvidia/ASTER",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 20,
+      "actualizado": "2027-01-01T21:33:53.000Z",
+      "score": 0.699
     },
     {
       "id": "RunningHubAI/rh-90sinkcelanime-minimaxh3-lora",
@@ -136,15 +144,7 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T19:36:01.000Z",
-      "score": 0.699
-    },
-    {
-      "id": "nvidia/ASTER",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 19,
-      "actualizado": "2027-01-01T21:33:53.000Z",
-      "score": 0.699
+      "score": 0.698
     },
     {
       "id": "metalteca-tech/vdn-minimax-h3-edge",
@@ -160,7 +160,7 @@
       "descargas": 0,
       "likes": 2,
       "actualizado": "2027-01-01T15:00:14.000Z",
-      "score": 0.698
+      "score": 0.697
     },
     {
       "id": "Blackfrost-Research/MAGI-2-FITQ2-2.5bpw",
@@ -168,7 +168,7 @@
       "descargas": 0,
       "likes": 3,
       "actualizado": "2027-01-01T14:55:46.000Z",
-      "score": 0.698
+      "score": 0.697
     },
     {
       "id": "bravikron/Bravikron-H3-Director",
@@ -176,7 +176,7 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T14:31:40.000Z",
-      "score": 0.698
+      "score": 0.697
     },
     {
       "id": "zabr/Matrix-Game-4.0-W8A8-Ascend",

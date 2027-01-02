@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T01:19:58Z",
+  "generado": "2027-01-02T02:14:43Z",
   "modo": "SQLite WAL",
   "tareas_por_estado": {
     "DRAFTED": 5
@@ -58,10 +58,10 @@
     "thompson_brazos_espejados": 8,
     "scene_spec_ok": true,
     "escenas_drafted": 5,
-    "gemini": "ok"
+    "gemini": "fallo"
   },
   "scene_spec_validacion": {
-    "generado": "2027-01-02T01:19:58.357Z",
+    "generado": "2027-01-02T02:14:43.216Z",
     "ok": true,
     "escenas": 5,
     "hash_contrato": "57591cf297d58318087fcd88bc434eb77763e8733c61323613155585b2b90d8c",
