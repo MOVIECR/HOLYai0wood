@@ -80,7 +80,7 @@ jobs:
           MODAL_TOKEN_SECRET: ${{ inputs.modal_token_secret || secrets.MODAL_TOKEN_SECRET }}
         run: |
           set +e
-          {
+          (
             if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
               echo "FALTAN_SECRETOS id_vacio=$([ -z "$MODAL_TOKEN_ID" ] && echo 1 || echo 0) secret_vacio=$([ -z "$MODAL_TOKEN_SECRET" ] && echo 1 || echo 0)"
               exit 1
@@ -90,7 +90,7 @@ jobs:
             python3 -m pip install -q "modal==1.7.1" pydantic httpx || { echo "PIP_FALLO"; exit 1; }
             modal profile activate tramitepara-lang || true
             echo "TOKEN_CONFIGURADO=true"
-          } > /tmp/tok.log 2>&1
+          ) > /tmp/tok.log 2>&1
           rc=$?
           echo "result=rc=$rc $(tail -c 700 /tmp/tok.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
           exit $rc
