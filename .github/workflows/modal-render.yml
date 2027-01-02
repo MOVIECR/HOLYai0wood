@@ -74,20 +74,30 @@ jobs:
           python-version: '3.11'
 
       - name: Configurar token Modal (desde Secrets, nunca en logs)
+        id: token_cfg
         env:
           MODAL_TOKEN_ID: ${{ inputs.modal_token_id || secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ inputs.modal_token_secret || secrets.MODAL_TOKEN_SECRET }}
         run: |
-          set -euo pipefail
-          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
-            echo "::error::Faltan los secretos MODAL_TOKEN_ID / MODAL_TOKEN_SECRET. Crea ambos en Settings → Secrets and variables → Actions (valores desde modal.com → Settings → Tokens)."
-            exit 1
-          fi
-          printf "%s\n" "[tramitepara-lang]" "token_id = '$MODAL_TOKEN_ID'" "token_secret = '$MODAL_TOKEN_SECRET'" "active = true" > "$HOME/.modal.toml"
-          chmod 600 "$HOME/.modal.toml"
-          python3 -m pip install -q "modal==1.7.1" pydantic httpx
-          modal profile activate tramitepara-lang || true
-          echo "TOKEN_CONFIGURADO=true"
+          set +e
+          {
+            if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
+              echo "FALTAN_SECRETOS id_vacio=$([ -z "$MODAL_TOKEN_ID" ] && echo 1 || echo 0) secret_vacio=$([ -z "$MODAL_TOKEN_SECRET" ] && echo 1 || echo 0)"
+              exit 1
+            fi
+            printf "%s\n" "[tramitepara-lang]" "token_id = '$MODAL_TOKEN_ID'" "token_secret = '$MODAL_TOKEN_SECRET'" "active = true" > "$HOME/.modal.toml"
+            chmod 600 "$HOME/.modal.toml"
+            python3 -m pip install -q "modal==1.7.1" pydantic httpx || { echo "PIP_FALLO"; exit 1; }
+            modal profile activate tramitepara-lang || true
+            echo "TOKEN_CONFIGURADO=true"
+          } > /tmp/tok.log 2>&1
+          rc=$?
+          echo "result=rc=$rc $(tail -c 700 /tmp/tok.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          exit $rc
+
+      - name: "DIAG_TOKEN => ${{ steps.token_cfg.outputs.result }}"
+        if: always()
+        run: echo diag
 
       - name: Render MiniMax-H3 en Modal (GPU ${{ inputs.gpu }})
         id: render
