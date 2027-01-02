@@ -1,0 +1,30 @@
+{
+  "orden_cola": [
+    "kf13",
+    "kf12",
+    "kf03",
+    "kf05",
+    "kf08",
+    "kf04",
+    "kf10",
+    "kf14",
+    "kf09",
+    "kf07",
+    "kf06",
+    "kf16"
+  ],
+  "shot_a_kf": {
+    "shot_01.mp4": "kf13",
+    "shot_02.mp4": "kf12",
+    "shot_03.mp4": "kf03",
+    "shot_04.mp4": "kf05",
+    "shot_05.mp4": "kf08",
+    "shot_06.mp4": "kf04",
+    "shot_07.mp4": "kf10",
+    "shot_08.mp4": "kf14",
+    "shot_09.mp4": "kf09",
+    "shot_10.mp4": "kf07",
+    "shot_11.mp4": "kf06",
+    "shot_12.mp4": "kf16"
+  }
+}

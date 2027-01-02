@@ -1,0 +1,205 @@
+{
+  "proyecto_id": "guion_pendientes_final",
+  "configuracion_hardware": {
+    "perfil": "kaggle_t4",
+    "modelo_seleccionado": "unsloth/MiniMax-H3-GGUF:Q4_K_M",
+    "pasos_inferencia": 28,
+    "usar_light_vae": true
+  },
+  "escenas": [
+    {
+      "plano_id": 1,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Slow cinematic push-in on the two heroes standing back to back. Steam curls up from the coffee cups. Outside, the crowd presses against the foggy windows in red neon light. Both breathe slowly and hold their ground. Spoken dialogue in Costa Rican Spanish: \"Usted cobra. Yo cubro la puerta.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Usted cobra. Yo cubro la puerta.",
+        "tono": "seco_protector"
+      },
+      "estado_markov": {
+        "iluminacion": "cine_terror_a_color_contra_luz",
+        "continuidad_sujeto": "kf13"
+      },
+      "imagen": "data/keyframes/kf13_rome_dona_768.jpg",
+      "kf_id": "kf13"
+    },
+    {
+      "plano_id": 2,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Slow tracking shot beside the pale gothic woman wandering through golden fog on the wet road. She sways toward camera with a vacant gaze while mist curls around her torn black dress. Distant coffee plants drip in dawn light. Spoken dialogue in Costa Rican Spanish, spectral female whisper: \"Ayú... qué rico huele ese casado.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Ayú... qué rico huele ese casado.",
+        "tono": "susurro_espectral"
+      },
+      "estado_markov": {
+        "iluminacion": "amanecer_dorado_con_niebla",
+        "continuidad_sujeto": "kf12"
+      },
+      "imagen": "data/keyframes/kf12_zombi_femenina_768.jpg",
+      "kf_id": "kf12"
+    },
+    {
+      "plano_id": 3,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Very slow push-in on the man portrait. Rain drips from his coat. Red neon flickers across the fog behind him while blurred silhouettes shuffle past. His gaze never moves from camera. Spoken dialogue in Costa Rican Spanish: \"Pura vida. Maldita muerte.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Pura vida. Maldita muerte.",
+        "tono": "seco_fatalista"
+      },
+      "estado_markov": {
+        "iluminacion": "cine_terror_a_color_contra_luz",
+        "continuidad_sujeto": "kf03"
+      },
+      "imagen": "data/keyframes/kf03_retrato_rome_768.jpg",
+      "kf_id": "kf03"
+    },
+    {
+      "plano_id": 4,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Slow dolly across the group at dawn. Fog drifts between the coffee plants. The gothic women raise their weapons as distant silhouettes emerge from the mist. God rays shift through the trees. Spoken dialogue in Costa Rican Spanish: \"Por la soda. Por los que quedan.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Por la soda. Por los que quedan.",
+        "tono": "ferviente"
+      },
+      "estado_markov": {
+        "iluminacion": "cine_terror_a_color_contra_luz",
+        "continuidad_sujeto": "kf05"
+      },
+      "imagen": "data/keyframes/kf05_goticas_768.jpg",
+      "kf_id": "kf05"
+    },
+    {
+      "plano_id": 5,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Slow push-in across the soda front at night. Rain streaks the neon sign. Hanging lamps sway gently and shadowy figures shuffle past the windows. Steam escapes under the door. Spoken dialogue in Costa Rican Spanish: \"Todo bien. Hasta que amanezca.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Todo bien. Hasta que amanezca.",
+        "tono": "calido_ironico"
+      },
+      "estado_markov": {
+        "iluminacion": "cine_terror_a_color_contra_luz",
+        "continuidad_sujeto": "kf08"
+      },
+      "imagen": "data/keyframes/kf08_soda_noche_768.jpg",
+      "kf_id": "kf08"
+    },
+    {
+      "plano_id": 6,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Handheld-feel slow push along the barricade of wood and furniture. Hands brace the planks as fog rolls over the road. Far away, the crowd pushes forward through the mist. Spoken dialogue in Costa Rican Spanish: \"No pasan. Esta soda no cae hoy.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "No pasan. Esta soda no cae hoy.",
+        "tono": "urgente"
+      },
+      "estado_markov": {
+        "iluminacion": "cine_terror_a_color_contra_luz",
+        "continuidad_sujeto": "kf04"
+      },
+      "imagen": "data/keyframes/kf04_barricada_768.jpg",
+      "kf_id": "kf04"
+    },
+    {
+      "plano_id": 7,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Wide slow push at dawn through lifting fog. The whole group lowers their weapons as sunlight breaks over the mountains. Coffee leaves drip in the golden light. Spoken dialogue in Costa Rican Spanish: \"Seguimos aquí.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Seguimos aquí.",
+        "tono": "contenido_emocional"
+      },
+      "estado_markov": {
+        "iluminacion": "cine_terror_a_color_contra_luz",
+        "continuidad_sujeto": "kf10"
+      },
+      "imagen": "data/keyframes/kf10_amanecer_final_768.jpg",
+      "kf_id": "kf10"
+    },
+    {
+      "plano_id": 8,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Epic wide slow push-in at dawn. The man and the soda owner hold the doorway back to back as the horde hunches through golden fog in the foreground and swarms a fallen silhouette at a distance. Coffee plants drip in god rays. Spoken dialogue in Costa Rican Spanish, warm mature female voice: \"Usted cobra los casados. Yo cobro la puerta.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Usted cobra los casados. Yo cobro la puerta.",
+        "tono": "calido_fatalista"
+      },
+      "estado_markov": {
+        "iluminacion": "terror_cinematografico_a_color",
+        "continuidad_sujeto": "kf14"
+      },
+      "imagen": "data/keyframes/kf14_epica_grupo_768.jpg",
+      "kf_id": "kf14"
+    },
+    {
+      "plano_id": 9,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Slow tracking shot beside the pale gothic woman moving through fog between coffee plants. She reaches toward wet coffee cherries. Mist curls around her torn dress as the sun rises. Spoken dialogue in Costa Rican Spanish: \"¿Ya abrieron la soda?\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "¿Ya abrieron la soda?",
+        "tono": "susurro_espectral"
+      },
+      "estado_markov": {
+        "iluminacion": "cine_terror_a_color_contra_luz",
+        "continuidad_sujeto": "kf09"
+      },
+      "imagen": "data/keyframes/kf09_gotica_zombie_768.jpg",
+      "kf_id": "kf09"
+    },
+    {
+      "plano_id": 10,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Slow push into the front of the crowd in cold rain. Faces turn toward camera through fog. Hands scrape slowly at the mist. Distant thunder rolls over the wet road. Spoken dialogue in Costa Rican Spanish: \"Siguen caminando. Como en presa un viernes.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Siguen caminando. Como en presa un viernes.",
+        "tono": "seco_fatalista"
+      },
+      "estado_markov": {
+        "iluminacion": "cine_terror_a_color_contra_luz",
+        "continuidad_sujeto": "kf07"
+      },
+      "imagen": "data/keyframes/kf07_horda_close_768.jpg",
+      "kf_id": "kf07"
+    },
+    {
+      "plano_id": 11,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Slow push-in on the golden briefcase on the counter. The handcuff chain trembles. Neon reflections slide across the metal while steam curls around it and the crowd murmurs outside. Spoken dialogue in Costa Rican Spanish: \"Esa plata no salva a nadie.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "Esa plata no salva a nadie.",
+        "tono": "ironico"
+      },
+      "estado_markov": {
+        "iluminacion": "cine_terror_a_color_contra_luz",
+        "continuidad_sujeto": "kf06"
+      },
+      "imagen": "data/keyframes/kf06_maletin_768.jpg",
+      "kf_id": "kf06"
+    },
+    {
+      "plano_id": 12,
+      "duracion_segundos": 2.33,
+      "prompt_visual": "Wide shot at dawn in golden fog. The horde swarms a fallen silhouette in the middle of the wet road, hunched and feeding in the mist, seen from a distance. In the foreground doorway, Rome holds his machete lowered and the soda owner grips her knife, both unmoving. Slow push-in. Spoken dialogue in Costa Rican Spanish, dry male voice: \"No es una huelga ni un bloqueo. Es una plaga.\"",
+      "dialogo_audio": {
+        "idioma": "es",
+        "texto": "No es una huelga ni un bloqueo. Es una plaga.",
+        "tono": "seco_filosofico"
+      },
+      "estado_markov": {
+        "iluminacion": "amanecer_dorado_con_niebla",
+        "continuidad_sujeto": "horda"
+      },
+      "imagen": "data/keyframes/kf07_horda_close_768.jpg",
+      "img_cfg": 2.0,
+      "flow_shift": 1,
+      "kf_id": "kf16"
+    }
+  ]
+}
