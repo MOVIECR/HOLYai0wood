@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T00:11:45.817Z",
+  "generado": "2027-01-02T01:19:57.796Z",
   "ok": true,
   "evaluados": [
     {
@@ -24,7 +24,7 @@
       "descargas": 3916,
       "likes": 0,
       "actualizado": "2027-01-01T19:40:08.000Z",
-      "score": 0.879
+      "score": 0.878
     },
     {
       "id": "ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused",
@@ -56,7 +56,7 @@
       "descargas": 1107,
       "likes": 18,
       "actualizado": "2027-01-01T22:01:41.000Z",
-      "score": 0.852
+      "score": 0.851
     },
     {
       "id": "TenStrip/LTX2.5-10Eros",
@@ -87,15 +87,31 @@
       "pipeline": "image-to-video",
       "descargas": 179,
       "likes": 1,
-      "actualizado": "2027-01-01T14:38:12.000Z",
-      "score": 0.811
+      "actualizado": "2027-01-02T01:07:51.000Z",
+      "score": 0.813
+    },
+    {
+      "id": "HardGravy2/Minimax_H3_FLF_HardGravy_6_Step_Turbo_Merge",
+      "pipeline": "",
+      "descargas": 0,
+      "likes": 14,
+      "actualizado": "2027-01-02T00:26:35.000Z",
+      "score": 0.7
+    },
+    {
+      "id": "Apostate-Research/Wan2.2-I2V-A14B-4step-w4a8-ComfyUI",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-02T01:18:05.000Z",
+      "score": 0.7
     },
     {
       "id": "FrugalSDCPP/Wan2.2-14B-INT8-INT4",
       "pipeline": "image-to-video",
       "descargas": 0,
       "likes": 0,
-      "actualizado": "2027-01-02T00:09:19.000Z",
+      "actualizado": "2027-01-02T01:03:57.000Z",
       "score": 0.7
     },
     {
@@ -168,14 +184,6 @@
       "descargas": 0,
       "likes": 1,
       "actualizado": "2027-01-01T13:37:47.000Z",
-      "score": 0.698
-    },
-    {
-      "id": "yutongwang1012/VDOTpp",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 0,
-      "actualizado": "2027-01-01T12:05:13.000Z",
       "score": 0.697
     },
     {
@@ -184,14 +192,6 @@
       "descargas": 0,
       "likes": 9,
       "actualizado": "2027-01-01T06:54:15.000Z",
-      "score": 0.696
-    },
-    {
-      "id": "AmaLS367/MiniMax-H3-Text-Encoder-AmaFloat",
-      "pipeline": "",
-      "descargas": 0,
-      "likes": 0,
-      "actualizado": "2027-01-01T06:54:02.000Z",
       "score": 0.696
     },
     {
@@ -222,7 +222,7 @@
       "id": "ChrisColeTech/LTX-2.5-uncensored-v1.1-FP8",
       "pipeline": "text-to-video",
       "descargas": 379691,
-      "likes": 377,
+      "likes": 378,
       "actualizado": null,
       "score": 0.488
     },
@@ -310,7 +310,7 @@
       "orden": 3,
       "accion": "probar_en_modal_a100",
       "modelo": "kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF",
-      "score": 0.879,
+      "score": 0.878,
       "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "generado_en": "2027-01-02T00:10:29.944Z",
+  "generado_en": "2027-01-02T01:19:08.591Z",
   "rama": "main",
   "obra": "Pura vida, maldita muerte",
   "lema": "Cine con corazón, escrito por humanos: Romero × Tarantino × Coppola × Kubrick. Gore a todo color, sin blanco y negro.",
@@ -16,14 +16,14 @@
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53216940793",
         "creado_en": "2027-01-01T23:33:40Z",
         "actualizado_en": "2027-01-01T23:33:45Z",
-        "transcurrido_min": 36.8,
+        "transcurrido_min": 105.5,
         "ventana_total_min": [
           45,
           150
         ],
         "eta_restante_min": [
-          8,
-          113
+          0,
+          45
         ],
         "progreso_pct": null,
         "costo_estimado_usd": 0
@@ -38,7 +38,7 @@
         "url": "https://github.com/MOVIECR/HOLYai0wood/actions/runs/53176611838",
         "creado_en": "2027-01-01T17:55:42Z",
         "actualizado_en": "2027-01-01T22:56:30Z",
-        "transcurrido_min": 374.8,
+        "transcurrido_min": 443.4,
         "ventana_total_min": [
           45,
           150
@@ -58,28 +58,28 @@
       "url": "/api/prueba/video",
       "existe": true,
       "bytes": 4645362,
-      "mtime": "2027-01-02T00:10:24.933Z"
+      "mtime": "2027-01-02T01:19:02.212Z"
     },
     {
       "etiqueta": "Corto Kaggle · 9 planos (prueba de pipeline)",
       "url": "/api/pura-vida/video",
       "existe": true,
       "bytes": 21861858,
-      "mtime": "2027-01-02T00:10:24.961Z"
+      "mtime": "2027-01-02T01:19:02.240Z"
     },
     {
       "etiqueta": "Demo «Romero en ruinas»",
       "url": "/api/demo/video",
       "existe": true,
       "bytes": 8773814,
-      "mtime": "2027-01-02T00:10:24.972Z"
+      "mtime": "2027-01-02T01:19:02.251Z"
     },
     {
       "etiqueta": "MP4 crudo del último render Modal",
       "url": null,
       "existe": true,
       "bytes": 65412975,
-      "mtime": "2027-01-02T00:10:25.066Z"
+      "mtime": "2027-01-02T01:19:02.347Z"
     }
   ],
   "keyframes": {
@@ -88,7 +88,7 @@
       {
         "nombre": "kf01_soda_rome_1344.jpg",
         "bytes": 202804,
-        "mtime": "2027-01-02T00:10:24.974Z",
+        "mtime": "2027-01-02T01:19:02.253Z",
         "id": "kf01_soda_rome",
         "titulo": "kf01_soda_rome",
         "url": "/api/produccion/keyframe/kf01_soda_rome_1344.jpg"
@@ -96,7 +96,7 @@
       {
         "nombre": "kf02_carretera_zombis_1344.jpg",
         "bytes": 235315,
-        "mtime": "2027-01-02T00:10:24.975Z",
+        "mtime": "2027-01-02T01:19:02.254Z",
         "id": "kf02_carretera_zombis",
         "titulo": "kf02_carretera_zombis",
         "url": "/api/produccion/keyframe/kf02_carretera_zombis_1344.jpg"
@@ -104,7 +104,7 @@
       {
         "nombre": "kf03_retrato_rome_1344.jpg",
         "bytes": 222602,
-        "mtime": "2027-01-02T00:10:24.976Z",
+        "mtime": "2027-01-02T01:19:02.256Z",
         "id": "kf03_retrato_rome",
         "titulo": "Retrato póster de Rome",
         "url": "/api/produccion/keyframe/kf03_retrato_rome_1344.jpg"
@@ -112,7 +112,7 @@
       {
         "nombre": "kf04_barricada_1344.jpg",
         "bytes": 217099,
-        "mtime": "2027-01-02T00:10:24.977Z",
+        "mtime": "2027-01-02T01:19:02.257Z",
         "id": "kf04_barricada",
         "titulo": "La barricada",
         "url": "/api/produccion/keyframe/kf04_barricada_1344.jpg"
@@ -120,7 +120,7 @@
       {
         "nombre": "kf05_goticas_1344.jpg",
         "bytes": 229600,
-        "mtime": "2027-01-02T00:10:24.979Z",
+        "mtime": "2027-01-02T01:19:02.258Z",
         "id": "kf05_goticas",
         "titulo": "Rome y las góticas al amanecer",
         "url": "/api/produccion/keyframe/kf05_goticas_1344.jpg"
@@ -128,7 +128,7 @@
       {
         "nombre": "kf06_maletin_1344.jpg",
         "bytes": 184836,
-        "mtime": "2027-01-02T00:10:24.980Z",
+        "mtime": "2027-01-02T01:19:02.259Z",
         "id": "kf06_maletin",
         "titulo": "El maletín dorado",
         "url": "/api/produccion/keyframe/kf06_maletin_1344.jpg"
@@ -136,7 +136,7 @@
       {
         "nombre": "kf07_horda_close_1344.jpg",
         "bytes": 198307,
-        "mtime": "2027-01-02T00:10:24.981Z",
+        "mtime": "2027-01-02T01:19:02.260Z",
         "id": "kf07_horda_close",
         "titulo": "La horda en primer plano",
         "url": "/api/produccion/keyframe/kf07_horda_close_1344.jpg"
@@ -144,7 +144,7 @@
       {
         "nombre": "kf08_soda_noche_1344.jpg",
         "bytes": 258891,
-        "mtime": "2027-01-02T00:10:24.983Z",
+        "mtime": "2027-01-02T01:19:02.262Z",
         "id": "kf08_soda_noche",
         "titulo": "La soda de noche con neón",
         "url": "/api/produccion/keyframe/kf08_soda_noche_1344.jpg"
@@ -152,7 +152,7 @@
       {
         "nombre": "kf09_gotica_zombie_1344.jpg",
         "bytes": 336430,
-        "mtime": "2027-01-02T00:10:24.983Z",
+        "mtime": "2027-01-02T01:19:02.263Z",
         "id": "kf09_gotica_zombie",
         "titulo": "La gótica zombi en el cafetal",
         "url": "/api/produccion/keyframe/kf09_gotica_zombie_1344.jpg"
@@ -160,7 +160,7 @@
       {
         "nombre": "kf10_amanecer_final_1344.jpg",
         "bytes": 292357,
-        "mtime": "2027-01-02T00:10:24.985Z",
+        "mtime": "2027-01-02T01:19:02.264Z",
         "id": "kf10_amanecer_final",
         "titulo": "Amanecer final, todo el grupo",
         "url": "/api/produccion/keyframe/kf10_amanecer_final_1344.jpg"
@@ -168,7 +168,7 @@
       {
         "nombre": "kf11_dona_maria_milf_1344.jpg",
         "bytes": 302070,
-        "mtime": "2027-01-02T00:10:24.986Z",
+        "mtime": "2027-01-02T01:19:02.265Z",
         "id": "kf11_dona_maria_milf",
         "titulo": "La dueña de la soda (retrato heroína)",
         "url": "/api/produccion/keyframe/kf11_dona_maria_milf_1344.jpg"
@@ -176,7 +176,7 @@
       {
         "nombre": "kf12_zombi_femenina_1344.jpg",
         "bytes": 354562,
-        "mtime": "2027-01-02T00:10:24.987Z",
+        "mtime": "2027-01-02T01:19:02.267Z",
         "id": "kf12_zombi_femenina",
         "titulo": "La zombi femenina en la carretera",
         "url": "/api/produccion/keyframe/kf12_zombi_femenina_1344.jpg"
@@ -184,7 +184,7 @@
       {
         "nombre": "kf13_rome_dona_1344.jpg",
         "bytes": 213057,
-        "mtime": "2027-01-02T00:10:24.988Z",
+        "mtime": "2027-01-02T01:19:02.268Z",
         "id": "kf13_rome_dona",
         "titulo": "Rome y la dueña, espalda con espalda",
         "url": "/api/produccion/keyframe/kf13_rome_dona_1344.jpg"
@@ -192,7 +192,7 @@
       {
         "nombre": "kf14_epica_grupo_1344.jpg",
         "bytes": 239087,
-        "mtime": "2027-01-02T00:10:24.990Z",
+        "mtime": "2027-01-02T01:19:02.269Z",
         "id": "kf14_epica_grupo",
         "titulo": "La epica del amanecer (grupo vs horda)",
         "url": "/api/produccion/keyframe/kf14_epica_grupo_1344.jpg"
@@ -200,7 +200,7 @@
       {
         "nombre": "kf15_retrato_hiperreal_1344.jpg",
         "bytes": 210117,
-        "mtime": "2027-01-02T00:10:24.991Z",
+        "mtime": "2027-01-02T01:19:02.270Z",
         "id": "kf15_retrato_hiperreal",
         "titulo": "Rome en primer plano hiperreal",
         "url": "/api/produccion/keyframe/kf15_retrato_hiperreal_1344.jpg"
@@ -1028,7 +1028,7 @@
       ]
     },
     "sugerencias": {
-      "generado": "2027-01-01T23:34:16.604Z",
+      "generado": "2027-01-02T00:10:58.287Z",
       "thompson": {
         "metodo": "Thompson Sampling Beta(α,β); limpio α++, fallo β++; se elige max muestra",
         "brazos": {
@@ -1067,26 +1067,26 @@
         },
         "evidencia_contada": 5,
         "siguiente": {
-          "brazo": "flow_shift_1",
-          "descripcion": "flow_shift=1",
-          "muestra": 0.9939
+          "brazo": "q8_pruned",
+          "descripcion": "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
+          "muestra": 0.9333
         },
         "ranking_top3": [
-          {
-            "brazo": "flow_shift_1",
-            "descripcion": "flow_shift=1",
-            "alpha": 3,
-            "beta": 1,
-            "esperado": 0.75,
-            "muestra": 0.9939
-          },
           {
             "brazo": "q8_pruned",
             "descripcion": "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
             "alpha": 3,
             "beta": 1,
             "esperado": 0.75,
-            "muestra": 0.894
+            "muestra": 0.9333
+          },
+          {
+            "brazo": "res_864",
+            "descripcion": "864x480 (receta oficial FL2VA, menos textura sintética)",
+            "alpha": 3,
+            "beta": 1,
+            "esperado": 0.75,
+            "muestra": 0.8645
           },
           {
             "brazo": "pasos_35",
@@ -1094,7 +1094,7 @@
             "alpha": 3,
             "beta": 1,
             "esperado": 0.75,
-            "muestra": 0.8564
+            "muestra": 0.8268
           }
         ]
       },
@@ -1131,11 +1131,11 @@
           ]
         },
         {
-          "titulo": "Thompson Sampling: probar flow_shift_1",
-          "video": "flow_shift_1",
+          "titulo": "Thompson Sampling: probar q8_pruned",
+          "video": "q8_pruned",
           "cambios": [
-            "flow_shift=1",
-            "Top3: flow_shift_1 (μ=0.75, muestra=0.9939) · q8_pruned (μ=0.75, muestra=0.894) · pasos_35 (μ=0.75, muestra=0.8564)"
+            "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
+            "Top3: q8_pruned (μ=0.75, muestra=0.9333) · res_864 (μ=0.75, muestra=0.8645) · pasos_35 (μ=0.75, muestra=0.8268)"
           ]
         }
       ]

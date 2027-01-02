@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T00:10:58.287Z",
+  "generado": "2027-01-02T01:19:38.135Z",
   "thompson": {
     "metodo": "Thompson Sampling Beta(α,β); limpio α++, fallo β++; se elige max muestra",
     "brazos": {
