@@ -1,9 +1,9 @@
 {
-  "generado": "2027-01-02T05:27:08Z",
+  "generado": "2027-01-02T06:13:25Z",
   "ok": true,
   "score": 92,
-  "videos_auditados": 5,
-  "videos_en_disco": 5,
+  "videos_auditados": 16,
+  "videos_en_disco": 16,
   "hallazgos": [
     {
       "nivel": "aviso",
@@ -17,7 +17,7 @@
     "razon": "sin_ffmpeg"
   },
   "cusum": {
-    "puntos": 5,
+    "puntos": 16,
     "s_final": 0.0,
     "alerta": false,
     "fuente": "snapshot_qc_actual"

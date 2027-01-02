@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T05:27:08.091Z",
+  "generado": "2027-01-02T06:13:24.584Z",
   "ok": true,
   "evaluados": [
     {
@@ -48,7 +48,7 @@
       "descargas": 2988,
       "likes": 2,
       "actualizado": "2027-01-01T07:05:58.000Z",
-      "score": 0.869
+      "score": 0.868
     },
     {
       "id": "PotatoForge/minimax-h3-mini-turbo-loras",
@@ -64,7 +64,7 @@
       "descargas": 1107,
       "likes": 18,
       "actualizado": "2027-01-01T22:01:41.000Z",
-      "score": 0.851
+      "score": 0.85
     },
     {
       "id": "TenStrip/LTX2.5-10Eros",
@@ -95,8 +95,16 @@
       "pipeline": "image-to-video",
       "descargas": 179,
       "likes": 1,
-      "actualizado": "2027-01-02T01:07:51.000Z",
-      "score": 0.812
+      "actualizado": "2027-01-02T06:00:33.000Z",
+      "score": 0.813
+    },
+    {
+      "id": "tensorkelechi/minimax-h3-image-finch-int8",
+      "pipeline": "",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-02T06:10:11.000Z",
+      "score": 0.7
     },
     {
       "id": "tolo-one/tolo-wm-baselines",
@@ -118,7 +126,7 @@
       "id": "Blackfrost-Research/MAGI-2-FITQ2-2.5bpw",
       "pipeline": "image-to-video",
       "descargas": 0,
-      "likes": 3,
+      "likes": 4,
       "actualizado": "2027-01-02T02:44:07.000Z",
       "score": 0.699
     },
@@ -147,22 +155,6 @@
       "score": 0.699
     },
     {
-      "id": "FrugalSDCPP/LTX-2.5-Distilled-INT8-INT4",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 0,
-      "actualizado": "2027-01-01T23:39:07.000Z",
-      "score": 0.699
-    },
-    {
-      "id": "FrugalSDCPP/Wan2.2-TI2V-5B-INT8-INT4",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 2,
-      "actualizado": "2027-01-01T23:30:51.000Z",
-      "score": 0.699
-    },
-    {
       "id": "RunningHubAI/rh-90sinkcelanime-minimaxh3-lora",
       "pipeline": "",
       "descargas": 0,
@@ -171,10 +163,26 @@
       "score": 0.698
     },
     {
+      "id": "FrugalSDCPP/LTX-2.5-Distilled-INT8-INT4",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-01T23:39:07.000Z",
+      "score": 0.698
+    },
+    {
+      "id": "FrugalSDCPP/Wan2.2-TI2V-5B-INT8-INT4",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 2,
+      "actualizado": "2027-01-01T23:30:51.000Z",
+      "score": 0.698
+    },
+    {
       "id": "nvidia/ASTER",
       "pipeline": "image-to-video",
       "descargas": 0,
-      "likes": 22,
+      "likes": 23,
       "actualizado": "2027-01-01T21:33:53.000Z",
       "score": 0.698
     },
@@ -185,14 +193,6 @@
       "likes": 0,
       "actualizado": "2027-01-01T15:58:15.000Z",
       "score": 0.697
-    },
-    {
-      "id": "AmaLS367/MiniMax-H3-Pruned-AmaFloat",
-      "pipeline": "text-to-video",
-      "descargas": 0,
-      "likes": 9,
-      "actualizado": "2027-01-01T06:54:15.000Z",
-      "score": 0.695
     },
     {
       "id": "QuantStack/Wan2.2-TI2V-5B-GGUF",

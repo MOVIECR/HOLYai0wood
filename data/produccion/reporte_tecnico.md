@@ -1,19 +1,30 @@
-# Reporte técnico de la Orquesta — 2027-01-02 05:27:08 UTC
+# Reporte técnico de la Orquesta — 2027-01-02 06:13:25 UTC
 
 ## Foto en vivo
 - **Meta-QA score:** 92/100 (ok=true, hallazgos=1)
-- **Tendencia top:** minimax_h3 (P=0.951)
-- **Iteraciones registradas:** 26
+- **Tendencia top:** minimax_h3 (P=0.914)
+- **Iteraciones registradas:** 27
 - **Modelo candidato #1:** Hearmeman/minimax-h3-loras (score 0.954) · Plataformas externas listas: ninguna (sin keys)
 - **Guion vigente:** idea_2027-01-02 — PURA VIDA, MALDITA MUERTE — LA INTERAMERICANA ENTRE NIEBLA
 - **Cola Kaggle:** 14 planos
 - **Meta-QA canary/CUSUM:** canary ejecutado=false ok=null (residuo undefined→undefined) · CUSUM alerta=false (S=0, snapshot_qc_actual) · bloqueo_entregas=false
-- **Thompson Sampling:** siguiente brazo = q8_pruned (muestra 0.9333)
+- **Thompson Sampling:** siguiente brazo = pasos_35 (muestra 0.9696)
 - **Blackboard (SQLite WAL):** tareas {"DRAFTED":5} · modelos probados por hash=0 · circuitos abiertos=ninguno
 - **Pre-Flight scene_spec:** ok=true (5 escenas, errores 0)
 
 ### Veredictos QC por video
-- `data/modal_real/shot_01.mp4` — ruido 5.22 · sim 24.86 · parpadeo 0.0462 · color 0.037 → **no_respeta_keyframe, ruido_alto**
+- `data/modal_real/shot_01.mp4` — ruido 4.06 · sim 84.23 · parpadeo 0.0135 · color 0.327 → **no_respeta_keyframe, color_deriva**
+- `data/modal_real/shot_02.mp4` — ruido 6.8 · sim s/d · parpadeo 0.0335 · color s/d → **LIMPIO**
+- `data/modal_real/shot_03.mp4` — ruido 4.25 · sim s/d · parpadeo 0.0072 · color s/d → **LIMPIO**
+- `data/modal_real/shot_04.mp4` — ruido 4.77 · sim s/d · parpadeo 0.0174 · color s/d → **LIMPIO**
+- `data/modal_real/shot_05.mp4` — ruido 8.77 · sim s/d · parpadeo 0.0618 · color s/d → **LIMPIO**
+- `data/modal_real/shot_06.mp4` — ruido 7.05 · sim s/d · parpadeo 0.0745 · color s/d → **LIMPIO**
+- `data/modal_real/shot_07.mp4` — ruido 6.96 · sim s/d · parpadeo 0.0141 · color s/d → **LIMPIO**
+- `data/modal_real/shot_08.mp4` — ruido 6.13 · sim s/d · parpadeo 0.0072 · color s/d → **LIMPIO**
+- `data/modal_real/shot_09.mp4` — ruido 6.1 · sim s/d · parpadeo 0.014 · color s/d → **LIMPIO**
+- `data/modal_real/shot_10.mp4` — ruido 6.88 · sim s/d · parpadeo 0.0516 · color s/d → **LIMPIO**
+- `data/modal_real/shot_11.mp4` — ruido 5.44 · sim s/d · parpadeo 0.1244 · color s/d → **LIMPIO**
+- `data/modal_real/shot_12.mp4` — ruido 6.59 · sim s/d · parpadeo 0.0097 · color s/d → **LIMPIO**
 - `data/demo/modal_kf01_anim.mp4` — ruido 4.42 · sim 21.69 · parpadeo 0.0555 · color 0.0351 → **no_respeta_keyframe, ruido_alto**
 - `data/demo/ab2_kf15_fase2.mp4` — ruido 2.12 · sim 5.6 · parpadeo 0.0033 · color 0.0021 → **LIMPIO**
 - `data/demo/ab_kf15_mejorado.mp4` — ruido 3.6 · sim 13.07 · parpadeo 0.0221 · color 0.0399 → **ruido_alto**

@@ -1,75 +1,75 @@
 {
-  "generado": "2027-01-02T05:27:00.267Z",
+  "generado": "2027-01-02T06:13:17.236Z",
   "thompson": {
     "metodo": "Thompson Sampling Beta(α,β); limpio α++, fallo β++; se elige max muestra",
     "brazos": {
       "img_cfg_alto": {
-        "alpha": 3,
-        "beta": 6
+        "alpha": 14,
+        "beta": 8
       },
       "q8_pruned": {
-        "alpha": 3,
+        "alpha": 14,
         "beta": 1
       },
       "sin_tiling_vae": {
-        "alpha": 3,
+        "alpha": 14,
         "beta": 4
       },
       "pasos_35": {
-        "alpha": 3,
+        "alpha": 14,
         "beta": 1
       },
       "flow_shift_1": {
-        "alpha": 3,
+        "alpha": 14,
         "beta": 1
       },
       "res_864": {
-        "alpha": 3,
+        "alpha": 14,
         "beta": 1
       },
       "prompt_corto": {
         "alpha": 1,
-        "beta": 3
+        "beta": 5
       },
       "vae_fp32": {
         "alpha": 1,
         "beta": 1
       }
     },
-    "evidencia_contada": 5,
+    "evidencia_contada": 17,
     "siguiente": {
-      "brazo": "q8_pruned",
-      "descripcion": "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
-      "muestra": 0.9333
+      "brazo": "pasos_35",
+      "descripcion": "35 pasos euler (menos morphing y flicker)",
+      "muestra": 0.9696
     },
     "ranking_top3": [
       {
-        "brazo": "q8_pruned",
-        "descripcion": "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
-        "alpha": 3,
+        "brazo": "pasos_35",
+        "descripcion": "35 pasos euler (menos morphing y flicker)",
+        "alpha": 14,
         "beta": 1,
-        "esperado": 0.75,
-        "muestra": 0.9333
+        "esperado": 0.933,
+        "muestra": 0.9696
       },
       {
         "brazo": "res_864",
         "descripcion": "864x480 (receta oficial FL2VA, menos textura sintética)",
-        "alpha": 3,
+        "alpha": 14,
         "beta": 1,
-        "esperado": 0.75,
-        "muestra": 0.8645
+        "esperado": 0.933,
+        "muestra": 0.9672
       },
       {
-        "brazo": "pasos_35",
-        "descripcion": "35 pasos euler (menos morphing y flicker)",
-        "alpha": 3,
+        "brazo": "flow_shift_1",
+        "descripcion": "flow_shift=1",
+        "alpha": 14,
         "beta": 1,
-        "esperado": 0.75,
-        "muestra": 0.8268
+        "esperado": 0.933,
+        "muestra": 0.9352
       }
     ]
   },
-  "videos_analizados": 5,
+  "videos_analizados": 16,
   "videos_con_problemas": [
     "data/modal_real/shot_01.mp4",
     "data/demo/modal_kf01_anim.mp4",
@@ -102,11 +102,11 @@
       ]
     },
     {
-      "titulo": "Thompson Sampling: probar q8_pruned",
-      "video": "q8_pruned",
+      "titulo": "Thompson Sampling: probar pasos_35",
+      "video": "pasos_35",
       "cambios": [
-        "FL2VA pruned Q8_0 en A100 (máxima cuantización del repo)",
-        "Top3: q8_pruned (μ=0.75, muestra=0.9333) · res_864 (μ=0.75, muestra=0.8645) · pasos_35 (μ=0.75, muestra=0.8268)"
+        "35 pasos euler (menos morphing y flicker)",
+        "Top3: pasos_35 (μ=0.933, muestra=0.9696) · res_864 (μ=0.933, muestra=0.9672) · flow_shift_1 (μ=0.933, muestra=0.9352)"
       ]
     }
   ]

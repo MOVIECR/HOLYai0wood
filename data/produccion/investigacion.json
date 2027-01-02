@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T05:27:00.647Z",
+  "generado": "2027-01-02T06:13:17.668Z",
   "ok": true,
   "github": [
     {
@@ -13,7 +13,7 @@
       "tipo": "repo",
       "titulo": "sfumato-ai/tela",
       "url": "https://github.com/sfumato-ai/tela",
-      "actualizado": "2027-01-02T04:28:29Z",
+      "actualizado": "2027-01-02T05:50:48Z",
       "nota": "Bare-metal C++20/CUDA inference engine for MiniMax-H3 — +81% faster than ComfyUI, 3 GB VRAM streaming, native 4–16 MP stills, FL2VA & decoder-free pi-H3 1.5"
     },
     {
@@ -27,7 +27,7 @@
       "tipo": "repo",
       "titulo": "leejet/stable-diffusion.cpp",
       "url": "https://github.com/leejet/stable-diffusion.cpp",
-      "actualizado": "2027-01-02T05:00:00Z",
+      "actualizado": "2027-01-02T05:50:11Z",
       "nota": "Fast diffusion model inference in pure C/C++, on any GPU, even with 4 GB VRAM or less. SD, FLUX, Wan, Qwen-Image, Z-Image, MiniMax-H3 and more."
     },
     {
@@ -77,6 +77,11 @@
   ],
   "huggingface": [
     {
+      "id": "tensorkelechi/minimax-h3-image-finch-int8",
+      "actualizado": "2027-01-02T06:10:11.000Z",
+      "descargas": 0
+    },
+    {
       "id": "HardGravy2/Minimax_H3_FLF_HardGravy_6_Step_Turbo_Merge",
       "actualizado": "2027-01-02T02:11:39.000Z",
       "descargas": 0
@@ -110,11 +115,6 @@
       "id": "AXERA-TECH/MiniMax-H3-AX8860",
       "actualizado": "2027-01-01T12:55:55.000Z",
       "descargas": 29916
-    },
-    {
-      "id": "Hearmeman/minimax-h3-loras",
-      "actualizado": "2027-01-01T10:28:23.000Z",
-      "descargas": 146534
     }
   ],
   "releases": [
