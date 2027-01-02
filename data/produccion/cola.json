@@ -53,8 +53,10 @@
       "titulo": "Retrato póster de Rome",
       "guion": "guion_kf03_kaggle.json",
       "imagen": "data/keyframes/kf03_retrato_rome_768.jpg",
-      "estado": "pendiente",
-      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA"
+      "estado": "despachado",
+      "nota": "56 frames (17*3+5) a 768p, 28 pasos, i2v FL2VA",
+      "despachado_at": "2027-01-02T08:14:13.033Z",
+      "nota_despacho": "Despachado por el bot de produccion (slot Kaggle libre)."
     },
     {
       "orden": 6,

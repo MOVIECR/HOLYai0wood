@@ -1,7 +1,14 @@
 {
-  "generado": "2027-01-02T07:22:10.963Z",
+  "generado": "2027-01-02T08:14:51.311Z",
   "ok": true,
   "github": [
+    {
+      "tipo": "repo",
+      "titulo": "MieMieeeee/ComfyUI-Mie-Tela",
+      "url": "https://github.com/MieMieeeee/ComfyUI-Mie-Tela",
+      "actualizado": "2027-01-02T06:42:11Z",
+      "nota": "Generate MiniMax H3 images and video with audio in ComfyUI via Tela. Supports FL2VA, Ref2VA, acceleration LoRAs, and two-stage AV Latent upscaling."
+    },
     {
       "tipo": "repo",
       "titulo": "pong159/Tela-Studio-Pro-Portable",
@@ -13,15 +20,8 @@
       "tipo": "repo",
       "titulo": "sfumato-ai/tela",
       "url": "https://github.com/sfumato-ai/tela",
-      "actualizado": "2027-01-02T07:15:54Z",
+      "actualizado": "2027-01-02T07:58:05Z",
       "nota": "Bare-metal C++20/CUDA inference engine for MiniMax-H3 — +81% faster than ComfyUI, 3 GB VRAM streaming, native 4–16 MP stills, FL2VA & decoder-free pi-H3 1.5"
-    },
-    {
-      "tipo": "repo",
-      "titulo": "huchukato/runpod-minimax-h3",
-      "url": "https://github.com/huchukato/runpod-minimax-h3",
-      "actualizado": "2026-12-20T05:09:34Z",
-      "nota": "ComfyUI serverless worker for MiniMax H3 — T2VA/I2VA/FL2VA/R2VA video+audio generation with 8-step turbo LoRAs and TensorRT post-processing. Runpod Hub ready."
     },
     {
       "tipo": "repo",
@@ -77,6 +77,11 @@
   ],
   "huggingface": [
     {
+      "id": "makisekurisu-jp/MiniMax-H3-Singularity-v3-w6a8-w4a8",
+      "actualizado": "2027-01-02T07:53:01.000Z",
+      "descargas": 0
+    },
+    {
       "id": "AXERA-TECH/MiniMax-H3-Image-AX8860",
       "actualizado": "2027-01-02T07:02:57.000Z",
       "descargas": 367
@@ -110,11 +115,6 @@
       "id": "metalteca-tech/vdn-minimax-h3-edge",
       "actualizado": "2027-01-01T15:58:15.000Z",
       "descargas": 0
-    },
-    {
-      "id": "PotatoForge/minimax-h3-mini-turbo-loras",
-      "actualizado": "2027-01-01T14:35:42.000Z",
-      "descargas": 1620
     }
   ],
   "releases": [

@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T07:22:20.853Z",
+  "generado": "2027-01-02T08:15:00.197Z",
   "ok": true,
   "evaluados": [
     {
@@ -16,7 +16,7 @@
       "descargas": 29916,
       "likes": 3,
       "actualizado": "2027-01-01T12:55:55.000Z",
-      "score": 0.92
+      "score": 0.919
     },
     {
       "id": "ibyteohdear/Lightricks-LTX-2",
@@ -35,14 +35,6 @@
       "score": 0.877
     },
     {
-      "id": "ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused",
-      "pipeline": "image-to-video",
-      "descargas": 4370,
-      "likes": 1,
-      "actualizado": "2027-01-01T07:05:06.000Z",
-      "score": 0.876
-    },
-    {
       "id": "ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused",
       "pipeline": "image-to-video",
       "descargas": 2988,
@@ -56,7 +48,7 @@
       "descargas": 1620,
       "likes": 16,
       "actualizado": "2027-01-01T14:35:42.000Z",
-      "score": 0.857
+      "score": 0.856
     },
     {
       "id": "TenStrip/LTX2.5-10Eros",
@@ -64,7 +56,7 @@
       "descargas": 929,
       "likes": 20,
       "actualizado": "2027-01-01T23:31:36.000Z",
-      "score": 0.847
+      "score": 0.846
     },
     {
       "id": "AXERA-TECH/MiniMax-H3-Image-AX8860",
@@ -89,6 +81,14 @@
       "likes": 1,
       "actualizado": "2027-01-02T06:00:33.000Z",
       "score": 0.812
+    },
+    {
+      "id": "makisekurisu-jp/MiniMax-H3-Singularity-v3-w6a8-w4a8",
+      "pipeline": "",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-02T07:53:01.000Z",
+      "score": 0.7
     },
     {
       "id": "tensorkelechi/minimax-h3-image-finch-int8",
@@ -303,7 +303,7 @@
       "orden": 2,
       "accion": "probar_en_modal_a100",
       "modelo": "AXERA-TECH/MiniMax-H3-AX8860",
-      "score": 0.92,
+      "score": 0.919,
       "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
     },
     {
