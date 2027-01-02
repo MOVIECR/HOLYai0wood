@@ -39,6 +39,11 @@ on:
         required: true
         default: '3'
         type: string
+      solo_descargar:
+        description: 'true = solo bajar shots ya renderizados del volumen ($0 GPU)'
+        required: false
+        default: 'false'
+        type: string
       modal_token_id:
         description: 'Token ID Modal (respaldo si no hay Secrets; visible en la pagina del run)'
         required: false
@@ -105,7 +110,7 @@ jobs:
           MODAL_PROFILE: tramitepara-lang
         run: |
           set +e
-          python3 scripts/modal_h3.py --run --gpu "${{ inputs.gpu }}" --max-planos "${{ inputs.max_planos }}" --guion "${{ inputs.guion }}" --max-usd "${{ inputs.max_usd }}" 2>&1 | tee /tmp/render.log
+          python3 scripts/modal_h3.py --run --gpu "${{ inputs.gpu }}" --max-planos "${{ inputs.max_planos }}" --guion "${{ inputs.guion }}" --max-usd "${{ inputs.max_usd }}" ${{ inputs.solo_descargar == 'true' && '--solo-descargar' || '' }} 2>&1 | tee /tmp/render.log
           rc=${PIPESTATUS[0]}
           echo "result=rc=$rc MOD=$(grep -m1 '\[modelo\]' /tmp/render.log) $(sed -E 's/(ak-|as-)[A-Za-z0-9_-]+/***/g' /tmp/render.log | tail -c 600 | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
           exit $rc
@@ -133,6 +138,7 @@ jobs:
             git config user.name "holyai0wood-bot"
             git config user.email "bot@users.noreply.github.com"
             echo "archivos: $(ls data/modal_real/ | tr '\n' ' ')"
+            git add -A || true
             git add -f data/modal_real || true
             if git diff --cached --quiet; then echo "SIN_CAMBIOS"; exit 1; fi
             git commit -m "Calibracion real Modal GPU ${{ inputs.gpu }} [skip-kaggle] [skip-calibracion]" || exit 1
