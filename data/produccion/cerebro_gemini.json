@@ -1,6 +1,8 @@
 {
-  "ok": false,
-  "generado": "2027-01-02T03:53:03.561Z",
+  "ok": true,
+  "generado": "2027-01-02T04:38:59.519Z",
   "modelo": "gemini-flash-latest",
-  "motivo": "This operation was aborted"
+  "diagnostico": "{\"diagnostico\":\"El ruido arenoso y la deriva del keyframe ocurren por la combinación de tiling espacial que fractura latentes y un flow_shift descalibrado que sobre-enfoca altas frecuencias. La fórmula ganadora de ab2_kf15 demuestra que desactivar tiling, forzar flow_shift=1.0 y elevar img",
+  "siguiente_experimento": null,
+  "riesgo": null
 }

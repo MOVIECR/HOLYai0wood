@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T03:53:11.254Z",
+  "generado": "2027-01-02T04:39:07.980Z",
   "ok": true,
   "evaluados": [
     {
@@ -80,7 +80,7 @@
       "descargas": 367,
       "likes": 1,
       "actualizado": "2027-01-01T07:08:21.000Z",
-      "score": 0.824
+      "score": 0.823
     },
     {
       "id": "digitalartdynamics/facadelab-minimax-h3-mirror",
@@ -88,7 +88,7 @@
       "descargas": 198,
       "likes": 1,
       "actualizado": "2027-01-01T22:16:09.000Z",
-      "score": 0.814
+      "score": 0.813
     },
     {
       "id": "Jugan1996/Wan2.2-I2V-A14B-WarpBit-4b-GGUF",
@@ -99,11 +99,11 @@
       "score": 0.812
     },
     {
-      "id": "HardGravy2/Minimax_H3_FLF_HardGravy_6_Step_Turbo_Merge",
-      "pipeline": "",
+      "id": "tolo-one/tolo-wm-baselines",
+      "pipeline": "image-to-video",
       "descargas": 0,
-      "likes": 14,
-      "actualizado": "2027-01-02T02:11:39.000Z",
+      "likes": 0,
+      "actualizado": "2027-01-02T04:13:42.000Z",
       "score": 0.7
     },
     {
@@ -123,12 +123,20 @@
       "score": 0.7
     },
     {
+      "id": "HardGravy2/Minimax_H3_FLF_HardGravy_6_Step_Turbo_Merge",
+      "pipeline": "",
+      "descargas": 0,
+      "likes": 14,
+      "actualizado": "2027-01-02T02:11:39.000Z",
+      "score": 0.699
+    },
+    {
       "id": "FrugalSDCPP/Wan2.2-14B-INT8-INT4",
       "pipeline": "image-to-video",
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-02T01:55:29.000Z",
-      "score": 0.7
+      "score": 0.699
     },
     {
       "id": "Apostate-Research/Wan2.2-I2V-A14B-4step-w4a8-ComfyUI",
@@ -155,14 +163,6 @@
       "score": 0.699
     },
     {
-      "id": "nvidia/ASTER",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 21,
-      "actualizado": "2027-01-01T21:33:53.000Z",
-      "score": 0.699
-    },
-    {
       "id": "RunningHubAI/rh-90sinkcelanime-minimaxh3-lora",
       "pipeline": "",
       "descargas": 0,
@@ -171,19 +171,19 @@
       "score": 0.698
     },
     {
+      "id": "nvidia/ASTER",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 22,
+      "actualizado": "2027-01-01T21:33:53.000Z",
+      "score": 0.698
+    },
+    {
       "id": "metalteca-tech/vdn-minimax-h3-edge",
       "pipeline": "text-to-video",
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-01T15:58:15.000Z",
-      "score": 0.697
-    },
-    {
-      "id": "bravikron/Bravikron-H3-Director",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 0,
-      "actualizado": "2027-01-01T14:31:40.000Z",
       "score": 0.697
     },
     {
