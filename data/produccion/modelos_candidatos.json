@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T09:02:52.398Z",
+  "generado": "2027-01-02T09:41:31.139Z",
   "ok": true,
   "evaluados": [
     {
@@ -16,7 +16,7 @@
       "descargas": 61919,
       "likes": 16,
       "actualizado": "2027-01-02T08:40:40.000Z",
-      "score": 0.94
+      "score": 0.939
     },
     {
       "id": "AXERA-TECH/MiniMax-H3-AX8860",
@@ -32,7 +32,7 @@
       "descargas": 4085,
       "likes": 7,
       "actualizado": "2027-01-02T08:54:37.000Z",
-      "score": 0.881
+      "score": 0.88
     },
     {
       "id": "kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF",
@@ -40,7 +40,7 @@
       "descargas": 3916,
       "likes": 0,
       "actualizado": "2027-01-01T19:40:08.000Z",
-      "score": 0.877
+      "score": 0.876
     },
     {
       "id": "PotatoForge/minimax-h3-mini-turbo-loras",
@@ -49,14 +49,6 @@
       "likes": 16,
       "actualizado": "2027-01-01T14:35:42.000Z",
       "score": 0.856
-    },
-    {
-      "id": "TenStrip/LTX2.5-10Eros",
-      "pipeline": "image-to-video",
-      "descargas": 929,
-      "likes": 20,
-      "actualizado": "2027-01-01T23:31:36.000Z",
-      "score": 0.846
     },
     {
       "id": "AXERA-TECH/MiniMax-H3-Image-AX8860",
@@ -83,11 +75,19 @@
       "score": 0.812
     },
     {
+      "id": "darlow/pocket-avatar",
+      "pipeline": "image-to-video",
+      "descargas": 111,
+      "likes": 8,
+      "actualizado": "2027-01-02T09:41:25.000Z",
+      "score": 0.802
+    },
+    {
       "id": "makisekurisu-jp/MiniMax-H3-Singularity-v3-w6a8-w4a8",
       "pipeline": "",
       "descargas": 0,
       "likes": 1,
-      "actualizado": "2027-01-02T08:25:45.000Z",
+      "actualizado": "2027-01-02T09:24:23.000Z",
       "score": 0.7
     },
     {
@@ -99,19 +99,19 @@
       "score": 0.7
     },
     {
-      "id": "ibyteohdear/Sulphur-3-I-fuse-mike-t-raw-v3",
-      "pipeline": "image-to-video",
-      "descargas": 0,
-      "likes": 0,
-      "actualizado": "2027-01-02T06:58:58.000Z",
-      "score": 0.7
-    },
-    {
       "id": "tensorkelechi/minimax-h3-image-finch-int8",
       "pipeline": "",
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-02T06:10:11.000Z",
+      "score": 0.699
+    },
+    {
+      "id": "ibyteohdear/Sulphur-3-I-fuse-mike-t-raw-v3",
+      "pipeline": "image-to-video",
+      "descargas": 0,
+      "likes": 0,
+      "actualizado": "2027-01-02T06:58:58.000Z",
       "score": 0.699
     },
     {
@@ -139,12 +139,20 @@
       "score": 0.699
     },
     {
+      "id": "HardGravy2/Minimax_H3_FLF_HardGravy_6_Step_Turbo_Merge",
+      "pipeline": "",
+      "descargas": 0,
+      "likes": 14,
+      "actualizado": "2027-01-02T02:11:39.000Z",
+      "score": 0.698
+    },
+    {
       "id": "Blackfrost-Research/MAGI-2-FITQ2-2.5bpw",
       "pipeline": "image-to-video",
       "descargas": 0,
       "likes": 4,
       "actualizado": "2027-01-02T02:44:07.000Z",
-      "score": 0.699
+      "score": 0.698
     },
     {
       "id": "Blackfrost-Research/MAGI-2-FITQ2-3.0bpw",
@@ -152,14 +160,6 @@
       "descargas": 0,
       "likes": 2,
       "actualizado": "2027-01-02T02:44:04.000Z",
-      "score": 0.699
-    },
-    {
-      "id": "HardGravy2/Minimax_H3_FLF_HardGravy_6_Step_Turbo_Merge",
-      "pipeline": "",
-      "descargas": 0,
-      "likes": 14,
-      "actualizado": "2027-01-02T02:11:39.000Z",
       "score": 0.698
     },
     {
@@ -213,7 +213,7 @@
     {
       "id": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
       "pipeline": "text-to-video",
-      "descargas": 435258,
+      "descargas": 440540,
       "likes": 187,
       "actualizado": null,
       "score": 0.491
@@ -261,10 +261,10 @@
     {
       "id": "calcuis/wan-1.3b-gguf",
       "pipeline": "text-to-video",
-      "descargas": 311306,
+      "descargas": 293098,
       "likes": 50,
       "actualizado": null,
-      "score": 0.483
+      "score": 0.482
     },
     {
       "id": "drbaph/MiniMax-H3-Turbo-Lora-ComfyUI",
@@ -303,7 +303,7 @@
       "orden": 2,
       "accion": "probar_en_modal_a100",
       "modelo": "AtomicChat/MiniMax-H3-Image-GGUF",
-      "score": 0.94,
+      "score": 0.939,
       "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
     },
     {
