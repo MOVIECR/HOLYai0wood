@@ -168,7 +168,7 @@ jobs:
           if [ -n "${{ github.event.inputs.guion }}" ]; then RUN_ARGS="$RUN_ARGS --guion ${{ github.event.inputs.guion }}"; fi
           RUN_ARGS="$RUN_ARGS --max-planos ${{ github.event.inputs.max_planos || '1' }}"
           if [ -n "${{ github.event.inputs.timeout_s }}" ]; then RUN_ARGS="$RUN_ARGS --timeout-s ${{ github.event.inputs.timeout_s }}"; fi
-          bash -lc "node scripts/kaggle_api.mjs run $RUN_ARGS --wait-min 300 --slot-wait-min 20 --out data/kaggle_real" > /tmp/runk.log 2>&1 || {
+          bash -lc "node scripts/kaggle_api.mjs run $RUN_ARGS --wait-min 90 --slot-wait-min 240 --out data/kaggle_real" > /tmp/runk.log 2>&1 || {
             echo "result=$(tail -c 600 /tmp/runk.log | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
             cat /tmp/runk.log
             exit 1
