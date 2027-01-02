@@ -1,6 +1,7 @@
 {
   "ok": false,
-  "generado": "2027-01-02T10:58:30.759Z",
+  "generado": "2027-01-02T11:32:28.753Z",
   "modelo": "gemini-flash-latest",
-  "motivo": "This operation was aborted"
+  "motivo": "http_503",
+  "detalle": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
 }
