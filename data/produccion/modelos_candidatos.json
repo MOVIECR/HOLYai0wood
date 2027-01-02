@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-02T03:04:24.654Z",
+  "generado": "2027-01-02T03:53:11.254Z",
   "ok": true,
   "evaluados": [
     {
@@ -16,7 +16,7 @@
       "descargas": 29916,
       "likes": 3,
       "actualizado": "2027-01-01T12:55:55.000Z",
-      "score": 0.921
+      "score": 0.92
     },
     {
       "id": "ibyteohdear/Lightricks-LTX-2",
@@ -56,7 +56,7 @@
       "descargas": 1620,
       "likes": 16,
       "actualizado": "2027-01-01T14:35:42.000Z",
-      "score": 0.858
+      "score": 0.857
     },
     {
       "id": "sandpies/ComfyUI-Hand-Tie-Clips",
@@ -70,9 +70,9 @@
       "id": "TenStrip/LTX2.5-10Eros",
       "pipeline": "image-to-video",
       "descargas": 929,
-      "likes": 19,
+      "likes": 20,
       "actualizado": "2027-01-01T23:31:36.000Z",
-      "score": 0.848
+      "score": 0.847
     },
     {
       "id": "AXERA-TECH/MiniMax-H3-Image-AX8860",
@@ -136,7 +136,7 @@
       "descargas": 0,
       "likes": 0,
       "actualizado": "2027-01-02T01:18:05.000Z",
-      "score": 0.7
+      "score": 0.699
     },
     {
       "id": "FrugalSDCPP/LTX-2.5-Distilled-INT8-INT4",
@@ -158,7 +158,7 @@
       "id": "nvidia/ASTER",
       "pipeline": "image-to-video",
       "descargas": 0,
-      "likes": 20,
+      "likes": 21,
       "actualizado": "2027-01-01T21:33:53.000Z",
       "score": 0.699
     },
@@ -303,7 +303,7 @@
       "orden": 2,
       "accion": "probar_en_modal_a100",
       "modelo": "AXERA-TECH/MiniMax-H3-AX8860",
-      "score": 0.921,
+      "score": 0.92,
       "receta": "864x480 · 28-35 pasos · flow_shift=1 · img_cfg=3 · sin tiling VAE (preset ganador)"
     },
     {
